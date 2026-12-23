@@ -145,7 +145,20 @@ private fun LayerPanel(vm: ThumbViewModel, l: ThumbLayer, done: () -> Unit, mod:
             val hd = com.dk.videoeditor.engine.cutout.HdSegmenter.isReady
             ToggleRow(if (hd) "Auto remove background (HD AI)" else "Auto remove background (basic AI)", l.removeBg) { on -> vm.updateSelected { it.copy(removeBg = on) } }
             com.dk.videoeditor.ui.HdModelCard(Modifier.padding(vertical = 6.dp))
-            Text("Custom: brush on the photo with your finger to erase or bring back parts:", color = DkColors.TextDim, fontSize = 12.sp)
+            com.dk.videoeditor.ui.PrimaryButton("Select & remove (dots, lasso, zoom)") { vm.openMaskEditor() }
+            if (l.maskFile != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Manual cut is on", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                TextButton(onClick = { vm.clearManualMask() }) { Text("Remove manual cut", color = DkColors.Danger) }
+            }
+            vm.maskEditor?.let { (src, init) ->
+                com.dk.videoeditor.ui.MaskEditor(
+                    source = src, initialMask = init, title = "Select & remove",
+                    autoMask = { b -> vm.autoCutForEditor(b) },
+                    onCancel = { vm.closeMaskEditor() },
+                    onDone = { m -> vm.saveManualMask(m) },
+                )
+            }
+            Text("Quick touch-up: brush on the photo with your finger to erase or bring back parts:", color = DkColors.TextDim, fontSize = 12.sp)
             ChipRow {
                 Chip("Erase", vm.maskMode == true) { vm.maskMode = true }
                 Chip("Restore", vm.maskMode == false) { vm.maskMode = false }

@@ -167,6 +167,50 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         toast("Grade applied to all photos")
     }
     fun updateSelected(f: (ThumbLayer) -> ThumbLayer) { selectedId?.let { updateLayer(it, f) } }
+
+    // ------------------------------------------------------------------ select & remove (manual mask)
+    /** Photo + starting mask for the full screen select & remove editor (null = closed). */
+    var maskEditor by mutableStateOf<Pair<Bitmap, Bitmap?>?>(null)
+        private set
+
+    fun openMaskEditor() {
+        val l = selected ?: return
+        val uri = l.uri ?: return
+        if (busy != null) return
+        busy = "Opening photo…"
+        viewModelScope.launch {
+            try {
+                val src = withContext(Dispatchers.IO) { renderer.loadSource(uri, l.videoMs, 1600) } ?: run { toast("Cannot read the photo"); return@launch }
+                val init: Bitmap? = withContext(Dispatchers.IO) {
+                    l.maskFile?.let { BitmapFactory.decodeFile(it) }
+                } ?: if (l.removeBg) runCatching { busy = "Removing background…"; renderer.autoCut(src) }.getOrNull() else null
+                maskEditor = src to init
+            } finally { busy = null }
+        }
+    }
+
+    fun closeMaskEditor() { maskEditor = null }
+
+    suspend fun autoCutForEditor(b: Bitmap): Bitmap {
+        val r = renderer.autoCut(b)
+        com.dk.videoeditor.engine.cutout.HdSegmenter.lastError?.let { toast(it) }
+        return r
+    }
+
+    fun saveManualMask(mask: Bitmap) {
+        val id = selectedId ?: return
+        maskEditor = null
+        viewModelScope.launch {
+            val f = withContext(Dispatchers.IO) {
+                val dir = File(ctx.filesDir, "thumb_masks").apply { mkdirs() }
+                File(dir, "${id}_${System.currentTimeMillis()}.png").also { out -> FileOutputStream(out).use { mask.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+            }
+            updateLayer(id) { it.copy(maskFile = f.absolutePath, removeBg = false) }
+            toast("Background removed")
+        }
+    }
+
+    fun clearManualMask() = updateSelected { it.copy(maskFile = null) }
     fun liveSelected(f: (ThumbLayer) -> ThumbLayer) { selectedId?.let { liveLayer(it, f) } }
 
     private fun add(l: ThumbLayer, record: Boolean = true) {

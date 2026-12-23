@@ -60,6 +60,7 @@ class ThumbRenderer(private val context: Context) {
         val pixel: PhotoAdjust, val mask: List<MaskStroke>, val outline: Outline, val maxPx: Int,
         val grade: com.dk.videoeditor.model.ColorGrade = com.dk.videoeditor.model.ColorGrade(),
         val hd: Boolean = false,
+        val maskFile: String? = null,
     )
 
     private val cutout by lazy { CutoutEngine(context) }
@@ -310,7 +311,7 @@ class ThumbRenderer(private val context: Context) {
 
     // ------------------------------------------------------------------ photo pipeline
 
-    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx, l.grade, l.removeBg && com.dk.videoeditor.engine.cutout.HdSegmenter.isReady)
+    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx, l.grade, l.removeBg && com.dk.videoeditor.engine.cutout.HdSegmenter.isReady, l.maskFile)
 
     /** Cached processed photo. In the preview a missing / outdated one is (re)made in the background. */
     fun processedFor(l: ThumbLayer, maxPx: Int, allowAsync: Boolean): Processed? {
@@ -361,6 +362,9 @@ class ThumbRenderer(private val context: Context) {
     fun forget(id: String) { processed.remove(id); processed.remove("$id@export"); pending.remove(id)?.second?.cancel() }
 
     /** Loads a photo (or a video frame) scaled so its longer side is at most [maxPx]. */
+    /** Auto background cut of one picture (for the select & remove editor). */
+    suspend fun autoCut(b: Bitmap): Bitmap = cutout.autoCut(b)
+
     fun loadSource(uri: String, videoMs: Long, maxPx: Int): Bitmap? {
         val k = "$uri#$videoMs#$maxPx"
         synchronized(sources) { sources[k] }?.let { return it }
@@ -425,7 +429,28 @@ class ThumbRenderer(private val context: Context) {
         val base = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(px, 0, w, 0, 0, w, h) }
         // remove background (HD model if downloaded, else ML Kit; the same engine as the video cut-out)
         var out = base
-        if (l.removeBg) {
+        val mf = l.maskFile?.takeIf { java.io.File(it).exists() }
+        if (mf != null) {
+            // manual "select & remove" mask (made on the whole photo): crop like the photo, then apply
+            val ck = "mask#$mf#$w#$h#${l.crop}"
+            val mk = synchronized(cutCache) { cutCache[ck] } ?: run {
+                val full = android.graphics.BitmapFactory.decodeFile(mf) ?: return@run null
+                val mx = (cr.left * full.width).roundToInt().coerceIn(0, full.width - 1)
+                val my = (cr.top * full.height).roundToInt().coerceIn(0, full.height - 1)
+                val mw = ((cr.right - cr.left) * full.width).roundToInt().coerceIn(1, full.width - mx)
+                val mh = ((cr.bottom - cr.top) * full.height).roundToInt().coerceIn(1, full.height - my)
+                val part = if (cr.isFull) full else Bitmap.createBitmap(full, mx, my, mw, mh)
+                Bitmap.createScaledBitmap(part, w, h, true).also { s -> synchronized(cutCache) { cutCache[ck] = s } }
+            }
+            if (mk != null) {
+                val alpha = IntArray(w * h).also { mk.getPixels(it, 0, w, 0, 0, w, h) }
+                for (i in px.indices) {
+                    val a = ((px[i] ushr 24) * (alpha[i] ushr 24)) / 255
+                    px[i] = (px[i] and 0x00FFFFFF) or (a shl 24)
+                }
+                out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(px, 0, w, 0, 0, w, h) }
+            }
+        } else if (l.removeBg) {
             val ck = "$uri#${l.videoMs}#$maxPx#${l.crop}#hd=${com.dk.videoeditor.engine.cutout.HdSegmenter.isReady}"
             val cut = synchronized(cutCache) { cutCache[ck] } ?: cutout.autoCut(src).let {
                 val s = if (it.width != w || it.height != h) Bitmap.createScaledBitmap(it, w, h, true) else it

@@ -217,7 +217,7 @@ fun CutoutMenu(vm: EditorViewModel, onDone: () -> Unit, onCustom: () -> Unit) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val hd = com.dk.videoeditor.engine.cutout.HdSegmenter.isReady
             CutCard(Modifier.weight(1f), Icons.Default.AutoAwesome, if (hd) "Auto HD" else "Auto", if (hd) "HD AI: perfect edges & hair" else "AI finds the person/subject") { vm.cutout(null); onDone() }
-            CutCard(Modifier.weight(1f), Icons.Default.Brush, "Custom", "Paint what to keep") { onCustom() }
+            CutCard(Modifier.weight(1f), Icons.Default.Brush, "Custom", "Dots, lasso & zoom - select and remove") { onCustom() }
         }
         com.dk.videoeditor.ui.HdModelCard(Modifier.padding(top = 10.dp))
         if (com.dk.videoeditor.engine.cutout.HdSegmenter.isReady && vm.selectedClip() != null)
@@ -238,78 +238,17 @@ private fun CutCard(modifier: Modifier, icon: androidx.compose.ui.graphics.vecto
 @Composable
 fun CutoutBrush(vm: EditorViewModel, onDone: () -> Unit) {
     val frame by produceState<Bitmap?>(null) { value = withContext(Dispatchers.IO) { vm.cutoutCanvasFrame() } }
-    val strokes = remember { mutableStateListOf<Pair<List<Offset>, Boolean>>() } // normalised points, eraser
-    var current by remember { mutableStateOf<List<Offset>>(emptyList()) }
-    var erase by remember { mutableStateOf(false) }
-    var brush by remember { mutableFloatStateOf(0.06f) }
-    Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Column(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
-            Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onDone) { Icon(Icons.Default.Close, "Close", tint = Color.White) }
-                Text("Paint the area to keep", color = Color.White, modifier = Modifier.weight(1f))
-                IconButton(onClick = {
-                    val f = frame ?: return@IconButton
-                    val mask = Bitmap.createBitmap(f.width, f.height, Bitmap.Config.ARGB_8888)
-                    val c = android.graphics.Canvas(mask)
-                    strokes.forEach { (pts, er) ->
-                        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                            style = android.graphics.Paint.Style.STROKE; strokeWidth = brush * f.width; strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND
-                            color = android.graphics.Color.WHITE
-                            if (er) xfermode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR)
-                        }
-                        val path = android.graphics.Path()
-                        pts.forEachIndexed { i, o -> if (i == 0) path.moveTo(o.x * f.width, o.y * f.height) else path.lineTo(o.x * f.width, o.y * f.height) }
-                        if (pts.size == 1) path.lineTo(pts[0].x * f.width + 1, pts[0].y * f.height)
-                        c.drawPath(path, p)
-                    }
-                    if (strokes.isEmpty()) { vm.toast("Paint over the subject first"); return@IconButton }
-                    vm.cutout(mask); onDone()
-                }) { Icon(Icons.Default.Check, "Done", tint = DkColors.Yellow) }
-            }
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                val f = frame
-                if (f == null) CircularProgressIndicator(color = DkColors.Yellow)
-                else Box(Modifier.aspectRatio(f.width.toFloat() / f.height)) {
-                    Image(f.asImageBitmap(), null, Modifier.fillMaxSize())
-                    Canvas(Modifier.fillMaxSize().pointerInput(erase, brush) {
-                        awaitEachGesture {
-                            val d = awaitFirstDown()
-                            val pts = arrayListOf(Offset(d.position.x / size.width, d.position.y / size.height))
-                            current = pts.toList()
-                            do {
-                                val e = awaitPointerEvent()
-                                e.changes.firstOrNull()?.let { ch -> if (ch.positionChanged()) { pts += Offset(ch.position.x / size.width, ch.position.y / size.height); current = pts.toList(); ch.consume() } }
-                            } while (e.changes.any { it.pressed })
-                            strokes += pts.toList() to erase
-                            current = emptyList()
-                        }
-                    }) {
-                        val layer = (strokes + listOfNotNull(current.takeIf { it.isNotEmpty() }?.let { it to erase }))
-                        drawIntoCanvas { cv ->
-                            cv.saveLayer(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height), Paint())
-                            layer.forEach { (pts, er) ->
-                                val path = Path()
-                                pts.forEachIndexed { i, o -> if (i == 0) path.moveTo(o.x * size.width, o.y * size.height) else path.lineTo(o.x * size.width, o.y * size.height) }
-                                if (pts.size == 1) path.lineTo(pts[0].x * size.width + 1, pts[0].y * size.height)
-                                drawPath(path, if (er) Color.Transparent else Color(0x99FF2D55), style = Stroke(brush * size.width, cap = StrokeCap.Round, join = StrokeJoin.Round),
-                                    blendMode = if (er) BlendMode.Clear else BlendMode.SrcOver)
-                            }
-                            cv.restore()
-                        }
-                    }
-                }
-            }
-            Column(Modifier.fillMaxWidth().background(DkColors.Panel).padding(14.dp)) {
-                ChipRow {
-                    Chip("Brush", !erase) { erase = false }
-                    Chip("Eraser", erase) { erase = true }
-                    Chip("Undo", false) { if (strokes.isNotEmpty()) strokes.removeAt(strokes.lastIndex) }
-                    Chip("Clear", false) { strokes.clear() }
-                }
-                DkSlider("Brush size", brush * 100, 1f..20f, onChange = { brush = it / 100f })
-            }
-        }
+    val f = frame
+    if (f == null) {
+        Dialog(onDismissRequest = onDone) { CircularProgressIndicator(color = DkColors.Yellow) }
+        return
     }
+    MaskEditor(
+        source = f, initialMask = null, title = "Select & remove",
+        autoMask = { b -> vm.autoCutBitmap(b) },
+        onCancel = onDone,
+        onDone = { mask -> vm.cutout(mask); onDone() },
+    )
 }
 
 // ------------------------------------------------------------------ stickers

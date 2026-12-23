@@ -1131,11 +1131,31 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             when (r) {
                 DuckResult.NoSpeech -> toast("Unable to duck volume because no speech was detected.")
                 is DuckResult.Success -> {
-                    updateAudio(a.id) { it.copy(gainKeys = r.keys, duckOn = true, duckLevel = level, duckGapLevel = gap, duckSource = source) }
+                    updateAudio(a.id) { it.copy(gainKeys = r.keys, duckOn = true, duckLevel = level, duckGapLevel = gap, duckSource = source,
+                        duckSpeech = r.speech.map { s -> com.dk.videoeditor.model.SpeechSpan(s.startMs, s.endMs) }) }
                     toast("Ducking applied to ${r.speech.size} speech parts")
                 }
             }
         })
+    }
+
+    /**
+     * Instant re-tune of an already analysed clip: new talking / between levels or speed are applied
+     * straight away (no speech detection again), so the sliders work live while the video plays.
+     */
+    fun retuneDucking(level: Float? = null, gapLevel: Float? = null, speed: com.dk.videoeditor.model.DuckSpeed? = null, liveOnly: Boolean = false) {
+        val a = selectedAudio() ?: return
+        val lv = (level ?: a.duckLevel).coerceIn(0f, 1f)
+        val gp = (gapLevel ?: a.duckGapLevel).coerceIn(lv, 1f)
+        val sp = speed ?: a.duckSpeed
+        if (a.duckSpeech.isEmpty()) {
+            // not analysed yet: just remember the settings (Apply runs the analysis)
+            updateAudio(a.id, liveOnly) { it.copy(duckLevel = lv, duckGapLevel = gp, duckSpeed = sp) }
+            return
+        }
+        val speech = a.duckSpeech.map { com.dk.videoeditor.engine.audio.TimeRange(it.startMs, it.endMs) }
+        val keys = DuckingEngine.buildKeys(speech, a.startMs, a.durationMs, lv, gp, DuckingEngine.cachedEnvelope(a), sp.attackMs, sp.releaseMs, sp.holdMs)
+        updateAudio(a.id, liveOnly) { it.copy(gainKeys = keys, duckOn = true, duckLevel = lv, duckGapLevel = gp, duckSpeed = sp) }
     }
 
     /** One-tap ducking switch: first tap analyses, then toggles on/off without re-analysing. */
@@ -1157,7 +1177,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         return if (g < 0.97f) g else null
     }
 
-    fun clearDucking() { selectedAudio()?.let { a -> updateAudio(a.id) { it.copy(gainKeys = emptyList()) } } }
+    fun clearDucking() { selectedAudio()?.let { a -> updateAudio(a.id) { it.copy(gainKeys = emptyList(), duckSpeech = emptyList()) } } }
 
     // ------------------------------------------------------------------ Move buttons (tap = step, hold = fast)
     val uiScope get() = viewModelScope
@@ -1411,7 +1431,10 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 val src = withContext(Dispatchers.IO) { cutout.loadPhoto(ov.uri!!) } ?: error("Cannot read image")
                 val res = if (customMask != null) cutout.customCut(src, customMask) else cutout.autoCut(src, hd)
                 withContext(Dispatchers.IO) { cutout.savePng(res, "cut_${ov.id}_${System.currentTimeMillis()}") } to res
-            }, done = { (f, b) -> updateOverlay(ov.id) { it.copy(uri = Uri.fromFile(f).toString(), width = b.width, height = b.height, kind = OverlayKind.STICKER_IMAGE) } })
+            }, done = { (f, b) ->
+                updateOverlay(ov.id) { it.copy(uri = Uri.fromFile(f).toString(), width = b.width, height = b.height, kind = OverlayKind.STICKER_IMAGE) }
+                if (customMask == null) com.dk.videoeditor.engine.cutout.HdSegmenter.lastError?.let { toast(it) }
+            })
             return
         }
         if (clip == null) { toast("Select a video clip or a photo overlay"); return }
@@ -1444,6 +1467,13 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 if (e !is kotlinx.coroutines.CancellationException) toast("Cutout failed: ${e.message}")
             }
         }
+    }
+
+    /** Auto background removal of one picture (HD model when downloaded), used by the select & remove editor. */
+    suspend fun autoCutBitmap(b: Bitmap): Bitmap {
+        val r = cutout.autoCut(b)
+        com.dk.videoeditor.engine.cutout.HdSegmenter.lastError?.let { withContext(Dispatchers.Main) { toast(it) } }
+        return r
     }
 
     fun cutoutCanvasFrame(): Bitmap? {

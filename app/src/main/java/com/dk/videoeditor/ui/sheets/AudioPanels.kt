@@ -94,16 +94,29 @@ fun AudioEditPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 )
                 Text("Detect", color = DkColors.TextDim, fontSize = 12.sp)
                 ChipRow { DuckSource.entries.forEach { s -> Chip(s.label, source == s) { source = s } } }
-                DkSlider("Music volume when someone's talking", level, 0f..100f, format = { "${it.toInt()}%" }, onChange = { level = it; if (gapLevel < it) gapLevel = it })
-                DkSlider("Music volume between dialogue", maxOf(level, gapLevel), 0f..100f, format = { "${it.toInt()}%" }, onChange = { gapLevel = maxOf(level, it) })
+                val live = a.duckSpeech.isNotEmpty()
+                DkSlider("Music volume when someone's talking", level, 0f..100f, format = { "${it.toInt()}%" },
+                    onChange = { level = it; if (gapLevel < it) gapLevel = it; if (live) vm.retuneDucking(level / 100f, maxOf(level, gapLevel) / 100f, liveOnly = true) },
+                    onEnd = { if (live) vm.endLive() })
+                DkSlider("Music volume between dialogue", maxOf(level, gapLevel), 0f..100f, format = { "${it.toInt()}%" },
+                    onChange = { gapLevel = maxOf(level, it); if (live) vm.retuneDucking(level / 100f, gapLevel / 100f, liveOnly = true) },
+                    onEnd = { if (live) vm.endLive() })
+                Text("Speed (how fast the music goes down and comes back)", color = DkColors.TextDim, fontSize = 12.sp)
+                ChipRow {
+                    com.dk.videoeditor.model.DuckSpeed.entries.forEach { s ->
+                        Chip(s.label, a.duckSpeed == s) { vm.retuneDucking(level / 100f, maxOf(level, gapLevel) / 100f, speed = s) }
+                    }
+                }
+                val sp = a.duckSpeed
                 Text(
-                    "Short pauses (under 1.2 s) stay at the talking level. Longer pauses rise slowly (about 1 s) to the between level, never jumping to full. " +
-                        "Fades down 300 ms before speech. Loud and quiet parts of the music are evened out (max ±4 dB) so the voice stays on top.",
+                    (if (live) "Changes apply instantly - play the video to hear it. " else "") +
+                        "Music goes down ${sp.attackMs} ms before speech and comes back in ${sp.releaseMs} ms. Pauses under ${"%.1f".format(sp.holdMs / 1000f)} s stay at the talking level. " +
+                        "Loud and quiet parts of the music are evened out (max ±4 dB) so the voice stays on top.",
                     color = DkColors.TextDim, fontSize = 11.sp,
                 )
                 Spacer(Modifier.height(6.dp))
                 Row {
-                    PrimaryButton("Apply ducking", Modifier.weight(1f)) { vm.applyDucking(source, level / 100f, maxOf(level, gapLevel) / 100f) }
+                    PrimaryButton(if (a.duckSpeech.isNotEmpty()) "Detect speech again" else "Apply ducking", Modifier.weight(1f)) { vm.applyDucking(source, level / 100f, maxOf(level, gapLevel) / 100f) }
                     if (a.gainKeys.isNotEmpty()) {
                         Spacer(Modifier.width(8.dp))
                         OutlinedButton(onClick = { vm.clearDucking() }, modifier = Modifier.height(46.dp), shape = RoundedCornerShape(12.dp)) { Text("Remove", color = DkColors.Text) }

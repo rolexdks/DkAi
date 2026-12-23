@@ -224,6 +224,10 @@ data class AudioClip(
     /** Music level in pauses / between dialogue (balanced, never jumps to full). */
     val duckGapLevel: Float = 0.40f,
     val duckSource: DuckSource = DuckSource.VOICE_IN_VIDEO,
+    /** Detected speech (timeline ms), kept so level / speed changes apply instantly without re-analysing. */
+    val duckSpeech: List<SpeechSpan> = emptyList(),
+    /** How fast the music goes down / comes back. */
+    val duckSpeed: DuckSpeed = DuckSpeed.FAST,
     val beats: List<Long> = emptyList(),
     val voiceEnhance: Boolean = false,
     val audioFx: AudioFx = AudioFx.NONE,
@@ -236,6 +240,17 @@ data class AudioClip(
 
 @Serializable
 data class GainKey(val timeMs: Long, val gain: Float)
+
+@Serializable
+data class SpeechSpan(val startMs: Long, val endMs: Long)
+
+/** Ducking response: [attackMs] fade down before speech, [releaseMs] rise after, pauses < [holdMs] stay ducked. */
+@Serializable
+enum class DuckSpeed(val label: String, val attackMs: Long, val releaseMs: Long, val holdMs: Long) {
+    FAST("Fast", 100, 300, 500),
+    NORMAL("Normal", 200, 600, 800),
+    SMOOTH("Smooth", 300, 1000, 1200),
+}
 
 @Serializable
 enum class DuckSource(val label: String) { VOICEOVER("Voiceover"), VOICE_IN_VIDEO("Voice in video") }

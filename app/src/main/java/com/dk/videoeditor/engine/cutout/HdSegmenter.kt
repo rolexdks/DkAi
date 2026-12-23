@@ -25,16 +25,22 @@ import java.nio.FloatBuffer
 import java.security.MessageDigest
 
 /**
- * HD background removal with the RMBG-1.4 model (BRIA AI, ~44 MB, int8).
+ * HD background removal with the RMBG-1.4 model (BRIA AI, fp16, ~88 MB).
+ * The old int8 (quantised) file left noisy patches in the background, the fp16 file is as clean
+ * as the full model at half its size (tested against BiRefNet, BEN2, ISNet and MODNet).
  * The model is NOT inside the APK: it is downloaded once from Hugging Face into the app's
  * private storage and then runs fully offline on the phone (ONNX Runtime, CPU).
  */
 object HdSegmenter {
     const val MODEL_NAME = "RMBG-1.4 HD"
-    private const val URL_MODEL = "https://huggingface.co/briaai/RMBG-1.4/resolve/main/onnx/model_quantized.onnx"
-    private const val SHA256 = "a6648479275dfd0ede0f3a8abc20aa5c437b394681b05e5af6d268250aaf40f3"
-    const val SIZE_BYTES = 44_403_226L
-    private const val FILE = "rmbg14_q.onnx"
+    private const val URL_MODEL = "https://huggingface.co/briaai/RMBG-1.4/resolve/main/onnx/model_fp16.onnx"
+    private const val SHA256 = "9fdfdb41866d872e0acf4a010c35c1a8547bf0eebe0d1544406bbf1c824cb59d"
+    const val SIZE_BYTES = 88_217_533L
+    private const val FILE = "rmbg14_fp16.onnx"
+    private val OLD_FILES = listOf("rmbg14_q.onnx", "rmbg14_q.onnx.part")
+
+    /** Last HD error (shown to the user instead of silently using the basic cut). */
+    @Volatile var lastError: String? = null
     private const val S = 1024 // model input size
 
     sealed interface State {
@@ -57,6 +63,8 @@ object HdSegmenter {
     /** Call once on app start: marks the model ready if it was downloaded before. */
     fun init(ctx: Context) {
         if (state is State.Downloading) return
+        // remove the old low-quality model (the new one has to be downloaded once)
+        OLD_FILES.forEach { File(File(ctx.applicationContext.filesDir, "models"), it).delete() }
         state = if (file(ctx).let { it.exists() && it.length() == SIZE_BYTES }) State.Ready else State.NotDownloaded
     }
 
@@ -145,19 +153,25 @@ object HdSegmenter {
         }
     }
 
-    /** Photo with the background removed (same size as [src]). */
-    fun cut(ctx: Context, src: Bitmap): Bitmap {
+    /** Keep-mask (alpha = foreground) at the size of [src]. */
+    fun mask(ctx: Context, src: Bitmap): Bitmap {
         val m = predict(ctx, src)
         val mask = Bitmap.createBitmap(S, S, Bitmap.Config.ARGB_8888)
         val mp = IntArray(S * S)
         for (i in mp.indices) {
-            // gentle curve: removes faint haze, keeps soft hair edges
-            val a = ((m[i] - 0.04f) / 0.92f).coerceIn(0f, 1f)
+            // curve: removes faint haze (< 6 %), keeps soft hair edges, solid inside
+            val a = ((m[i] - 0.06f) / 0.88f).coerceIn(0f, 1f)
             mp[i] = ((a * 255f + 0.5f).toInt()) shl 24
         }
         mask.setPixels(mp, 0, S, 0, 0, S, S)
         val big = Bitmap.createScaledBitmap(mask, src.width, src.height, true)
         if (big !== mask) mask.recycle()
+        return big
+    }
+
+    /** Photo with the background removed (same size as [src]). */
+    fun cut(ctx: Context, src: Bitmap): Bitmap {
+        val big = mask(ctx, src)
         val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
         val c = Canvas(out)
         c.drawBitmap(src, 0f, 0f, null)
