@@ -3,6 +3,8 @@ package com.dk.videoeditor.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -14,12 +16,38 @@ import com.dk.videoeditor.ui.thumb.ThumbScreen
 
 @Composable
 fun DkApp(vm: EditorViewModel, tvm: ThumbViewModel) {
+    var settings by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     when {
         tvm.open -> ThumbScreen(tvm)
         vm.inEditor -> EditorScreen(vm)
-        else -> HomeScreen(vm, tvm)
+        settings -> SettingsScreen(onBack = { settings = false })
+        else -> HomeScreen(vm, tvm, onSettings = { settings = true })
     }
     if (vm.pendingShare.isNotEmpty()) ShareDialog(vm, tvm)
+    if (!vm.inEditor && !tvm.open) UpdatePopup(onOpenSettings = { settings = true })
+}
+
+/** Popup after the automatic check on app start finds a newer build. */
+@Composable
+private fun UpdatePopup(onOpenSettings: () -> Unit) {
+    val info = com.dk.videoeditor.update.AppUpdater.startupPrompt ?: return
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val close = { com.dk.videoeditor.update.AppUpdater.startupPrompt = null }
+    AlertDialog(
+        onDismissRequest = close,
+        containerColor = DkColors.Panel,
+        tonalElevation = 0.dp,
+        title = { Text("Update available", color = DkColors.Text, fontWeight = FontWeight.SemiBold) },
+        text = { Column { UpdateDetails(info) } },
+        confirmButton = {
+            TextButton(onClick = {
+                close()
+                onOpenSettings()
+                com.dk.videoeditor.update.AppUpdater.download(ctx, info)
+            }) { Text("Update now", color = DkColors.Yellow, fontWeight = FontWeight.SemiBold) }
+        },
+        dismissButton = { TextButton(onClick = close) { Text("Later", color = DkColors.TextDim) } },
+    )
 }
 
 /** Shown when media is shared to DK from WhatsApp / Gallery / Files: choose where it goes. */

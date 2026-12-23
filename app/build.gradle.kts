@@ -13,18 +13,39 @@ android {
         applicationId = "com.dk.videoeditor"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0.0"
+        // CI passes the GitHub Actions run number, so every new build has a higher versionCode
+        // (needed for in-app updates). Local builds stay at 1.
+        val ciBuild = System.getenv("DK_BUILD_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = ciBuild
+        versionName = "1.0.$ciBuild"
+        // Repo whose GitHub Releases the in-app updater checks
+        buildConfigField("String", "UPDATE_REPO", "\"${System.getenv("GITHUB_REPOSITORY") ?: "rolexdks/DkAi"}\"")
         vectorDrawables { useSupportLibrary = true }
     }
 
+    // Fixed release key from GitHub secrets. The SAME key must sign every build,
+    // otherwise Android refuses to install the update over the old app.
+    val ksFile = System.getenv("DK_KEYSTORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
+    signingConfigs {
+        if (ksFile != null) create("dkRelease") {
+            storeFile = ksFile
+            storePassword = System.getenv("DK_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("DK_KEY_ALIAS")
+            keyPassword = System.getenv("DK_KEY_PASSWORD") ?: System.getenv("DK_KEYSTORE_PASSWORD")
+        }
+    }
+    val dkSigning = if (ksFile != null) signingConfigs.getByName("dkRelease") else signingConfigs.getByName("debug")
+
     buildTypes {
+        debug {
+            signingConfig = dkSigning
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Free / open APK: release ko debug key se sign karte hain taaki seedha install ho sake
-            signingConfig = signingConfigs.getByName("debug")
+            // CI: fixed DK release key (secrets). Local build without secrets: debug key.
+            signingConfig = dkSigning
         }
     }
     compileOptions {
@@ -39,7 +60,7 @@ android {
             "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
         )
     }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
     testOptions {

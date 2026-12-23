@@ -16,3 +16,6 @@
 -keep class com.google.mlkit.** { *; }
 -dontwarn com.google.mlkit.**
 -dontwarn com.google.android.gms.**
+
+# In-app updater (parses GitHub JSON manually, nothing reflective, kept for safety)
+-keep class com.dk.videoeditor.update.** { *; }

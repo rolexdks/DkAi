@@ -24,10 +24,28 @@ jobs:
         with:
           gradle-version: "8.7"
 
+      # Fixed signing key (GitHub secrets) so every build can update the installed app.
+      - name: Signing key
+        env:
+          DK_KEYSTORE_BASE64: ${{ secrets.DK_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DK_KEYSTORE_BASE64" ]; then
+            echo "$DK_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/dk-release.jks"
+            echo "DK_KEYSTORE_FILE=$RUNNER_TEMP/dk-release.jks" >> "$GITHUB_ENV"
+            echo "Signing with DK release key"
+          else
+            echo "::warning::DK_KEYSTORE_BASE64 secret is not set. APK is signed with a temporary debug key and in-app updates will NOT install over it."
+          fi
+
       - name: Unit tests
         run: gradle :app:testDebugUnitTest --no-daemon
 
       - name: Build debug + release APK
+        env:
+          DK_BUILD_NUMBER: ${{ github.run_number }}
+          DK_KEYSTORE_PASSWORD: ${{ secrets.DK_KEYSTORE_PASSWORD }}
+          DK_KEY_ALIAS: ${{ secrets.DK_KEY_ALIAS }}
+          DK_KEY_PASSWORD: ${{ secrets.DK_KEY_PASSWORD }}
         run: gradle :app:assembleDebug :app:assembleRelease --no-daemon
 
       - name: Rename APKs
@@ -41,11 +59,25 @@ jobs:
           name: DK-Video-Editor-apk
           path: out/*.apk
 
+      # The in-app updater reads this text as "What's new"
+      - name: Release notes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          {
+            echo "What's new:"
+            echo "$COMMIT_MSG" | grep -v '^Co-authored-by:' | sed '/^$/d'
+            echo ""
+            echo "Install DK-Video-Editor.apk on your Android phone (Android 8.0+). Already installed? Open Settings > Check for updates inside the app."
+          } > notes.md
+
       - name: Publish release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: DK Video Editor build ${{ github.run_number }}
-          body: "Install DK-Video-Editor.apk on your Android phone (Android 8.0+). 100% offline, free, no watermark."
+          body_path: notes.md
+          make_latest: true
           files: out/*.apk
