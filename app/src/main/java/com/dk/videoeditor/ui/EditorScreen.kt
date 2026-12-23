@@ -11,6 +11,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -241,11 +242,14 @@ private fun PlaybackRow(vm: EditorViewModel, onFullscreen: (() -> Unit)? = null)
     // recomposes only when the answer changes, not on every playback tick
     val hasKey by remember(vm.project, vm.selection) { derivedStateOf { tState.value; vm.keyframeAtPlayhead() } }
     val audioStatus by vm.preview.audioStatus.collectAsState()
-    Row(Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         val buffering by vm.preview.buffering.collectAsState()
-        IconButton(onClick = { vm.preview.toggle() }) {
-            if (buffering) CircularProgressIndicator(color = DkColors.Yellow, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
-            else Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, "Play", tint = DkColors.Text)
+        Box(
+            Modifier.padding(horizontal = 4.dp).size(38.dp).clip(CircleShape).background(DkColors.Yellow).clickable { vm.preview.toggle() },
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, if (playing) "Pause" else "Play", tint = Color.Black, modifier = Modifier.size(26.dp))
+            if (buffering) CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(36.dp))
         }
         if (onFullscreen != null) IconButton(onClick = onFullscreen) { Icon(Icons.Default.Fullscreen, "Fullscreen", tint = DkColors.Text) }
         IconButton(onClick = { vm.toggleKeyframe() }) {
@@ -254,6 +258,8 @@ private fun PlaybackRow(vm: EditorViewModel, onFullscreen: (() -> Unit)? = null)
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
             TimeLabel(tState, vm.project.durationMs)
             audioStatus?.let { Text(it, color = DkColors.TextDim, fontSize = 10.sp, maxLines = 1) }
+            val problem by vm.preview.problem.collectAsState()
+            problem?.let { Text(it, color = Color(0xFFFF6B6B), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 3, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.clickable { vm.preview.dismissProblem() }) }
             vm.optimizeStatus?.let { st ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(st, color = DkColors.Yellow, fontSize = 10.sp, maxLines = 1)

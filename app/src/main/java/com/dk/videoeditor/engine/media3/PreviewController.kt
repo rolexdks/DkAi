@@ -72,6 +72,15 @@ class PreviewController(private val context: Context, private val scope: Corouti
     val buffering: StateFlow<Boolean> = _buffering
     private var errorCount = 0
     private var lastError = 0L
+    private val _problem = MutableStateFlow<String?>(null)
+    /** Why the video is not playing right now (shown in red under the preview), null when all is fine. */
+    val problem: StateFlow<String?> = _problem
+    /** The user pressed Play (the timeline clock runs even when the video decoder is still loading / failed). */
+    @Volatile private var wantPlay = false
+    /** The live GPU effects pipeline failed repeatedly on this phone: play the plain video instead. */
+    private var effectsOff = false
+    /** This video can't be decoded by the preview at all: audio + timeline still play on the clock. */
+    private var videoBroken = false
     private val _scrubbing = MutableStateFlow(false)
     val scrubbing: StateFlow<Boolean> = _scrubbing
     /** True when the native ExoPlayer audio is used (no mix needed) - instant even for 50 min videos. */
@@ -105,22 +114,15 @@ class PreviewController(private val context: Context, private val scope: Corouti
         _player.value?.release()
         val (w, h) = p.settings.previewSize(shortEdge)
         val exo = ExoPlayer.Builder(context).build()
-        exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params }) { transitionFrames.peek(it) }))
+        if (!effectsOff) exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params }) { transitionFrames.peek(it) }))
         exo.addListener(object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { applySpeed() }
             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                _playing.value = isPlaying
-                if (isPlaying) { live.tick(timelineFromPlayer(), true, forceSeek = true); startTicker() }
-                else { syncAudio(force = true); audioPlayer.pause(); live.pause(); _position.value = timelineFromPlayer(); updateParams(); requestStill(0) }
-            }
-            override fun onPlaybackStateChanged(state: Int) {
-                _buffering.value = state == Player.STATE_BUFFERING && exo.playWhenReady
-                if (state == Player.STATE_ENDED) { _playing.value = false; audioPlayer.pause(); live.pause() }
+                // the timeline clock (ticker) drives play state; the video only follows it
+                if (isPlaying) { _problem.value = null; errorCount = 0 }
             }
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
-                // e.g. the phone ran out of video decoders: recover instead of a dead Play button
-                _playing.value = false; _buffering.value = false
-                audioPlayer.pause(); live.pause()
+                // recover instead of a dead Play button (and say why)
                 recoverFromError(error)
             }
         })
@@ -170,7 +172,11 @@ class PreviewController(private val context: Context, private val scope: Corouti
             rebuildItems(p, pos)
         } else {
             val key = p.clips.map { Triple(it.playUri, it.playClipStartMs(), it.playClipEndMs()) }
-            if (key != itemsKey) rebuildItems(p, _position.value.coerceAtMost(p.durationMs))
+            if (key != itemsKey) {
+                // new / replaced clips (e.g. the optimized copy is ready): give the video a fresh chance
+                videoBroken = false; errorCount = 0
+                rebuildItems(p, _position.value.coerceAtMost(p.durationMs))
+            }
         }
         updateParams()
         requestStill()
@@ -240,24 +246,75 @@ class PreviewController(private val context: Context, private val scope: Corouti
 
     private fun timelineFromPlayer(): Long {
         val exo = _player.value ?: return _position.value
-        if (project.clips.isEmpty()) return audioPlayer.currentPosition
+        if (project.clips.isEmpty() || exo.mediaItemCount == 0) return _position.value
         val idx = exo.currentMediaItemIndex.coerceIn(0, project.clips.lastIndex)
         val c = project.clips[idx]
         return project.clipStartMs(idx) + (exo.currentPosition / c.speed).toLong().coerceIn(0, c.durationMs)
     }
 
+    /**
+     * Timeline clock. While the video plays its position is the clock (perfect lip-sync).
+     * Where there is no video (audio-only project, music after the last clip) or the video can't be
+     * decoded, a wall clock runs instead, so added audio ALWAYS plays when Play is pressed.
+     * While the video is still loading / seeking, audio waits for it (no drift) and a spinner shows.
+     */
     private fun startTicker() {
         tickJob?.cancel()
         tickJob = scope.launch {
+            var last = android.os.SystemClock.elapsedRealtime()
+            var holdSince = 0L
             var n = 0
-            while (isActive && _playing.value) {
-                val now = timelineFromPlayer()
-                _position.value = now
+            var audioOn = false
+            while (isActive && wantPlay) {
+                val now = android.os.SystemClock.elapsedRealtime()
+                val dt = (now - last).coerceIn(0, 200)
+                last = now
+                val exo = _player.value
+                var t = _position.value
+                val inVideo = project.clips.isNotEmpty() && !videoBroken && exo != null && t < project.videoDurationMs - 25
+                var run = true
+                if (inVideo && exo != null) {
+                    when {
+                        exo.isPlaying -> { t = timelineFromPlayer(); holdSince = 0; _buffering.value = false }
+                        exo.playbackState == Player.STATE_ENDED -> t = project.videoDurationMs // continue on the clock (audio tail)
+                        else -> {
+                            if (exo.playbackState == Player.STATE_IDLE && exo.mediaItemCount > 0) exo.prepare()
+                            if (!exo.playWhenReady) exo.play()
+                            if (holdSince == 0L) holdSince = now
+                            val waited = now - holdSince
+                            if (waited > 12_000) {
+                                // the decoder is stuck: keep the timeline + audio going instead of a frozen Play
+                                t += dt; _buffering.value = false
+                                if (waited - dt <= 12_000) _problem.value = slowHint(true)
+                            } else {
+                                run = false
+                                _buffering.value = waited > 150
+                                if (waited > 4000 && _problem.value == null) _problem.value = slowHint(false)
+                            }
+                        }
+                    }
+                } else { t += dt; _buffering.value = false }
+                if (t >= project.durationMs) { _position.value = project.durationMs; pause(); break }
+                _position.value = t
                 updateParams()
-                live.tick(now, true)
-                if (++n % 60 == 0) syncAudio(force = false)
+                if (run) {
+                    if (!audioOn) { live.tick(t, true, forceSeek = true); if (mixReady && !nativeAudio) { audioPlayer.seekTo(t); audioPlayer.play() }; audioOn = true }
+                    else live.tick(t, true)
+                    if (++n % 30 == 0) syncAudio(force = false)
+                } else if (audioOn) { live.pause(); audioPlayer.pause(); audioOn = false }
                 delay(16)
             }
+        }
+    }
+
+    private fun slowHint(stuck: Boolean): String {
+        val c = project.clipAt(_position.value)?.let { project.clips[it.first] }
+        val heavy = c != null && c.proxyUri == null && ProxyMaker.worthOptimizing(c, 720)
+        val base = if (stuck) "Video decoder is not answering - audio and timeline keep playing." else "Video is loading slowly…"
+        return when {
+            c == null -> base
+            heavy -> "$base This clip is ${c.width}×${c.height}${if (c.fps > 31f) " ${c.fps.toInt()}fps" else ""} and not optimized: tap the clip → Optimize for smooth editing."
+            else -> base
         }
     }
 
@@ -266,41 +323,83 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val t = _position.value
         // only correct real drift; seeking on tiny drifts made the sound stutter
         if (force || kotlin.math.abs(audioPlayer.currentPosition - t) > 250) audioPlayer.seekTo(t)
+        if (wantPlay && !audioPlayer.playWhenReady) audioPlayer.play()
     }
 
     private fun recoverFromError(error: androidx.media3.common.PlaybackException) {
         val now = android.os.SystemClock.elapsedRealtime()
-        errorCount = if (now - lastError < 10_000) errorCount + 1 else 1
+        errorCount = if (now - lastError < 20_000) errorCount + 1 else 1
         lastError = now
+        val code = error.errorCode
+        val fileProblem = code == androidx.media3.common.PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ||
+            code == androidx.media3.common.PlaybackException.ERROR_CODE_IO_NO_PERMISSION ||
+            code == androidx.media3.common.PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED
+        val decoderProblem = code in 4001..4005 // decoder init / query / decoding failed, format exceeds capabilities / unsupported
+        val effectsProblem = code == 7000 || code == 7001 // video frame processing (GPU effects) failed
         scope.launch {
-            val msg = if (errorCount >= 2 && shortEdge > 400) {
-                shortEdge = when { shortEdge > 720 -> 720; shortEdge > 540 -> 540; else -> 400 }
-                "Video decoder was busy - preview lowered to ${shortEdge}p. Tip: Optimize the clip for smooth editing."
-            } else "Video decoder restarted"
+            val msg: String
+            when {
+                fileProblem -> {
+                    videoBroken = true
+                    msg = "Video can't be read (${error.errorCodeName}). The file was moved / deleted or the permission was lost: remove and add it again. Audio still plays."
+                }
+                effectsProblem || (errorCount >= 3 && !effectsOff) -> {
+                    effectsOff = true
+                    msg = "Live effects preview failed on this phone (${error.errorCodeName}) - playing the plain video. Export still applies every effect."
+                }
+                errorCount >= 5 -> {
+                    videoBroken = true
+                    msg = "This phone can't play this video in the preview (${error.errorCodeName}). Tap the clip → Optimize to make an editable copy. Audio still plays."
+                }
+                decoderProblem || errorCount >= 2 -> {
+                    if (shortEdge > 400) shortEdge = when { shortEdge > 720 -> 720; shortEdge > 540 -> 540; else -> 400 }
+                    msg = "Video decoder was busy (${error.errorCodeName}) - preview lowered to ${shortEdge}p and restarted. Tip: Optimize the clip."
+                }
+                else -> msg = "Video restarted (${error.errorCodeName})"
+            }
             aspectKey = null
             update(project)
-            _audioStatus.value = msg
-            delay(3500)
-            if (_audioStatus.value == msg) _audioStatus.value = null
+            if (wantPlay && !videoBroken) _player.value?.play()
+            _problem.value = msg
         }
     }
 
     fun play() {
-        val exo = _player.value ?: return
-        if (project.clips.isEmpty()) return
-        // a player that hit an error / was never prepared would ignore play(): prepare it again
-        if (exo.playbackState == Player.STATE_IDLE) {
-            if (exo.mediaItemCount == 0) rebuildItems(project, _position.value) else exo.prepare()
-        }
+        val p = project
+        if (p.clips.isEmpty() && p.audio.isEmpty()) { _problem.value = "Add a video or audio first"; return }
         if (_scrubbing.value) endScrub()
-        if (_position.value >= project.videoDurationMs - 30) seekTo(0)
+        if (_position.value >= p.durationMs - 30) seekTo(0)
         _scrubbing.value = false
-        if (mixReady && !nativeAudio) { audioPlayer.seekTo(_position.value); audioPlayer.play() }
-        exo.play()
+        val exo = _player.value
+        if (exo != null && p.clips.isNotEmpty() && !videoBroken && _position.value < p.videoDurationMs) {
+            // a player that hit an error / was never prepared would ignore play(): prepare it again
+            if (exo.mediaItemCount == 0) rebuildItems(p, _position.value)
+            else if (exo.playbackState == Player.STATE_IDLE) exo.prepare()
+            exo.play()
+        }
+        wantPlay = true
+        _playing.value = true
+        Thumbnails.playbackActive = true // free the video decoder for playback (filmstrip waits)
+        startTicker()
     }
 
-    fun pause() { _player.value?.pause(); audioPlayer.pause(); live.pause(); _buffering.value = false }
-    fun toggle() = if (_playing.value) pause() else play()
+    fun pause() {
+        val was = wantPlay
+        wantPlay = false
+        tickJob?.cancel()
+        _player.value?.pause(); audioPlayer.pause(); live.pause(); _buffering.value = false
+        Thumbnails.playbackActive = false
+        if (_playing.value) _playing.value = false
+        if (was) {
+            val exo = _player.value
+            if (exo != null && !videoBroken && exo.isPlaying.not() && _position.value < project.videoDurationMs - 25 && exo.mediaItemCount > 0 && exo.playbackState == Player.STATE_READY)
+                _position.value = timelineFromPlayer()
+            syncAudio(force = true); audioPlayer.pause()
+        }
+        updateParams(); requestStill(0)
+    }
+    fun toggle() = if (wantPlay) pause() else play()
+    fun dismissProblem() { _problem.value = null }
 
     private var scrubTarget = -1L
     private var scrubJob: Job? = null
@@ -326,7 +425,10 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 if (target != last) {
                     last = target
                     seekPlayerOnly(target)
-                    delay(40)
+                    delay(30)
+                    // don't queue seeks: wait (max 250 ms) until the decoder showed the last one
+                    var w = 0
+                    while (isActive && w < 22 && _player.value?.playbackState == Player.STATE_BUFFERING) { delay(10); w++ }
                 } else break
             }
         }

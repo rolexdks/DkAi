@@ -25,6 +25,8 @@ class Thumbnails(private val context: Context, maxBytes: Int = 16 * 1024 * 1024)
 
     suspend fun get(uri: String, ms: Long, h: Int): Bitmap? {
         cache.get(key(uri, ms, h))?.let { return it }
+        // while the preview plays, the hardware decoder belongs to the player (phones have only a few)
+        while (playbackActive) kotlinx.coroutines.delay(150)
         return withContext(Dispatchers.IO) {
             mutex.withLock {
                 cache.get(key(uri, ms, h))?.let { return@withLock it }
@@ -42,6 +44,8 @@ class Thumbnails(private val context: Context, maxBytes: Int = 16 * 1024 * 1024)
             }
         }
     }
+
+    companion object { @Volatile var playbackActive = false }
 
     fun release() { retrievers.values.forEach { runCatching { it.release() } }; retrievers.clear(); cache.evictAll() }
 }
