@@ -1,0 +1,1022 @@
+package com.dk.videoeditor.editor
+
+import android.app.Application
+import android.graphics.Bitmap
+import android.media.MediaMetadataRetriever
+import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.dk.videoeditor.data.DeviceProfile
+import com.dk.videoeditor.data.ProjectStore
+import com.dk.videoeditor.data.ProjectSummary
+import com.dk.videoeditor.engine.audio.AudioAnalysis
+import com.dk.videoeditor.engine.audio.PcmDecoder
+import com.dk.videoeditor.engine.audio.SfxLibrary
+import com.dk.videoeditor.engine.audio_ducking.DuckResult
+import com.dk.videoeditor.engine.audio_ducking.DuckingEngine
+import com.dk.videoeditor.engine.captions.CaptionEngine
+import com.dk.videoeditor.engine.captions.CaptionResult
+import com.dk.videoeditor.engine.captions.CaptionSource
+import com.dk.videoeditor.engine.captions.SpokenLanguage
+import com.dk.videoeditor.engine.cutout.CutoutEngine
+import com.dk.videoeditor.engine.media3.ClipProcessor
+import com.dk.videoeditor.engine.media3.ExportEngine
+import com.dk.videoeditor.engine.media3.PreviewController
+import com.dk.videoeditor.engine.media3.Thumbnails
+import com.dk.videoeditor.engine.render.MediaFrameCache
+import com.dk.videoeditor.engine.render.OverlayRenderer
+import com.dk.videoeditor.model.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+data class Busy(val label: String, val progress: Float? = null, val cancellable: Boolean = false)
+
+class EditorViewModel(app: Application) : AndroidViewModel(app) {
+    private val ctx = app.applicationContext
+    val profile = DeviceProfile.detect(ctx)
+    private val store = ProjectStore(ctx)
+    val frames = MediaFrameCache(ctx, profile.frameCacheBytes)
+    val renderer = OverlayRenderer(ctx, frames)
+    val thumbs = Thumbnails(ctx, profile.frameCacheBytes / 3)
+    val preview = PreviewController(ctx, viewModelScope, profile.previewShortEdge)
+    private val processor = ClipProcessor(ctx)
+    private val cutout by lazy { CutoutEngine(ctx) }
+    private var exporter: ExportEngine? = null
+
+    // ------------------------------------------------------------------ state
+    var project by mutableStateOf(Project())
+        private set
+    var selection by mutableStateOf<Selection>(Selection.None)
+    var busy by mutableStateOf<Busy?>(null)
+        private set
+    var projects by mutableStateOf<List<ProjectSummary>>(emptyList())
+        private set
+    var inEditor by mutableStateOf(false)
+        private set
+    var clipboard by mutableStateOf<ClipboardItem?>(null)
+        private set
+    var exportedUri by mutableStateOf<Uri?>(null)
+    /** Overlay redraw tick (async frames loaded). */
+    var overlayTick by mutableStateOf(0)
+        private set
+    val waveforms = mutableStateMapOf<String, FloatArray>()
+    val analysing = mutableStateMapOf<String, String>()
+
+    private val undoStack = ArrayDeque<Project>()
+    private val redoStack = ArrayDeque<Project>()
+    var canUndo by mutableStateOf(false); private set
+    var canRedo by mutableStateOf(false); private set
+    private var liveBase: Project? = null
+    private var saveJob: Job? = null
+
+    private val _toast = MutableSharedFlow<String>(extraBufferCapacity = 8)
+    val toast: SharedFlow<String> = _toast
+    fun toast(msg: String) { _toast.tryEmit(msg) }
+
+    val playhead get() = preview.position.value
+
+    init {
+        frames.onAsyncLoaded = { viewModelScope.launch(Dispatchers.Main) { overlayTick++ } }
+        refreshProjects()
+    }
+
+    // ------------------------------------------------------------------ projects / autosave
+    fun refreshProjects() { viewModelScope.launch { projects = withContext(Dispatchers.IO) { store.list() } } }
+
+    fun newProject(): Project {
+        val p = Project(title = "New project")
+        openInternal(p)
+        return p
+    }
+
+    fun openProject(id: String) {
+        viewModelScope.launch {
+            val p = withContext(Dispatchers.IO) { store.load(id) }
+            if (p == null) { toast("Project could not be opened"); return@launch }
+            openInternal(p)
+            p.audio.forEach { ensureWaveform(it) }
+        }
+    }
+
+    private fun openInternal(p: Project) {
+        undoStack.clear(); redoStack.clear(); updateUndoFlags()
+        selection = Selection.None
+        project = p
+        inEditor = true
+        preview.update(p)
+        preview.seekTo(0)
+    }
+
+    fun closeEditor() {
+        preview.pause()
+        saveNow()
+        inEditor = false
+        refreshProjects()
+    }
+
+    fun deleteProject(id: String) { viewModelScope.launch(Dispatchers.IO) { store.delete(id); projects = store.list() } }
+    fun duplicateProject(id: String) { viewModelScope.launch(Dispatchers.IO) { store.duplicate(id); projects = store.list() } }
+
+    fun saveNow() {
+        val p = project
+        if (p.clips.isEmpty() && p.audio.isEmpty() && p.texts.isEmpty() && p.overlays.isEmpty()) return
+        viewModelScope.launch(Dispatchers.IO) { runCatching { store.save(p) } }
+    }
+
+    private fun scheduleSave() {
+        saveJob?.cancel()
+        saveJob = viewModelScope.launch { delay(700); saveNow() }
+    }
+
+    // ------------------------------------------------------------------ history
+    /** Commits a change with undo history. */
+    fun commit(p: Project) {
+        val base = liveBase ?: project
+        liveBase = null
+        if (base != p) {
+            undoStack.addLast(base)
+            if (undoStack.size > 150) undoStack.removeFirst()
+            redoStack.clear()
+        }
+        setProjectInternal(p.copy(updatedAt = System.currentTimeMillis()))
+        updateUndoFlags()
+    }
+
+    /** Live change during a gesture/slider; call [endLive] when finished to create one undo step. */
+    fun live(p: Project) {
+        if (liveBase == null) liveBase = project
+        setProjectInternal(p)
+    }
+
+    fun endLive() {
+        val base = liveBase ?: return
+        liveBase = null
+        if (base != project) {
+            undoStack.addLast(base); redoStack.clear(); updateUndoFlags()
+        }
+        scheduleSave()
+    }
+
+    private fun setProjectInternal(p: Project) {
+        project = p
+        preview.update(p)
+        scheduleSave()
+    }
+
+    fun undo() {
+        val prev = undoStack.removeLastOrNull() ?: return
+        redoStack.addLast(project)
+        setProjectInternal(prev)
+        validateSelection(); updateUndoFlags()
+    }
+
+    fun redo() {
+        val next = redoStack.removeLastOrNull() ?: return
+        undoStack.addLast(project)
+        setProjectInternal(next)
+        validateSelection(); updateUndoFlags()
+    }
+
+    private fun updateUndoFlags() { canUndo = undoStack.isNotEmpty(); canRedo = redoStack.isNotEmpty() }
+
+    private fun validateSelection() {
+        val s = selection
+        val ok = when (s) {
+            is Selection.Clip -> project.clips.any { it.id == s.id }
+            is Selection.Audio -> project.audio.any { it.id == s.id }
+            is Selection.Text -> project.texts.any { it.id == s.id }
+            is Selection.Overlay -> project.overlays.any { it.id == s.id }
+            is Selection.Adjustment -> project.adjustments.any { it.id == s.id }
+            else -> true
+        }
+        if (!ok) selection = Selection.None
+    }
+
+    // ------------------------------------------------------------------ helpers
+    fun selectedClip(): VideoClip? = (selection as? Selection.Clip)?.let { s -> project.clips.firstOrNull { it.id == s.id } }
+    fun selectedAudio(): AudioClip? = (selection as? Selection.Audio)?.let { s -> project.audio.firstOrNull { it.id == s.id } }
+    fun selectedText(): TextItem? = (selection as? Selection.Text)?.let { s -> project.texts.firstOrNull { it.id == s.id } }
+    fun selectedOverlay(): OverlayItem? = (selection as? Selection.Overlay)?.let { s -> project.overlays.firstOrNull { it.id == s.id } }
+    fun selectedAdjustment(): AdjustmentLayer? = (selection as? Selection.Adjustment)?.let { s -> project.adjustments.firstOrNull { it.id == s.id } }
+
+    fun updateClip(id: String, liveOnly: Boolean = false, f: (VideoClip) -> VideoClip) {
+        val p = project.copy(clips = project.clips.map { if (it.id == id) f(it) else it })
+        if (liveOnly) live(p) else commit(p)
+    }
+    fun updateAudio(id: String, liveOnly: Boolean = false, f: (AudioClip) -> AudioClip) {
+        val p = project.copy(audio = project.audio.map { if (it.id == id) f(it) else it })
+        if (liveOnly) live(p) else commit(p)
+    }
+    fun updateText(id: String, liveOnly: Boolean = false, f: (TextItem) -> TextItem) {
+        val p = project.copy(texts = project.texts.map { if (it.id == id) f(it) else it })
+        if (liveOnly) live(p) else commit(p)
+    }
+    fun updateOverlay(id: String, liveOnly: Boolean = false, f: (OverlayItem) -> OverlayItem) {
+        val p = project.copy(overlays = project.overlays.map { if (it.id == id) f(it) else it })
+        if (liveOnly) live(p) else commit(p)
+    }
+    fun updateAdjustment(id: String, liveOnly: Boolean = false, f: (AdjustmentLayer) -> AdjustmentLayer) {
+        val p = project.copy(adjustments = project.adjustments.map { if (it.id == id) f(it) else it })
+        if (liveOnly) live(p) else commit(p)
+    }
+
+    /** First lane where [start,end) does not overlap anything (unlimited lanes). */
+    private fun freeLane(ranges: List<Triple<Int, Long, Long>>, start: Long, end: Long, excludeLane: Int? = null): Int {
+        var lane = 0
+        while (true) {
+            if (lane != excludeLane && ranges.none { it.first == lane && it.second < end && it.third > start }) return lane
+            lane++
+        }
+    }
+    private fun audioLane(start: Long, end: Long, exclude: String? = null) = freeLane(project.audio.filter { it.id != exclude }.map { Triple(it.lane, it.startMs, it.endMs) }, start, end)
+    private fun textLane(start: Long, end: Long, exclude: String? = null) = freeLane(project.texts.filter { it.id != exclude }.map { Triple(it.lane, it.startMs, it.endMs) }, start, end)
+    private fun overlayLane(start: Long, end: Long, exclude: String? = null) = freeLane(project.overlays.filter { it.id != exclude }.map { Triple(it.lane, it.startMs, it.endMs) }, start, end)
+    private fun adjustLane(start: Long, end: Long, exclude: String? = null) = freeLane(project.adjustments.filter { it.id != exclude }.map { Triple(it.lane, it.startMs, it.endMs) }, start, end)
+
+    private fun <T> runBusy(label: String, cancellable: Boolean = false, block: suspend ((Float) -> Unit) -> T, done: (T) -> Unit = {}) {
+        viewModelScope.launch {
+            busy = Busy(label, 0f, cancellable)
+            try {
+                val r = block { pr -> viewModelScope.launch(Dispatchers.Main) { busy = busy?.copy(progress = pr) } }
+                done(r)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                toast(e.message ?: "Something went wrong")
+            } finally {
+                busy = null
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ media info
+    private data class MediaInfo(val durationMs: Long, val width: Int, val height: Int, val hasAudio: Boolean, val name: String)
+
+    private fun probe(uri: String): MediaInfo {
+        val r = MediaMetadataRetriever()
+        try {
+            r.setDataSource(ctx, Uri.parse(uri))
+            val d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0
+            var w = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
+            var h = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0
+            val rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+            if (rot % 180 != 0) { val t = w; w = h; h = t }
+            val a = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) == "yes"
+            return MediaInfo(d, w, h, a, displayName(uri))
+        } catch (_: Exception) {
+            return MediaInfo(PcmDecoder.durationMs(ctx, uri), 0, 0, PcmDecoder.hasAudio(ctx, uri), displayName(uri))
+        } finally { r.release() }
+    }
+
+    private fun displayName(uri: String): String = try {
+        ctx.contentResolver.query(Uri.parse(uri), arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        } ?: Uri.parse(uri).lastPathSegment ?: "Media"
+    } catch (_: Exception) { "Media" }
+
+    private fun persist(uri: Uri) {
+        runCatching { ctx.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+    }
+
+    private fun isImage(uri: Uri): Boolean = ctx.contentResolver.getType(uri)?.startsWith("image/") == true
+
+    // ------------------------------------------------------------------ settings
+    fun setTitle(t: String) = commit(project.copy(title = t.ifBlank { "New project" }))
+    fun setSettings(s: ExportSettings) = commit(project.copy(settings = s))
+
+    // ------------------------------------------------------------------ main track
+    /** Adds videos / photos to the main track (append at end, or insert at playhead). */
+    fun addMainMedia(uris: List<Uri>, atPlayhead: Boolean = false) {
+        if (uris.isEmpty()) return
+        runBusy("Importing…", block = { prog ->
+            val clips = ArrayList<VideoClip>()
+            uris.forEachIndexed { i, u ->
+                persist(u)
+                if (isImage(u)) {
+                    val bmp = processor.loadBitmap(u.toString()) ?: return@forEachIndexed
+                    val f = processor.bitmapToVideo(bmp) { prog((i + it) / uris.size) }
+                    clips += VideoClip(uri = f.absolutePath, name = displayName(u.toString()), isPhoto = true, hasAudio = false,
+                        sourceDurationMs = 15_000, trimEndMs = 3_000, width = bmp.width, height = bmp.height)
+                } else {
+                    val info = withContext(Dispatchers.IO) { probe(u.toString()) }
+                    if (info.durationMs <= 0) { toast("Unsupported file: ${info.name}"); return@forEachIndexed }
+                    clips += VideoClip(uri = u.toString(), name = info.name, hasAudio = info.hasAudio, sourceDurationMs = info.durationMs,
+                        width = info.width, height = info.height)
+                }
+                prog((i + 1f) / uris.size)
+            }
+            clips
+        }, done = { clips ->
+            if (clips.isEmpty()) return@runBusy
+            val list = project.clips.toMutableList()
+            val insertAt = if (atPlayhead && list.isNotEmpty()) (project.clipAt(playhead)?.first ?: list.lastIndex) + 1 else list.size
+            list.addAll(insertAt, clips)
+            commit(project.copy(clips = list))
+            selection = Selection.Clip(clips.first().id)
+        })
+    }
+
+    fun splitClip() {
+        val c = selectedClip() ?: return
+        val idx = project.clips.indexOfFirst { it.id == c.id }
+        val rel = playhead - project.clipStartMs(idx)
+        if (rel <= 100 || rel >= c.durationMs - 100) { toast("Move the playhead inside the clip to split"); return }
+        val cut = c.sourceTimeAt(rel)
+        val (a, b) = if (!c.reversed) c.copy(trimEndMs = cut) to c.copy(id = newId(), trimStartMs = cut)
+        else c.copy(trimStartMs = cut) to c.copy(id = newId(), trimEndMs = cut)
+        val a2 = a.copy(fadeOutMs = 0, keyframes = a.keyframes.filter { it.timeMs <= rel })
+        val b2 = b.copy(fadeInMs = 0, keyframes = b.keyframes.filter { it.timeMs >= rel }.map { it.copy(timeMs = it.timeMs - rel) })
+        val list = project.clips.toMutableList()
+        list[idx] = a2; list.add(idx + 1, b2)
+        commit(project.copy(clips = list))
+        selection = Selection.Clip(b2.id)
+    }
+
+    fun deleteSelected() {
+        when (val s = selection) {
+            is Selection.Clip -> commit(project.copy(clips = project.clips.filter { it.id != s.id }))
+            is Selection.Audio -> commit(project.copy(audio = project.audio.filter { it.id != s.id }))
+            is Selection.Text -> commit(project.copy(texts = project.texts.filter { it.id != s.id }))
+            is Selection.Overlay -> commit(project.copy(overlays = project.overlays.filter { it.id != s.id }))
+            is Selection.Adjustment -> commit(project.copy(adjustments = project.adjustments.filter { it.id != s.id }))
+            Selection.CaptionsTrack -> commit(project.copy(captions = Captions()))
+            Selection.None -> {}
+        }
+        selection = Selection.None
+    }
+
+    fun copySelected() {
+        clipboard = when (val s = selection) {
+            is Selection.Clip -> selectedClip()?.let { ClipboardItem.ClipItem(it) }
+            is Selection.Audio -> selectedAudio()?.let { ClipboardItem.AudioItem(it) }
+            is Selection.Text -> selectedText()?.let { ClipboardItem.TextClip(it) }
+            is Selection.Overlay -> selectedOverlay()?.let { ClipboardItem.OverlayClip(it) }
+            is Selection.Adjustment -> selectedAdjustment()?.let { ClipboardItem.AdjustClip(it) }
+            else -> { if (s == Selection.None) null else clipboard }
+        }
+        if (clipboard != null) toast("Copied")
+    }
+
+    /** Pastes the clipboard item at the playhead. */
+    fun paste() {
+        val t = playhead
+        when (val c = clipboard) {
+            null -> toast("Nothing copied yet. Select an item and tap Copy.")
+            is ClipboardItem.ClipItem -> {
+                val n = c.clip.copy(id = newId())
+                val list = project.clips.toMutableList()
+                val at = (project.clipAt(t)?.first ?: list.lastIndex) + 1
+                list.add(at.coerceIn(0, list.size), n)
+                commit(project.copy(clips = list)); selection = Selection.Clip(n.id)
+            }
+            is ClipboardItem.AudioItem -> {
+                val n = c.clip.copy(id = newId(), startMs = t)
+                commit(project.copy(audio = project.audio + n.copy(lane = audioLane(t, t + n.durationMs)))); selection = Selection.Audio(n.id)
+            }
+            is ClipboardItem.TextClip -> {
+                val n = c.item.copy(id = newId(), startMs = t)
+                commit(project.copy(texts = project.texts + n.copy(lane = textLane(t, t + n.durationMs)))); selection = Selection.Text(n.id)
+            }
+            is ClipboardItem.OverlayClip -> {
+                val n = c.item.copy(id = newId(), startMs = t)
+                commit(project.copy(overlays = project.overlays + n.copy(lane = overlayLane(t, t + n.durationMs)))); selection = Selection.Overlay(n.id)
+            }
+            is ClipboardItem.AdjustClip -> {
+                val n = c.item.copy(id = newId(), startMs = t)
+                commit(project.copy(adjustments = project.adjustments + n.copy(lane = adjustLane(t, t + n.durationMs)))); selection = Selection.Adjustment(n.id)
+            }
+        }
+    }
+
+    fun duplicateSelected() {
+        when (selection) {
+            is Selection.Clip -> selectedClip()?.let { c ->
+                val idx = project.clips.indexOfFirst { it.id == c.id }
+                val n = c.copy(id = newId())
+                val list = project.clips.toMutableList(); list.add(idx + 1, n)
+                commit(project.copy(clips = list)); selection = Selection.Clip(n.id)
+            }
+            is Selection.Audio -> selectedAudio()?.let { a ->
+                val n = a.copy(id = newId(), startMs = a.endMs)
+                commit(project.copy(audio = project.audio + n.copy(lane = audioLane(n.startMs, n.endMs)))); selection = Selection.Audio(n.id)
+            }
+            is Selection.Text -> selectedText()?.let { a ->
+                val n = a.copy(id = newId(), startMs = a.endMs)
+                commit(project.copy(texts = project.texts + n.copy(lane = textLane(n.startMs, n.endMs)))); selection = Selection.Text(n.id)
+            }
+            is Selection.Overlay -> selectedOverlay()?.let { a ->
+                val n = a.copy(id = newId(), startMs = a.endMs)
+                commit(project.copy(overlays = project.overlays + n.copy(lane = overlayLane(n.startMs, n.endMs)))); selection = Selection.Overlay(n.id)
+            }
+            is Selection.Adjustment -> selectedAdjustment()?.let { a ->
+                val n = a.copy(id = newId(), startMs = a.endMs, name = "Adjust ${project.adjustments.size + 1}")
+                commit(project.copy(adjustments = project.adjustments + n.copy(lane = adjustLane(n.startMs, n.endMs)))); selection = Selection.Adjustment(n.id)
+            }
+            else -> {}
+        }
+    }
+
+    fun moveClip(id: String, delta: Int) {
+        val list = project.clips.toMutableList()
+        val i = list.indexOfFirst { it.id == id }
+        val j = i + delta
+        if (i < 0 || j !in list.indices) return
+        val c = list.removeAt(i); list.add(j, c)
+        commit(project.copy(clips = list))
+    }
+
+    fun replaceClip(uri: Uri) {
+        val c = selectedClip() ?: return
+        persist(uri)
+        runBusy("Replacing…", block = {
+            if (isImage(uri)) {
+                val bmp = processor.loadBitmap(uri.toString()) ?: error("Cannot read image")
+                val f = processor.bitmapToVideo(bmp)
+                c.copy(uri = f.absolutePath, isPhoto = true, hasAudio = false, sourceDurationMs = 15_000, trimStartMs = 0,
+                    trimEndMs = (c.durationMs * c.speed).toLong().coerceAtMost(15_000), reversed = false, reversedUri = null, width = bmp.width, height = bmp.height, name = displayName(uri.toString()))
+            } else {
+                val info = withContext(Dispatchers.IO) { probe(uri.toString()) }
+                val len = (c.durationMs * c.speed).toLong().coerceAtMost(info.durationMs)
+                c.copy(uri = uri.toString(), isPhoto = false, hasAudio = info.hasAudio, sourceDurationMs = info.durationMs, trimStartMs = 0, trimEndMs = len,
+                    reversed = false, reversedUri = null, width = info.width, height = info.height, name = info.name, audioExtracted = false)
+            }
+        }, done = { n -> commit(project.copy(clips = project.clips.map { if (it.id == c.id) n else it })) })
+    }
+
+    /** Slip: moves the source window under a fixed clip duration. */
+    fun slipClip(id: String, deltaMs: Long, liveOnly: Boolean) {
+        updateClip(id, liveOnly) { c ->
+            val len = c.trimEndMs - c.trimStartMs
+            val s = (c.trimStartMs + deltaMs).coerceIn(c.minTrimMs, c.maxTrimMs - len)
+            c.copy(trimStartMs = s, trimEndMs = s + len)
+        }
+    }
+
+    fun trimClip(id: String, newStartMs: Long?, newEndMs: Long?, liveOnly: Boolean = true) {
+        updateClip(id, liveOnly) { c ->
+            var s = newStartMs ?: c.trimStartMs
+            var e = newEndMs ?: c.trimEndMs
+            s = s.coerceIn(c.minTrimMs, e - 100)
+            e = e.coerceIn(s + 100, c.maxTrimMs)
+            c.copy(trimStartMs = s, trimEndMs = e)
+        }
+    }
+
+    fun setPhotoDuration(id: String, ms: Long) = updateClip(id) { it.copy(trimEndMs = (it.trimStartMs + ms).coerceAtMost(it.sourceDurationMs)) }
+
+    fun extractAudio() {
+        val c = selectedClip() ?: return
+        if (!c.hasAudio || c.isPhoto) { toast("This clip has no audio"); return }
+        val idx = project.clips.indexOfFirst { it.id == c.id }
+        val start = project.clipStartMs(idx)
+        val a = AudioClip(uri = c.uri, name = "Audio · ${c.name}", startMs = start, sourceDurationMs = c.sourceDurationMs,
+            trimStartMs = c.trimStartMs, trimEndMs = c.trimEndMs, volume = c.volume, speed = c.speed, isVoiceover = true,
+            voiceEnhance = c.voiceEnhance, audioFx = c.audioFx)
+        val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
+        commit(project.copy(clips = project.clips.map { if (it.id == c.id) it.copy(audioExtracted = true) else it }, audio = project.audio + a2))
+        ensureWaveform(a2)
+        selection = Selection.Audio(a2.id)
+        toast("Audio extracted to a new audio track")
+    }
+
+    fun freezeFrame() {
+        val c = selectedClip() ?: return
+        val idx = project.clips.indexOfFirst { it.id == c.id }
+        val rel = (playhead - project.clipStartMs(idx)).coerceIn(0, c.durationMs - 1)
+        runBusy("Creating freeze frame…", block = { prog ->
+            val bmp = withContext(Dispatchers.IO) { processor.frameAt(c.uri, c.sourceTimeAt(rel)) } ?: error("Could not read frame")
+            val f = processor.bitmapToVideo(bmp, 10_000, "freeze", prog)
+            bmp to f
+        }, done = { (bmp, f) ->
+            val freeze = c.copy(id = newId(), uri = f.absolutePath, name = "Freeze", isPhoto = true, hasAudio = false, sourceDurationMs = 10_000,
+                trimStartMs = 0, trimEndMs = 3000, speed = 1f, reversed = false, reversedUri = null, keyframes = emptyList(), width = bmp.width, height = bmp.height,
+                fadeInMs = 0, fadeOutMs = 0)
+            // split at playhead and insert freeze in between
+            val list = project.clips.toMutableList()
+            if (rel > 100 && rel < c.durationMs - 100) {
+                val cut = c.sourceTimeAt(rel)
+                val a = if (!c.reversed) c.copy(trimEndMs = cut) else c.copy(trimStartMs = cut)
+                val b = if (!c.reversed) c.copy(id = newId(), trimStartMs = cut) else c.copy(id = newId(), trimEndMs = cut)
+                list[idx] = a; list.add(idx + 1, freeze); list.add(idx + 2, b)
+            } else list.add(idx + 1, freeze)
+            commit(project.copy(clips = list))
+            selection = Selection.Clip(freeze.id)
+        })
+    }
+
+    fun reverseClip() {
+        val c = selectedClip() ?: return
+        if (c.reversed) { updateClip(c.id) { it.copy(reversed = false) }; toast("Reverse off"); return }
+        if (c.reversedUri != null && c.reversedRangeStartMs <= c.trimStartMs && c.reversedRangeEndMs >= c.trimEndMs) {
+            updateClip(c.id) { it.copy(reversed = true) }; return
+        }
+        runBusy("Reversing…", cancellable = true, block = { prog -> processor.reverse(c, prog) }, done = { f ->
+            updateClip(c.id) { it.copy(reversed = true, reversedUri = f.absolutePath, reversedRangeStartMs = c.trimStartMs, reversedRangeEndMs = c.trimEndMs) }
+        })
+    }
+
+    fun cutSilence() {
+        val c = selectedClip() ?: return
+        if (!c.hasAudio || c.isPhoto) { toast("This clip has no audio to analyse"); return }
+        runBusy("Finding silent parts…", block = {
+            withContext(Dispatchers.Default) { AudioAnalysis.silences(ctx, c.uri, c.trimStartMs, c.trimEndMs) }
+        }, done = { silences ->
+            if (silences.isEmpty()) { toast("No silent parts found"); return@runBusy }
+            val pad = 120L
+            val keep = ArrayList<Pair<Long, Long>>()
+            var cur = c.trimStartMs
+            for (s in silences) {
+                val e = (s.startMs + pad).coerceAtMost(c.trimEndMs)
+                if (e - cur > 150) keep += cur to e
+                cur = (s.endMs - pad).coerceAtLeast(cur)
+            }
+            if (c.trimEndMs - cur > 150) keep += cur to c.trimEndMs
+            val pieces = keep.mapIndexed { i, (s, e) -> c.copy(id = if (i == 0) c.id else newId(), trimStartMs = s, trimEndMs = e, reversed = false, keyframes = emptyList()) }
+            val idx = project.clips.indexOfFirst { it.id == c.id }
+            val list = project.clips.toMutableList()
+            list.removeAt(idx); list.addAll(idx, pieces)
+            val removed = silences.sumOf { it.durationMs } / 1000f
+            commit(project.copy(clips = list))
+            toast("Removed ${"%.1f".format(removed)}s of silence (${silences.size} parts)")
+        })
+    }
+
+    fun applyFilter(id: String, filterId: String, intensity: Float, toAll: Boolean) {
+        val p = project.copy(clips = project.clips.map { if (toAll || it.id == id) it.copy(filterId = filterId, filterIntensity = intensity) else it })
+        commit(p)
+    }
+
+    // ------------------------------------------------------------------ keyframes
+    /** Adds/removes a keyframe at the playhead for the selected clip / text / overlay. */
+    fun toggleKeyframe() {
+        val t = playhead
+        when (selection) {
+            is Selection.Clip -> selectedClip()?.let { c ->
+                val idx = project.clips.indexOfFirst { it.id == c.id }
+                val rel = t - project.clipStartMs(idx)
+                if (rel < 0 || rel > c.durationMs) return
+                updateClip(c.id) { it.copy(keyframes = toggleKey(it.keyframes, it.transform, it.opacity, rel)) }
+            }
+            is Selection.Text -> selectedText()?.let { x ->
+                val rel = t - x.startMs
+                if (rel < 0 || rel > x.durationMs) return
+                updateText(x.id) { it.copy(keyframes = toggleKey(it.keyframes, it.transform, it.opacity, rel)) }
+            }
+            is Selection.Overlay -> selectedOverlay()?.let { x ->
+                val rel = t - x.startMs
+                if (rel < 0 || rel > x.durationMs) return
+                updateOverlay(x.id) { it.copy(keyframes = toggleKey(it.keyframes, it.transform, it.opacity, rel)) }
+            }
+            else -> toast("Select a clip, text or overlay to add a keyframe")
+        }
+    }
+
+    private fun toggleKey(keys: List<Keyframe>, base: Transform, op: Float, rel: Long): List<Keyframe> {
+        val near = keys.firstOrNull { kotlin.math.abs(it.timeMs - rel) < 80 }
+        if (near != null) return keys - near
+        val (tr, o) = interpolate(keys, base, op, rel)
+        return (keys + Keyframe(rel, tr, o)).sortedBy { it.timeMs }
+    }
+
+    fun keyframeAtPlayhead(): Boolean {
+        val t = playhead
+        return when (selection) {
+            is Selection.Clip -> selectedClip()?.let { c -> val idx = project.clips.indexOfFirst { it.id == c.id }; val rel = t - project.clipStartMs(idx); c.keyframes.any { kotlin.math.abs(it.timeMs - rel) < 80 } } ?: false
+            is Selection.Text -> selectedText()?.let { x -> x.keyframes.any { kotlin.math.abs(it.timeMs - (t - x.startMs)) < 80 } } ?: false
+            is Selection.Overlay -> selectedOverlay()?.let { x -> x.keyframes.any { kotlin.math.abs(it.timeMs - (t - x.startMs)) < 80 } } ?: false
+            else -> false
+        }
+    }
+
+    /**
+     * Canvas gesture on a transformable element. If the element has keyframes, the keyframe at
+     * the playhead is created/updated (CapCut-style auto keyframing); otherwise the base transform changes.
+     */
+    fun transformSelected(liveOnly: Boolean, f: (Transform) -> Transform) {
+        val t = playhead
+        fun apply(keys: List<Keyframe>, base: Transform, op: Float, rel: Long): Pair<List<Keyframe>, Transform> {
+            if (keys.isEmpty()) return keys to f(base)
+            val (cur, o) = interpolate(keys, base, op, rel)
+            val near = keys.firstOrNull { kotlin.math.abs(it.timeMs - rel) < 80 }
+            val nk = if (near != null) keys.map { if (it === near) it.copy(transform = f(it.transform)) else it }
+            else (keys + Keyframe(rel, f(cur), o)).sortedBy { it.timeMs }
+            return nk to base
+        }
+        when (selection) {
+            is Selection.Clip -> selectedClip()?.let { c ->
+                val rel = t - project.clipStartMs(project.clips.indexOfFirst { it.id == c.id })
+                updateClip(c.id, liveOnly) { val (k, b) = apply(it.keyframes, it.transform, it.opacity, rel); it.copy(keyframes = k, transform = b) }
+            }
+            is Selection.Text -> selectedText()?.let { x ->
+                updateText(x.id, liveOnly) { val (k, b) = apply(it.keyframes, it.transform, it.opacity, t - it.startMs); it.copy(keyframes = k, transform = b) }
+            }
+            is Selection.Overlay -> selectedOverlay()?.let { x ->
+                updateOverlay(x.id, liveOnly) { val (k, b) = apply(it.keyframes, it.transform, it.opacity, t - it.startMs); it.copy(keyframes = k, transform = b) }
+            }
+            else -> {}
+        }
+    }
+
+    // ------------------------------------------------------------------ audio track
+    fun addAudioFile(uri: Uri, extractedFromVideo: Boolean = false) {
+        persist(uri)
+        runBusy(if (extractedFromVideo) "Extracting audio…" else "Adding audio…", block = {
+            withContext(Dispatchers.IO) {
+                if (!PcmDecoder.hasAudio(ctx, uri.toString())) error(if (extractedFromVideo) "This video has no audio track" else "Unsupported audio file")
+                probe(uri.toString())
+            }
+        }, done = { info ->
+            val start = playhead
+            val a = AudioClip(uri = uri.toString(), name = if (extractedFromVideo) "Extracted · ${info.name}" else info.name, startMs = start,
+                sourceDurationMs = info.durationMs, isVoiceover = false)
+            val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
+            commit(project.copy(audio = project.audio + a2))
+            selection = Selection.Audio(a2.id)
+            ensureWaveform(a2)
+        })
+    }
+
+    fun addVoiceover(path: String, durationMs: Long, startMs: Long) {
+        if (durationMs < 200) { toast("Recording too short"); return }
+        val a = AudioClip(uri = path, name = "Voiceover ${project.audio.count { it.isVoiceover } + 1}", startMs = startMs, sourceDurationMs = durationMs, isVoiceover = true)
+        val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
+        commit(project.copy(audio = project.audio + a2))
+        selection = Selection.Audio(a2.id)
+        ensureWaveform(a2)
+    }
+
+    fun addSfx(id: String) {
+        viewModelScope.launch {
+            val f = withContext(Dispatchers.IO) { SfxLibrary.file(ctx, id) }
+            val s = SfxLibrary.all.first { it.id == id }
+            val a = AudioClip(uri = f.absolutePath, name = s.name, startMs = playhead, sourceDurationMs = s.durationMs, isSfx = true)
+            val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
+            commit(project.copy(audio = project.audio + a2))
+            selection = Selection.Audio(a2.id)
+            ensureWaveform(a2)
+        }
+    }
+
+    fun addSfxFile(uri: Uri) {
+        persist(uri)
+        viewModelScope.launch {
+            val info = withContext(Dispatchers.IO) { probe(uri.toString()) }
+            val a = AudioClip(uri = uri.toString(), name = info.name, startMs = playhead, sourceDurationMs = info.durationMs, isSfx = true)
+            val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
+            commit(project.copy(audio = project.audio + a2)); selection = Selection.Audio(a2.id); ensureWaveform(a2)
+        }
+    }
+
+    fun ensureWaveform(a: AudioClip) {
+        if (waveforms.containsKey(a.uri) || analysing.containsKey(a.uri)) return
+        analysing[a.uri] = "Analysing..."
+        viewModelScope.launch {
+            val w = withContext(Dispatchers.IO) { runCatching { AudioAnalysis.waveform(ctx, a.uri) }.getOrNull() }
+            if (w != null) waveforms[a.uri] = w
+            analysing.remove(a.uri)
+        }
+    }
+
+    fun splitAudio() {
+        val a = selectedAudio() ?: return
+        val rel = playhead - a.startMs
+        if (rel <= 50 || rel >= a.durationMs - 50) { toast("Move the playhead inside the audio to split"); return }
+        val cut = a.trimStartMs + (rel * a.speed).toLong()
+        val first = a.copy(trimEndMs = cut, fadeOutMs = 0, gainKeys = a.gainKeys.filter { it.timeMs <= rel })
+        val second = a.copy(id = newId(), startMs = a.startMs + rel, trimStartMs = cut, fadeInMs = 0,
+            gainKeys = a.gainKeys.filter { it.timeMs >= rel }.map { it.copy(timeMs = it.timeMs - rel) },
+            beats = a.beats)
+        commit(project.copy(audio = project.audio.flatMap { if (it.id == a.id) listOf(first, second) else listOf(it) }))
+        selection = Selection.Audio(second.id)
+    }
+
+    fun replaceAudio(uri: Uri) {
+        val a = selectedAudio() ?: return
+        persist(uri)
+        viewModelScope.launch {
+            val info = withContext(Dispatchers.IO) { probe(uri.toString()) }
+            if (info.durationMs <= 0) { toast("Unsupported audio file"); return@launch }
+            val n = a.copy(uri = uri.toString(), name = info.name, sourceDurationMs = info.durationMs, trimStartMs = 0,
+                trimEndMs = minOf(info.durationMs, (a.durationMs * a.speed).toLong()), gainKeys = emptyList(), beats = emptyList())
+            updateAudio(a.id) { n }
+            ensureWaveform(n)
+        }
+    }
+
+    fun slipAudio(id: String, deltaMs: Long, liveOnly: Boolean) = updateAudio(id, liveOnly) { a ->
+        val len = a.trimEndMs - a.trimStartMs
+        val s = (a.trimStartMs + deltaMs).coerceIn(0, a.sourceDurationMs - len)
+        a.copy(trimStartMs = s, trimEndMs = s + len)
+    }
+
+    fun detectBeats() {
+        val a = selectedAudio() ?: return
+        if (a.beats.isNotEmpty()) { updateAudio(a.id) { it.copy(beats = emptyList()) }; toast("Beat marks removed"); return }
+        runBusy("Detecting beats…", block = { withContext(Dispatchers.Default) { AudioAnalysis.beats(ctx, a.uri, a.trimStartMs, a.trimEndMs) } }, done = { b ->
+            if (b.isEmpty()) toast("No clear beats found") else {
+                updateAudio(a.id) { it.copy(beats = b) }
+                toast("${b.size} beats marked on the audio track")
+            }
+        })
+    }
+
+    /** Auto volume ducking of the selected music clip. */
+    fun applyDucking(source: DuckSource, level: Float) {
+        val a = selectedAudio() ?: return
+        runBusy("Detecting speech…", block = {
+            withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, project, a, source, level) }
+        }, done = { r ->
+            when (r) {
+                DuckResult.NoSpeech -> toast("Unable to duck volume because no speech was detected.")
+                is DuckResult.Success -> {
+                    updateAudio(a.id) { it.copy(gainKeys = r.keys, duckLevel = level, duckSource = source) }
+                    toast("Ducking applied to ${r.speech.size} speech parts")
+                }
+            }
+        })
+    }
+
+    fun clearDucking() { selectedAudio()?.let { a -> updateAudio(a.id) { it.copy(gainKeys = emptyList()) } } }
+
+    // ------------------------------------------------------------------ generic timeline moves
+    fun moveItem(sel: Selection, newStartMs: Long, laneDelta: Int, liveOnly: Boolean) {
+        val s = newStartMs.coerceAtLeast(0)
+        when (sel) {
+            is Selection.Audio -> updateAudio(sel.id, liveOnly) { it.copy(startMs = s, lane = (it.lane + laneDelta).coerceAtLeast(0)) }
+            is Selection.Text -> updateText(sel.id, liveOnly) { it.copy(startMs = s, lane = (it.lane + laneDelta).coerceAtLeast(0)) }
+            is Selection.Overlay -> updateOverlay(sel.id, liveOnly) { it.copy(startMs = s, lane = (it.lane + laneDelta).coerceAtLeast(0)) }
+            is Selection.Adjustment -> updateAdjustment(sel.id, liveOnly) { it.copy(startMs = s, lane = (it.lane + laneDelta).coerceAtLeast(0)) }
+            else -> {}
+        }
+    }
+
+    /** Trim of non-main items. [left] = trim the start edge. */
+    fun trimItem(sel: Selection, left: Boolean, deltaMs: Long, liveOnly: Boolean) {
+        when (sel) {
+            is Selection.Audio -> updateAudio(sel.id, liveOnly) { a ->
+                if (left) {
+                    val d = deltaMs.coerceIn(-a.trimStartMs, a.durationMs - 100)
+                    a.copy(startMs = (a.startMs + d).coerceAtLeast(0), trimStartMs = a.trimStartMs + (d * a.speed).toLong())
+                } else {
+                    val e = (a.trimEndMs + (deltaMs * a.speed).toLong()).coerceIn(a.trimStartMs + 100, a.sourceDurationMs)
+                    a.copy(trimEndMs = e)
+                }
+            }
+            is Selection.Text -> updateText(sel.id, liveOnly) { x ->
+                if (left) { val d = deltaMs.coerceIn(-x.startMs, x.durationMs - 100); x.copy(startMs = x.startMs + d, durationMs = x.durationMs - d) }
+                else x.copy(durationMs = (x.durationMs + deltaMs).coerceAtLeast(100))
+            }
+            is Selection.Overlay -> updateOverlay(sel.id, liveOnly) { x ->
+                val limited = x.kind == OverlayKind.VIDEO || x.kind == OverlayKind.CUTOUT_SEQUENCE
+                if (left) {
+                    val minD = if (limited) -x.trimStartMs else -x.startMs
+                    val d = deltaMs.coerceIn(maxOf(minD, -x.startMs), x.durationMs - 100)
+                    x.copy(startMs = x.startMs + d, durationMs = x.durationMs - d, trimStartMs = if (limited) x.trimStartMs + d else 0)
+                } else {
+                    val maxDur = if (limited) x.sourceDurationMs - x.trimStartMs else Long.MAX_VALUE
+                    x.copy(durationMs = (x.durationMs + deltaMs).coerceIn(100, maxDur))
+                }
+            }
+            is Selection.Adjustment -> updateAdjustment(sel.id, liveOnly) { x ->
+                if (left) { val d = deltaMs.coerceIn(-x.startMs, x.durationMs - 100); x.copy(startMs = x.startMs + d, durationMs = x.durationMs - d) }
+                else x.copy(durationMs = (x.durationMs + deltaMs).coerceAtLeast(100))
+            }
+            else -> {}
+        }
+    }
+
+    fun splitGeneric() {
+        val t = playhead
+        when (selection) {
+            is Selection.Clip -> splitClip()
+            is Selection.Audio -> splitAudio()
+            is Selection.Text -> selectedText()?.let { x ->
+                val rel = t - x.startMs; if (rel <= 50 || rel >= x.durationMs - 50) return toast("Move the playhead inside the text")
+                val b = x.copy(id = newId(), startMs = t, durationMs = x.durationMs - rel, keyframes = emptyList())
+                commit(project.copy(texts = project.texts.flatMap { if (it.id == x.id) listOf(it.copy(durationMs = rel), b) else listOf(it) })); selection = Selection.Text(b.id)
+            }
+            is Selection.Overlay -> selectedOverlay()?.let { x ->
+                val rel = t - x.startMs; if (rel <= 50 || rel >= x.durationMs - 50) return toast("Move the playhead inside the overlay")
+                val b = x.copy(id = newId(), startMs = t, durationMs = x.durationMs - rel, trimStartMs = x.trimStartMs + rel, keyframes = emptyList())
+                commit(project.copy(overlays = project.overlays.flatMap { if (it.id == x.id) listOf(it.copy(durationMs = rel), b) else listOf(it) })); selection = Selection.Overlay(b.id)
+            }
+            is Selection.Adjustment -> selectedAdjustment()?.let { x ->
+                val rel = t - x.startMs; if (rel <= 50 || rel >= x.durationMs - 50) return toast("Move the playhead inside the layer")
+                val b = x.copy(id = newId(), startMs = t, durationMs = x.durationMs - rel, name = "Adjust ${project.adjustments.size + 1}")
+                commit(project.copy(adjustments = project.adjustments.flatMap { if (it.id == x.id) listOf(it.copy(durationMs = rel), b) else listOf(it) })); selection = Selection.Adjustment(b.id)
+            }
+            else -> {}
+        }
+    }
+
+    // ------------------------------------------------------------------ text
+    fun addText(): TextItem {
+        val t = playhead
+        val x = TextItem(text = "", startMs = t, durationMs = 3000)
+        val x2 = x.copy(lane = textLane(x.startMs, x.endMs))
+        commit(project.copy(texts = project.texts + x2))
+        selection = Selection.Text(x2.id)
+        return x2
+    }
+
+    fun applyTextStyleToAll(style: TextStyle) = commit(project.copy(texts = project.texts.map { it.copy(style = style) }))
+
+    fun removeEmptyTexts() {
+        if (project.texts.any { it.text.isBlank() }) {
+            val p = project.copy(texts = project.texts.filter { it.text.isNotBlank() })
+            commit(p); validateSelection()
+        }
+    }
+
+    // ------------------------------------------------------------------ overlays / stickers / doodle
+    fun addOverlay(uri: Uri) {
+        persist(uri)
+        runBusy("Adding overlay…", block = {
+            withContext(Dispatchers.IO) {
+                if (isImage(uri)) {
+                    val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    ctx.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, o) }
+                    OverlayItem(kind = OverlayKind.PHOTO, startMs = playhead, durationMs = 3000, uri = uri.toString(), width = o.outWidth, height = o.outHeight, name = displayName(uri.toString()))
+                } else {
+                    val info = probe(uri.toString())
+                    OverlayItem(kind = OverlayKind.VIDEO, startMs = playhead, durationMs = info.durationMs, sourceDurationMs = info.durationMs, uri = uri.toString(),
+                        width = info.width, height = info.height, name = info.name)
+                }
+            }
+        }, done = { o ->
+            val o2 = o.copy(lane = overlayLane(o.startMs, o.endMs))
+            commit(project.copy(overlays = project.overlays + o2)); selection = Selection.Overlay(o2.id)
+        })
+    }
+
+    fun addEmojiSticker(emoji: String) {
+        val o = OverlayItem(kind = OverlayKind.STICKER_EMOJI, startMs = playhead, durationMs = 3000, emoji = emoji, transform = Transform(scale = 1f), name = emoji)
+        val o2 = o.copy(lane = overlayLane(o.startMs, o.endMs))
+        commit(project.copy(overlays = project.overlays + o2)); selection = Selection.Overlay(o2.id)
+    }
+
+    fun addImageSticker(uri: Uri) {
+        persist(uri)
+        viewModelScope.launch {
+            val o = withContext(Dispatchers.IO) {
+                val opt = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                ctx.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, opt) }
+                OverlayItem(kind = OverlayKind.STICKER_IMAGE, startMs = playhead, durationMs = 3000, uri = uri.toString(), width = opt.outWidth, height = opt.outHeight,
+                    transform = Transform(scale = 0.35f), name = "Sticker")
+            }
+            val o2 = o.copy(lane = overlayLane(o.startMs, o.endMs))
+            commit(project.copy(overlays = project.overlays + o2)); selection = Selection.Overlay(o2.id)
+        }
+    }
+
+    fun addDoodle(strokes: List<DoodleStroke>) {
+        if (strokes.none { !it.eraser }) return
+        val o = OverlayItem(kind = OverlayKind.DOODLE, startMs = playhead, durationMs = 3000, strokes = strokes, transform = Transform(scale = 1f), name = "Doodle")
+        val o2 = o.copy(lane = overlayLane(o.startMs, o.endMs))
+        commit(project.copy(overlays = project.overlays + o2)); selection = Selection.Overlay(o2.id)
+    }
+
+    // ------------------------------------------------------------------ cutout
+    /** Auto cutout (ML Kit) or custom brush mask, for the selected clip or photo overlay. */
+    fun cutout(customMask: Bitmap?) {
+        val clip = selectedClip()
+        val ov = selectedOverlay()
+        if (ov != null && (ov.kind == OverlayKind.PHOTO || ov.kind == OverlayKind.STICKER_IMAGE)) {
+            runBusy(if (customMask != null) "Cutting out…" else "Cutting out (on-device AI)…", block = {
+                val src = withContext(Dispatchers.IO) { cutout.loadPhoto(ov.uri!!) } ?: error("Cannot read image")
+                val res = if (customMask != null) cutout.customCut(src, customMask) else cutout.autoCut(src)
+                withContext(Dispatchers.IO) { cutout.savePng(res, "cut_${ov.id}_${System.currentTimeMillis()}") } to res
+            }, done = { (f, b) -> updateOverlay(ov.id) { it.copy(uri = Uri.fromFile(f).toString(), width = b.width, height = b.height, kind = OverlayKind.STICKER_IMAGE) } })
+            return
+        }
+        if (clip == null) { toast("Select a video clip or a photo overlay"); return }
+        val idx = project.clips.indexOfFirst { it.id == clip.id }
+        val start = project.clipStartMs(idx)
+        val placeholder = OverlayItem(kind = OverlayKind.CUTOUT_SEQUENCE, startMs = start, durationMs = clip.durationMs, status = "Cutting out...", name = "Cutout",
+            transform = clip.transform.copy(scale = clip.transform.scale), sourceDurationMs = clip.durationMs)
+        val ph = placeholder.copy(lane = overlayLane(placeholder.startMs, placeholder.endMs))
+        project = project.copy(overlays = project.overlays + ph)
+        val fps = when (profile.tier) { DeviceProfile.Tier.LOW -> 8f; DeviceProfile.Tier.MID -> 12f; DeviceProfile.Tier.HIGH -> 15f }
+        viewModelScope.launch {
+            try {
+                val res = cutout.cutVideo(clip, fps, customMask) { pr ->
+                    viewModelScope.launch(Dispatchers.Main) {
+                        project = project.copy(overlays = project.overlays.map { if (it.id == ph.id) it.copy(status = "Cutting out... ${(pr * 100).toInt()}%") else it })
+                    }
+                }
+                // size the cut-out like the main clip (fit inside canvas)
+                val (W, H) = project.settings.outputSize()
+                val fit = minOf(W.toFloat() / res.width, H.toFloat() / res.height)
+                val scale = res.width * fit / W * clip.transform.scale
+                val done = ph.copy(status = null, frameDir = res.dir, frameFps = res.fps, frameCount = res.count, width = res.width, height = res.height,
+                    transform = clip.transform.copy(scale = scale), mirror = clip.mirror)
+                val base = project.copy(overlays = project.overlays.filter { it.id != ph.id })
+                project = base
+                commit(base.copy(overlays = base.overlays + done))
+                selection = Selection.Overlay(done.id)
+            } catch (e: Throwable) {
+                project = project.copy(overlays = project.overlays.filter { it.id != ph.id })
+                if (e !is kotlinx.coroutines.CancellationException) toast("Cutout failed: ${e.message}")
+            }
+        }
+    }
+
+    fun cutoutCanvasFrame(): Bitmap? {
+        selectedClip()?.let { c ->
+            val idx = project.clips.indexOfFirst { it.id == c.id }
+            return cutout.clipFrame(c, (playhead - project.clipStartMs(idx)).coerceIn(0, c.durationMs - 1))
+        }
+        selectedOverlay()?.uri?.let { return cutout.loadPhoto(it, 1080) }
+        return null
+    }
+
+    // ------------------------------------------------------------------ adjustment layer
+    fun addAdjustmentLayer(): AdjustmentLayer {
+        val t = playhead
+        val dur = (project.durationMs - t).coerceAtLeast(3000).coerceAtMost(maxOf(3000, project.durationMs))
+        val a = AdjustmentLayer(name = "Adjust ${project.adjustments.size + 1}", startMs = t, durationMs = dur)
+        val a2 = a.copy(lane = adjustLane(a.startMs, a.endMs))
+        commit(project.copy(adjustments = project.adjustments + a2))
+        selection = Selection.Adjustment(a2.id)
+        return a2
+    }
+
+    // ------------------------------------------------------------------ captions
+    var captionProgress by mutableStateOf<Pair<Float, String>?>(null)
+        private set
+
+    fun generateCaptions(source: CaptionSource, lang: SpokenLanguage, style: CaptionStyle) {
+        viewModelScope.launch {
+            captionProgress = 0f to "Starting…"
+            val r = try {
+                CaptionEngine.generate(ctx, project, source, lang) { p, s -> captionProgress = p to s }
+            } catch (e: Throwable) { CaptionResult.Error(e.message ?: "Caption generation failed") }
+            captionProgress = null
+            when (r) {
+                is CaptionResult.Done -> {
+                    commit(project.copy(captions = project.captions.copy(segments = r.segments, style = style)))
+                    selection = Selection.CaptionsTrack
+                    toast("Captions generated (${r.segments.size} lines)")
+                }
+                is CaptionResult.Error -> {
+                    if (r.emptySegments.isNotEmpty()) commit(project.copy(captions = project.captions.copy(segments = r.emptySegments, style = style)))
+                    toast(r.message)
+                }
+            }
+        }
+    }
+
+    fun setCaptionStyle(style: CaptionStyle) = commit(project.copy(captions = project.captions.copy(style = style)))
+    fun editCaption(id: String, text: String) = live(project.copy(captions = project.captions.copy(segments = project.captions.segments.map { if (it.id == id) it.copy(text = text) else it })))
+    fun deleteCaption(id: String) = commit(project.copy(captions = project.captions.copy(segments = project.captions.segments.filter { it.id != id })))
+    fun addCaptionAtPlayhead() {
+        val t = playhead
+        val seg = CaptionSegment(startMs = t, endMs = t + 2000, text = "Caption")
+        commit(project.copy(captions = project.captions.copy(segments = (project.captions.segments + seg).sortedBy { it.startMs })))
+    }
+
+    // ------------------------------------------------------------------ export
+    fun export() {
+        if (project.clips.isEmpty()) { toast("Add a video or photo first"); return }
+        preview.pause()
+        saveNow()
+        val e = ExportEngine(ctx)
+        exporter = e
+        viewModelScope.launch {
+            busy = Busy("Exporting…", 0f, cancellable = true)
+            try {
+                val uri = e.export(project) { p, label -> viewModelScope.launch(Dispatchers.Main) { busy = Busy("$label ${(p * 100).toInt()}%", p, true) } }
+                exportedUri = uri
+                toast("Saved to Movies/DK Video Editor")
+            } catch (ex: ExportEngine.ExportCancelled) {
+                toast("Export cancelled")
+            } catch (ex: Throwable) {
+                toast("Export failed: ${ex.message}")
+            } finally {
+                busy = null
+                exporter = null
+            }
+        }
+    }
+
+    fun cancelBusy() {
+        exporter?.cancel()
+    }
+
+    override fun onCleared() {
+        saveNow()
+        preview.release()
+        frames.release()
+        thumbs.release()
+        super.onCleared()
+    }
+}

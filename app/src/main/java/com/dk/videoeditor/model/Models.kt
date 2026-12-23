@@ -1,0 +1,411 @@
+package com.dk.videoeditor.model
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
+import java.util.UUID
+
+fun newId(): String = UUID.randomUUID().toString().take(8)
+
+// ---------------------------------------------------------------- Export / canvas
+
+@Serializable
+enum class Resolution(val label: String, val shortLabel: String, val shortEdge: Int, val bitrate: Int) {
+    HD("HD (720p)", "HD", 720, 6_000_000),
+    FHD("Full HD (1080p)", "FHD", 1080, 12_000_000),
+    K2("2K", "2K", 1440, 20_000_000),
+    K4("4K", "4K", 2160, 40_000_000),
+}
+
+@Serializable
+enum class AspectRatio(val label: String, val w: Int, val h: Int) {
+    R9_16("9:16", 9, 16),
+    R3_4("3:4", 3, 4),
+    R1_1("1:1", 1, 1),
+    R16_9("16:9", 16, 9);
+
+    val ratio: Float get() = w.toFloat() / h
+}
+
+@Serializable
+data class ExportSettings(
+    val resolution: Resolution = Resolution.HD,
+    /** 0 = Auto (keeps the source frame rate). */
+    val fps: Int = 0,
+    val aspect: AspectRatio = AspectRatio.R9_16,
+) {
+    companion object {
+        val FPS_OPTIONS = listOf(0, 20, 24, 25, 30, 50, 60, 90)
+        fun fpsLabel(f: Int) = if (f == 0) "Auto" else "$f"
+    }
+
+    /** Output size in pixels (even numbers, short edge = resolution). */
+    fun outputSize(): Pair<Int, Int> {
+        val s = resolution.shortEdge
+        return if (aspect.w <= aspect.h) {
+            val w = s
+            val h = even(s * aspect.h.toFloat() / aspect.w)
+            w to h
+        } else {
+            val h = s
+            val w = even(s * aspect.w.toFloat() / aspect.h)
+            w to h
+        }
+    }
+
+    /** Smaller size used by the live preview pipeline. */
+    fun previewSize(base: Int = 720): Pair<Int, Int> {
+        return if (aspect.w <= aspect.h) base to even(base * aspect.h.toFloat() / aspect.w)
+        else even(base * aspect.w.toFloat() / aspect.h) to base
+    }
+
+    private fun even(v: Float): Int = (Math.round(v / 2f) * 2)
+}
+
+// ---------------------------------------------------------------- Geometry
+
+/** Position is the element centre in normalised canvas coordinates (0..1, y down). */
+@Serializable
+data class Transform(
+    val x: Float = 0.5f,
+    val y: Float = 0.5f,
+    val scale: Float = 1f,
+    val rotation: Float = 0f, // degrees, clockwise on screen
+)
+
+/** Keyframe time is relative to the item start on the timeline. */
+@Serializable
+data class Keyframe(val timeMs: Long, val transform: Transform, val opacity: Float)
+
+@Serializable
+data class CropRect(val left: Float = 0f, val top: Float = 0f, val right: Float = 1f, val bottom: Float = 1f) {
+    val isFull get() = left <= 0f && top <= 0f && right >= 1f && bottom >= 1f
+}
+
+@Serializable
+enum class MaskShape(val label: String) { NONE("None"), LINEAR("Linear"), MIRROR("Mirror"), CIRCLE("Circle"), RECTANGLE("Rectangle"), HEART("Heart") }
+
+@Serializable
+data class Mask(
+    val shape: MaskShape = MaskShape.NONE,
+    val centerX: Float = 0.5f,
+    val centerY: Float = 0.5f,
+    val size: Float = 0.5f,
+    val feather: Float = 0.1f,
+    val rotation: Float = 0f,
+    val invert: Boolean = false,
+)
+
+@Serializable
+data class ChromaKey(
+    val enabled: Boolean = false,
+    val color: Int = 0xFF00FF00.toInt(),
+    val strength: Float = 0.4f,   // threshold
+    val smoothness: Float = 0.1f,
+)
+
+@Serializable
+enum class VideoFx(val label: String, val id: Int) {
+    NONE("None", 0), MONO("B&W", 1), SEPIA("Sepia", 2), RGB_SPLIT("RGB split", 3), GLITCH("Glitch", 4),
+    VHS("VHS", 5), BLUR("Blur", 6), GRAIN("Film grain", 7), ZOOM_PULSE("Zoom pulse", 8), SHAKE("Shake", 9),
+    INVERT("Invert", 10), PIXELATE("Pixelate", 11), DREAMY("Dreamy glow", 12),
+}
+
+@Serializable
+enum class AudioFx(val label: String) {
+    NONE("None"), ECHO("Echo"), REVERB("Reverb"), TELEPHONE("Telephone"), RADIO("Radio"),
+    ROBOT("Robot"), DEEP("Deep voice"), CHIPMUNK("Chipmunk"), UNDERWATER("Underwater"), MEGAPHONE("Megaphone"),
+}
+
+// ---------------------------------------------------------------- Timeline items
+
+@Serializable
+data class VideoClip(
+    val id: String = newId(),
+    val uri: String,
+    val name: String = "Clip",
+    val isPhoto: Boolean = false,
+    val hasAudio: Boolean = true,
+    val sourceDurationMs: Long,
+    val width: Int = 1080,
+    val height: Int = 1920,
+    val trimStartMs: Long = 0,
+    val trimEndMs: Long = sourceDurationMs,
+    val speed: Float = 1f,
+    val volume: Float = 1f,
+    val fadeInMs: Long = 0,
+    val fadeOutMs: Long = 0,
+    val reversed: Boolean = false,
+    /** Pre-rendered reversed copy of the source (video only). */
+    val reversedUri: String? = null,
+    /** Source range (original media time) that [reversedUri] covers, reversed. */
+    val reversedRangeStartMs: Long = 0,
+    val reversedRangeEndMs: Long = 0,
+    val transform: Transform = Transform(),
+    val keyframes: List<Keyframe> = emptyList(),
+    val crop: CropRect = CropRect(),
+    val mirror: Boolean = false,
+    val opacity: Float = 1f,
+    val grade: ColorGrade = ColorGrade(),
+    val filterId: String = "none",
+    val filterIntensity: Float = 1f,
+    val fx: VideoFx = VideoFx.NONE,
+    val fxIntensity: Float = 0.7f,
+    val mask: Mask = Mask(),
+    val chroma: ChromaKey = ChromaKey(),
+    val voiceEnhance: Boolean = false,
+    val audioFx: AudioFx = AudioFx.NONE,
+    /** Audio was extracted to an audio track -> clip itself is silent. */
+    val audioExtracted: Boolean = false,
+) {
+    val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
+    val playUri: String get() = if (reversed && reversedUri != null) reversedUri else uri
+
+    /** Source position (in the *original* media) for a time relative to clip start on timeline. */
+    fun sourceTimeAt(relMs: Long): Long {
+        val inTrim = (relMs * speed).toLong().coerceIn(0, trimEndMs - trimStartMs)
+        return if (reversed) trimEndMs - inTrim else trimStartMs + inTrim
+    }
+
+    /** Clipping range inside [playUri]. */
+    fun playClipStartMs(): Long = if (reversed && reversedUri != null) (reversedRangeEndMs - trimEndMs).coerceAtLeast(0) else trimStartMs
+    fun playClipEndMs(): Long = if (reversed && reversedUri != null) (reversedRangeEndMs - trimStartMs).coerceAtLeast(1) else trimEndMs
+
+    /** Allowed trim bounds (reversed clips can only be trimmed inside the rendered range). */
+    val minTrimMs: Long get() = if (reversed && reversedUri != null) reversedRangeStartMs else 0
+    val maxTrimMs: Long get() = if (reversed && reversedUri != null) reversedRangeEndMs else sourceDurationMs
+}
+
+@Serializable
+data class AudioClip(
+    val id: String = newId(),
+    val uri: String,
+    val name: String,
+    val startMs: Long,
+    val sourceDurationMs: Long,
+    val trimStartMs: Long = 0,
+    val trimEndMs: Long = sourceDurationMs,
+    val volume: Float = 1f,
+    val fadeInMs: Long = 0,
+    val fadeOutMs: Long = 0,
+    val isVoiceover: Boolean = false,
+    val isSfx: Boolean = false,
+    val speed: Float = 1f,
+    /** Volume automation (ducking). time relative to clip start on timeline, gain 0..1 */
+    val gainKeys: List<GainKey> = emptyList(),
+    val duckLevel: Float = 0.25f,
+    val duckSource: DuckSource = DuckSource.VOICE_IN_VIDEO,
+    val beats: List<Long> = emptyList(),
+    val voiceEnhance: Boolean = false,
+    val audioFx: AudioFx = AudioFx.NONE,
+    val lane: Int = 0,
+) {
+    val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
+    val endMs: Long get() = startMs + durationMs
+}
+
+@Serializable
+data class GainKey(val timeMs: Long, val gain: Float)
+
+@Serializable
+enum class DuckSource(val label: String) { VOICEOVER("Voiceover"), VOICE_IN_VIDEO("Voice in video") }
+
+@Serializable
+enum class TextAnim(val label: String) { NONE("None"), FADE("Fade"), POP("Pop"), SLIDE_UP("Slide up"), TYPEWRITER("Typewriter"), BOUNCE("Bounce"), ZOOM("Zoom in") }
+@Serializable
+enum class TextBg(val label: String) { NONE("None"), BOX("Box"), ROUNDED("Rounded"), OUTLINE("Outline"), SHADOW("Shadow"), NEON("Neon") }
+@Serializable
+enum class TextAlign(val label: String) { LEFT("Left"), CENTER("Center"), RIGHT("Right") }
+
+@Serializable
+data class TextStyle(
+    val fontId: String = "poppins",
+    val color: Int = 0xFFFFFFFF.toInt(),
+    val bg: TextBg = TextBg.NONE,
+    val bgColor: Int = 0xCC000000.toInt(),
+    val sizeSp: Float = 28f,
+    val align: TextAlign = TextAlign.CENTER,
+    val anim: TextAnim = TextAnim.NONE,
+    val bold: Boolean = false,
+)
+
+@Serializable
+data class TextItem(
+    val id: String = newId(),
+    val text: String,
+    val startMs: Long,
+    val durationMs: Long = 3000,
+    val style: TextStyle = TextStyle(),
+    val transform: Transform = Transform(y = 0.5f),
+    val keyframes: List<Keyframe> = emptyList(),
+    val opacity: Float = 1f,
+    val lane: Int = 0,
+) {
+    val endMs get() = startMs + durationMs
+}
+
+@Serializable
+data class CaptionSegment(val id: String = newId(), val startMs: Long, val endMs: Long, val text: String)
+
+@Serializable
+enum class CaptionStyle(val label: String) { CLASSIC("Classic"), BOX("Box"), BOLD_YELLOW("Bold yellow"), KARAOKE("Karaoke"), NEON("Neon"), MINIMAL("Minimal") }
+
+@Serializable
+data class Captions(
+    val segments: List<CaptionSegment> = emptyList(),
+    val style: CaptionStyle = CaptionStyle.CLASSIC,
+    val y: Float = 0.78f,
+)
+
+@Serializable
+enum class OverlayKind { PHOTO, VIDEO, STICKER_EMOJI, STICKER_IMAGE, CUTOUT_SEQUENCE, DOODLE }
+
+@Serializable
+data class DoodleStroke(
+    val points: List<Pair<Float, Float>>, // normalised canvas coords
+    val color: Int,
+    val width: Float, // fraction of canvas width
+    val eraser: Boolean = false,
+)
+
+@Serializable
+data class OverlayItem(
+    val id: String = newId(),
+    val kind: OverlayKind,
+    val startMs: Long,
+    val durationMs: Long,
+    val uri: String? = null,
+    val emoji: String? = null,
+    /** For CUTOUT_SEQUENCE: folder with frame_%05d.png and fps. */
+    val frameDir: String? = null,
+    val frameFps: Float = 10f,
+    val frameCount: Int = 0,
+    val sourceDurationMs: Long = durationMs,
+    val trimStartMs: Long = 0,
+    val width: Int = 0,
+    val height: Int = 0,
+    val transform: Transform = Transform(scale = 0.5f),
+    val keyframes: List<Keyframe> = emptyList(),
+    val opacity: Float = 1f,
+    val strokes: List<DoodleStroke> = emptyList(),
+    val chroma: ChromaKey = ChromaKey(),
+    val mirror: Boolean = false,
+    @Transient val status: String? = null, // e.g. "Cutting out..."
+    val name: String = "Overlay",
+    val lane: Int = 0,
+) {
+    val endMs get() = startMs + durationMs
+}
+
+@Serializable
+data class AdjustmentLayer(
+    val id: String = newId(),
+    val name: String = "Adjust 1",
+    val startMs: Long,
+    val durationMs: Long,
+    val grade: ColorGrade = ColorGrade(),
+    val lane: Int = 0,
+) {
+    val endMs get() = startMs + durationMs
+}
+
+@Serializable
+data class Project(
+    val id: String = newId(),
+    val title: String = "New project",
+    val createdAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis(),
+    val settings: ExportSettings = ExportSettings(),
+    val clips: List<VideoClip> = emptyList(),
+    val audio: List<AudioClip> = emptyList(),
+    val texts: List<TextItem> = emptyList(),
+    val overlays: List<OverlayItem> = emptyList(),
+    val adjustments: List<AdjustmentLayer> = emptyList(),
+    val captions: Captions = Captions(),
+) {
+    val videoDurationMs: Long get() = clips.sumOf { it.durationMs }
+
+    val durationMs: Long
+        get() = maxOf(
+            videoDurationMs,
+            audio.maxOfOrNull { it.endMs } ?: 0,
+            texts.maxOfOrNull { it.endMs } ?: 0,
+            overlays.maxOfOrNull { it.endMs } ?: 0,
+            adjustments.maxOfOrNull { it.endMs } ?: 0,
+        )
+
+    fun clipStartMs(index: Int): Long = clips.take(index).sumOf { it.durationMs }
+
+    /** Returns (clipIndex, relativeMs) for a timeline time. */
+    fun clipAt(timeMs: Long): Pair<Int, Long>? {
+        var acc = 0L
+        clips.forEachIndexed { i, c ->
+            if (timeMs < acc + c.durationMs) return i to (timeMs - acc).coerceAtLeast(0)
+            acc += c.durationMs
+        }
+        return if (clips.isNotEmpty()) clips.lastIndex to clips.last().durationMs - 1 else null
+    }
+}
+
+// ---------------------------------------------------------------- Selection
+
+sealed class Selection {
+    data object None : Selection()
+    data class Clip(val id: String) : Selection()
+    data class Audio(val id: String) : Selection()
+    data class Text(val id: String) : Selection()
+    data class Overlay(val id: String) : Selection()
+    data class Adjustment(val id: String) : Selection()
+    data object CaptionsTrack : Selection()
+}
+
+/** Clipboard for Copy / Paste. */
+sealed class ClipboardItem {
+    data class ClipItem(val clip: VideoClip) : ClipboardItem()
+    data class AudioItem(val clip: AudioClip) : ClipboardItem()
+    data class TextClip(val item: TextItem) : ClipboardItem()
+    data class OverlayClip(val item: OverlayItem) : ClipboardItem()
+    data class AdjustClip(val item: AdjustmentLayer) : ClipboardItem()
+}
+
+// ---------------------------------------------------------------- Keyframe interpolation
+
+fun interpolate(keys: List<Keyframe>, base: Transform, baseOpacity: Float, relMs: Long): Pair<Transform, Float> {
+    if (keys.isEmpty()) return base to baseOpacity
+    val sorted = keys.sortedBy { it.timeMs }
+    if (relMs <= sorted.first().timeMs) return sorted.first().transform to sorted.first().opacity
+    if (relMs >= sorted.last().timeMs) return sorted.last().transform to sorted.last().opacity
+    for (i in 0 until sorted.lastIndex) {
+        val a = sorted[i]
+        val b = sorted[i + 1]
+        if (relMs in a.timeMs..b.timeMs) {
+            val span = (b.timeMs - a.timeMs).coerceAtLeast(1)
+            var t = (relMs - a.timeMs).toFloat() / span
+            t = t * t * (3 - 2 * t) // ease in-out
+            fun lerp(x: Float, y: Float) = x + (y - x) * t
+            val tr = Transform(
+                lerp(a.transform.x, b.transform.x),
+                lerp(a.transform.y, b.transform.y),
+                lerp(a.transform.scale, b.transform.scale),
+                lerp(a.transform.rotation, b.transform.rotation),
+            )
+            return tr to lerp(a.opacity, b.opacity)
+        }
+    }
+    return base to baseOpacity
+}
+
+fun gainAt(keys: List<GainKey>, relMs: Long): Float {
+    if (keys.isEmpty()) return 1f
+    if (relMs <= keys.first().timeMs) return keys.first().gain
+    if (relMs >= keys.last().timeMs) return keys.last().gain
+    var lo = 0
+    var hi = keys.lastIndex
+    while (hi - lo > 1) {
+        val mid = (lo + hi) / 2
+        if (keys[mid].timeMs <= relMs) lo = mid else hi = mid
+    }
+    val a = keys[lo]
+    val b = keys[hi]
+    val t = (relMs - a.timeMs).toFloat() / (b.timeMs - a.timeMs).coerceAtLeast(1)
+    return a.gain + (b.gain - a.gain) * t
+}

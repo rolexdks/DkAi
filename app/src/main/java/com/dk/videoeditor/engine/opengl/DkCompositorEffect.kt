@@ -1,0 +1,194 @@
+package com.dk.videoeditor.engine.opengl
+
+import android.content.Context
+import android.graphics.Color
+import android.opengl.GLES20
+import androidx.media3.common.VideoFrameProcessingException
+import androidx.media3.common.util.Size
+import androidx.media3.effect.BaseGlShaderProgram
+import androidx.media3.effect.GlEffect
+import androidx.media3.effect.GlShaderProgram
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.nio.FloatBuffer
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.sin
+
+/**
+ * Media3 GlEffect running the DK compositor/grading shader.
+ * Output frame size is always the project canvas size so all clips line up
+ * and aspect-ratio changes (9:16, 3:4, 1:1, 16:9) are handled by the shader.
+ */
+class DkCompositorEffect(
+    private val outWidth: Int,
+    private val outHeight: Int,
+    private val provider: FrameParamsProvider,
+) : GlEffect {
+    override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram =
+        DkCompositorProgram(outWidth, outHeight, provider)
+}
+
+class DkCompositorProgram(
+    private val outW: Int,
+    private val outH: Int,
+    private val provider: FrameParamsProvider,
+) : BaseGlShaderProgram(/* useHighPrecisionColorComponents= */ false, /* texturePoolCapacity= */ 1) {
+
+    private var program = 0
+    private var lutTex = 0
+    private var lutKey: Any? = null
+    private var inW = 1
+    private var inH = 1
+    private var firstPtsUs = Long.MIN_VALUE
+    private val locs = HashMap<String, Int>()
+    private val quad: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 4).order(ByteOrder.nativeOrder()).asFloatBuffer().apply {
+        put(floatArrayOf(-1f, -1f, 0f, 1f, 1f, -1f, 0f, 1f, -1f, 1f, 0f, 1f, 1f, 1f, 0f, 1f)); position(0)
+    }
+
+    override fun configure(inputWidth: Int, inputHeight: Int): Size {
+        inW = inputWidth
+        inH = inputHeight
+        if (program == 0) program = buildProgram()
+        return Size(outW, outH)
+    }
+
+    private fun buildProgram(): Int {
+        fun compile(type: Int, src: String): Int {
+            val s = GLES20.glCreateShader(type)
+            GLES20.glShaderSource(s, src)
+            GLES20.glCompileShader(s)
+            val ok = IntArray(1)
+            GLES20.glGetShaderiv(s, GLES20.GL_COMPILE_STATUS, ok, 0)
+            if (ok[0] == 0) {
+                val log = GLES20.glGetShaderInfoLog(s)
+                GLES20.glDeleteShader(s)
+                throw VideoFrameProcessingException("DK shader compile error: $log")
+            }
+            return s
+        }
+        val vs = compile(GLES20.GL_VERTEX_SHADER, Shaders.VERTEX)
+        val fs = compile(GLES20.GL_FRAGMENT_SHADER, Shaders.FRAGMENT)
+        val p = GLES20.glCreateProgram()
+        GLES20.glAttachShader(p, vs)
+        GLES20.glAttachShader(p, fs)
+        GLES20.glLinkProgram(p)
+        val ok = IntArray(1)
+        GLES20.glGetProgramiv(p, GLES20.GL_LINK_STATUS, ok, 0)
+        if (ok[0] == 0) throw VideoFrameProcessingException("DK shader link error: " + GLES20.glGetProgramInfoLog(p))
+        GLES20.glDeleteShader(vs)
+        GLES20.glDeleteShader(fs)
+        return p
+    }
+
+    private fun loc(name: String): Int = locs.getOrPut(name) { GLES20.glGetUniformLocation(program, name) }
+
+    private fun ensureLut(fp: FrameParams) {
+        val key = fp.curves
+        if (lutTex != 0 && key == lutKey) return
+        if (lutTex == 0) {
+            val t = IntArray(1)
+            GLES20.glGenTextures(1, t, 0)
+            lutTex = t[0]
+        }
+        val bytes = CurveLut.build(fp.curves)
+        val buf = ByteBuffer.allocateDirect(bytes.size).order(ByteOrder.nativeOrder())
+        buf.put(bytes).position(0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, lutTex)
+        GLES20.glPixelStorei(GLES20.GL_UNPACK_ALIGNMENT, 1)
+        GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGB, 256, 1, 0, GLES20.GL_RGB, GLES20.GL_UNSIGNED_BYTE, buf)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+        lutKey = key
+    }
+
+    override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
+        if (firstPtsUs == Long.MIN_VALUE) firstPtsUs = presentationTimeUs
+        val fp = provider.paramsAt((presentationTimeUs - firstPtsUs).coerceAtLeast(0))
+        GLES20.glUseProgram(program)
+
+        if (!fp.visible) {
+            GLES20.glClearColor(0f, 0f, 0f, 1f)
+            GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT)
+            return
+        }
+
+        val hasLut = fp.curves.isNotEmpty()
+        if (hasLut) ensureLut(fp)
+
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, inputTexId)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+        GLES20.glUniform1i(loc("uTex"), 0)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE1)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, if (hasLut) lutTex else inputTexId)
+        GLES20.glUniform1i(loc("uLut"), 1)
+
+        // Geometry
+        val c = fp.crop
+        val cw = (inW * (c.right - c.left)).coerceAtLeast(1f)
+        val ch = (inH * (c.bottom - c.top)).coerceAtLeast(1f)
+        val fit = min(outW / cw, outH / ch)
+        val t = fp.transform
+        val rad = Math.toRadians(t.rotation.toDouble())
+        GLES20.glUniform2f(loc("uOut"), outW.toFloat(), outH.toFloat())
+        GLES20.glUniform2f(loc("uIn"), inW.toFloat(), inH.toFloat())
+        GLES20.glUniform2f(loc("uT"), t.x * outW, (1f - t.y) * outH)
+        GLES20.glUniform2f(loc("uRot"), cos(rad).toFloat(), sin(rad).toFloat())
+        GLES20.glUniform1f(loc("uScale"), (fit * t.scale).coerceAtLeast(1e-4f))
+        GLES20.glUniform1f(loc("uMirror"), if (fp.mirror) 1f else 0f)
+        GLES20.glUniform2f(loc("uCropSize"), cw, ch)
+        GLES20.glUniform4f(loc("uCropTex"), c.left, 1f - c.bottom, c.right - c.left, c.bottom - c.top)
+        GLES20.glUniform1f(loc("uOpacity"), fp.opacity.coerceIn(0f, 1f))
+
+        // Grade
+        val g = fp.grade
+        fun n(v: Float) = (v / 100f).coerceIn(-1f, 1f)
+        GLES20.glUniform4f(loc("uAdj1"), n(g.exposure), n(g.brightness), n(g.contrast), n(g.saturation))
+        GLES20.glUniform4f(loc("uAdj2"), n(g.highlights), n(g.shadows), n(g.whites), n(g.blacks))
+        GLES20.glUniform4f(loc("uAdj3"), n(g.clarity), n(g.sharpen).coerceAtLeast(0f), n(g.noiseReduction).coerceAtLeast(0f), n(g.fade).coerceAtLeast(0f))
+        GLES20.glUniform4f(loc("uAdj4"), n(g.vignette), n(g.temperature), n(g.tint), if (hasLut) 1f else 0f)
+        fun wheel(name: String, w: com.dk.videoeditor.model.Wheel) {
+            val v = w.toRgb(); GLES20.glUniform3f(loc(name), v[0], v[1], v[2])
+        }
+        wheel("uWG", g.wheelGlobal); wheel("uWM", g.wheelMidtones); wheel("uWS", g.wheelShadows); wheel("uWH", g.wheelHighlights)
+        var hslOn = false
+        g.hsl.forEachIndexed { i, b ->
+            if (!b.isZero) hslOn = true
+            GLES20.glUniform3f(loc("uH$i"), n(b.hue), n(b.saturation), n(b.luminance))
+        }
+        GLES20.glUniform1f(loc("uHslOn"), if (hslOn) 1f else 0f)
+
+        // Effects
+        GLES20.glUniform4f(loc("uFx"), fp.fx.id.toFloat(), fp.fxIntensity, fp.timeSec, 0f)
+
+        // Mask (converted to GL y-up space of the cropped source)
+        val m = fp.mask
+        GLES20.glUniform4f(loc("uMask"), m.shape.ordinal.toFloat(), m.centerX, 1f - m.centerY, m.size)
+        GLES20.glUniform4f(loc("uMask2"), m.feather, Math.toRadians(m.rotation.toDouble()).toFloat(), if (m.invert) 1f else 0f, cw / ch)
+
+        // Chroma key
+        val k = fp.chroma
+        GLES20.glUniform4f(loc("uKey"), Color.red(k.color) / 255f, Color.green(k.color) / 255f, Color.blue(k.color) / 255f, if (k.enabled) 1f else 0f)
+        GLES20.glUniform2f(loc("uKey2"), k.strength, k.smoothness)
+
+        val aPos = GLES20.glGetAttribLocation(program, "aFramePosition")
+        quad.position(0)
+        GLES20.glEnableVertexAttribArray(aPos)
+        GLES20.glVertexAttribPointer(aPos, 4, GLES20.GL_FLOAT, false, 0, quad)
+        GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
+        GLES20.glDisableVertexAttribArray(aPos)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+    }
+
+    override fun release() {
+        super.release()
+        if (lutTex != 0) GLES20.glDeleteTextures(1, intArrayOf(lutTex), 0)
+        if (program != 0) GLES20.glDeleteProgram(program)
+        lutTex = 0
+        program = 0
+    }
+}

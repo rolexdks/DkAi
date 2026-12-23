@@ -1,0 +1,446 @@
+package com.dk.videoeditor.ui
+
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
+import androidx.compose.material.icons.automirrored.filled.Redo
+import androidx.compose.material.icons.automirrored.filled.Undo
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import com.dk.videoeditor.editor.EditorViewModel
+import com.dk.videoeditor.model.*
+import com.dk.videoeditor.model.Selection
+import com.dk.videoeditor.ui.canvas.DoodleState
+import com.dk.videoeditor.ui.canvas.PreviewCanvas
+import com.dk.videoeditor.ui.sheets.*
+import com.dk.videoeditor.ui.theme.DkColors
+import com.dk.videoeditor.ui.timeline.Timeline
+
+enum class Panel {
+    NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION,
+}
+
+/** Activity-result launchers bundled so panels can open the system pickers. */
+class Pickers(
+    val media: () -> Unit,
+    val overlay: () -> Unit,
+    val audio: () -> Unit,
+    val videoForAudio: () -> Unit,
+    val sfx: () -> Unit,
+    val sticker: () -> Unit,
+    val replaceClip: () -> Unit,
+    val replaceAudio: () -> Unit,
+)
+
+fun persist(ctx: android.content.Context, uri: Uri) {
+    try { ctx.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) } catch (_: Throwable) {}
+}
+
+@Composable
+fun EditorScreen(vm: EditorViewModel) {
+    val ctx = LocalContext.current
+    var panel by remember { mutableStateOf(Panel.NONE) }
+    var fullscreen by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
+    var editingTextId by remember { mutableStateOf<String?>(null) }
+    val doodle = remember { DoodleState() }
+
+    LaunchedEffect(Unit) { vm.toast.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
+
+    // ---- pickers (all local storage, no network)
+    val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(50)) { list ->
+        if (list.isNotEmpty()) { list.forEach { persist(ctx, it) }; vm.addMainMedia(list) }
+    }
+    val pickOverlay = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> u?.let { persist(ctx, it); vm.addOverlay(it) } }
+    val pickAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addAudioFile(it) } }
+    val pickVideoAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addAudioFile(it, extractedFromVideo = true) } }
+    val pickSfx = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addSfxFile(it) } }
+    val pickSticker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addImageSticker(it) } }
+    val pickReplace = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> u?.let { persist(ctx, it); vm.replaceClip(it) } }
+    val pickReplaceAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.replaceAudio(it) } }
+    val pickers = remember {
+        Pickers(
+            media = { pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
+            overlay = { pickOverlay.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
+            audio = { pickAudio.launch(arrayOf("audio/*")) },
+            videoForAudio = { pickVideoAudio.launch(arrayOf("video/*")) },
+            sfx = { pickSfx.launch(arrayOf("audio/*")) },
+            sticker = { pickSticker.launch(arrayOf("image/png", "image/webp", "image/*")) },
+            replaceClip = { pickReplace.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
+            replaceAudio = { pickReplaceAudio.launch(arrayOf("audio/*", "video/*")) },
+        )
+    }
+
+    // close panels that no longer match the selection (e.g. after delete/undo)
+    LaunchedEffect(vm.selection) {
+        val s = vm.selection
+        val needsClip = panel in setOf(Panel.CLIP_VOLUME, Panel.SPEED, Panel.EFFECTS, Panel.CROP, Panel.MASK, Panel.SLIP, Panel.AUDIO_FX, Panel.FADE_CLIP, Panel.GREEN_SCREEN, Panel.PHOTO_DURATION)
+        if (needsClip && s !is Selection.Clip && s !is Selection.Overlay && s !is Selection.Audio) panel = Panel.NONE
+        if (panel == Panel.AUDIO_EDIT && s !is Selection.Audio) panel = Panel.NONE
+        if (panel == Panel.TEXT && s !is Selection.Text) { panel = Panel.NONE; editingTextId = null; vm.removeEmptyTexts() }
+    }
+
+    BackHandler {
+        when {
+            fullscreen -> fullscreen = false
+            panel != Panel.NONE -> { if (panel == Panel.TEXT) { editingTextId = null; vm.removeEmptyTexts() }; panel = Panel.NONE }
+            vm.selection != Selection.None -> vm.selection = Selection.None
+            else -> vm.closeEditor()
+        }
+    }
+
+    Column(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding().imePadding()) {
+        if (!fullscreen) TopBar(vm, onSettings = { showSettings = true })
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            PreviewCanvas(vm, Modifier.fillMaxSize().padding(horizontal = if (fullscreen) 0.dp else 12.dp, vertical = 4.dp), editingTextId, if (panel == Panel.DOODLE) doodle else null)
+            if (editingTextId != null) OnCanvasTextField(vm, editingTextId!!) { editingTextId = null }
+        }
+        // chevron toggles fullscreen preview
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Icon(
+                if (fullscreen) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, "Fullscreen", tint = DkColors.TextDim,
+                modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).clickable { fullscreen = !fullscreen },
+            )
+        }
+        PlaybackRow(vm)
+        if (!fullscreen) {
+            val panelOpen = panel != Panel.NONE
+            if (!panelOpen || panel == Panel.SLIP) {
+                Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, modifier = Modifier.height(if (panelOpen) 150.dp else 232.dp))
+            }
+            if (panelOpen) {
+                Box(Modifier.heightIn(max = 380.dp)) {
+                    PanelHost(vm, panel, { panel = it }, pickers, doodle, onEditText = { editingTextId = it })
+                }
+            } else {
+                if (vm.selection == Selection.None) MainToolbar(vm, pickers) { panel = it; if (it == Panel.TEXT) editingTextId = vm.selectedText()?.id }
+                else ContextToolbar(vm, pickers) { panel = it; if (it == Panel.TEXT) editingTextId = vm.selectedText()?.id }
+            }
+        }
+    }
+
+    if (showSettings) ExportSettingsDialog(vm) { showSettings = false }
+    vm.busy?.let { BusyOverlay(it, vm) }
+    vm.captionProgress?.let { (p, s) -> BusyOverlay(com.dk.videoeditor.editor.Busy("Captions: $s", p), vm) }
+    vm.exportedUri?.let { uri -> ExportDoneDialog(uri) { vm.exportedUri = null } }
+}
+
+@Composable
+private fun TopBar(vm: EditorViewModel, onSettings: () -> Unit) {
+    var editing by remember { mutableStateOf(false) }
+    var title by remember(vm.project.id) { mutableStateOf(vm.project.title) }
+    val focus = remember { FocusRequester() }
+    val fm = LocalFocusManager.current
+    Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { vm.closeEditor() }) { Icon(Icons.Default.Close, "Close", tint = DkColors.Text) }
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            if (editing) {
+                BasicTextField(
+                    title, { title = it.take(60) }, singleLine = true,
+                    textStyle = TextStyle(color = DkColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
+                    cursorBrush = SolidColor(DkColors.Yellow),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { vm.setTitle(title); editing = false; fm.clearFocus() }),
+                    modifier = Modifier.focusRequester(focus).background(DkColors.Panel2, RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+                LaunchedEffect(Unit) { focus.requestFocus() }
+            } else {
+                Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { title = vm.project.title; editing = true }.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(vm.project.title, color = DkColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Icon(Icons.Default.KeyboardArrowDown, null, tint = DkColors.Text, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
+        Box(
+            Modifier.clip(RoundedCornerShape(8.dp)).background(DkColors.Panel2).clickable(onClick = onSettings).padding(horizontal = 10.dp, vertical = 7.dp),
+        ) { Text(vm.project.settings.resolution.shortLabel, color = DkColors.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold) }
+        Spacer(Modifier.width(8.dp))
+        Row(
+            Modifier.clip(RoundedCornerShape(20.dp)).background(Color.White).clickable { if (editing) { vm.setTitle(title); editing = false }; vm.export() }
+                .padding(start = 16.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Next", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            Icon(Icons.AutoMirrored.Filled.ArrowForwardIos, null, tint = Color.Black, modifier = Modifier.padding(start = 4.dp).size(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun PlaybackRow(vm: EditorViewModel) {
+    val playing by vm.preview.playing.collectAsState()
+    val t by vm.preview.position.collectAsState()
+    val hasKey = remember(t, vm.project, vm.selection) { vm.keyframeAtPlayhead() }
+    val audioStatus by vm.preview.audioStatus.collectAsState()
+    Row(Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(onClick = { vm.preview.toggle() }) {
+            Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, "Play", tint = DkColors.Text)
+        }
+        IconButton(onClick = { vm.toggleKeyframe() }) {
+            Icon(Icons.Default.Diamond, "Keyframe", tint = if (hasKey) DkColors.Yellow else DkColors.Text, modifier = Modifier.size(20.dp))
+        }
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("${formatTime(t)} / ${formatTime(vm.project.durationMs)}", color = DkColors.Text, fontSize = 13.sp)
+            audioStatus?.let { Text(it, color = DkColors.TextDim, fontSize = 10.sp) }
+        }
+        IconButton(onClick = { vm.undo() }, enabled = vm.canUndo) { Icon(Icons.AutoMirrored.Filled.Undo, "Undo", tint = if (vm.canUndo) DkColors.Text else DkColors.TextDim.copy(alpha = 0.4f)) }
+        IconButton(onClick = { vm.redo() }, enabled = vm.canRedo) { Icon(Icons.AutoMirrored.Filled.Redo, "Redo", tint = if (vm.canRedo) DkColors.Text else DkColors.TextDim.copy(alpha = 0.4f)) }
+    }
+}
+
+@Composable
+private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> Unit) {
+    ToolRow {
+        ToolButton(Icons.Default.MusicNote, "Audio") { open(Panel.AUDIO_ADD) }
+        ToolButton(Icons.Default.TextFields, "Text") { vm.addText(); open(Panel.TEXT) }
+        ToolButton(Icons.Default.Mic, "Voice") { open(Panel.VOICE) }
+        ToolButton(Icons.Default.ClosedCaption, "Captions") { open(Panel.CAPTIONS) }
+        ToolButton(Icons.Default.Draw, "Doodle") { open(Panel.DOODLE) }
+        ToolButton(Icons.Default.Tune, "Adjust") { vm.addAdjustmentLayer(); open(Panel.ADJUST) }
+        ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
+        ToolButton(Icons.Default.PictureInPicture, "Overlay") { pickers.overlay() }
+        ToolButton(Icons.Default.GraphicEq, "Sound FX") { open(Panel.SFX) }
+        ToolButton(Icons.Default.ContentCut, "Cutout") {
+            val c = vm.project.clipAt(vm.playhead)?.let { vm.project.clips[it.first] }
+            if (c == null) vm.toast("Add a video first") else { vm.selection = Selection.Clip(c.id); open(Panel.CUTOUT_MENU) }
+        }
+        ToolButton(Icons.Default.EmojiEmotions, "Sticker") { open(Panel.STICKER) }
+        ToolButton(Icons.Default.ContentPaste, "Paste", enabled = vm.clipboard != null) { vm.paste() }
+        ToolButton(Icons.Default.AddPhotoAlternate, "Add clip") { pickers.media() }
+    }
+}
+
+@Composable
+private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> Unit) {
+    val back: @Composable () -> Unit = {
+        IconButton(onClick = { vm.selection = Selection.None }) { Icon(Icons.Default.KeyboardArrowDown, "Back", tint = DkColors.Text) }
+    }
+    when (val s = vm.selection) {
+        is Selection.Clip -> {
+            val c = vm.selectedClip() ?: return
+            ToolRow {
+                back()
+                ToolButton(Icons.Default.ContentCut, "Split") { vm.splitClip() }
+                if (c.isPhoto) ToolButton(Icons.Default.Timer, "Duration") { open(Panel.PHOTO_DURATION) }
+                ToolButton(Icons.Default.VolumeUp, "Volume", enabled = c.hasAudio && !c.audioExtracted) { open(Panel.CLIP_VOLUME) }
+                ToolButton(Icons.Default.Speed, "Speed") { open(Panel.SPEED) }
+                ToolButton(Icons.Default.AutoAwesome, "Effects") { open(Panel.EFFECTS) }
+                ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
+                ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
+                ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
+                ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
+                ToolButton(Icons.Default.RecordVoiceOver, "Voice enhance", active = c.voiceEnhance, enabled = c.hasAudio) {
+                    vm.updateClip(c.id) { it.copy(voiceEnhance = !it.voiceEnhance) }
+                    vm.toast(if (!c.voiceEnhance) "Voice enhance on" else "Voice enhance off")
+                }
+                ToolButton(Icons.Default.Crop, "Crop") { open(Panel.CROP) }
+                ToolButton(Icons.Default.OpenWith, "Transform") { open(Panel.TRANSFORM) }
+                ToolButton(Icons.Default.Flip, "Mirror", active = c.mirror) { vm.updateClip(c.id) { it.copy(mirror = !it.mirror) } }
+                ToolButton(Icons.Default.PictureInPicture, "Overlay") { pickers.overlay() }
+                ToolButton(Icons.Default.Gradient, "Mask") { open(Panel.MASK) }
+                ToolButton(Icons.Default.Opacity, "Opacity") { open(Panel.OPACITY) }
+                ToolButton(Icons.Default.SwapHoriz, "Replace") { pickers.replaceClip() }
+                ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
+                ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
+                ToolButton(Icons.Default.Compare, "Slip", enabled = !c.isPhoto) { open(Panel.SLIP) }
+                ToolButton(Icons.Default.Audiotrack, "Extract audio", enabled = c.hasAudio && !c.audioExtracted) { vm.extractAudio() }
+                ToolButton(Icons.Default.GraphicEq, "Audio FX", enabled = c.hasAudio) { open(Panel.AUDIO_FX) }
+                ToolButton(Icons.Default.Waves, "Fade audio", enabled = c.hasAudio) { open(Panel.FADE_CLIP) }
+                ToolButton(Icons.Default.AcUnit, "Freeze") { vm.freezeFrame() }
+                ToolButton(Icons.Default.FastRewind, "Reverse", active = c.reversed, enabled = !c.isPhoto) { vm.reverseClip() }
+                ToolButton(Icons.Default.Wallpaper, "Green screen") { open(Panel.GREEN_SCREEN) }
+                ToolButton(Icons.Default.VolumeOff, "Cut silence", enabled = c.hasAudio && !c.isPhoto) { vm.cutSilence() }
+                ToolButton(Icons.Default.ChevronLeft, "Move left") { vm.moveClip(c.id, -1) }
+                ToolButton(Icons.Default.ChevronRight, "Move right") { vm.moveClip(c.id, 1) }
+            }
+        }
+        is Selection.Audio -> {
+            val a = vm.selectedAudio() ?: return
+            ToolRow {
+                back()
+                ToolButton(Icons.Default.ContentCut, "Split") { vm.splitAudio() }
+                ToolButton(Icons.Default.VolumeUp, "Volume") { open(Panel.AUDIO_EDIT) }
+                ToolButton(Icons.Default.Waves, "Fade audio") { open(Panel.AUDIO_EDIT) }
+                ToolButton(Icons.Default.VolumeDown, "Volume ducking", active = a.gainKeys.isNotEmpty()) { open(Panel.AUDIO_EDIT) }
+                ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
+                ToolButton(Icons.Default.GraphicEq, "Beats", active = a.beats.isNotEmpty()) { vm.detectBeats() }
+                ToolButton(Icons.Default.SwapHoriz, "Replace") { pickers.replaceAudio() }
+                ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
+                ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
+                ToolButton(Icons.Default.Compare, "Slip") { open(Panel.SLIP) }
+                ToolButton(Icons.Default.Speed, "Speed") { open(Panel.SPEED) }
+                ToolButton(Icons.Default.RecordVoiceOver, "Voice enhance", active = a.voiceEnhance) { vm.updateAudio(a.id) { it.copy(voiceEnhance = !it.voiceEnhance) } }
+                ToolButton(Icons.Default.Equalizer, "Audio FX") { open(Panel.AUDIO_FX) }
+            }
+        }
+        is Selection.Adjustment -> ToolRow {
+            back()
+            ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
+            ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
+            ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
+            ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
+            ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
+            ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
+        }
+        is Selection.Text -> ToolRow {
+            back()
+            ToolButton(Icons.Default.Edit, "Edit") { open(Panel.TEXT) }
+            ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
+            ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
+            ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
+            ToolButton(Icons.Default.Opacity, "Opacity") { open(Panel.OPACITY) }
+            ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
+        }
+        is Selection.Overlay -> {
+            val o = vm.selectedOverlay() ?: return
+            ToolRow {
+                back()
+                ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
+                if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.STICKER_IMAGE) ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
+                ToolButton(Icons.Default.Flip, "Mirror", active = o.mirror) { vm.updateOverlay(o.id) { it.copy(mirror = !it.mirror) } }
+                ToolButton(Icons.Default.Opacity, "Opacity") { open(Panel.OPACITY) }
+                if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.VIDEO) ToolButton(Icons.Default.Wallpaper, "Green screen") { open(Panel.GREEN_SCREEN) }
+                ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
+                ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
+                ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
+            }
+        }
+        is Selection.CaptionsTrack -> ToolRow {
+            back()
+            ToolButton(Icons.Default.Edit, "Edit") { open(Panel.CAPTION_EDIT) }
+            ToolButton(Icons.Default.Style, "Styles") { open(Panel.CAPTIONS) }
+            ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
+        }
+        Selection.None -> {}
+    }
+}
+
+@Composable
+private fun OnCanvasTextField(vm: EditorViewModel, id: String, onDone: () -> Unit) {
+    val item = vm.project.texts.firstOrNull { it.id == id } ?: return
+    var value by remember(id) { mutableStateOf(item.text) }
+    val focus = remember { FocusRequester() }
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        BasicTextField(
+            value, {
+                value = it
+                vm.updateText(id, liveOnly = true) { t -> t.copy(text = it) }
+            },
+            textStyle = TextStyle(color = Color(item.style.color), fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+            cursorBrush = SolidColor(DkColors.Yellow),
+            decorationBox = { inner ->
+                Box(Modifier.background(Color(0x66000000), RoundedCornerShape(8.dp)).padding(10.dp)) {
+                    if (value.isEmpty()) Text("Text...", color = Color(0x99FFFFFF), fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    inner()
+                }
+            },
+            modifier = Modifier.focusRequester(focus).widthIn(min = 120.dp),
+        )
+    }
+    LaunchedEffect(id) { focus.requestFocus() }
+    DisposableEffect(id) { onDispose { vm.endLive() } }
+    @Suppress("UNUSED_EXPRESSION") onDone
+}
+
+@Composable
+private fun ExportSettingsDialog(vm: EditorViewModel, onDismiss: () -> Unit) {
+    val s = vm.project.settings
+    Dialog(onDismissRequest = onDismiss) {
+        Column(Modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(18.dp)).padding(18.dp)) {
+            Text("Resolution", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(8.dp))
+            ChipRow { Resolution.entries.forEach { r -> Chip(r.label, s.resolution == r) { vm.setSettings(s.copy(resolution = r)) } } }
+            Spacer(Modifier.height(10.dp))
+            Text("Frame rate", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(8.dp))
+            ChipRow { ExportSettings.FPS_OPTIONS.forEach { f -> Chip(ExportSettings.fpsLabel(f), s.fps == f) { vm.setSettings(s.copy(fps = f)) } } }
+            Text("Auto keeps the source frame rate. Higher than the source can't add new frames.", color = DkColors.TextDim, fontSize = 11.sp)
+            Spacer(Modifier.height(10.dp))
+            Text("Aspect ratio", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(8.dp))
+            ChipRow { AspectRatio.entries.forEach { a -> Chip(a.label, s.aspect == a) { vm.setSettings(s.copy(aspect = a)) } } }
+            Spacer(Modifier.height(10.dp))
+            val (w, h) = s.outputSize()
+            Text("Output: ${w}×${h} · ${ExportSettings.fpsLabel(s.fps)} fps · H.264 + AAC", color = DkColors.TextDim, fontSize = 12.sp)
+            if (s.resolution == Resolution.K4 && vm.profile.tier == com.dk.videoeditor.data.DeviceProfile.Tier.LOW)
+                Text("This phone may be slow to export 4K.", color = DkColors.Yellow, fontSize = 12.sp)
+            Spacer(Modifier.height(14.dp))
+            PrimaryButton("Done", onClick = onDismiss)
+        }
+    }
+}
+
+@Composable
+private fun BusyOverlay(b: com.dk.videoeditor.editor.Busy, vm: EditorViewModel) {
+    Dialog(onDismissRequest = {}) {
+        Column(Modifier.width(280.dp).background(DkColors.Panel, RoundedCornerShape(18.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (b.progress != null) {
+                CircularProgressIndicator(progress = { b.progress.coerceIn(0f, 1f) }, color = DkColors.Yellow, trackColor = DkColors.Panel3, modifier = Modifier.size(56.dp))
+                Spacer(Modifier.height(8.dp))
+                Text("${(b.progress * 100).toInt()}%", color = DkColors.Text, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            } else CircularProgressIndicator(color = DkColors.Yellow)
+            Spacer(Modifier.height(8.dp))
+            Text(b.label, color = DkColors.TextDim, fontSize = 13.sp)
+            if (b.cancellable) {
+                Spacer(Modifier.height(12.dp))
+                TextButton(onClick = { vm.cancelBusy() }) { Text("Cancel", color = DkColors.Danger) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExportDoneDialog(uri: Uri, onDismiss: () -> Unit) {
+    val ctx = LocalContext.current
+    Dialog(onDismissRequest = onDismiss) {
+        Column(Modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(18.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.Default.CheckCircle, null, tint = DkColors.Yellow, modifier = Modifier.size(48.dp))
+            Spacer(Modifier.height(8.dp))
+            Text("Video saved", color = DkColors.Text, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Text("Movies/DK Video Editor", color = DkColors.TextDim, fontSize = 13.sp)
+            Spacer(Modifier.height(16.dp))
+            PrimaryButton("Play") {
+                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "video/mp4").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) }
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = {
+                runCatching {
+                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("video/mp4").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "Share video"))
+                }
+            }, modifier = Modifier.fillMaxWidth().height(46.dp), shape = RoundedCornerShape(12.dp)) { Text("Share", color = DkColors.Text) }
+            TextButton(onClick = onDismiss) { Text("Keep editing", color = DkColors.TextDim) }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+# kotlinx.serialization (project JSON auto-save)
+-keepattributes *Annotation*, InnerClasses, Signature
+-dontnote kotlinx.serialization.**
+-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
+-keep,includedescriptorclasses class com.dk.videoeditor.**$$serializer { *; }
+-keepclassmembers class com.dk.videoeditor.** {
+    *** Companion;
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep class com.dk.videoeditor.model.** { *; }
+-keep class com.dk.videoeditor.ui.sheets.SavedGrade { *; }
+
+# Media3 / ML Kit ship their own consumer rules; keep effect/transformer reflection entry points
+-keep class androidx.media3.** { *; }
+-dontwarn androidx.media3.**
+-keep class com.google.mlkit.** { *; }
+-dontwarn com.google.mlkit.**
+-dontwarn com.google.android.gms.**

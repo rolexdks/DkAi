@@ -1,0 +1,245 @@
+package com.dk.videoeditor.ui.canvas
+
+import android.view.ViewGroup
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateRotation
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.ui.AspectRatioFrameLayout
+import androidx.media3.ui.PlayerView
+import com.dk.videoeditor.editor.EditorViewModel
+import com.dk.videoeditor.engine.render.ItemBounds
+import com.dk.videoeditor.model.*
+import com.dk.videoeditor.ui.theme.DkColors
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
+
+/** Live doodle drawing state shared between the canvas and the Doodle panel. */
+class DoodleState {
+    val strokes = mutableStateListOf<DoodleStroke>()
+    var current by mutableStateOf<List<Pair<Float, Float>>>(emptyList())
+    var color by mutableIntStateOf(0xFFFFD60A.toInt())
+    var width by mutableFloatStateOf(0.012f)
+    var eraser by mutableStateOf(false)
+}
+
+@Composable
+fun PreviewCanvas(
+    vm: EditorViewModel,
+    modifier: Modifier = Modifier,
+    editingTextId: String? = null,
+    doodle: DoodleState? = null,
+) {
+    val p = vm.project
+    val aspect = p.settings.aspect.ratio
+    Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
+        Box(Modifier.aspectRatio(aspect, matchHeightConstraintsFirst = aspect < 1f).clipToBounds().background(Color(0xFF0B0B0C))) {
+            VideoSurface(vm)
+            OverlayLayer(vm, editingTextId, doodle)
+        }
+    }
+}
+
+@Composable
+private fun VideoSurface(vm: EditorViewModel) {
+    val player by vm.preview.player.collectAsState()
+    AndroidView(
+        factory = { c ->
+            PlayerView(c).apply {
+                useController = false
+                resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FILL
+                setShutterBackgroundColor(android.graphics.Color.BLACK)
+                setKeepContentOnPlayerReset(true)
+                layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            }
+        },
+        update = { it.player = player },
+        modifier = Modifier.fillMaxSize(),
+    )
+}
+
+@Composable
+private fun OverlayLayer(vm: EditorViewModel, editingTextId: String?, doodle: DoodleState?) {
+    val t by vm.preview.position.collectAsState()
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    val tick = vm.overlayTick
+    val p = vm.project
+    val sel = vm.selection
+
+    val gestureMod = if (doodle != null) Modifier.pointerInput(doodle) {
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            val pts = ArrayList<Pair<Float, Float>>()
+            pts += (down.position.x / size.width) to (down.position.y / size.height)
+            doodle.current = pts.toList()
+            do {
+                val e = awaitPointerEvent()
+                e.changes.firstOrNull()?.let { ch ->
+                    if (ch.positionChanged()) {
+                        pts += (ch.position.x / size.width).coerceIn(0f, 1f) to (ch.position.y / size.height).coerceIn(0f, 1f)
+                        doodle.current = pts.toList()
+                        ch.consume()
+                    }
+                }
+            } while (e.changes.any { it.pressed })
+            if (pts.size == 1) pts += pts[0].first + 0.001f to pts[0].second
+            doodle.strokes += DoodleStroke(pts.toList(), doodle.color, doodle.width, doodle.eraser)
+            doodle.current = emptyList()
+        }
+    } else Modifier.pointerInput(Unit) {
+        awaitEachGesture {
+            val down = awaitFirstDown()
+            var moved = false
+            var target = vm.selection
+            // tap/drag on an unselected element selects it first
+            val hit = hitTest(vm, down.position, size)
+            if (hit != null && hit != target) { vm.selection = hit; target = hit }
+            if (target == Selection.None || target is Selection.Audio || target is Selection.Adjustment || target is Selection.CaptionsTrack) {
+                // drag on empty area does nothing; tap clears selection
+                do { val e = awaitPointerEvent() } while (e.changes.any { it.pressed })
+                if (hit == null) vm.selection = Selection.None
+                return@awaitEachGesture
+            }
+            var totalMove = 0f
+            do {
+                val e = awaitPointerEvent()
+                val pan = e.calculatePan()
+                val zoom = e.calculateZoom()
+                val rot = e.calculateRotation()
+                totalMove += hypot(pan.x, pan.y)
+                if (totalMove > 6f || zoom != 1f || rot != 0f) {
+                    if (pan != Offset.Zero || zoom != 1f || rot != 0f) {
+                        moved = true
+                        val dx = pan.x / size.width
+                        val dy = pan.y / size.height
+                        vm.transformSelected(liveOnly = true) { tr ->
+                            tr.copy(
+                                x = (tr.x + dx).coerceIn(-0.5f, 1.5f),
+                                y = (tr.y + dy).coerceIn(-0.5f, 1.5f),
+                                scale = (tr.scale * zoom).coerceIn(0.05f, 10f),
+                                rotation = snapRotation(tr.rotation + rot),
+                            )
+                        }
+                    }
+                    e.changes.forEach { if (it.positionChanged()) it.consume() }
+                }
+            } while (e.changes.any { it.pressed })
+            if (moved) vm.endLive()
+            else if (hit == null) vm.selection = Selection.None
+        }
+    }
+
+    Box(Modifier.fillMaxSize().onSizeChanged { size = it }.then(gestureMod)) {
+        Canvas(Modifier.fillMaxSize()) {
+            @Suppress("UNUSED_EXPRESSION") tick
+            if (size.width == 0) return@Canvas
+            val w = this.size.width.toInt(); val h = this.size.height.toInt()
+            vm.renderer.draw(drawContext.canvas.nativeCanvas, p, t, w, h, sync = false, skipTextId = editingTextId)
+            // live doodle preview
+            doodle?.let { d ->
+                (d.strokes + listOfNotNull(d.current.takeIf { it.isNotEmpty() }?.let { DoodleStroke(it, d.color, d.width, d.eraser) })).forEach { s ->
+                    val path = Path()
+                    s.points.forEachIndexed { i, (x, y) -> if (i == 0) path.moveTo(x * w, y * h) else path.lineTo(x * w, y * h) }
+                    drawPath(path, if (s.eraser) Color(0x88FFFFFF) else Color(s.color), style = Stroke(s.width * w, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                }
+            }
+            // selection box
+            if (doodle == null) boundsOf(vm, sel, t, w, h)?.let { b -> drawSelection(b) }
+        }
+    }
+}
+
+private fun snapRotation(r: Float): Float {
+    var v = ((r % 360f) + 360f) % 360f
+    for (s in listOf(0f, 90f, 180f, 270f, 360f)) if (kotlin.math.abs(v - s) < 3f) v = s % 360f
+    return if (v > 180f) v - 360f else v
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSelection(b: ItemBounds) {
+    val y = DkColors.Yellow
+    rotate(b.rotation, Offset(b.cx, b.cy)) {
+        val l = b.cx - b.w / 2; val tp = b.cy - b.h / 2
+        drawRect(y, Offset(l, tp), androidx.compose.ui.geometry.Size(b.w, b.h), style = Stroke(width = 2.dp.toPx()))
+        val r = 6.dp.toPx()
+        listOf(Offset(l, tp), Offset(l + b.w, tp), Offset(l, tp + b.h), Offset(l + b.w, tp + b.h)).forEach {
+            drawCircle(Color.White, r, it)
+            drawCircle(y, r - 1.5.dp.toPx(), it)
+        }
+    }
+}
+
+/** Screen-space bounds of the current selection (clips use their fitted transform). */
+fun boundsOf(vm: EditorViewModel, sel: Selection, t: Long, w: Int, h: Int): ItemBounds? {
+    val p = vm.project
+    return when (sel) {
+        is Selection.Text -> p.texts.firstOrNull { it.id == sel.id }?.takeIf { t in it.startMs..it.endMs }?.let { vm.renderer.textBounds(it, t, w, h) }
+        is Selection.Overlay -> p.overlays.firstOrNull { it.id == sel.id }?.takeIf { t in it.startMs..it.endMs }?.let { vm.renderer.overlayBounds(it, t, w, h) }
+        is Selection.Clip -> {
+            val idx = p.clips.indexOfFirst { it.id == sel.id }
+            if (idx < 0) return null
+            val c = p.clips[idx]
+            val start = p.clipStartMs(idx)
+            if (t < start || t > start + c.durationMs) return null
+            clipBounds(c, t - start, w, h)
+        }
+        else -> null
+    }
+}
+
+fun clipBounds(c: VideoClip, rel: Long, w: Int, h: Int): ItemBounds {
+    val (tr, _) = interpolate(c.keyframes, c.transform, c.opacity, rel)
+    val cw = c.width * (c.crop.right - c.crop.left)
+    val ch = c.height * (c.crop.bottom - c.crop.top)
+    val fit = minOf(w / cw, h / ch)
+    return ItemBounds(tr.x * w, tr.y * h, cw * fit * tr.scale, ch * fit * tr.scale, tr.rotation)
+}
+
+private fun inside(b: ItemBounds, pt: Offset): Boolean {
+    val a = Math.toRadians(-b.rotation.toDouble())
+    val dx = pt.x - b.cx; val dy = pt.y - b.cy
+    val rx = dx * cos(a) - dy * sin(a); val ry = dx * sin(a) + dy * cos(a)
+    val pad = 24f
+    return kotlin.math.abs(rx) <= b.w / 2 + pad && kotlin.math.abs(ry) <= b.h / 2 + pad
+}
+
+/** Topmost element under the finger: texts, then overlays (top lane first), then main clip. */
+fun hitTest(vm: EditorViewModel, pt: Offset, size: IntSize): Selection? {
+    val p = vm.project
+    val t = vm.preview.position.value
+    val w = size.width; val h = size.height
+    if (w == 0) return null
+    p.texts.filter { t in it.startMs..it.endMs }.sortedByDescending { it.lane }.forEach {
+        if (inside(vm.renderer.textBounds(it, t, w, h), pt)) return Selection.Text(it.id)
+    }
+    p.overlays.filter { t in it.startMs..it.endMs && it.status == null }.sortedByDescending { it.lane }.forEach {
+        if (inside(vm.renderer.overlayBounds(it, t, w, h), pt)) return Selection.Overlay(it.id)
+    }
+    p.clipAt(t)?.let { (idx, rel) ->
+        val c = p.clips[idx]
+        if (inside(clipBounds(c, rel, w, h), pt)) return Selection.Clip(c.id)
+    }
+    return null
+}

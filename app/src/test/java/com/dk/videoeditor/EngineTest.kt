@@ -1,0 +1,60 @@
+package com.dk.videoeditor
+
+import com.dk.videoeditor.engine.audio.TimeRange
+import com.dk.videoeditor.engine.audio_ducking.DuckingEngine
+import com.dk.videoeditor.engine.opengl.CurveLut
+import com.dk.videoeditor.model.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class EngineTest {
+
+    @Test fun outputSizeMatchesAspectAndResolution() {
+        assertEquals(720 to 1280, ExportSettings(Resolution.HD, 0, AspectRatio.R9_16).outputSize())
+        assertEquals(1920 to 1080, ExportSettings(Resolution.FHD, 30, AspectRatio.R16_9).outputSize())
+        assertEquals(2160 to 3840, ExportSettings(Resolution.K4, 60, AspectRatio.R9_16).outputSize())
+        assertEquals(1080 to 1080, ExportSettings(Resolution.FHD, 30, AspectRatio.R1_1).outputSize())
+        val (w, h) = ExportSettings(Resolution.K2, 0, AspectRatio.R3_4).outputSize()
+        assertEquals(0, w % 2); assertEquals(0, h % 2)
+    }
+
+    @Test fun fpsOptionsIncludeAutoAndHighRates() {
+        assertTrue(ExportSettings.FPS_OPTIONS.containsAll(listOf(0, 20, 30, 60, 90)))
+        assertEquals("Auto", ExportSettings.fpsLabel(0))
+    }
+
+    @Test fun duckingDipsDuringSpeechAndRecovers() {
+        val keys = DuckingEngine.buildKeys(listOf(TimeRange(2000, 4000)), clipStartMs = 0, clipDurationMs = 10_000, level = 0.25f)
+        assertEquals(1f, gainAt(keys, 500), 1e-3f)
+        assertEquals(0.25f, gainAt(keys, 3000), 1e-3f)
+        assertEquals(1f, gainAt(keys, 6000), 1e-3f)
+        // attack 150 ms before speech, release 400 ms after
+        assertEquals(1f, gainAt(keys, 2000 - DuckingEngine.ATTACK_MS), 1e-3f)
+        assertEquals(1f, gainAt(keys, 4000 + DuckingEngine.RELEASE_MS), 1e-3f)
+    }
+
+    @Test fun duckingMergesCloseSpeech() {
+        val keys = DuckingEngine.buildKeys(listOf(TimeRange(1000, 2000), TimeRange(2200, 3000)), 0, 8000, 0.3f)
+        assertEquals(0.3f, gainAt(keys, 2100), 1e-3f)
+    }
+
+    @Test fun identityCurveIsLinear() {
+        for (i in 0..10) assertEquals(i / 10f, CurveLut.eval(DEFAULT_CURVE, i / 10f), 1e-3f)
+    }
+
+    @Test fun keyframeInterpolation() {
+        val keys = listOf(Keyframe(0, Transform(x = 0f), 1f), Keyframe(1000, Transform(x = 1f), 0f))
+        val (tr, op) = interpolate(keys, Transform(), 1f, 500)
+        assertTrue(tr.x in 0.2f..0.8f)
+        assertTrue(op in 0.2f..0.8f)
+    }
+
+    @Test fun clipDurationRespectsSpeedAndTrim() {
+        val c = VideoClip(uri = "x", sourceDurationMs = 10_000, trimStartMs = 1000, trimEndMs = 5000, speed = 2f)
+        assertEquals(2000L, c.durationMs)
+        val p = Project(clips = listOf(c, c.copy(id = "b")))
+        assertEquals(4000L, p.videoDurationMs)
+        assertEquals(1 to 500L, p.clipAt(2500)?.let { it.first to it.second })
+    }
+}
