@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.isActive
 
 data class Busy(val label: String, val progress: Float? = null, val cancellable: Boolean = false)
 
@@ -382,7 +383,77 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         runCatching { ctx.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }
     }
 
-    private fun isImage(uri: Uri): Boolean = ctx.contentResolver.getType(uri)?.startsWith("image/") == true
+    private fun mimeOf(uri: Uri): String? = runCatching { ctx.contentResolver.getType(uri) }.getOrNull()
+        ?: android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension(android.webkit.MimeTypeMap.getFileExtensionFromUrl(uri.toString()).lowercase())
+    private fun isImage(uri: Uri): Boolean = mimeOf(uri)?.startsWith("image/") == true
+
+    // ------------------------------------------------------------------ share into the app
+    /** Media shared to DK from WhatsApp / Gallery / Files, waiting for the user to choose where it goes. */
+    var pendingShare by mutableStateOf<List<Uri>>(emptyList())
+
+    /**
+     * Copies shared files into the app's own storage first: WhatsApp and most apps only grant temporary
+     * read access, which would be lost after the app closes and the project could not be reopened.
+     * Copying streams with progress, so long videos of any length work (only limited by free storage).
+     */
+    /** Copies one shared item for the Thumbnail Designer (a photo, or a video whose frame is used). */
+    fun importSharedForThumbnail(u: Uri, onReady: (local: Uri, isVideo: Boolean) -> Unit) {
+        pendingShare = emptyList()
+        viewModelScope.launch {
+            val r = withContext(Dispatchers.IO) {
+                runCatching {
+                    val mime = mimeOf(u) ?: ""
+                    val dir = java.io.File(ctx.filesDir, "shared").apply { mkdirs() }
+                    val ext = android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(mime) ?: if (mime.startsWith("video")) "mp4" else "jpg"
+                    val f = java.io.File(dir, "${System.currentTimeMillis()}_thumb.$ext")
+                    ctx.contentResolver.openInputStream(u)!!.use { ins -> f.outputStream().use { ins.copyTo(it, 1 shl 20) } }
+                    Uri.fromFile(f) to mime.startsWith("video")
+                }.getOrNull()
+            }
+            if (r == null) toast("Could not read the shared file") else onReady(r.first, r.second)
+        }
+    }
+
+    fun importShared(uris: List<Uri>, intoCurrent: Boolean) {
+        if (uris.isEmpty()) return
+        pendingShare = emptyList()
+        if (!intoCurrent || !inEditor) { if (inEditor) saveNow(); newProject() }
+        runBusy("Importing shared media…", cancellable = true, block = { prog ->
+            withContext(Dispatchers.IO) {
+                val dir = java.io.File(ctx.filesDir, "shared").apply { mkdirs() }
+                val sizes = uris.map { u -> runCatching { ctx.contentResolver.query(u, arrayOf(android.provider.OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else -1L } ?: -1L }.getOrDefault(-1L) }
+                val total = sizes.sumOf { if (it > 0) it else 0L }.coerceAtLeast(1L)
+                var done = 0L
+                val out = ArrayList<Pair<Uri, String>>()
+                uris.forEachIndexed { i, u ->
+                    val mime = mimeOf(u) ?: ""
+                    val name = displayName(u.toString()).replace(Regex("[^A-Za-z0-9._-]"), "_").take(60).ifBlank { "media" }
+                    val ext = if (name.contains('.')) "" else "." + (android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(mime) ?: "mp4")
+                    val f = java.io.File(dir, "${System.currentTimeMillis()}_${i}_$name$ext")
+                    val ok = runCatching {
+                        ctx.contentResolver.openInputStream(u)!!.use { ins ->
+                            f.outputStream().use { os ->
+                                val buf = ByteArray(1 shl 20)
+                                while (true) {
+                                    if (kotlin.coroutines.coroutineContext[kotlinx.coroutines.Job]?.isActive == false) throw kotlinx.coroutines.CancellationException()
+                                    val n = ins.read(buf); if (n < 0) break
+                                    os.write(buf, 0, n); done += n
+                                    if (sizes.all { it > 0 }) prog((done.toFloat() / total).coerceAtMost(0.99f)) else prog(i.toFloat() / uris.size)
+                                }
+                            }
+                        }
+                    }.isSuccess
+                    if (!isActive) { f.delete(); out.forEach { java.io.File(it.first.path ?: "").delete() }; throw kotlinx.coroutines.CancellationException() }
+                    if (ok && f.length() > 0) out += Uri.fromFile(f) to mime else { f.delete(); toast("Could not read a shared file") }
+                }
+                out
+            }
+        }, done = { files ->
+            val media = files.filter { !it.second.startsWith("audio/") }.map { it.first }
+            files.filter { it.second.startsWith("audio/") }.forEach { addAudioFile(it.first) }
+            if (media.isNotEmpty()) addMainMedia(media)
+        })
+    }
 
     // ------------------------------------------------------------------ settings
     fun setTitle(t: String) = commit(project.copy(title = t.ifBlank { "New project" }))

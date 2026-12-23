@@ -1,5 +1,8 @@
 package com.dk.videoeditor
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,6 +18,35 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent { DkTheme { DkApp(vm, tvm) } }
+        if (savedInstanceState == null) handleShare(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleShare(intent)
+    }
+
+    /** Media shared to the app (Share / Open with / Edit with). */
+    private fun handleShare(i: Intent?) {
+        i ?: return
+        val uris = LinkedHashSet<Uri>()
+        @Suppress("DEPRECATION")
+        when (i.action) {
+            Intent.ACTION_SEND -> {
+                (if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else i.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri)?.let { uris += it }
+            }
+            Intent.ACTION_SEND_MULTIPLE -> {
+                (if (Build.VERSION.SDK_INT >= 33) i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java) else i.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM))?.let { uris += it }
+            }
+            Intent.ACTION_VIEW, Intent.ACTION_EDIT -> i.data?.let { uris += it }
+            else -> return
+        }
+        i.clipData?.let { cd -> for (k in 0 until cd.itemCount) cd.getItemAt(k).uri?.let { uris += it } }
+        if (uris.isEmpty()) return
+        vm.pendingShare = uris.toList()
+        // consume, so rotating the screen does not import the same files again
+        setIntent(Intent(Intent.ACTION_MAIN))
     }
 
     override fun onPause() {

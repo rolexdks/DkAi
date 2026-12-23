@@ -113,4 +113,14 @@ class ThumbScreenshots {
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("build/shots/home_sections.png")
     }
+
+    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+    @Test fun shareDialog() {
+        val vm = EditorViewModel(app)
+        val tvm = ThumbViewModel(app)
+        vm.pendingShare = listOf(android.net.Uri.parse("content://media/external/video/media/42"))
+        compose.setContent { DkTheme { com.dk.videoeditor.ui.DkApp(vm, tvm) } }
+        compose.waitForIdle()
+        com.github.takahirom.roborazzi.captureScreenRoboImage("build/shots/share_dialog.png")
+    }
 }

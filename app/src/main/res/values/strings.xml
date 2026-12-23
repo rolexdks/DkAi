@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">DK Video Editor</string>
+    <string name="share_label">DK Video Editor</string>
 </resources>
