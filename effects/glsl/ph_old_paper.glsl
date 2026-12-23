@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec3 c = tex(uv); float l = luma(c); vec3 paper = vec3(0.93, 0.85, 0.68) * (0.85 + 0.15 * fbm(uv * 8.0)); vec3 o = paper * mix(0.35, 1.0, l); o *= 1.0 - smoothstep(0.45, 1.0, length(toC(uv))) * 0.4; return mix(c, o, uK); }

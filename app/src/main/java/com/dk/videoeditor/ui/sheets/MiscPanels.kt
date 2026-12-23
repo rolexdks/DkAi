@@ -70,6 +70,8 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.CLIP_VOLUME -> ClipVolumePanel(vm, close)
         Panel.SPEED -> SpeedPanel(vm, close)
         Panel.EFFECTS -> EffectsPanel(vm, close)
+        Panel.FX_LIBRARY -> EffectLibraryPanel(vm) { vm.fxReplaceId = null; close() }
+        Panel.FX_EDIT -> EffectEditPanel(vm, close) { setPanel(Panel.FX_LIBRARY) }
         Panel.CROP -> CropPanel(vm, close)
         Panel.TRANSITION -> TransitionPanel(vm, close)
         Panel.TRANSFORM -> TransformPanel(vm, close)

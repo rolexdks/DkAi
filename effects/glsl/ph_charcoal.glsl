@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float e = edges(uv, 1.5); float l = luma(tex(uv)); float s = clamp(1.0 - e * 1.5 - (1.0 - l) * 0.4, 0.0, 1.0) * (0.85 + 0.15 * noise(uv * uRes * 0.5)); return mix(tex(uv), vec3(s), uK); }

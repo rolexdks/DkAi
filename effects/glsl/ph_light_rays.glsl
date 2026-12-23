@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec3 c = tex(uv); float r = step(0.5, fract((uv.x * 0.7 + uv.y) * 6.0)) * smoothstep(1.2, 0.2, length(uv - vec2(1.0, 1.0))); return mix(c, screenB(c, vec3(1.0, 0.85, 0.6) * r * 0.5), uK); }

@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float l = luma(tex(uv)); vec3 h = mix(mix(vec3(0.0, 0.0, 0.4), vec3(0.9, 0.0, 0.5), smoothstep(0.0, 0.4, l)), mix(vec3(1.0, 0.5, 0.0), vec3(1.0, 1.0, 0.6), smoothstep(0.6, 1.0, l)), smoothstep(0.35, 0.65, l)); return mix(tex(uv), h, uK); }

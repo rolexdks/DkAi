@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec3 c = tex(uv); float n = fbm(uv * 3.0 + vec2(uTime * 0.1, 0.0)); float edge = smoothstep(0.25, 0.75, length(toC(uv))); return mix(c, mix(c, vec3(1.0), smoothstep(0.4, 0.8, n) * edge), uK); }

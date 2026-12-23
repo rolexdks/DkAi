@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float a = bodyEdge(uv, 6.0); float b = clamp(bodyDil(uv, 14.0) - bodyDil(uv, 9.0), 0.0, 1.0); vec3 c = mix(tex(uv), vec3(1.0), a * uK); return mix(c, vec3(1.0, 0.3, 0.6), b * uK); }

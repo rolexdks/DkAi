@@ -1,0 +1,188 @@
+package com.dk.videoeditor.ui.sheets
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.dk.videoeditor.editor.EditorViewModel
+import com.dk.videoeditor.engine.effects.EffectInfo
+import com.dk.videoeditor.engine.effects.EffectLibrary
+import com.dk.videoeditor.ui.*
+import com.dk.videoeditor.ui.theme.DkColors
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+private val TABS = listOf("video" to "Video effects", "body" to "Body effects", "photo" to "Photo effects")
+
+/** CapCut-style effects library: Video / Body / Photo tabs, downloaded from the internet on tap. */
+@Composable
+fun EffectLibraryPanel(vm: EditorViewModel, onDone: () -> Unit) {
+    val all by EffectLibrary.catalog.collectAsState()
+    val installed by EffectLibrary.installed.collectAsState()
+    val downloading by EffectLibrary.downloading.collectAsState()
+    val status by EffectLibrary.status.collectAsState()
+    val loading by EffectLibrary.loading.collectAsState()
+    val scope = rememberCoroutineScope()
+    var tab by rememberSaveable { mutableStateOf("video") }
+    var group by rememberSaveable { mutableStateOf("All") }
+    var bulk by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) { EffectLibrary.refresh() }
+    val replacing = vm.fxReplaceId?.let { id -> vm.project.adjustments.firstOrNull { it.id == id && it.isEffect } }
+    val selectedId = vm.selectedEffect()?.effectId
+
+    ToolPanel(if (replacing != null) "Effects · replace \"${replacing.name}\"" else "Effects", onDone, scroll = false) {
+        // tabs
+        Row(Modifier.fillMaxWidth()) {
+            TABS.forEach { (id, label) ->
+                val n = all.count { it.category == id }
+                Column(Modifier.weight(1f).clickable { tab = id; group = "All" }.padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(label, color = if (tab == id) DkColors.Text else DkColors.TextDim, fontSize = 13.sp, fontWeight = if (tab == id) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
+                    Text(if (n > 0) "$n" else " ", color = DkColors.TextDim, fontSize = 10.sp)
+                    Box(Modifier.padding(top = 2.dp).width(28.dp).height(2.dp).background(if (tab == id) DkColors.Yellow else Color.Transparent))
+                }
+            }
+        }
+        val inTab = all.filter { it.category == tab }
+        val groups = listOf("All") + inTab.map { it.group }.distinct()
+        ChipRow { groups.forEach { g -> Chip(g, g == group) { group = g } } }
+        val shown = if (group == "All") inTab else inTab.filter { it.group == group }
+        val missing = shown.count { it.id !in installed }
+        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                status ?: bulk ?: if (tab == "body") "Body effects find the person in your video automatically" else "Tap an effect to download and add it at the playhead",
+                color = if (status != null) DkColors.Danger else DkColors.TextDim, fontSize = 11.sp, lineHeight = 13.sp, modifier = Modifier.weight(1f),
+            )
+            if (status != null || (all.isEmpty() && !loading)) {
+                Row(Modifier.clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2).clickable { scope.launch { EffectLibrary.refresh(force = true) } }.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Refresh, null, tint = DkColors.Text, modifier = Modifier.size(14.dp)); Text(" Retry", color = DkColors.Text, fontSize = 12.sp)
+                }
+            } else if (missing > 0 && bulk == null) {
+                Row(
+                    Modifier.clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2).clickable {
+                        scope.launch {
+                            bulk = "Downloading 0/$missing"
+                            EffectLibrary.downloadAll(shown.map { it.id }) { d, t -> bulk = "Downloading $d/$t" }
+                            bulk = null
+                        }
+                    }.padding(horizontal = 10.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Default.CloudDownload, null, tint = DkColors.Text, modifier = Modifier.size(14.dp))
+                    Text(" Download all ($missing)", color = DkColors.Text, fontSize = 12.sp)
+                }
+            }
+        }
+        if (all.isEmpty()) {
+            Box(Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) {
+                if (loading) CircularProgressIndicator(color = DkColors.Yellow, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
+                else Text("Connect to the internet to load effects", color = DkColors.TextDim, fontSize = 13.sp)
+            }
+            return@ToolPanel
+        }
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(76.dp),
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            contentPadding = PaddingValues(bottom = 8.dp),
+        ) {
+            items(shown, key = { it.id }) { e ->
+                EffectTile(
+                    e, installed = e.id in installed, downloading = e.id in downloading,
+                    selected = e.id == selectedId, broken = e.id in EffectLibrary.broken,
+                ) {
+                    scope.launch {
+                        if (EffectLibrary.download(e.id)) vm.addEffect(e) else vm.toast("Download failed. Check internet.")
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EffectTile(e: EffectInfo, installed: Boolean, downloading: Boolean, selected: Boolean, broken: Boolean, onClick: () -> Unit) {
+    val sprite by produceState<Bitmap?>(null, e.id) { value = EffectLibrary.preview(e.id) }
+    var frame by remember { mutableIntStateOf(1) }
+    LaunchedEffect(sprite) {
+        if (sprite == null) return@LaunchedEffect
+        while (true) { delay(420); frame = (frame + 1) % EffectLibrary.PREVIEW_FRAMES }
+    }
+    Column(Modifier.padding(3.dp).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(DkColors.Panel2)
+                .border(if (selected) 2.dp else 0.dp, if (selected) DkColors.Yellow else Color.Transparent, RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            val b = sprite
+            if (b != null) {
+                val img = remember(b) { b.asImageBitmap() }
+                val fw = b.width / EffectLibrary.PREVIEW_FRAMES
+                Canvas(Modifier.fillMaxSize()) {
+                    drawImage(img, srcOffset = IntOffset(fw * frame, 0), srcSize = IntSize(fw, b.height), dstSize = IntSize(size.width.toInt(), size.height.toInt()))
+                }
+            }
+            if (downloading) {
+                Box(Modifier.fillMaxSize().background(Color(0x88000000)), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = DkColors.Yellow, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
+                }
+            } else if (!installed) {
+                Box(Modifier.align(Alignment.BottomEnd).padding(3.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xAA000000)).padding(2.dp)) {
+                    Icon(Icons.Default.CloudDownload, "Download", tint = Color.White, modifier = Modifier.size(14.dp))
+                }
+            }
+            if (broken) Text("Not supported", color = DkColors.Danger, fontSize = 9.sp, modifier = Modifier.align(Alignment.TopCenter).background(Color(0xAA000000)))
+        }
+        Text(e.name, color = if (selected) DkColors.Yellow else DkColors.Text, fontSize = 11.sp, lineHeight = 12.sp, maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp).height(26.dp))
+    }
+}
+
+/** Intensity / speed / body tracking of the selected effect layer. */
+@Composable
+fun EffectEditPanel(vm: EditorViewModel, onDone: () -> Unit, onReplace: () -> Unit) {
+    val fx = vm.selectedEffect()
+    if (fx == null) { ToolPanel("Effect", onDone) { Text("Select an effect on the timeline", color = DkColors.TextDim) }; return }
+    ToolPanel(fx.name, onDone) {
+        DkSlider("Intensity", fx.intensity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(intensity = v / 100f) } }, onEnd = { vm.endLive() })
+        DkSlider("Speed", fx.speed, 0.25f..3f, format = { "%.2fx".format(it) }, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(speed = v) } }, onEnd = { vm.endLive() })
+        ChipRow {
+            Chip("Replace effect", false) { vm.fxReplaceId = fx.id; onReplace() }
+            if (fx.needsMask) Chip("Re-track body", false) { vm.retrackEffect(fx.id) }
+            Chip("Reset", false) { vm.updateAdjustment(fx.id) { it.copy(intensity = 0.8f, speed = 1f) } }
+        }
+        if (fx.needsMask) {
+            val p = vm.fxTracking[fx.id]
+            Text(
+                when {
+                    p != null -> "Tracking body… ${(p * 100).toInt()}%"
+                    fx.masksValid -> "Body tracked ✓ (effect follows the person)"
+                    else -> "Body not tracked yet"
+                },
+                color = if (p != null) DkColors.Yellow else DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+    }
+}

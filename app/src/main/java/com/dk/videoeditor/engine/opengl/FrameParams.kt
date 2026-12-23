@@ -28,6 +28,8 @@ data class FrameParams(
     val visible: Boolean = true,
     /** Active cut transition for this frame (null = none). */
     val transition: TransitionInfo? = null,
+    /** Downloadable effects active at this frame, applied in order after the clip/transition. */
+    val effects: List<ActiveFx> = emptyList(),
 ) {
     companion object {
         val BLACK = FrameParams(visible = false)
@@ -108,7 +110,24 @@ data class FrameParams(
                 grade = grade.combine(f, clip.filterIntensity)
                 if (!f.curves.isIdentity) curveSets += f.curves
             }
-            project.adjustments.filter { timelineMs >= it.startMs && timelineMs < it.endMs }.forEach {
+            var fxs: ArrayList<ActiveFx>? = null
+            project.adjustments.filter { timelineMs >= it.startMs && timelineMs < it.endMs }.sortedBy { it.lane }.forEach {
+                val id = it.effectId
+                if (id != null) {
+                    if (fxs == null) fxs = ArrayList(2)
+                    val local = timelineMs - it.startMs
+                    var maskIdx = -1
+                    if (it.maskDir != null && it.maskCount > 0) {
+                        val i = ((timelineMs - it.maskStartMs) * it.maskFps / 1000f).toInt()
+                        if (i >= -1 && i <= it.maskCount) maskIdx = i.coerceIn(0, it.maskCount - 1)
+                    }
+                    fxs!!.add(ActiveFx(
+                        id, it.intensity.coerceIn(0f, 1f), local / 1000f * it.speed,
+                        (local.toFloat() / it.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f),
+                        if (maskIdx >= 0) it.maskDir else null, maskIdx,
+                    ))
+                    return@forEach
+                }
                 grade = grade.combine(it.grade)
                 if (!it.grade.curves.isIdentity) curveSets += it.grade.curves
             }
@@ -124,10 +143,21 @@ data class FrameParams(
                 timeSec = relMs / 1000f,
                 mask = clip.mask,
                 chroma = clip.chroma,
+                effects = fxs ?: emptyList(),
             )
         }
     }
 }
+
+/** One downloadable effect pass. [maskDir]/[maskIndex] point at the body mask for this frame (null = none). */
+data class ActiveFx(
+    val id: String,
+    val k: Float,
+    val timeSec: Float,
+    val progress: Float,
+    val maskDir: String?,
+    val maskIndex: Int,
+)
 
 /** A single source frame (used as the frozen side of a transition). */
 data class FrameRef(val uri: String, val srcMs: Long, val width: Int, val height: Int) {

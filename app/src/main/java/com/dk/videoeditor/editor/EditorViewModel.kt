@@ -88,6 +88,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         frames.onAsyncLoaded = { viewModelScope.launch(Dispatchers.Main) { overlayTick++ } }
+        com.dk.videoeditor.engine.effects.EffectLibrary.init(ctx)
         refreshProjects()
     }
 
@@ -160,6 +161,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         }
         setProjectInternal(p.copy(updatedAt = System.currentTimeMillis()))
         updateUndoFlags()
+        autoRetrack()
     }
 
     /** Live change during a gesture/slider; call [endLive] when finished to create one undo step. */
@@ -175,6 +177,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             undoStack.addLast(base); redoStack.clear(); updateUndoFlags()
         }
         scheduleSave()
+        autoRetrack()
     }
 
     private fun setProjectInternal(p: Project) {
@@ -295,6 +298,79 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun updateAdjustment(id: String, liveOnly: Boolean = false, f: (AdjustmentLayer) -> AdjustmentLayer) {
         val p = project.copy(adjustments = project.adjustments.map { if (it.id == id) f(it) else it })
         if (liveOnly) live(p) else commit(p)
+    }
+
+    // ------------------------------------------------------------------ Effects library (downloadable)
+    /** Layer whose effect the library panel replaces (null = add a new effect). */
+    var fxReplaceId by mutableStateOf<String?>(null)
+    /** Body tracking progress per effect layer id (0..1). */
+    val fxTracking = mutableStateMapOf<String, Float>()
+    private val tracker by lazy { com.dk.videoeditor.engine.effects.BodyTracker(ctx) }
+    private val trackJobs = HashMap<String, Job>()
+    private val trackFailed = HashSet<String>()
+
+    fun selectedEffect(): AdjustmentLayer? = selectedAdjustment()?.takeIf { it.isEffect }
+
+    /** Adds a downloaded effect at the playhead (or replaces the effect of [fxReplaceId]). */
+    fun addEffect(e: com.dk.videoeditor.engine.effects.EffectInfo) {
+        val body = e.mask || e.category == "body"
+        val cat = if (body) "body" else e.category
+        val rep = fxReplaceId?.let { id -> project.adjustments.firstOrNull { it.id == id && it.isEffect } }
+        if (rep != null) {
+            updateAdjustment(rep.id) { it.copy(effectId = e.id, name = e.name, effectCategory = cat) }
+            selection = Selection.Adjustment(rep.id)
+            return
+        }
+        val t = playhead.coerceAtLeast(0)
+        // inside the video: do not run past the end of the project (min 0.5 s)
+        val end = project.durationMs
+        val dur = if (end - t >= 500) minOf(e.ms, end - t) else e.ms
+        val a = AdjustmentLayer(name = e.name, startMs = t, durationMs = dur.coerceAtLeast(500), effectId = e.id, effectCategory = cat)
+        val a2 = a.copy(lane = adjustLane(a.startMs, a.endMs))
+        commit(project.copy(adjustments = project.adjustments + a2))
+        selection = Selection.Adjustment(a2.id)
+        fxReplaceId = a2.id
+    }
+
+    /** Finds the person in every frame of a body effect (masks follow the person). */
+    fun retrackEffect(id: String, onlyIfNeeded: Boolean = false) {
+        val layer = project.adjustments.firstOrNull { it.id == id } ?: return
+        if (onlyIfNeeded && layer.masksValid) return
+        trackFailed.remove(id)
+        if (project.clips.isEmpty()) { toast("Add a video first"); return }
+        trackJobs[id]?.cancel()
+        fxTracking[id] = 0f
+        trackJobs[id] = viewModelScope.launch {
+            try {
+                val r = tracker.track(project, layer) { p -> fxTracking[id] = p }
+                // masks are a cache, not an edit: patch the current project and the undo history (no undo step)
+                fun patch(p: Project) = p.copy(adjustments = p.adjustments.map {
+                    if (it.id == id && it.startMs >= r.startMs && it.endMs <= r.startMs + (r.count * 1000 / r.fps).toLong() + 200)
+                        it.copy(maskDir = r.dir, maskFps = r.fps, maskCount = r.count, maskStartMs = r.startMs) else it
+                })
+                for (i in undoStack.indices) undoStack[i] = patch(undoStack[i])
+                for (i in redoStack.indices) redoStack[i] = patch(redoStack[i])
+                liveBase = liveBase?.let { patch(it) }
+                setProjectInternal(patch(project))
+                trackFailed.remove(id)
+            } catch (c: kotlinx.coroutines.CancellationException) {
+                throw c
+            } catch (t: Throwable) {
+                trackFailed += id
+                toast("Body tracking failed: ${t.message ?: t.javaClass.simpleName}")
+            } finally {
+                val me = coroutineContext[Job]
+                if (trackJobs[id] === me) {
+                    fxTracking.remove(id); trackJobs.remove(id)
+                    if (me?.isCancelled != true) autoRetrack()
+                }
+            }
+        }
+    }
+
+    /** Body effects that were moved / trimmed / extended get tracked again automatically. */
+    private fun autoRetrack() {
+        project.adjustments.filter { it.isEffect && it.needsMask && !it.masksValid && it.id !in fxTracking && it.id !in trackFailed }.forEach { retrackEffect(it.id) }
     }
 
     /** First lane where [start,end) does not overlap anything (unlimited lanes). */
@@ -679,7 +755,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 commit(project.copy(overlays = project.overlays + n.copy(lane = overlayLane(n.startMs, n.endMs)))); selection = Selection.Overlay(n.id)
             }
             is Selection.Adjustment -> selectedAdjustment()?.let { a ->
-                val n = a.copy(id = newId(), startMs = a.endMs, name = "Adjust ${project.adjustments.size + 1}")
+                val n = a.copy(id = newId(), startMs = a.endMs, name = if (a.isEffect) a.name else "Adjust ${project.adjustments.size + 1}")
                 commit(project.copy(adjustments = project.adjustments + n.copy(lane = adjustLane(n.startMs, n.endMs)))); selection = Selection.Adjustment(n.id)
             }
             else -> {}
@@ -1340,7 +1416,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             }
             is Selection.Adjustment -> selectedAdjustment()?.let { x ->
                 val rel = t - x.startMs; if (rel <= 50 || rel >= x.durationMs - 50) return toast("Move the playhead inside the layer")
-                val b = x.copy(id = newId(), startMs = t, durationMs = x.durationMs - rel, name = "Adjust ${project.adjustments.size + 1}")
+                val b = x.copy(id = newId(), startMs = t, durationMs = x.durationMs - rel, name = if (x.isEffect) x.name else "Adjust ${project.adjustments.size + 1}")
                 commit(project.copy(adjustments = project.adjustments.flatMap { if (it.id == x.id) listOf(it.copy(durationMs = rel), b) else listOf(it) })); selection = Selection.Adjustment(b.id)
             }
             else -> {}

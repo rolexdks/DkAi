@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec3 c = tex(uv); vec3 v = c * vec3(1.0, 0.92, 0.75) + vec3(0.08, 0.05, 0.0); v = (v - 0.5) * 0.85 + 0.5; v *= 1.0 - smoothstep(0.4, 1.0, length(toC(uv))) * 0.5; v += (hash(uv * uRes) - 0.5) * 0.06; return mix(c, v, uK); }

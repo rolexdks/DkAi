@@ -220,7 +220,11 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                 for (lane in adjLanes - 1 downTo 0) {
                     Lane(TRACK_H, viewW, shift) {
                         p.adjustments.filter { it.lane == lane }.forEach { a ->
-                            Item(vm, Selection.Adjustment(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, viewW, DkColors.Adjust, "◐ ${a.name}") {}
+                            if (a.isEffect) {
+                                val tp = vm.fxTracking[a.id]
+                                val lbl = "✦ ${a.name}" + when { tp != null -> " · tracking ${(tp * 100).toInt()}%"; a.needsMask && !a.masksValid -> " · re-track"; else -> "" }
+                                Item(vm, Selection.Adjustment(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, viewW, DkColors.Effect, lbl, busy = tp != null) {}
+                            } else Item(vm, Selection.Adjustment(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, viewW, DkColors.Adjust, "◐ ${a.name}") {}
                         }
                     }
                 }

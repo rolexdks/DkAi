@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec2 p = toC(uv); float r = length(p); float a = atan(p.y, p.x); vec2 t = vec2(a / TAU + 0.5, fract(0.3 / (r + 0.05) + uTime * 0.3)); return mix(tex(uv), texMir(t), uK * smoothstep(0.5, 0.0, r) ); }

@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec3 c = tex(uv); vec3 g = (c - 0.5) * 1.25 + 0.5; g = mix(vec3(luma(g)), g, 1.2) * vec3(1.05, 1.0, 0.92); g *= 1.0 - smoothstep(0.4, 1.1, length(toC(uv))) * 0.5; return mix(c, g, uK); }
