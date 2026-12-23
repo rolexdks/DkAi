@@ -302,6 +302,12 @@ class PreviewController(private val context: Context, private val scope: Corouti
             var holdSince = 0L
             var n = 0
             var audioOn = false
+            // stall watchdog: a frozen decoder at a cut / transition is restarted at the same place
+            // (what the user did by hand by moving the timeline)
+            var lastPlayerPos = -1L; var posSince = last
+            var lastNudge = last; var nudges = 0
+            val playStart = last
+            com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = last
             while (isActive && wantPlay) {
                 val now = android.os.SystemClock.elapsedRealtime()
                 val dt = (now - last).coerceIn(0, 200)
@@ -312,13 +318,33 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 var run = true
                 if (inVideo && exo != null) {
                     when {
-                        exo.isPlaying -> { t = timelineFromPlayer(); holdSince = 0; _buffering.value = false }
+                        exo.isPlaying -> {
+                            t = timelineFromPlayer(); holdSince = 0; _buffering.value = false
+                            val raw = exo.currentMediaItemIndex * 1_000_000_000L + exo.currentPosition
+                            if (raw != lastPlayerPos) { lastPlayerPos = raw; posSince = now }
+                            val clip = project.clipAt(t)?.let { project.clips[it.first] }
+                            val posFrozen = now - posSince > 700
+                            // picture frozen while the clock (and the dialogue) keeps going
+                            val picFrozen = !effectsOff && clip != null && !clip.isPhoto && now - playStart > 1500 &&
+                                now - com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt > 1500
+                            if ((posFrozen || picFrozen) && now - lastNudge > 1200) {
+                                lastNudge = now; nudges++
+                                nudgeVideo(t + if (nudges >= 3) 300 else 40)
+                                posSince = now
+                                com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = now
+                            } else if (!posFrozen && !picFrozen && now - lastNudge > 5000) nudges = 0
+                        }
                         exo.playbackState == Player.STATE_ENDED -> t = project.videoDurationMs // continue on the clock (audio tail)
                         else -> {
                             if (exo.playbackState == Player.STATE_IDLE && exo.mediaItemCount > 0) exo.prepare()
                             if (!exo.playWhenReady) exo.play()
                             if (holdSince == 0L) holdSince = now
                             val waited = now - holdSince
+                            // stuck at a cut: restart the decoder a little further on (instead of waiting forever)
+                            if (waited > 900 && now - lastNudge > 1200) {
+                                lastNudge = now; nudges++
+                                nudgeVideo(t + if (nudges >= 3) 300 else 40)
+                            }
                             if (waited > 12_000) {
                                 // the decoder is stuck: keep the timeline + audio going instead of a frozen Play
                                 t += dt; _buffering.value = false
@@ -341,6 +367,19 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 } else if (audioOn) { live.pause(); audioPlayer.pause(); audioOn = false }
                 delay(16)
             }
+        }
+    }
+
+    /** Re-seeks the video to [timelineMs] (flushes a stuck decoder / effects pipeline) and keeps playing. */
+    private fun nudgeVideo(timelineMs: Long) {
+        val exo = _player.value ?: return
+        val t = timelineMs.coerceIn(0, maxOf(0, project.videoDurationMs - 1))
+        val (idx, rel) = project.clipAt(t) ?: return
+        runCatching {
+            if (exo.playbackState == Player.STATE_IDLE) exo.prepare()
+            exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
+            applySpeed()
+            exo.play()
         }
     }
 

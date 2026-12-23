@@ -35,6 +35,11 @@ class DkCompositorEffect(
 }
 
 /** The DK compositor/grading shader. Used by Media3 (playback/export) and by the paused still preview. */
+/** Last time (elapsedRealtime) the GPU pipeline drew a video frame: lets the preview detect a frozen picture. */
+object PreviewFrameClock {
+    @Volatile var lastFrameAt = 0L
+}
+
 class DkGlRenderer {
 
     /** Neighbour-frame lookup for cut transitions. */
@@ -123,6 +128,7 @@ class DkGlRenderer {
 
     /** Draws [inputTexId] (GL y-up texture of size inW x inH) into the bound framebuffer of size outW x outH. */
     fun draw(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
+        PreviewFrameClock.lastFrameAt = android.os.SystemClock.elapsedRealtime()
         val tr = fp.transition
         val bmp = if (tr != null && fp.visible && tr.type != TransitionType.NONE) runCatching { frames?.invoke(tr.other) }.getOrNull() else null
         if (tr == null || bmp == null || bmp.isRecycled) {
