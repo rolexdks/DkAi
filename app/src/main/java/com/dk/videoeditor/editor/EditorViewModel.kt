@@ -107,6 +107,13 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Opens an in-memory project (used by UI screenshot tests). */
+    @androidx.annotation.VisibleForTesting
+    fun openForScreenshot(p: Project) = openInternal(p)
+
+    /** Last used Adjust tab (Adjust / WB / HSL / Style / Wheels / Curves) so it reopens where you left. */
+    var adjustTab by mutableStateOf(0)
+
     private fun openInternal(p: Project) {
         undoStack.clear(); redoStack.clear(); updateUndoFlags()
         selection = Selection.None

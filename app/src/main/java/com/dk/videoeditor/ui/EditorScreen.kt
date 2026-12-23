@@ -69,9 +69,9 @@ fun persist(ctx: android.content.Context, uri: Uri) {
 }
 
 @Composable
-fun EditorScreen(vm: EditorViewModel) {
+fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     val ctx = LocalContext.current
-    var panel by remember { mutableStateOf(Panel.NONE) }
+    var panel by remember { mutableStateOf(initialPanel) }
     var fullscreen by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var editingTextId by remember { mutableStateOf<String?>(null) }
@@ -168,9 +168,9 @@ fun EditorScreen(vm: EditorViewModel) {
             else -> Column(Modifier.fillMaxSize()) {
                 TopBar(vm, compact = landscape, onSettings = { showSettings = true })
                 preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 2.dp))
-                chevron()
-                PlaybackRow(vm)
-                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST) 0.54f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
+                if (!landscape) chevron()
+                PlaybackRow(vm, onFullscreen = if (landscape) ({ fullscreen = true }) else null)
+                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
                 Column(Modifier.fillMaxWidth().height(bottomH)) {
                     if (panelOpen) {
                         // tool panel replaces the timeline (Slip keeps a small timeline to see the clip)
@@ -233,7 +233,7 @@ private fun TopBar(vm: EditorViewModel, compact: Boolean = false, onSettings: ()
 }
 
 @Composable
-private fun PlaybackRow(vm: EditorViewModel) {
+private fun PlaybackRow(vm: EditorViewModel, onFullscreen: (() -> Unit)? = null) {
     val playing by vm.preview.playing.collectAsState()
     val t by vm.preview.position.collectAsState()
     val hasKey = remember(t, vm.project, vm.selection) { vm.keyframeAtPlayhead() }
@@ -242,6 +242,7 @@ private fun PlaybackRow(vm: EditorViewModel) {
         IconButton(onClick = { vm.preview.toggle() }) {
             Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, "Play", tint = DkColors.Text)
         }
+        if (onFullscreen != null) IconButton(onClick = onFullscreen) { Icon(Icons.Default.Fullscreen, "Fullscreen", tint = DkColors.Text) }
         IconButton(onClick = { vm.toggleKeyframe() }) {
             Icon(Icons.Default.Diamond, "Keyframe", tint = if (hasKey) DkColors.Yellow else DkColors.Text, modifier = Modifier.size(20.dp))
         }

@@ -67,7 +67,8 @@ fun AdjustPanel(vm: EditorViewModel, onDone: () -> Unit) {
         ToolPanel("Adjust", onDone) { Text("Select a clip or an adjustment layer", color = DkColors.TextDim) }
         return
     }
-    var tab by remember { mutableIntStateOf(0) }
+    var tab by remember { mutableIntStateOf(vm.adjustTab) }
+    LaunchedEffect(tab) { vm.adjustTab = tab }
     var saved by remember { mutableStateOf(GradePresets.load(ctx)) }
     val tabs = listOf("Adjust", "WB", "HSL", "Style", "Wheels", "Curves")
     fun set(ng: ColorGrade) = target.set(ng, live = true)
@@ -196,12 +197,16 @@ private fun CurvesTab(g: ColorGrade, set: (ColorGrade) -> Unit, end: () -> Unit)
     }))
     var dragIdx by remember { mutableIntStateOf(-1) }
     val ptsState = rememberUpdatedState(pts)
-    Text("Drag points. Tap to add a point, double-tap a point to remove it.", color = DkColors.TextDim, fontSize = 11.sp)
+    val confTop = androidx.compose.ui.platform.LocalConfiguration.current
+    if (confTop.screenWidthDp <= confTop.screenHeightDp) Text("Drag points. Tap to add a point, double-tap a point to remove it.", color = DkColors.TextDim, fontSize = 11.sp)
     BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
         // big graph: full panel width, near-square (capped so it never pushes the panel too tall)
+        val conf = androidx.compose.ui.platform.LocalConfiguration.current
+        val land = conf.screenWidthDp > conf.screenHeightDp
         val side = minOf(maxWidth, 420.dp)
+        val gh = minOf(side * 0.85f, (conf.screenHeightDp * (if (land) 0.22f else 0.25f)).dp)
         Canvas(
-            Modifier.width(side).height(side * 0.85f).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2)
+            Modifier.width(if (land) minOf(side, gh * 1.4f) else side).height(gh).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2)
                 .pointerInput(ch) {
                     detectTapGestures(
                         onTap = { o ->

@@ -46,6 +46,9 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
 
+/** Screenshot tests only: a sample frame drawn where the video surface is (null in the app). */
+val LocalPreviewPlaceholder = staticCompositionLocalOf<androidx.compose.ui.graphics.ImageBitmap?> { null }
+
 /** Live doodle drawing state shared between the canvas and the Doodle panel. */
 class DoodleState {
     val strokes = mutableStateListOf<DoodleStroke>()
@@ -68,6 +71,7 @@ fun PreviewCanvas(
         Box(Modifier.aspectRatio(aspect, matchHeightConstraintsFirst = aspect < 1f).clipToBounds().background(Color(0xFF0B0B0C))) {
             VideoSurface(vm)
             StillLayer(vm)
+            LocalPreviewPlaceholder.current?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
             OverlayLayer(vm, editingTextId, doodle)
         }
         if (p.clips.isNotEmpty() && doodle == null) {

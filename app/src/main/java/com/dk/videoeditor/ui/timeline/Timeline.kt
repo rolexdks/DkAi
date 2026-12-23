@@ -113,7 +113,10 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
     ) {
         Column(Modifier.fillMaxSize()) {
             Ruler(t, pxPerSec, widthPx)
-            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 6.dp)) {
+            val vScroll = rememberScrollState()
+            // keep the main video track (bottom lane) in view; extra lanes scroll up
+            LaunchedEffect(vScroll.maxValue) { vScroll.scrollTo(vScroll.maxValue) }
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(vScroll).padding(bottom = 6.dp)) {
                 // ---- overlay lanes (top)
                 val overlayLanes = (p.overlays.maxOfOrNull { it.lane } ?: -1) + 1
                 for (lane in overlayLanes - 1 downTo 0) {
@@ -200,7 +203,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                     p.clips.forEach { c ->
                         val start = acc
                         acc += c.durationMs
-                        Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, widthPx, DkColors.Panel3, null, main = true, badge = formatSec(c.durationMs)) { w ->
+                        Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, widthPx, DkColors.Panel3, null, main = true, badge = if (c.durationMs >= 60_000) com.dk.videoeditor.ui.formatTime(c.durationMs) else formatSec(c.durationMs)) { w ->
                             Strip(vm, c.uri, 0, c.speed, w, pxPerMs, MAIN_H, c)
                         }
                     }
