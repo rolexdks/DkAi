@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float s = mix(1.0, 0.8, uK); vec2 u = (uv - 0.5) / s + 0.5; float inside = step(0.0, u.x) * step(u.x, 1.0) * step(0.0, u.y) * step(u.y, 1.0); return mix(bigBlur(zoomUv(uv, 1.2), 22.0) * 0.8, tex(u), inside); }

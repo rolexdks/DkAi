@@ -14,6 +14,7 @@ object DkColors {
     val TextDim = Color(0xFF9A9AA2)
     val Yellow = Color(0xFFFFD60A)
     val Adjust = Color(0xFFD95B16)
+    val Effect = Color(0xFF6D3FD9)
     val Audio = Color(0xFF9C27B0)
     val Magenta = Color(0xFFE91E8C)
     val TextTrack = Color(0xFF2E7D32)

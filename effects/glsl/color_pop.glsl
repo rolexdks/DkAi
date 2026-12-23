@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec3 c = tex(uv); vec3 h = rgb2hsv(c); float keep = smoothstep(0.08, 0.02, min(abs(h.x - 0.0), abs(h.x - 1.0))) * step(0.25, h.y); return mix(c, mix(vec3(luma(c)), c * 1.1, keep), uK); }

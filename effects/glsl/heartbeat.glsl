@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float t = fract(uTime * 1.2); float b = exp(-t * 10.0) + exp(-abs(t - 0.25) * 14.0) * 0.6; vec3 c = tex(zoomUv(uv, 1.0 + 0.08 * b * uK)); return mix(c, c * vec3(1.2, 0.8, 0.8), b * 0.4 * uK); }

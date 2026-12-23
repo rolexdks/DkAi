@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { vec2 o = (vec2(fbm(vec2(uTime * 0.8, 0.0)), fbm(vec2(0.0, uTime * 0.8))) - 0.5) * 0.04 * uK; float a = (fbm(vec2(uTime * 0.6, 5.0)) - 0.5) * 0.03 * uK; return tex(fromC(rot2(toC(zoomUv(uv, 1.06)), a)) + o); }

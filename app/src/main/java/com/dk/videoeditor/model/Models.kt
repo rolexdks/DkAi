@@ -419,8 +419,23 @@ data class AdjustmentLayer(
     val durationMs: Long,
     val grade: ColorGrade = ColorGrade(),
     val lane: Int = 0,
+    /** Downloadable effect (Effects library); null = plain adjustment layer. */
+    val effectId: String? = null,
+    /** "video" | "body" | "photo" */
+    val effectCategory: String = "",
+    val intensity: Float = 0.8f,
+    val speed: Float = 1f,
+    /** Body tracking: person masks (PNG 0..n-1) sampled at [maskFps] from timeline time [maskStartMs]. */
+    val maskDir: String? = null,
+    val maskFps: Float = 12f,
+    val maskCount: Int = 0,
+    val maskStartMs: Long = 0,
 ) {
     val endMs get() = startMs + durationMs
+    val isEffect get() = effectId != null
+    val needsMask get() = effectCategory == "body"
+    /** Body masks cover the whole layer (false after it was moved / extended). */
+    val masksValid get() = maskDir != null && maskCount > 0 && maskStartMs <= startMs + 50 && maskStartMs + (maskCount * 1000 / maskFps).toLong() >= endMs - 200
 }
 
 @Serializable

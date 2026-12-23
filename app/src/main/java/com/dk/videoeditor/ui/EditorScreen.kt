@@ -51,7 +51,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -181,7 +181,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
                 preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 2.dp))
                 if (!landscape) chevron()
                 PlaybackRow(vm, onFullscreen = if (landscape) ({ fullscreen = true }) else null)
-                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST || panel == Panel.CROP || panel == Panel.TRANSITION) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
+                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST || panel == Panel.CROP || panel == Panel.TRANSITION || panel == Panel.FX_LIBRARY) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
                 Column(Modifier.fillMaxWidth().height(bottomH)) {
                     if (panelOpen) {
                         // tool panel replaces the timeline (Slip keeps a small timeline to see the clip)
@@ -291,6 +291,7 @@ private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> 
         ToolButton(Icons.Default.Mic, "Voice") { open(Panel.VOICE) }
         ToolButton(Icons.Default.ClosedCaption, "Captions") { open(Panel.CAPTIONS) }
         ToolButton(Icons.Default.Draw, "Doodle") { open(Panel.DOODLE) }
+        ToolButton(Icons.Default.AutoAwesome, "Effects") { vm.fxReplaceId = null; open(Panel.FX_LIBRARY) }
         ToolButton(Icons.Default.Tune, "Adjust") { vm.addAdjustmentLayer(); open(Panel.ADJUST) }
         ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
         ToolButton(Icons.Default.PictureInPicture, "Overlay") { pickers.overlay() }
@@ -328,7 +329,8 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.VolumeUp, "Volume", enabled = c.hasAudio && !c.audioExtracted) { open(Panel.CLIP_VOLUME) }
                 ToolButton(Icons.Default.Speed, "Speed") { open(Panel.SPEED) }
                 ToolButton(Icons.Default.ZoomIn, "Auto motion", active = c.keyframes.isNotEmpty()) { open(Panel.AUTO_MOTION) }
-                ToolButton(Icons.Default.AutoAwesome, "Effects") { open(Panel.EFFECTS) }
+                ToolButton(Icons.Default.AutoAwesome, "Effects") { vm.fxReplaceId = null; open(Panel.FX_LIBRARY) }
+                ToolButton(Icons.Default.BlurOn, "Quick FX") { open(Panel.EFFECTS) }
                 ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
                 ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
                 ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
@@ -382,7 +384,20 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Equalizer, "Audio FX") { open(Panel.AUDIO_FX) }
             }
         }
-        is Selection.Adjustment -> ToolRow {
+        is Selection.Adjustment -> if (vm.selectedEffect() != null) ToolRow {
+            val fx = vm.selectedEffect()!!
+            back()
+            moveBtn()
+            ToolButton(Icons.Default.FindReplace, "Replace") { vm.fxReplaceId = fx.id; open(Panel.FX_LIBRARY) }
+            ToolButton(Icons.Default.Tune, "Intensity") { open(Panel.FX_EDIT) }
+            if (fx.needsMask) ToolButton(Icons.Default.PersonSearch, if (vm.fxTracking[fx.id] != null) "Tracking…" else "Re-track") { vm.retrackEffect(fx.id) }
+            ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
+            ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
+            ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
+            ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
+            ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
+            ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
+        } else ToolRow {
             back()
             moveBtn()
             ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }

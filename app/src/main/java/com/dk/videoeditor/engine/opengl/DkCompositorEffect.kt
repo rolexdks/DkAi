@@ -71,6 +71,7 @@ class DkGlRenderer {
         program = 0; lutTex = 0; lutKey = null; locs.clear()
         trProgram = 0; trLocs.clear(); fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
         otherTex = 0; otherKey = null; otherBmp = null
+        fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
     }
 
     private fun buildProgram(): Int = link(Shaders.FRAGMENT)
@@ -129,6 +130,129 @@ class DkGlRenderer {
     /** Draws [inputTexId] (GL y-up texture of size inW x inH) into the bound framebuffer of size outW x outH. */
     fun draw(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
         PreviewFrameClock.lastFrameAt = android.os.SystemClock.elapsedRealtime()
+        val fx = if (fp.visible) fp.effects else emptyList()
+        if (fx.isEmpty()) { drawBase(inputTexId, inW, inH, outW, outH, fp); return }
+        val passes = fx.mapNotNull { a -> fxProgram(a.id)?.let { a to it } }
+        if (passes.isEmpty()) { drawBase(inputTexId, inW, inH, outW, outH, fp); return }
+        val prevFb = IntArray(1)
+        GLES20.glGetIntegerv(GLES20.GL_FRAMEBUFFER_BINDING, prevFb, 0)
+        val vp = IntArray(4)
+        GLES20.glGetIntegerv(GLES20.GL_VIEWPORT, vp, 0)
+        ensureFxFbos(outW, outH)
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fxFbo[0])
+        GLES20.glViewport(0, 0, outW, outH)
+        drawBase(inputTexId, inW, inH, outW, outH, fp)
+        var cur = 0
+        passes.forEachIndexed { i, (a, prog) ->
+            if (i == passes.lastIndex) {
+                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, prevFb[0])
+                GLES20.glViewport(vp[0], vp[1], vp[2], vp[3])
+            } else {
+                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fxFbo[1 - cur])
+                GLES20.glViewport(0, 0, outW, outH)
+            }
+            drawFx(prog, fxTex[cur], a, inW, inH, outW, outH, fp)
+            cur = 1 - cur
+        }
+    }
+
+    // ---- downloadable effects (Effects library)
+    private val fxFbo = IntArray(2)
+    private val fxTex = IntArray(2)
+    private var fxW = 0
+    private var fxH = 0
+    private val fxPrograms = HashMap<String, Int>()   // 0 = failed to compile
+    private val fxLocs = HashMap<Int, HashMap<String, Int>>()
+    private var maskTex = 0
+    private var maskKey: String? = null
+
+    private fun fxProgram(id: String): Int? {
+        fxPrograms[id]?.let { return if (it == 0) null else it }
+        val code = com.dk.videoeditor.engine.effects.EffectLibrary.code(id) ?: return null
+        val p = try {
+            link(com.dk.videoeditor.engine.effects.EffectPrelude.CODE + "\n" + code + "\nvoid main() { gl_FragColor = vec4(clamp(fx(vUv), 0.0, 1.0), 1.0); }\n")
+        } catch (t: Throwable) {
+            com.dk.videoeditor.engine.effects.EffectLibrary.broken += id
+            0
+        }
+        fxPrograms[id] = p
+        return if (p == 0) null else p
+    }
+
+    private fun ensureFxFbos(w: Int, h: Int) {
+        if (fxFbo[0] != 0 && fxW == w && fxH == h) return
+        if (fxFbo[0] != 0) {
+            GLES20.glDeleteFramebuffers(2, fxFbo, 0)
+            GLES20.glDeleteTextures(2, fxTex, 0)
+        }
+        GLES20.glGenFramebuffers(2, fxFbo, 0)
+        GLES20.glGenTextures(2, fxTex, 0)
+        for (i in 0..1) {
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, fxTex[i])
+            GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGBA, w, h, 0, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, null)
+            texParams()
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fxFbo[i])
+            GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, fxTex[i], 0)
+        }
+        fxW = w; fxH = h
+    }
+
+    private fun drawFx(prog: Int, srcTex: Int, a: ActiveFx, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
+        val ls = fxLocs.getOrPut(prog) { HashMap() }
+        fun l(n: String) = ls.getOrPut(n) { GLES20.glGetUniformLocation(prog, n) }
+        GLES20.glUseProgram(prog)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, srcTex)
+        GLES20.glUniform1i(l("uTex"), 0)
+        // body mask
+        var hasMask = false
+        val dir = a.maskDir
+        if (dir != null) {
+            val key = "$dir/${a.maskIndex}"
+            if (key == maskKey && maskTex != 0) hasMask = true
+            else {
+                val bmp = runCatching { com.dk.videoeditor.engine.effects.BodyMasks.get(dir, a.maskIndex) }.getOrNull()
+                if (bmp != null && !bmp.isRecycled) {
+                    if (maskTex == 0) { val t = IntArray(1); GLES20.glGenTextures(1, t, 0); maskTex = t[0] }
+                    GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, maskTex)
+                    GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, bmp, 0)
+                    texParams()
+                    maskKey = key; hasMask = true
+                }
+            }
+        }
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE1)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, if (hasMask) maskTex else srcTex)
+        GLES20.glUniform1i(l("uMask"), 1)
+        GLES20.glUniform1f(l("uHasMask"), if (hasMask) 1f else 0f)
+        GLES20.glUniform2f(l("uRes"), outW.toFloat(), outH.toFloat())
+        GLES20.glUniform1f(l("uTime"), a.timeSec)
+        GLES20.glUniform1f(l("uK"), a.k)
+        GLES20.glUniform1f(l("uProg"), a.progress)
+        // clip geometry (same as drawCore) so body() maps output pixels to the source mask
+        val c = fp.crop
+        val cw = (inW * (c.right - c.left)).coerceAtLeast(1f)
+        val ch = (inH * (c.bottom - c.top)).coerceAtLeast(1f)
+        val fit = min(outW / cw, outH / ch)
+        val t = fp.transform
+        val rad = Math.toRadians(t.rotation.toDouble())
+        GLES20.glUniform2f(l("uOut"), outW.toFloat(), outH.toFloat())
+        GLES20.glUniform2f(l("uT"), t.x * outW, (1f - t.y) * outH)
+        GLES20.glUniform2f(l("uRot"), cos(rad).toFloat(), sin(rad).toFloat())
+        GLES20.glUniform1f(l("uScale"), (fit * t.scale).coerceAtLeast(1e-4f))
+        GLES20.glUniform1f(l("uMirror"), if (fp.mirror) 1f else 0f)
+        GLES20.glUniform2f(l("uCropSize"), cw, ch)
+        GLES20.glUniform4f(l("uCropTex"), c.left, 1f - c.bottom, c.right - c.left, c.bottom - c.top)
+        val aPos = GLES20.glGetAttribLocation(prog, "aFramePosition")
+        quad.position(0)
+        GLES20.glEnableVertexAttribArray(aPos)
+        GLES20.glVertexAttribPointer(aPos, 4, GLES20.GL_FLOAT, false, 0, quad)
+        GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
+        GLES20.glDisableVertexAttribArray(aPos)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+    }
+
+    private fun drawBase(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
         val tr = fp.transition
         val bmp = if (tr != null && fp.visible && tr.type != TransitionType.NONE) runCatching { frames?.invoke(tr.other) }.getOrNull() else null
         if (tr == null || bmp == null || bmp.isRecycled) {
@@ -302,6 +426,10 @@ class DkGlRenderer {
         if (otherTex != 0) GLES20.glDeleteTextures(1, intArrayOf(otherTex), 0)
         trProgram = 0; trLocs.clear(); fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
         otherTex = 0; otherKey = null; otherBmp = null
+        if (fxFbo[0] != 0) { GLES20.glDeleteFramebuffers(2, fxFbo, 0); GLES20.glDeleteTextures(2, fxTex, 0) }
+        fxPrograms.values.filter { it != 0 }.forEach { GLES20.glDeleteProgram(it) }
+        if (maskTex != 0) GLES20.glDeleteTextures(1, intArrayOf(maskTex), 0)
+        fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
         if (lutTex != 0) GLES20.glDeleteTextures(1, intArrayOf(lutTex), 0)
         if (program != 0) GLES20.glDeleteProgram(program)
         lutTex = 0
