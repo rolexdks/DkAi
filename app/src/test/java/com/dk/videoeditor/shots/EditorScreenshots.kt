@@ -51,7 +51,11 @@ class EditorScreenshots {
     private fun twoClips(vm: EditorViewModel) {
         val a = vm.project.clips[0]
         val b = VideoClip(uri = "/sdcard/b.mp4", name = "Clip 2", sourceDurationMs = 20_000, width = 1920, height = 1080, fps = 30f)
-        vm.openForScreenshot(vm.project.copy(clips = listOf(a.copy(trimEndMs = 12_000, transition = TransitionType.CIRCLE), b)))
+        val c = b.copy(id = newId(), name = "Clip 3")
+        vm.openForScreenshot(vm.project.copy(clips = listOf(
+            a.copy(trimEndMs = 12_000, transition = TransitionType.CIRCLE, transitionMs = 800, transitionEasing = TransitionEasing.EASE_OUT),
+            b.copy(transition = TransitionType.SLIDE_LEFT, transitionMs = 400, transitionEasing = TransitionEasing.LINEAR), c,
+        )))
         vm.preview.seekTo(11_000)
         vm.transitionCut = 0
     }

@@ -86,9 +86,9 @@ class EngineTest {
         val p = Project(clips = listOf(a, b))
         assertEquals(null, com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 0, 9_000))
         val out = com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 0, 9_750)!!
-        assertTrue(out.liveIsFrom && kotlin.math.abs(out.progress - 0.25f) < 0.01f && out.other.uri == "b")
+        assertTrue(out.liveIsFrom && kotlin.math.abs(out.progress - TransitionEasing.SMOOTH.apply(0.25f)) < 0.01f && out.other.uri == "b")
         val inc = com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 1, 250)!!
-        assertTrue(!inc.liveIsFrom && kotlin.math.abs(inc.progress - 0.75f) < 0.01f && inc.other.uri == "a")
+        assertTrue(!inc.liveIsFrom && kotlin.math.abs(inc.progress - TransitionEasing.SMOOTH.apply(0.75f)) < 0.01f && inc.other.uri == "a")
         assertEquals(null, com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 1, 600))
         assertEquals(2, com.dk.videoeditor.engine.opengl.FrameParams.transitionFrames(p).size)
         // last clip's transition is ignored, and it is clamped to short clips
@@ -104,5 +104,18 @@ class EngineTest {
         assertTrue(r.left >= 0f && r.top >= 0f && r.right <= 1f && r.bottom <= 1f)
         val free = com.dk.videoeditor.ui.sheets.cropResize(com.dk.videoeditor.model.CropRect(), 0, 0.2f, 0.1f, null)
         assertEquals(0.2f, free.left, 0.001f); assertEquals(0.1f, free.top, 0.001f)
+    }
+
+    @Test fun easingIsPerCut() {
+        val a = VideoClip(uri = "a", sourceDurationMs = 10_000, transition = TransitionType.WIPE, transitionMs = 1000, transitionEasing = TransitionEasing.LINEAR)
+        val b = VideoClip(uri = "b", sourceDurationMs = 10_000, transition = TransitionType.WIPE, transitionMs = 2000, transitionEasing = TransitionEasing.EASE_IN)
+        val c = VideoClip(uri = "c", sourceDurationMs = 10_000)
+        val p = Project(clips = listOf(a, b, c))
+        val first = com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 0, 9_750)!!
+        assertEquals(0.25f, first.progress, 0.01f)                       // linear
+        val second = com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 1, 9_500)!!
+        assertEquals(TransitionEasing.EASE_IN.apply(0.25f), second.progress, 0.001f)  // own duration + easing
+        assertEquals(2000L, com.dk.videoeditor.engine.opengl.FrameParams.transitionLength(p, 1))
+        TransitionEasing.entries.forEach { assertEquals(0f, it.apply(0f), 1e-4f); assertEquals(1f, it.apply(1f), 1e-4f) }
     }
 }

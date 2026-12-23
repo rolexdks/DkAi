@@ -225,11 +225,26 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         updateClip(c.id, live) { it.copy(transitionMs = ms.coerceIn(200, 3000)) }
     }
 
+    fun setTransitionEasing(i: Int, e: com.dk.videoeditor.model.TransitionEasing) {
+        val c = project.clips.getOrNull(i) ?: return
+        updateClip(c.id) { it.copy(transitionEasing = e) }
+        previewTransition(i)
+    }
+
+    /** Moves the Transition panel to another cut and puts the playhead on it. */
+    fun goToCut(i: Int) {
+        if (i < 0 || i >= project.clips.lastIndex) return
+        transitionCut = i
+        trPreviewJob?.cancel()
+        preview.pause()
+        preview.seekTo(project.clipStartMs(i + 1))
+    }
+
     /** Applies the transition of cut [i] to every cut of the main track. */
     fun applyTransitionToAll(i: Int) {
         val src = project.clips.getOrNull(i) ?: return
         val last = project.clips.lastIndex
-        commit(project.copy(clips = project.clips.mapIndexed { k, c -> if (k < last) c.copy(transition = src.transition, transitionMs = src.transitionMs) else c }))
+        commit(project.copy(clips = project.clips.mapIndexed { k, c -> if (k < last) c.copy(transition = src.transition, transitionMs = src.transitionMs, transitionEasing = src.transitionEasing) else c }))
         toast("Applied ${src.transition.label} to all cuts")
     }
 

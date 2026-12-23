@@ -33,6 +33,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.filled.ChevronLeft
+import androidx.compose.material.icons.filled.ChevronRight
 import com.dk.videoeditor.editor.EditorViewModel
 import com.dk.videoeditor.engine.opengl.FrameParams
 import com.dk.videoeditor.model.TransitionType
@@ -66,7 +68,67 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
     val t = LocalTransitionThumbTime.current ?: animT
     val effective = FrameParams.transitionLength(p, i)
     ToolPanel("Transition", onDone) {
-        Text("Cut between clip ${i + 1} and clip ${i + 2}", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(bottom = 8.dp))
+        val cuts = p.clips.size - 1
+        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            androidx.compose.material3.IconButton(onClick = { vm.goToCut(i - 1) }, enabled = i > 0) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.ChevronLeft, "Previous cut", tint = if (i > 0) DkColors.Text else DkColors.Panel3)
+            }
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Cut ${i + 1} of $cuts  (clip ${i + 1} → ${i + 2})", color = DkColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(
+                    if (c.transition == TransitionType.NONE) "No transition"
+                    else "${c.transition.label} · ${String.format("%.1fs", c.transitionMs / 1000f)} · ${c.transitionEasing.label}",
+                    color = DkColors.TextDim, fontSize = 11.sp,
+                )
+            }
+            androidx.compose.material3.IconButton(onClick = { vm.goToCut(i + 1) }, enabled = i < cuts - 1) {
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.ChevronRight, "Next cut", tint = if (i < cuts - 1) DkColors.Text else DkColors.Panel3)
+            }
+        }
+        if (c.transition != TransitionType.NONE) {
+            DkSlider(
+                "Duration", c.transitionMs / 1000f, 0.2f..2.0f, format = { String.format("%.1fs", it) },
+                onChange = { vm.setTransitionMs(i, (it * 1000).toLong(), live = true) },
+                onEnd = { vm.endLive(); vm.previewTransition(i) },
+            )
+            Text("Easing (this cut only)", color = DkColors.Text, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
+            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
+                com.dk.videoeditor.model.TransitionEasing.entries.forEach { e ->
+                    val sel = c.transitionEasing == e
+                    Column(
+                        Modifier.weight(1f).padding(horizontal = 3.dp).clip(RoundedCornerShape(8.dp))
+                            .background(if (sel) DkColors.Panel3 else DkColors.Panel2)
+                            .then(if (sel) Modifier.border(1.5.dp, DkColors.Yellow, RoundedCornerShape(8.dp)) else Modifier)
+                            .clickable { vm.setTransitionEasing(i, e) }.padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Canvas(Modifier.size(40.dp, 26.dp)) {
+                            val path = Path()
+                            for (k in 0..24) {
+                                val x = k / 24f
+                                val pt = Offset(x * size.width, size.height - e.apply(x) * size.height)
+                                if (k == 0) path.moveTo(pt.x, pt.y) else path.lineTo(pt.x, pt.y)
+                            }
+                            drawPath(path, if (sel) DkColors.Yellow else Color.White, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+                            // moving dot shows the speed of this curve
+                            val x = t
+                            drawCircle(if (sel) DkColors.Yellow else Color.White, 3.dp.toPx(), Offset(x * size.width, size.height - e.apply(x) * size.height))
+                        }
+                        Text(e.label, fontSize = 10.sp, maxLines = 1, color = if (sel) DkColors.Yellow else DkColors.Text, modifier = Modifier.padding(top = 3.dp))
+                    }
+                }
+            }
+            if (effective in 1 until c.transitionMs) {
+                Text("Clip is short: plays as ${String.format("%.1f", effective / 1000f)}s", color = DkColors.TextDim, fontSize = 11.sp)
+            }
+            ChipRow {
+                Chip("Preview", false) { vm.previewTransition(i) }
+                Chip("Apply this to all cuts", false) { vm.applyTransitionToAll(i) }
+                Chip("Remove", false) { vm.setTransition(i, TransitionType.NONE, preview = false) }
+            }
+        } else {
+            Text("Pick an animation to play at this cut.", color = DkColors.TextDim, fontSize = 11.sp)
+        }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val cols = (maxWidth / 84.dp).toInt().coerceIn(3, 10)
             Column {
@@ -82,7 +144,7 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
                                     Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(8.dp)).background(Color.Black)
                                         .border(if (sel) 2.dp else 1.dp, if (sel) DkColors.Yellow else DkColors.Panel3, RoundedCornerShape(8.dp)),
                                 ) {
-                                    Canvas(Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp))) { drawTransitionThumb(type, t) }
+                                    Canvas(Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp))) { drawTransitionThumb(type, c.transitionEasing.apply(t)) }
                                 }
                                 Text(
                                     type.label, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
@@ -95,23 +157,6 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
                     }
                 }
             }
-        }
-        if (c.transition != TransitionType.NONE) {
-            DkSlider(
-                "Duration", c.transitionMs / 1000f, 0.2f..2.0f, format = { String.format("%.1fs", it) },
-                onChange = { vm.setTransitionMs(i, (it * 1000).toLong(), live = true) },
-                onEnd = { vm.endLive(); vm.previewTransition(i) },
-            )
-            if (effective in 1 until c.transitionMs) {
-                Text("Clip is short: plays as ${String.format("%.1f", effective / 1000f)}s", color = DkColors.TextDim, fontSize = 11.sp)
-            }
-            ChipRow {
-                Chip("Preview", false) { vm.previewTransition(i) }
-                Chip("Apply to all cuts", false) { vm.applyTransitionToAll(i) }
-                Chip("Remove", false) { vm.setTransition(i, TransitionType.NONE, preview = false) }
-            }
-        } else {
-            Text("Pick an animation to play at this cut.", color = DkColors.TextDim, fontSize = 11.sp)
         }
     }
 }
@@ -133,7 +178,7 @@ private fun DrawScope.frame(b: Boolean, alpha: Float = 1f) {
 
 /** Lightweight CPU approximation of each GLSL transition, used for the animated picker tiles. */
 internal fun DrawScope.drawTransitionThumb(type: TransitionType, p: Float) {
-    val q = ease(p)
+    val q = p   // p is already eased by the cut's easing curve
     val r = 1f - abs(p * 2f - 1f)
     val w = size.width
     val h = size.height

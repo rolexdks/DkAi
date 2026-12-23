@@ -27,7 +27,7 @@ vec2 rot(vec2 v, float a) { float c = cos(a); float s = sin(a); return vec2(c * 
 void main() {
     vec2 uv = vUv;
     float p = clamp(uP, 0.0, 1.0);
-    float q = ease(p);
+    float q = p;                             // easing is applied per cut on the CPU
     float r = 1.0 - abs(p * 2.0 - 1.0);      // 0 -> 1 (at the cut) -> 0
     vec2 c = vec2(0.5);
     vec2 asp = vec2(uRatio, 1.0);

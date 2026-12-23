@@ -74,7 +74,7 @@ data class FrameParams(
                     val b = clips[idx + 1]
                     val p = ((relMs - (c.durationMs - d / 2)).toFloat() / d).coerceIn(0f, 0.5f)
                     return TransitionInfo(
-                        c.transition, p, liveIsFrom = true,
+                        c.transition, c.transitionEasing.apply(p), liveIsFrom = true,
                         other = FrameRef(b.playUri, b.playClipStartMs(), b.width, b.height),
                         otherParams = build(project, b, project.clipStartMs(idx + 1), 0),
                     )
@@ -87,7 +87,7 @@ data class FrameParams(
                     val a = clips[idx - 1]
                     val p = (0.5f + relMs.toFloat() / d).coerceIn(0.5f, 1f)
                     return TransitionInfo(
-                        a.transition, p, liveIsFrom = false,
+                        a.transition, a.transitionEasing.apply(p), liveIsFrom = false,
                         other = FrameRef(a.playUri, lastFrameMs(a), a.width, a.height),
                         otherParams = build(project, a, project.clipStartMs(idx - 1), a.durationMs - 1),
                     )
@@ -134,7 +134,7 @@ data class FrameRef(val uri: String, val srcMs: Long, val width: Int, val height
     val key: String get() = "$uri@$srcMs"
 }
 
-/** Transition state for one frame. [progress] runs 0..1 over the whole transition (cut at 0.5). */
+/** Transition state for one frame. [progress] is the eased 0..1 animation progress (the cut itself is at linear time 0.5). */
 data class TransitionInfo(
     val type: TransitionType,
     val progress: Float,

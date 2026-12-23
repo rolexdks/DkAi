@@ -170,6 +170,7 @@ data class VideoClip(
     /** Transition played at the cut between this clip and the next one. */
     val transition: TransitionType = TransitionType.NONE,
     val transitionMs: Long = 600,
+    val transitionEasing: TransitionEasing = TransitionEasing.SMOOTH,
 ) {
     val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
     val playUri: String get() = if (reversed && reversedUri != null) reversedUri else uri
@@ -449,4 +450,25 @@ enum class TransitionType(val id: Int, val label: String) {
     PIXELATE(15, "Pixelate"),
     DOORWAY(16, "Doorway"),
     SWIRL(17, "Swirl"),
+}
+
+/** Speed curve of a cut transition (maps linear time 0..1 to animation progress 0..1). */
+@Serializable
+enum class TransitionEasing(val label: String) {
+    LINEAR("Linear"),
+    SMOOTH("Smooth"),
+    EASE_IN("Ease in"),
+    EASE_OUT("Ease out"),
+    STRONG("Strong");
+
+    fun apply(x: Float): Float {
+        val t = x.coerceIn(0f, 1f)
+        return when (this) {
+            LINEAR -> t
+            SMOOTH -> t * t * (3 - 2 * t)
+            EASE_IN -> t * t * t
+            EASE_OUT -> 1 - (1 - t) * (1 - t) * (1 - t)
+            STRONG -> if (t < 0.5f) 16 * t * t * t * t * t else 1 - 16 * (1 - t) * (1 - t) * (1 - t) * (1 - t) * (1 - t)
+        }
+    }
 }
