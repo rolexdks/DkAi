@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.dk.videoeditor"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // real phones only (keeps APK small)
@@ -78,7 +78,7 @@ android {
 }
 
 dependencies {
-    val media3 = "1.4.1"
+    val media3 = "1.5.1"
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-compose:1.9.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
