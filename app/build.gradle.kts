@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.dk.videoeditor"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // real phones only (keeps APK small)
