@@ -101,7 +101,7 @@ private fun StillLayer(vm: EditorViewModel) {
     val show = f != null && !playing && !scrubbing && f.timelineMs == t
     if (!show) return
     AndroidView(
-        factory = { c -> StillPreviewView(c) },
+        factory = { c -> StillPreviewView(c).apply { setFrames { vm.preview.transitionFrames.peek(it) } } },
         update = { v -> v.setFrame(f!!.bitmap); v.setParams(params) },
         modifier = Modifier.fillMaxSize(),
     )

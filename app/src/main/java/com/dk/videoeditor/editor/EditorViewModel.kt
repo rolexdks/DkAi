@@ -208,6 +208,48 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         if (!ok) selection = Selection.None
     }
 
+    // ------------------------------------------------------------------ transitions
+    /** Index of the clip whose outgoing cut is being edited in the Transition panel. */
+    var transitionCut by mutableStateOf(-1)
+    private var trPreviewJob: kotlinx.coroutines.Job? = null
+
+    fun setTransition(i: Int, type: com.dk.videoeditor.model.TransitionType, preview: Boolean = true) {
+        val c = project.clips.getOrNull(i) ?: return
+        if (i >= project.clips.lastIndex) return
+        updateClip(c.id) { it.copy(transition = type) }
+        if (preview && type != com.dk.videoeditor.model.TransitionType.NONE) previewTransition(i)
+    }
+
+    fun setTransitionMs(i: Int, ms: Long, live: Boolean) {
+        val c = project.clips.getOrNull(i) ?: return
+        updateClip(c.id, live) { it.copy(transitionMs = ms.coerceIn(200, 3000)) }
+    }
+
+    /** Applies the transition of cut [i] to every cut of the main track. */
+    fun applyTransitionToAll(i: Int) {
+        val src = project.clips.getOrNull(i) ?: return
+        val last = project.clips.lastIndex
+        commit(project.copy(clips = project.clips.mapIndexed { k, c -> if (k < last) c.copy(transition = src.transition, transitionMs = src.transitionMs) else c }))
+        toast("Applied ${src.transition.label} to all cuts")
+    }
+
+    /** Plays the cut [i] once around the transition, then pauses. */
+    fun previewTransition(i: Int) {
+        val d = com.dk.videoeditor.engine.opengl.FrameParams.transitionLength(project, i)
+        if (d <= 0) return
+        val cut = project.clipStartMs(i + 1)
+        val from = (cut - d / 2 - 500).coerceAtLeast(0)
+        val to = cut + d / 2 + 500
+        trPreviewJob?.cancel()
+        preview.seekTo(from)
+        trPreviewJob = viewModelScope.launch {
+            delay(150)
+            preview.play()
+            while (preview.playing.value && preview.position.value < to) delay(30)
+            if (preview.position.value >= to) preview.pause()
+        }
+    }
+
     // ------------------------------------------------------------------ helpers
     fun selectedClip(): VideoClip? = (selection as? Selection.Clip)?.let { s -> project.clips.firstOrNull { it.id == s.id } }
     fun selectedAudio(): AudioClip? = (selection as? Selection.Audio)?.let { s -> project.audio.firstOrNull { it.id == s.id } }
@@ -371,7 +413,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         val cut = c.sourceTimeAt(rel)
         val (a, b) = if (!c.reversed) c.copy(trimEndMs = cut) to c.copy(id = newId(), trimStartMs = cut)
         else c.copy(trimStartMs = cut) to c.copy(id = newId(), trimEndMs = cut)
-        val a2 = a.copy(fadeOutMs = 0, keyframes = a.keyframes.filter { it.timeMs <= rel })
+        val a2 = a.copy(fadeOutMs = 0, transition = com.dk.videoeditor.model.TransitionType.NONE, keyframes = a.keyframes.filter { it.timeMs <= rel })
         val b2 = b.copy(fadeInMs = 0, keyframes = b.keyframes.filter { it.timeMs >= rel }.map { it.copy(timeMs = it.timeMs - rel) })
         val list = project.clips.toMutableList()
         list[idx] = a2; list.add(idx + 1, b2)

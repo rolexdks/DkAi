@@ -49,7 +49,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -170,14 +170,14 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
                 preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 2.dp))
                 if (!landscape) chevron()
                 PlaybackRow(vm, onFullscreen = if (landscape) ({ fullscreen = true }) else null)
-                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
+                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST || panel == Panel.CROP || panel == Panel.TRANSITION) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
                 Column(Modifier.fillMaxWidth().height(bottomH)) {
                     if (panelOpen) {
                         // tool panel replaces the timeline (Slip keeps a small timeline to see the clip)
-                        if (panel == Panel.SLIP) Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, modifier = Modifier.weight(0.45f))
+                        if (panel == Panel.SLIP) Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, onTransition = { vm.transitionCut = it; panel = Panel.TRANSITION }, modifier = Modifier.weight(0.45f))
                         panelContent(Modifier.weight(1f).fillMaxWidth())
                     } else {
-                        Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, modifier = Modifier.weight(1f))
+                        Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, onTransition = { vm.transitionCut = it; panel = Panel.TRANSITION }, modifier = Modifier.weight(1f))
                         toolbar()
                     }
                 }

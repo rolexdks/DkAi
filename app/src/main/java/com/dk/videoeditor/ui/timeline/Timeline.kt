@@ -15,6 +15,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.Icon
@@ -68,7 +70,7 @@ private val HANDLE_W = 14.dp
  * Unlimited lanes per track type; only visible items/thumbnails are composed (keeps it fast).
  */
 @Composable
-fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit, modifier: Modifier = Modifier) {
+fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit, onTransition: (Int) -> Unit = {}, modifier: Modifier = Modifier) {
     val p = vm.project
     val t by vm.preview.position.collectAsState()
     val density = LocalDensity.current
@@ -205,6 +207,29 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                         acc += c.durationMs
                         Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, widthPx, DkColors.Panel3, null, main = true, badge = if (c.durationMs >= 60_000) com.dk.videoeditor.ui.formatTime(c.durationMs) else formatSec(c.durationMs)) { w ->
                             Strip(vm, c.uri, 0, c.speed, w, pxPerMs, MAIN_H, c)
+                        }
+                    }
+                    // transition buttons on every cut between two clips
+                    var cutAt = 0L
+                    p.clips.forEachIndexed { i, c ->
+                        cutAt += c.durationMs
+                        if (i == p.clips.lastIndex) return@forEachIndexed
+                        val cx = xOf(cutAt)
+                        if (cx < -40f || cx > widthPx + 40f) return@forEachIndexed
+                        val set = c.transition != com.dk.videoeditor.model.TransitionType.NONE
+                        val btn = 26.dp
+                        Box(
+                            Modifier.offset { IntOffset((cx - btn.toPx() / 2).roundToInt(), ((MAIN_H - btn) / 2).roundToPx()) }
+                                .zIndex(20f).size(btn).clip(RoundedCornerShape(6.dp))
+                                .background(if (set) DkColors.Yellow else Color.White)
+                                .border(1.5.dp, Color.Black, RoundedCornerShape(6.dp))
+                                .clickable { vm.preview.pause(); onTransition(i) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                if (set) Icons.Default.AutoAwesome else Icons.Default.SwapHoriz,
+                                "Transition", tint = Color.Black, modifier = Modifier.size(16.dp),
+                            )
                         }
                     }
                     val endX = xOf(acc)

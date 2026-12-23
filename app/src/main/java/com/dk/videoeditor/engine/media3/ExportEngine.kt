@@ -110,6 +110,8 @@ class ExportEngine(private val context: Context) {
     private suspend fun renderVideo(project: Project, out: File, progress: (Float) -> Unit) {
         val (w, h) = project.settings.outputSize()
         val renderer = OverlayRenderer(context, MediaFrameCache(context))
+        val trFrames = TransitionFrameCache(context, maxOf(w, h))
+        withContext(Dispatchers.IO) { trFrames.prefetch(FrameParams.transitionFrames(project)) }
         val items = project.clips.mapIndexed { i, clip ->
             val clipStart = project.clipStartMs(i)
             val media = MediaItem.Builder()
@@ -122,7 +124,7 @@ class ExportEngine(private val context: Context) {
                 ).build()
             val fx = ArrayList<Effect>()
             if (kotlin.math.abs(clip.speed - 1f) > 0.001f) fx += SpeedChangeEffect(clip.speed)
-            fx += DkCompositorEffect(w, h, FrameParamsProvider { relUs -> FrameParams.build(project, clip, clipStart, relUs / 1000) })
+            fx += DkCompositorEffect(w, h, FrameParamsProvider { relUs -> FrameParams.buildAt(project, i, relUs / 1000) }) { trFrames.load(it) }
             if (hasOverlaysDuring(project, clipStart, clipStart + clip.durationMs)) {
                 fx += OverlayEffect(ImmutableList.of<TextureOverlay>(TimelineOverlay(renderer, project, clipStart, w, h)))
             }
@@ -176,6 +178,7 @@ class ExportEngine(private val context: Context) {
             }
         }
         renderer.frames.release()
+        runCatching { trFrames.release() }
     }
 
     private fun hasOverlaysDuring(p: Project, s: Long, e: Long): Boolean =

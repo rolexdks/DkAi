@@ -7,6 +7,7 @@ import com.dk.videoeditor.model.Curves
 import com.dk.videoeditor.model.Mask
 import com.dk.videoeditor.model.Project
 import com.dk.videoeditor.model.Transform
+import com.dk.videoeditor.model.TransitionType
 import com.dk.videoeditor.model.VideoClip
 import com.dk.videoeditor.model.VideoFx
 import com.dk.videoeditor.model.interpolate
@@ -25,9 +26,75 @@ data class FrameParams(
     val mask: Mask = Mask(),
     val chroma: ChromaKey = ChromaKey(),
     val visible: Boolean = true,
+    /** Active cut transition for this frame (null = none). */
+    val transition: TransitionInfo? = null,
 ) {
     companion object {
         val BLACK = FrameParams(visible = false)
+
+        /** Params for main-track clip [idx] at [relMs], including the cut transition if one is active. */
+        fun buildAt(project: Project, idx: Int, relMs: Long): FrameParams {
+            val clips = project.clips
+            val c = clips[idx]
+            val base = build(project, c, project.clipStartMs(idx), relMs)
+            val tr = transitionAt(project, idx, relMs) ?: return base
+            return base.copy(transition = tr)
+        }
+
+        /** Effective transition length at the cut after clip [i] (clamped to both clips). */
+        fun transitionLength(project: Project, i: Int): Long {
+            val a = project.clips.getOrNull(i) ?: return 0
+            val b = project.clips.getOrNull(i + 1) ?: return 0
+            if (a.transition == TransitionType.NONE) return 0
+            return minOf(a.transitionMs, a.durationMs, b.durationMs).coerceAtLeast(100)
+        }
+
+        /** All neighbour frames the transitions of [project] need: (uri, srcMs, w, h). */
+        fun transitionFrames(project: Project): List<FrameRef> {
+            val out = ArrayList<FrameRef>()
+            for (i in 0 until project.clips.size - 1) {
+                if (transitionLength(project, i) == 0L) continue
+                val a = project.clips[i]
+                val b = project.clips[i + 1]
+                out += FrameRef(b.playUri, b.playClipStartMs(), b.width, b.height)
+                out += FrameRef(a.playUri, lastFrameMs(a), a.width, a.height)
+            }
+            return out
+        }
+
+        private fun lastFrameMs(c: VideoClip): Long = (c.playClipEndMs() - 40).coerceAtLeast(c.playClipStartMs())
+
+        fun transitionAt(project: Project, idx: Int, relMs: Long): TransitionInfo? {
+            val clips = project.clips
+            val c = clips[idx]
+            // outgoing half (live = clip A, other = first frame of B)
+            if (idx < clips.lastIndex) {
+                val d = transitionLength(project, idx)
+                if (d > 0 && relMs >= c.durationMs - d / 2) {
+                    val b = clips[idx + 1]
+                    val p = ((relMs - (c.durationMs - d / 2)).toFloat() / d).coerceIn(0f, 0.5f)
+                    return TransitionInfo(
+                        c.transition, p, liveIsFrom = true,
+                        other = FrameRef(b.playUri, b.playClipStartMs(), b.width, b.height),
+                        otherParams = build(project, b, project.clipStartMs(idx + 1), 0),
+                    )
+                }
+            }
+            // incoming half (live = clip B, other = last frame of A)
+            if (idx > 0) {
+                val d = transitionLength(project, idx - 1)
+                if (d > 0 && relMs < d / 2) {
+                    val a = clips[idx - 1]
+                    val p = (0.5f + relMs.toFloat() / d).coerceIn(0.5f, 1f)
+                    return TransitionInfo(
+                        a.transition, p, liveIsFrom = false,
+                        other = FrameRef(a.playUri, lastFrameMs(a), a.width, a.height),
+                        otherParams = build(project, a, project.clipStartMs(idx - 1), a.durationMs - 1),
+                    )
+                }
+            }
+            return null
+        }
 
         /** Builds params for [clip] at [relMs] (relative to clip start) on the timeline. */
         fun build(project: Project, clip: VideoClip, clipStartMs: Long, relMs: Long): FrameParams {
@@ -61,6 +128,20 @@ data class FrameParams(
         }
     }
 }
+
+/** A single source frame (used as the frozen side of a transition). */
+data class FrameRef(val uri: String, val srcMs: Long, val width: Int, val height: Int) {
+    val key: String get() = "$uri@$srcMs"
+}
+
+/** Transition state for one frame. [progress] runs 0..1 over the whole transition (cut at 0.5). */
+data class TransitionInfo(
+    val type: TransitionType,
+    val progress: Float,
+    val liveIsFrom: Boolean,
+    val other: FrameRef,
+    val otherParams: FrameParams,
+)
 
 fun interface FrameParamsProvider {
     /** @param relativeUs time since the first frame this shader instance received. */

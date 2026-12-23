@@ -48,12 +48,22 @@ class EditorScreenshots {
         return vm
     }
 
+    private fun twoClips(vm: EditorViewModel) {
+        val a = vm.project.clips[0]
+        val b = VideoClip(uri = "/sdcard/b.mp4", name = "Clip 2", sourceDurationMs = 20_000, width = 1920, height = 1080, fps = 30f)
+        vm.openForScreenshot(vm.project.copy(clips = listOf(a.copy(trimEndMs = 12_000, transition = TransitionType.CIRCLE), b)))
+        vm.preview.seekTo(11_000)
+        vm.transitionCut = 0
+    }
+
     private fun shot(name: String, panel: Panel = Panel.NONE, setup: (EditorViewModel) -> Unit = {}) {
         val vm = vm()
         setup(vm)
         val frame = javaClass.classLoader!!.getResourceAsStream("sample_frame.png")?.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
         compose.setContent {
-            androidx.compose.runtime.CompositionLocalProvider(LocalPreviewPlaceholder provides frame) { DkTheme { EditorScreen(vm, panel) } }
+            androidx.compose.runtime.CompositionLocalProvider(LocalPreviewPlaceholder provides frame) {
+                androidx.compose.runtime.CompositionLocalProvider(com.dk.videoeditor.ui.sheets.LocalTransitionThumbTime provides 0.42f) { DkTheme { EditorScreen(vm, panel) } }
+            }
         }
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("build/shots/$name.png")
@@ -63,5 +73,12 @@ class EditorScreenshots {
     @Config(qualifiers = "w852dp-h393dp-land-xxhdpi") @Test fun landscape() = shot("landscape")
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitAdjust() = shot("portrait_adjust", Panel.ADJUST) { it.selection = Selection.Clip(it.project.clips[0].id); it.adjustTab = 5 }
     @Config(qualifiers = "w852dp-h393dp-land-xxhdpi") @Test fun landscapeAdjust() = shot("landscape_adjust", Panel.ADJUST) { it.selection = Selection.Clip(it.project.clips[0].id); it.adjustTab = 5 }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitCuts() = shot("portrait_cuts") { twoClips(it) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTransition() = shot("portrait_transition", Panel.TRANSITION) { twoClips(it) }
+    @Config(qualifiers = "w852dp-h393dp-land-xxhdpi") @Test fun landscapeTransition() = shot("landscape_transition", Panel.TRANSITION) { twoClips(it) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitCrop() = shot("portrait_crop", Panel.CROP) {
+        it.selection = Selection.Clip(it.project.clips[0].id)
+        it.updateClip(it.project.clips[0].id) { c -> c.copy(crop = CropRect(0.22f, 0f, 0.54f, 1f)) }
+    }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitAudio() = shot("portrait_audio") { it.selection = Selection.Audio(it.project.audio[0].id) }
 }

@@ -55,6 +55,10 @@ class PreviewController(private val context: Context, private val scope: Corouti
     // ---- paused still preview (instant grading without re-seeking the decoder)
     private val stillSource = StillFrameSource(context, maxOf(720, previewShortEdge * 16 / 9))
     private val stillDispatcher = Dispatchers.IO.limitedParallelism(1)
+    /** Frozen neighbour frames for cut transitions (prefetched, peeked on the GL thread). */
+    val transitionFrames = TransitionFrameCache(context, maxOf(720, previewShortEdge * 16 / 9))
+    private var trKey: List<com.dk.videoeditor.engine.opengl.FrameRef> = emptyList()
+    private var trJob: Job? = null
     private var stillJob: Job? = null
     private val _still = MutableStateFlow<StillFrame?>(null)
     val still: StateFlow<StillFrame?> = _still
@@ -70,7 +74,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         _player.value?.release()
         val (w, h) = p.settings.previewSize(previewShortEdge)
         val exo = ExoPlayer.Builder(context).build()
-        exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params })))
+        exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params }) { transitionFrames.peek(it) }))
         exo.addListener(object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { applySpeed() }
             override fun onIsPlayingChanged(isPlaying: Boolean) {
@@ -126,6 +130,19 @@ class PreviewController(private val context: Context, private val scope: Corouti
         updateParams()
         requestStill()
         scheduleAudioMix(p)
+        prefetchTransitions(p)
+    }
+
+    private fun prefetchTransitions(p: Project) {
+        val refs = FrameParams.transitionFrames(p)
+        if (refs == trKey) return
+        trKey = refs
+        trJob?.cancel()
+        if (refs.isEmpty()) return
+        trJob = scope.launch(Dispatchers.IO) {
+            refs.forEach { if (isActive) transitionFrames.load(it) }
+            withContext(Dispatchers.Main) { _paramsFlow.value = params.copy() ; updateParams() }
+        }
     }
 
     private fun rebuildItems(p: Project, posMs: Long) {
@@ -148,7 +165,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val p = project
         val t = _position.value
         val (idx, rel) = p.clipAt(t) ?: run { params = FrameParams.BLACK; return }
-        params = FrameParams.build(p, p.clips[idx], p.clipStartMs(idx), rel)
+        params = FrameParams.buildAt(p, idx, rel)
         _paramsFlow.value = params
     }
 
@@ -284,5 +301,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         mixFile?.delete()
         stillJob?.cancel()
         runCatching { stillSource.release() }
+        trJob?.cancel()
+        runCatching { transitionFrames.release() }
     }
 }

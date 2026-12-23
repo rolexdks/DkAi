@@ -167,6 +167,9 @@ data class VideoClip(
     val audioFx: AudioFx = AudioFx.NONE,
     /** Audio was extracted to an audio track -> clip itself is silent. */
     val audioExtracted: Boolean = false,
+    /** Transition played at the cut between this clip and the next one. */
+    val transition: TransitionType = TransitionType.NONE,
+    val transitionMs: Long = 600,
 ) {
     val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
     val playUri: String get() = if (reversed && reversedUri != null) reversedUri else uri
@@ -422,4 +425,28 @@ fun gainAt(keys: List<GainKey>, relMs: Long): Float {
     val b = keys[hi]
     val t = (relMs - a.timeMs).toFloat() / (b.timeMs - a.timeMs).coerceAtLeast(1)
     return a.gain + (b.gain - a.gain) * t
+}
+
+
+/** 2D transitions at the cut between two main-track clips (rendered by the GPU compositor). */
+@Serializable
+enum class TransitionType(val id: Int, val label: String) {
+    NONE(0, "None"),
+    DISSOLVE(1, "Dissolve"),
+    FADE_BLACK(2, "Fade black"),
+    FLASH(3, "Flash"),
+    SLIDE_LEFT(4, "Slide left"),
+    SLIDE_RIGHT(5, "Slide right"),
+    SLIDE_UP(6, "Slide up"),
+    SLIDE_DOWN(7, "Slide down"),
+    WIPE(8, "Wipe"),
+    CIRCLE(9, "Circle"),
+    ZOOM_IN(10, "Zoom in"),
+    ZOOM_OUT(11, "Zoom out"),
+    SPIN(12, "Spin"),
+    BLUR(13, "Blur"),
+    GLITCH(14, "Glitch"),
+    PIXELATE(15, "Pixelate"),
+    DOORWAY(16, "Doorway"),
+    SWIRL(17, "Swirl"),
 }

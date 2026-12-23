@@ -79,4 +79,30 @@ class EngineTest {
         val off = a.copy(duckOn = false)
         assertTrue(!off.duckActive && off.gainKeys.size == 2)
     }
+
+    @Test fun transitionSplitsAroundCut() {
+        val a = VideoClip(uri = "a", sourceDurationMs = 10_000, transition = TransitionType.SLIDE_LEFT, transitionMs = 1000)
+        val b = VideoClip(uri = "b", sourceDurationMs = 8_000)
+        val p = Project(clips = listOf(a, b))
+        assertEquals(null, com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 0, 9_000))
+        val out = com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 0, 9_750)!!
+        assertTrue(out.liveIsFrom && kotlin.math.abs(out.progress - 0.25f) < 0.01f && out.other.uri == "b")
+        val inc = com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 1, 250)!!
+        assertTrue(!inc.liveIsFrom && kotlin.math.abs(inc.progress - 0.75f) < 0.01f && inc.other.uri == "a")
+        assertEquals(null, com.dk.videoeditor.engine.opengl.FrameParams.transitionAt(p, 1, 600))
+        assertEquals(2, com.dk.videoeditor.engine.opengl.FrameParams.transitionFrames(p).size)
+        // last clip's transition is ignored, and it is clamped to short clips
+        val short = p.copy(clips = listOf(a, b.copy(sourceDurationMs = 400, trimEndMs = 400)))
+        assertEquals(400L, com.dk.videoeditor.engine.opengl.FrameParams.transitionLength(short, 0))
+        assertEquals(0L, com.dk.videoeditor.engine.opengl.FrameParams.transitionLength(p, 1))
+    }
+
+    @Test fun cropResizeKeepsLockedRatio() {
+        val k = (9f / 16f) * 1080f / 1920f   // Shorts 9:16 on a 16:9 source, normalized
+        val r = com.dk.videoeditor.ui.sheets.cropResize(com.dk.videoeditor.model.CropRect(0.3f, 0f, 0.6164f, 1f), 3, -0.1f, -0.2f, k)
+        assertTrue(kotlin.math.abs((r.right - r.left) / (r.bottom - r.top) - k) < 0.001f)
+        assertTrue(r.left >= 0f && r.top >= 0f && r.right <= 1f && r.bottom <= 1f)
+        val free = com.dk.videoeditor.ui.sheets.cropResize(com.dk.videoeditor.model.CropRect(), 0, 0.2f, 0.1f, null)
+        assertEquals(0.2f, free.left, 0.001f); assertEquals(0.1f, free.top, 0.001f)
+    }
 }

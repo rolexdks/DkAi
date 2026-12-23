@@ -71,6 +71,7 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.SPEED -> SpeedPanel(vm, close)
         Panel.EFFECTS -> EffectsPanel(vm, close)
         Panel.CROP -> CropPanel(vm, close)
+        Panel.TRANSITION -> TransitionPanel(vm, close)
         Panel.TRANSFORM -> TransformPanel(vm, close)
         Panel.MASK -> MaskPanel(vm, close)
         Panel.OPACITY -> OpacityPanel(vm, close)

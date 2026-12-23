@@ -19,7 +19,7 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
     @Volatile private var pendingBitmap: Bitmap? = null
     @Volatile private var params: FrameParams = FrameParams()
     private val r = object : Renderer {
-        private val gl = DkGlRenderer()
+        val gl = DkGlRenderer()
         private var tex = 0
         private var texW = 1
         private var texH = 1
@@ -57,6 +57,9 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
         }
     }
     @Volatile private var lastUploaded: Bitmap? = null
+
+    /** Neighbour frames for cut transitions while paused. */
+    fun setFrames(f: (com.dk.videoeditor.engine.opengl.FrameRef) -> Bitmap?) { r.gl.frames = f }
 
     init {
         setEGLContextClientVersion(2)

@@ -2,6 +2,7 @@ package com.dk.videoeditor.ui.sheets
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,6 +12,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -66,31 +71,156 @@ fun EffectsPanel(vm: EditorViewModel, onDone: () -> Unit) {
 fun CropPanel(vm: EditorViewModel, onDone: () -> Unit) {
     val c = vm.selectedClip() ?: run { onDone(); return }
     val cr = c.crop
+    val srcW = c.width.coerceAtLeast(1).toFloat()
+    val srcH = c.height.coerceAtLeast(1).toFloat()
+    // locked ratio (w/h in source pixels), null = free
+    var lock by remember(c.id) { mutableStateOf<Float?>(null) }
+    var presetName by remember(c.id) { mutableStateOf(if (cr.isFull) "Original" else "Free") }
     fun set(n: CropRect, live: Boolean = true) = vm.updateClip(c.id, live) { it.copy(crop = n) }
     fun ratio(rw: Float, rh: Float) {
         // largest centred crop with the requested aspect
-        val src = c.width.toFloat() / c.height
+        val src = srcW / srcH
         val target = rw / rh
         val n = if (target < src) { val w = target / src; CropRect((1 - w) / 2, 0f, (1 + w) / 2, 1f) }
         else { val h = src / target; CropRect(0f, (1 - h) / 2, 1f, (1 + h) / 2) }
         set(n, false)
     }
+    data class Preset(val name: String, val w: Float, val h: Float, val canvas: AspectRatio?)
+    val presets = listOf(
+        Preset("YouTube 16:9", 16f, 9f, AspectRatio.R16_9),
+        Preset("Shorts 9:16", 9f, 16f, AspectRatio.R9_16),
+        Preset("Instagram 4:5", 4f, 5f, null),
+        Preset("Square 1:1", 1f, 1f, AspectRatio.R1_1),
+        Preset("3:4", 3f, 4f, AspectRatio.R3_4),
+        Preset("4:3", 4f, 3f, null),
+        Preset("Cinema 21:9", 21f, 9f, null),
+    )
     ToolPanel("Crop", onDone) {
         ChipRow {
-            Chip("Original", cr.isFull) { set(CropRect(), false) }
-            Chip("9:16", false) { ratio(9f, 16f) }
-            Chip("1:1", false) { ratio(1f, 1f) }
-            Chip("4:5", false) { ratio(4f, 5f) }
-            Chip("3:4", false) { ratio(3f, 4f) }
-            Chip("16:9", false) { ratio(16f, 9f) }
+            Chip("Free", presetName == "Free") { presetName = "Free"; lock = null }
+            Chip("Original", presetName == "Original") { presetName = "Original"; lock = null; set(CropRect(), false) }
+            presets.forEach { pr -> Chip(pr.name, presetName == pr.name) { presetName = pr.name; lock = pr.w / pr.h; ratio(pr.w, pr.h) } }
         }
-        Column {
-            DkSlider("Left", cr.left * 100, 0f..90f, onChange = { set(cr.copy(left = (it / 100f).coerceAtMost(cr.right - 0.1f))) }, onEnd = { vm.endLive() })
-            DkSlider("Right", cr.right * 100, 10f..100f, onChange = { set(cr.copy(right = (it / 100f).coerceAtLeast(cr.left + 0.1f))) }, onEnd = { vm.endLive() })
-            DkSlider("Top", cr.top * 100, 0f..90f, onChange = { set(cr.copy(top = (it / 100f).coerceAtMost(cr.bottom - 0.1f))) }, onEnd = { vm.endLive() })
-            DkSlider("Bottom", cr.bottom * 100, 10f..100f, onChange = { set(cr.copy(bottom = (it / 100f).coerceAtLeast(cr.top + 0.1f))) }, onEnd = { vm.endLive() })
+        CropBox(vm, c, lock, onChange = { set(it) }, onEnd = { vm.endLive() })
+        val pr = presets.firstOrNull { it.name == presetName }
+        val s = vm.project.settings
+        ChipRow {
+            if (pr?.canvas != null && s.aspect != pr.canvas) {
+                Chip("Set canvas to ${pr.canvas.label}", false) {
+                    vm.setSettings(s.copy(aspect = pr.canvas))
+                    vm.updateClip(c.id) { it.copy(transform = Transform()) }
+                }
+            }
+            Chip("Reset", false) { presetName = "Original"; lock = null; set(CropRect(), false) }
+        }
+        Text("Drag the box to move it, drag a corner to resize. Free = any size.", color = DkColors.TextDim, fontSize = 11.sp)
+    }
+}
+
+/** Visual crop editor: frame of the clip with a draggable/resizable crop rectangle. */
+@Composable
+private fun CropBox(vm: EditorViewModel, c: VideoClip, lock: Float?, onChange: (CropRect) -> Unit, onEnd: () -> Unit) {
+    val idx = vm.project.clips.indexOfFirst { it.id == c.id }
+    val rel = (vm.playhead - vm.project.clipStartMs(idx)).coerceIn(0, c.durationMs)
+    val srcMs = c.sourceTimeAt(rel) / 500 * 500
+    val img by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, c.uri, srcMs) {
+        value = vm.thumbs.get(c.uri, srcMs, 480)?.asImageBitmap()
+    }
+    val srcW = c.width.coerceAtLeast(1).toFloat()
+    val srcH = c.height.coerceAtLeast(1).toFloat()
+    val crop by rememberUpdatedState(c.crop)
+    val lockState by rememberUpdatedState(lock)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+        val conf = androidx.compose.ui.platform.LocalConfiguration.current
+        val maxH = (conf.screenHeightDp * (if (conf.screenWidthDp > conf.screenHeightDp) 0.42f else 0.26f)).dp
+        val ar = srcW / srcH
+        val bw = minOf(maxWidth, maxH * ar)
+        val bh = bw / ar
+        Box(
+            Modifier.size(bw, bh).background(Color(0xFF0B0B0C))
+                .pointerInput(c.id) {
+                    var mode = -1 // 0..3 corners (TL,TR,BL,BR), 4 move
+                    var cur = crop
+                    val hit = with(density) { 28.dp.toPx() }
+                    detectDragGestures(
+                        onDragStart = { o ->
+                            cur = crop
+                            val W = size.width.toFloat(); val H = size.height.toFloat()
+                            val corners = listOf(
+                                Offset(cur.left * W, cur.top * H), Offset(cur.right * W, cur.top * H),
+                                Offset(cur.left * W, cur.bottom * H), Offset(cur.right * W, cur.bottom * H),
+                            )
+                            val ci = corners.indexOfFirst { (it - o).getDistance() < hit }
+                            mode = when {
+                                ci >= 0 -> ci
+                                o.x in cur.left * W..cur.right * W && o.y in cur.top * H..cur.bottom * H -> 4
+                                else -> -1
+                            }
+                        },
+                        onDragEnd = { if (mode >= 0) onEnd(); mode = -1 },
+                        onDragCancel = { if (mode >= 0) onEnd(); mode = -1 },
+                        onDrag = { ch, d ->
+                            if (mode < 0) return@detectDragGestures
+                            ch.consume()
+                            val dx = d.x / size.width; val dy = d.y / size.height
+                            cur = if (mode == 4) {
+                                val w = cur.right - cur.left; val h = cur.bottom - cur.top
+                                val l = (cur.left + dx).coerceIn(0f, 1f - w); val t = (cur.top + dy).coerceIn(0f, 1f - h)
+                                CropRect(l, t, l + w, t + h)
+                            } else cropResize(cur, mode, dx, dy, lockState?.let { it * srcH / srcW })
+                            onChange(cur)
+                        },
+                    )
+                },
+        ) {
+            (img ?: com.dk.videoeditor.ui.canvas.LocalPreviewPlaceholder.current)?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.FillBounds) }
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                val W = size.width; val H = size.height
+                val l = crop.left * W; val t = crop.top * H; val r = crop.right * W; val b = crop.bottom * H
+                val dim = Color.Black.copy(alpha = 0.6f)
+                drawRect(dim, Offset.Zero, Size(W, t))
+                drawRect(dim, Offset(0f, b), Size(W, H - b))
+                drawRect(dim, Offset(0f, t), Size(l, b - t))
+                drawRect(dim, Offset(r, t), Size(W - r, b - t))
+                val y = DkColors.Yellow
+                for (k in 1..2) {
+                    drawLine(Color.White.copy(alpha = 0.35f), Offset(l + (r - l) * k / 3, t), Offset(l + (r - l) * k / 3, b), 1f)
+                    drawLine(Color.White.copy(alpha = 0.35f), Offset(l, t + (b - t) * k / 3), Offset(r, t + (b - t) * k / 3), 1f)
+                }
+                drawRect(y, Offset(l, t), Size(r - l, b - t), style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+                val len = 14.dp.toPx(); val sw = 4.dp.toPx()
+                listOf(Offset(l, t) to Offset(1f, 1f), Offset(r, t) to Offset(-1f, 1f), Offset(l, b) to Offset(1f, -1f), Offset(r, b) to Offset(-1f, -1f)).forEach { (pt, dir) ->
+                    drawLine(y, pt, Offset(pt.x + dir.x * len, pt.y), sw)
+                    drawLine(y, pt, Offset(pt.x, pt.y + dir.y * len), sw)
+                }
+            }
         }
     }
+}
+
+/**
+ * Resizes [cr] by dragging corner [corner] (0 TL, 1 TR, 2 BL, 3 BR) by (dx, dy) in normalized units.
+ * [k] = locked width/height ratio in normalized units (null = free).
+ */
+internal fun cropResize(cr: CropRect, corner: Int, dx: Float, dy: Float, k: Float?): CropRect {
+    val left = corner == 0 || corner == 2
+    val top = corner == 0 || corner == 1
+    val ax = if (left) cr.right else cr.left
+    val ay = if (top) cr.bottom else cr.top
+    val nx = (if (left) cr.left else cr.right) + dx
+    val ny = (if (top) cr.top else cr.bottom) + dy
+    val minS = 0.08f
+    var w = (if (left) ax - nx else nx - ax).coerceAtLeast(minS)
+    var h = (if (top) ay - ny else ny - ay).coerceAtLeast(minS)
+    if (k != null) { if (w / h > k) w = k * h else h = w / k }
+    val maxW = if (left) ax else 1f - ax
+    val maxH = if (top) ay else 1f - ay
+    if (w > maxW) { val s = maxW / w; w *= s; if (k != null) h *= s }
+    if (h > maxH) { val s = maxH / h; h *= s; if (k != null) w *= s }
+    val l = if (left) ax - w else ax
+    val t = if (top) ay - h else ay
+    return CropRect(l, t, l + w, t + h)
 }
 
 @Composable

@@ -1,7 +1,10 @@
 package com.dk.videoeditor.engine.opengl
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Color
+import android.opengl.GLUtils
+import com.dk.videoeditor.model.TransitionType
 import android.opengl.GLES20
 import androidx.media3.common.VideoFrameProcessingException
 import androidx.media3.common.util.Size
@@ -24,13 +27,29 @@ class DkCompositorEffect(
     private val outWidth: Int,
     private val outHeight: Int,
     private val provider: FrameParamsProvider,
+    /** Supplies the frozen neighbour frame of a cut transition (null = transitions skipped). */
+    private val frames: ((FrameRef) -> Bitmap?)? = null,
 ) : GlEffect {
     override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram =
-        DkCompositorProgram(outWidth, outHeight, provider)
+        DkCompositorProgram(outWidth, outHeight, provider, frames)
 }
 
 /** The DK compositor/grading shader. Used by Media3 (playback/export) and by the paused still preview. */
 class DkGlRenderer {
+
+    /** Neighbour-frame lookup for cut transitions. */
+    var frames: ((FrameRef) -> Bitmap?)? = null
+
+    // ---- transition pass state
+    private var trProgram = 0
+    private val trLocs = HashMap<String, Int>()
+    private val fbo = IntArray(2)
+    private val fboTex = IntArray(2)
+    private var fboW = 0
+    private var fboH = 0
+    private var otherTex = 0
+    private var otherKey: String? = null
+    private var otherBmp: Bitmap? = null
 
     private var program = 0
     private var lutTex = 0
@@ -43,9 +62,15 @@ class DkGlRenderer {
     fun ensureProgram() { if (program == 0) program = buildProgram() }
 
     /** Forget GL handles after the EGL context was lost (GLSurfaceView recreation). */
-    fun resetContext() { program = 0; lutTex = 0; lutKey = null; locs.clear() }
+    fun resetContext() {
+        program = 0; lutTex = 0; lutKey = null; locs.clear()
+        trProgram = 0; trLocs.clear(); fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
+        otherTex = 0; otherKey = null; otherBmp = null
+    }
 
-    private fun buildProgram(): Int {
+    private fun buildProgram(): Int = link(Shaders.FRAGMENT)
+
+    private fun link(fragment: String): Int {
         fun compile(type: Int, src: String): Int {
             val s = GLES20.glCreateShader(type)
             GLES20.glShaderSource(s, src)
@@ -60,7 +85,7 @@ class DkGlRenderer {
             return s
         }
         val vs = compile(GLES20.GL_VERTEX_SHADER, Shaders.VERTEX)
-        val fs = compile(GLES20.GL_FRAGMENT_SHADER, Shaders.FRAGMENT)
+        val fs = compile(GLES20.GL_FRAGMENT_SHADER, fragment)
         val p = GLES20.glCreateProgram()
         GLES20.glAttachShader(p, vs)
         GLES20.glAttachShader(p, fs)
@@ -98,6 +123,95 @@ class DkGlRenderer {
 
     /** Draws [inputTexId] (GL y-up texture of size inW x inH) into the bound framebuffer of size outW x outH. */
     fun draw(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
+        val tr = fp.transition
+        val bmp = if (tr != null && fp.visible && tr.type != TransitionType.NONE) runCatching { frames?.invoke(tr.other) }.getOrNull() else null
+        if (tr == null || bmp == null || bmp.isRecycled) {
+            drawCore(inputTexId, inW, inH, outW, outH, fp)
+            return
+        }
+        val prevFb = IntArray(1)
+        GLES20.glGetIntegerv(GLES20.GL_FRAMEBUFFER_BINDING, prevFb, 0)
+        val vp = IntArray(4)
+        GLES20.glGetIntegerv(GLES20.GL_VIEWPORT, vp, 0)
+        ensureFbos(outW, outH)
+        // 1) live frame, fully composited
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fbo[0])
+        GLES20.glViewport(0, 0, outW, outH)
+        drawCore(inputTexId, inW, inH, outW, outH, fp)
+        // 2) frozen neighbour frame with its own clip's grade/transform
+        val ot = uploadOther(tr.other.key, bmp)
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fbo[1])
+        GLES20.glViewport(0, 0, outW, outH)
+        drawCore(ot, bmp.width, bmp.height, outW, outH, tr.otherParams)
+        // 3) blend into the real output
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, prevFb[0])
+        GLES20.glViewport(vp[0], vp[1], vp[2], vp[3])
+        val from = if (tr.liveIsFrom) fboTex[0] else fboTex[1]
+        val to = if (tr.liveIsFrom) fboTex[1] else fboTex[0]
+        drawTransition(from, to, tr, outW, outH)
+    }
+
+    private fun ensureFbos(w: Int, h: Int) {
+        if (fbo[0] != 0 && fboW == w && fboH == h) return
+        if (fbo[0] != 0) {
+            GLES20.glDeleteFramebuffers(2, fbo, 0)
+            GLES20.glDeleteTextures(2, fboTex, 0)
+        }
+        GLES20.glGenFramebuffers(2, fbo, 0)
+        GLES20.glGenTextures(2, fboTex, 0)
+        for (i in 0..1) {
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, fboTex[i])
+            GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGBA, w, h, 0, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, null)
+            texParams()
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fbo[i])
+            GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, fboTex[i], 0)
+        }
+        fboW = w; fboH = h
+    }
+
+    private fun texParams() {
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+    }
+
+    private fun uploadOther(key: String, bmp: Bitmap): Int {
+        if (otherTex == 0) {
+            val t = IntArray(1); GLES20.glGenTextures(1, t, 0); otherTex = t[0]; otherKey = null
+        }
+        if (otherKey != key || otherBmp !== bmp) {
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, otherTex)
+            GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, bmp, 0)
+            texParams()
+            otherKey = key; otherBmp = bmp
+        }
+        return otherTex
+    }
+
+    private fun drawTransition(from: Int, to: Int, tr: TransitionInfo, outW: Int, outH: Int) {
+        if (trProgram == 0) trProgram = link(TransitionShader.FRAGMENT)
+        fun l(n: String) = trLocs.getOrPut(n) { GLES20.glGetUniformLocation(trProgram, n) }
+        GLES20.glUseProgram(trProgram)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, from)
+        GLES20.glUniform1i(l("uFrom"), 0)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE1)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, to)
+        GLES20.glUniform1i(l("uTo"), 1)
+        GLES20.glUniform1f(l("uP"), tr.progress)
+        GLES20.glUniform1f(l("uType"), tr.type.id.toFloat())
+        GLES20.glUniform1f(l("uRatio"), outW.toFloat() / outH.coerceAtLeast(1))
+        val aPos = GLES20.glGetAttribLocation(trProgram, "aFramePosition")
+        quad.position(0)
+        GLES20.glEnableVertexAttribArray(aPos)
+        GLES20.glVertexAttribPointer(aPos, 4, GLES20.GL_FLOAT, false, 0, quad)
+        GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
+        GLES20.glDisableVertexAttribArray(aPos)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+    }
+
+    private fun drawCore(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
         ensureProgram()
         GLES20.glUseProgram(program)
 
@@ -177,6 +291,11 @@ class DkGlRenderer {
     }
 
     fun release() {
+        if (trProgram != 0) GLES20.glDeleteProgram(trProgram)
+        if (fbo[0] != 0) { GLES20.glDeleteFramebuffers(2, fbo, 0); GLES20.glDeleteTextures(2, fboTex, 0) }
+        if (otherTex != 0) GLES20.glDeleteTextures(1, intArrayOf(otherTex), 0)
+        trProgram = 0; trLocs.clear(); fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
+        otherTex = 0; otherKey = null; otherBmp = null
         if (lutTex != 0) GLES20.glDeleteTextures(1, intArrayOf(lutTex), 0)
         if (program != 0) GLES20.glDeleteProgram(program)
         lutTex = 0
@@ -190,8 +309,9 @@ class DkCompositorProgram(
     private val outW: Int,
     private val outH: Int,
     private val provider: FrameParamsProvider,
+    frames: ((FrameRef) -> Bitmap?)? = null,
 ) : BaseGlShaderProgram(/* useHighPrecisionColorComponents= */ false, /* texturePoolCapacity= */ 1) {
-    private val renderer = DkGlRenderer()
+    private val renderer = DkGlRenderer().also { it.frames = frames }
     private var inW = 1
     private var inH = 1
     private var firstPtsUs = Long.MIN_VALUE
