@@ -56,7 +56,7 @@ object TimelineMixer {
             if (a.volume <= 0f) continue
             list += AudioSegment(
                 a.uri, a.startMs, a.durationMs, a.trimStartMs, a.trimEndMs, a.speed, false, a.volume,
-                a.fadeInMs, a.fadeOutMs, if (includeGainKeys) a.gainKeys else emptyList(), a.voiceEnhance, a.audioFx,
+                a.fadeInMs, a.fadeOutMs, if (includeGainKeys && a.duckOn) a.gainKeys else emptyList(), a.voiceEnhance, a.audioFx,
                 when { a.isVoiceover -> AudioSegment.Kind.VOICEOVER; a.isSfx -> AudioSegment.Kind.SFX; else -> AudioSegment.Kind.MUSIC },
             )
         }

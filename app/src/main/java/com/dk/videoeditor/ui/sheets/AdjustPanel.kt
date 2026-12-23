@@ -74,7 +74,7 @@ fun AdjustPanel(vm: EditorViewModel, onDone: () -> Unit) {
     val end = { vm.endLive() }
 
     ToolPanel(
-        "", onDone,
+        "", onDone, scroll = false,
         leading = {
             Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable {
                 val n = SavedGrade("Preset ${saved.size + 1}", g)
@@ -196,9 +196,27 @@ private fun CurvesTab(g: ColorGrade, set: (ColorGrade) -> Unit, end: () -> Unit)
     }))
     var dragIdx by remember { mutableIntStateOf(-1) }
     val ptsState = rememberUpdatedState(pts)
-    Box(Modifier.fillMaxWidth().height(200.dp).padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+    Text("Drag points. Tap to add a point, double-tap a point to remove it.", color = DkColors.TextDim, fontSize = 11.sp)
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+        // big graph: full panel width, near-square (capped so it never pushes the panel too tall)
+        val side = minOf(maxWidth, 420.dp)
         Canvas(
-            Modifier.aspectRatio(1f).fillMaxHeight().background(DkColors.Panel2)
+            Modifier.width(side).height(side * 0.85f).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2)
+                .pointerInput(ch) {
+                    detectTapGestures(
+                        onTap = { o ->
+                            val p = ptsState.value
+                            val x = (o.x / size.width).coerceIn(0.02f, 0.98f)
+                            val y = (1 - o.y / size.height).coerceIn(0f, 1f)
+                            if (p.none { kotlin.math.abs(it.x - x) < 0.04f } && p.size < 12) { upd((p + CurvePoint(x, y)).sortedBy { it.x }); end() }
+                        },
+                        onDoubleTap = { o ->
+                            val p = ptsState.value
+                            val i = p.indices.minByOrNull { i -> hypot(p[i].x * size.width - o.x, (1 - p[i].y) * size.height - o.y) } ?: return@detectTapGestures
+                            if (i != 0 && i != p.lastIndex && hypot(p[i].x * size.width - o.x, (1 - p[i].y) * size.height - o.y) < 40.dp.toPx()) { upd(p.filterIndexed { k, _ -> k != i }); end() }
+                        },
+                    )
+                }
                 .pointerInput(ch) {
                     detectDragGestures(
                         onDragStart = { o ->
@@ -231,7 +249,10 @@ private fun CurvesTab(g: ColorGrade, set: (ColorGrade) -> Unit, end: () -> Unit)
                 if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
             }
             drawPath(path, colors[ch], style = Stroke(2.dp.toPx()))
-            pts.forEach { drawCircle(colors[ch], 6.dp.toPx(), Offset(it.x * size.width, (1 - it.y) * size.height)) }
+            pts.forEach {
+                drawCircle(Color.Black, 9.dp.toPx(), Offset(it.x * size.width, (1 - it.y) * size.height))
+                drawCircle(colors[ch], 7.dp.toPx(), Offset(it.x * size.width, (1 - it.y) * size.height))
+            }
         }
     }
     TextButton(onClick = { upd(DEFAULT_CURVE); end() }) { Text("Reset curve", color = DkColors.TextDim) }

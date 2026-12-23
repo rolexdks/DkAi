@@ -24,6 +24,15 @@ enum class AspectRatio(val label: String, val w: Int, val h: Int) {
     R16_9("16:9", 16, 9);
 
     val ratio: Float get() = w.toFloat() / h
+
+    companion object {
+        /** Closest canvas ratio for a source video (16:9 YouTube -> 16:9, 9:16 Reels -> 9:16 ...). */
+        fun closestTo(width: Int, height: Int): AspectRatio {
+            if (width <= 0 || height <= 0) return R9_16
+            val r = width.toFloat() / height
+            return entries.minBy { kotlin.math.abs(kotlin.math.ln(it.ratio / r)) }
+        }
+    }
 }
 
 @Serializable
@@ -128,6 +137,8 @@ data class VideoClip(
     val sourceDurationMs: Long,
     val width: Int = 1080,
     val height: Int = 1920,
+    /** Detected source frame rate (0 = unknown). */
+    val fps: Float = 0f,
     val trimStartMs: Long = 0,
     val trimEndMs: Long = sourceDurationMs,
     val speed: Float = 1f,
@@ -192,6 +203,8 @@ data class AudioClip(
     val speed: Float = 1f,
     /** Volume automation (ducking). time relative to clip start on timeline, gain 0..1 */
     val gainKeys: List<GainKey> = emptyList(),
+    /** Ducking on/off switch (keys are kept so it can be turned back on instantly). */
+    val duckOn: Boolean = true,
     val duckLevel: Float = 0.25f,
     val duckSource: DuckSource = DuckSource.VOICE_IN_VIDEO,
     val beats: List<Long> = emptyList(),
@@ -201,6 +214,7 @@ data class AudioClip(
 ) {
     val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
     val endMs: Long get() = startMs + durationMs
+    val duckActive: Boolean get() = duckOn && gainKeys.isNotEmpty()
 }
 
 @Serializable

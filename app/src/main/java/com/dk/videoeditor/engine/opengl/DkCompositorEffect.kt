@@ -29,29 +29,21 @@ class DkCompositorEffect(
         DkCompositorProgram(outWidth, outHeight, provider)
 }
 
-class DkCompositorProgram(
-    private val outW: Int,
-    private val outH: Int,
-    private val provider: FrameParamsProvider,
-) : BaseGlShaderProgram(/* useHighPrecisionColorComponents= */ false, /* texturePoolCapacity= */ 1) {
+/** The DK compositor/grading shader. Used by Media3 (playback/export) and by the paused still preview. */
+class DkGlRenderer {
 
     private var program = 0
     private var lutTex = 0
     private var lutKey: Any? = null
-    private var inW = 1
-    private var inH = 1
-    private var firstPtsUs = Long.MIN_VALUE
     private val locs = HashMap<String, Int>()
     private val quad: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 4).order(ByteOrder.nativeOrder()).asFloatBuffer().apply {
         put(floatArrayOf(-1f, -1f, 0f, 1f, 1f, -1f, 0f, 1f, -1f, 1f, 0f, 1f, 1f, 1f, 0f, 1f)); position(0)
     }
 
-    override fun configure(inputWidth: Int, inputHeight: Int): Size {
-        inW = inputWidth
-        inH = inputHeight
-        if (program == 0) program = buildProgram()
-        return Size(outW, outH)
-    }
+    fun ensureProgram() { if (program == 0) program = buildProgram() }
+
+    /** Forget GL handles after the EGL context was lost (GLSurfaceView recreation). */
+    fun resetContext() { program = 0; lutTex = 0; lutKey = null; locs.clear() }
 
     private fun buildProgram(): Int {
         fun compile(type: Int, src: String): Int {
@@ -104,9 +96,9 @@ class DkCompositorProgram(
         lutKey = key
     }
 
-    override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
-        if (firstPtsUs == Long.MIN_VALUE) firstPtsUs = presentationTimeUs
-        val fp = provider.paramsAt((presentationTimeUs - firstPtsUs).coerceAtLeast(0))
+    /** Draws [inputTexId] (GL y-up texture of size inW x inH) into the bound framebuffer of size outW x outH. */
+    fun draw(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
+        ensureProgram()
         GLES20.glUseProgram(program)
 
         if (!fp.visible) {
@@ -184,11 +176,41 @@ class DkCompositorProgram(
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
     }
 
-    override fun release() {
-        super.release()
+    fun release() {
         if (lutTex != 0) GLES20.glDeleteTextures(1, intArrayOf(lutTex), 0)
         if (program != 0) GLES20.glDeleteProgram(program)
         lutTex = 0
         program = 0
+        lutKey = null
+        locs.clear()
+    }
+}
+
+class DkCompositorProgram(
+    private val outW: Int,
+    private val outH: Int,
+    private val provider: FrameParamsProvider,
+) : BaseGlShaderProgram(/* useHighPrecisionColorComponents= */ false, /* texturePoolCapacity= */ 1) {
+    private val renderer = DkGlRenderer()
+    private var inW = 1
+    private var inH = 1
+    private var firstPtsUs = Long.MIN_VALUE
+
+    override fun configure(inputWidth: Int, inputHeight: Int): Size {
+        inW = inputWidth
+        inH = inputHeight
+        renderer.ensureProgram()
+        return Size(outW, outH)
+    }
+
+    override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
+        if (firstPtsUs == Long.MIN_VALUE) firstPtsUs = presentationTimeUs
+        val fp = provider.paramsAt((presentationTimeUs - firstPtsUs).coerceAtLeast(0))
+        renderer.draw(inputTexId, inW, inH, outW, outH, fp)
+    }
+
+    override fun release() {
+        super.release()
+        renderer.release()
     }
 }

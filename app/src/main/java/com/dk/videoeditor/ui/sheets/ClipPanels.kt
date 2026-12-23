@@ -84,7 +84,7 @@ fun CropPanel(vm: EditorViewModel, onDone: () -> Unit) {
             Chip("3:4", false) { ratio(3f, 4f) }
             Chip("16:9", false) { ratio(16f, 9f) }
         }
-        Column(Modifier.verticalScroll(rememberScrollState())) {
+        Column {
             DkSlider("Left", cr.left * 100, 0f..90f, onChange = { set(cr.copy(left = (it / 100f).coerceAtMost(cr.right - 0.1f))) }, onEnd = { vm.endLive() })
             DkSlider("Right", cr.right * 100, 10f..100f, onChange = { set(cr.copy(right = (it / 100f).coerceAtLeast(cr.left + 0.1f))) }, onEnd = { vm.endLive() })
             DkSlider("Top", cr.top * 100, 0f..90f, onChange = { set(cr.copy(top = (it / 100f).coerceAtMost(cr.bottom - 0.1f))) }, onEnd = { vm.endLive() })
@@ -125,7 +125,7 @@ fun MaskPanel(vm: EditorViewModel, onDone: () -> Unit) {
     fun set(n: Mask, live: Boolean = true) = vm.updateClip(c.id, live) { it.copy(mask = n) }
     ToolPanel("Mask", onDone) {
         ChipRow { MaskShape.entries.forEach { s -> Chip(s.label, m.shape == s) { set(m.copy(shape = s), false) } } }
-        if (m.shape != MaskShape.NONE) Column(Modifier.verticalScroll(rememberScrollState())) {
+        if (m.shape != MaskShape.NONE) Column {
             DkSlider("Center X", m.centerX * 100, 0f..100f, onChange = { set(m.copy(centerX = it / 100f)) }, onEnd = { vm.endLive() })
             DkSlider("Center Y", m.centerY * 100, 0f..100f, onChange = { set(m.copy(centerY = it / 100f)) }, onEnd = { vm.endLive() })
             DkSlider("Size", m.size * 100, 2f..150f, onChange = { set(m.copy(size = it / 100f)) }, onEnd = { vm.endLive() })

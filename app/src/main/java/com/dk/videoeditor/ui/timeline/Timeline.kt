@@ -28,6 +28,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
@@ -35,6 +42,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -92,11 +102,12 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                                 val dx = ch.positionChange().x
                                 if (dx != 0f) {
                                     val cur = vm.preview.position.value
-                                    vm.preview.seekTo((cur - dx / (pxPerSec / 1000f)).toLong())
+                                    vm.preview.scrubTo((cur - dx / (pxPerSec / 1000f)).toLong())
                                 }
                             }
                         }
                     } while (e.changes.any { it.pressed })
+                    vm.preview.endScrub()
                 }
             },
     ) {
@@ -117,7 +128,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                             }
                             Item(vm, Selection.Overlay(o.id), sel, o.startMs, o.durationMs, xOf(o.startMs), pxPerMs, widthPx, DkColors.Overlay, label, o.status != null) { w ->
                                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.VIDEO || o.kind == OverlayKind.STICKER_IMAGE) o.uri?.let { u ->
-                                    if (o.kind == OverlayKind.VIDEO) Strip(vm, u, o.trimStartMs, 1f, false, w, pxPerMs, TRACK_H)
+                                    if (o.kind == OverlayKind.VIDEO) Strip(vm, u, o.trimStartMs, 1f, w, pxPerMs, TRACK_H)
                                 }
                             }
                         }
@@ -177,8 +188,8 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                     Lane(TRACK_H) {
                         p.audio.filter { it.lane == lane }.forEach { a ->
                             val status = vm.analysing[a.uri]
-                            Item(vm, Selection.Audio(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, widthPx, DkColors.Audio, status ?: a.name, status != null) { w ->
-                                Waveform(vm.waveforms[a.uri], a, w, pxPerMs)
+                            Item(vm, Selection.Audio(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, widthPx, DkColors.Audio, status ?: a.name, status != null, lanesDownward = true) { w ->
+                                Waveform(vm, vm.waveforms[a.uri], a, w, pxPerMs)
                             }
                         }
                     }
@@ -190,7 +201,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                         val start = acc
                         acc += c.durationMs
                         Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, widthPx, DkColors.Panel3, null, main = true, badge = formatSec(c.durationMs)) { w ->
-                            Strip(vm, c.uri, 0, c.speed, c.reversed, w, pxPerMs, MAIN_H, c)
+                            Strip(vm, c.uri, 0, c.speed, w, pxPerMs, MAIN_H, c)
                         }
                     }
                     val endX = xOf(acc)
@@ -234,6 +245,9 @@ private fun Lane(h: Dp, content: @Composable BoxScope.() -> Unit) {
     Box(Modifier.fillMaxWidth().height(h).clipToBounds(), content = content)
 }
 
+/** Part of an item that is on screen: [from] = px from the item's start, [width] = visible px. */
+data class ItemWindow(val from: Float, val width: Float, val full: Float)
+
 @Composable
 private fun Item(
     vm: EditorViewModel,
@@ -249,77 +263,121 @@ private fun Item(
     busy: Boolean = false,
     main: Boolean = false,
     badge: String? = null,
-    content: @Composable BoxScope.(Float) -> Unit,
+    lanesDownward: Boolean = false,
+    content: @Composable BoxScope.(ItemWindow) -> Unit,
 ) {
     val w = durationMs * pxPerMs
-    if (x + w < -50 || x > viewW + 50) return
+    if (x + w < 0 || x > viewW) return
+    // Only the on-screen part is laid out. A 50 minute clip at high zoom is millions of px wide,
+    // which Compose would otherwise clamp to the screen width (the old "only a few seconds" bug).
+    val visL = maxOf(x, 0f)
+    val visR = minOf(x + w, viewW.toFloat())
+    val win = ItemWindow(visL - x, (visR - visL).coerceAtLeast(2f), w)
+    val showLeftEdge = x >= -2f
+    val showRightEdge = x + w <= viewW + 2f
     val density = LocalDensity.current
     val selected = me == sel
-    val shape = RoundedCornerShape(6.dp)
-    val hw = with(density) { HANDLE_W.toPx() }
-    var dragAcc by remember { mutableFloatStateOf(0f) }
-    var laneAcc by remember { mutableFloatStateOf(0f) }
+    val shape = RoundedCornerShape(
+        topStart = if (showLeftEdge) 6.dp else 0.dp, bottomStart = if (showLeftEdge) 6.dp else 0.dp,
+        topEnd = if (showRightEdge) 6.dp else 0.dp, bottomEnd = if (showRightEdge) 6.dp else 0.dp,
+    )
     val laneH = with(density) { TRACK_H.toPx() }
+    val startState = rememberUpdatedState(startMs)
+    val pxState = rememberUpdatedState(pxPerMs)
+    var coords by remember { mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
+    var dragging by remember { mutableStateOf(false) }
+    var dragDy by remember { mutableFloatStateOf(0f) }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     Box(
         Modifier
-            .offset { IntOffset(x.roundToInt(), 0) }
-            .width(with(density) { w.coerceAtLeast(2f).toDp() })
+            .offset { IntOffset(visL.roundToInt(), 0) }
+            .width(with(density) { win.width.toDp() })
             .fillMaxHeight()
+            .zIndex(if (dragging) 10f else 0f)
+            .graphicsLayer { translationY = dragDy; if (dragging) { scaleY = 1.06f; alpha = 0.92f } }
+            .onGloballyPositioned { coords = it }
             .padding(vertical = 3.dp, horizontal = 0.5.dp),
     ) {
         Box(
             Modifier.fillMaxSize().clip(shape).background(color.copy(alpha = if (busy) 0.5f else 1f))
                 .clickable { vm.selection = if (selected) Selection.None else me }
                 .then(
-                    if (selected && !main) Modifier.pointerInput(me) {
-                        detectDragGesturesAfterLongPress(
-                            onDragStart = { dragAcc = 0f; laneAcc = 0f },
-                            onDragEnd = { vm.endLive() },
-                            onDragCancel = { vm.endLive() },
-                        ) { change, d ->
-                            change.consume()
-                            dragAcc += d.x
-                            laneAcc += d.y
-                            val laneDelta = when { laneAcc > laneH * 0.8f -> { laneAcc = 0f; -1 }; laneAcc < -laneH * 0.8f -> { laneAcc = 0f; 1 }; else -> 0 }
-                            val newStart = startMs + (dragAcc / pxPerMs).toLong()
-                            if (abs(d.x) > 0 || laneDelta != 0) {
-                                dragAcc = 0f
-                                vm.moveItem(me, newStart, laneDelta, liveOnly = true)
+                    if (!main) Modifier.pointerInput(me) {
+                        // Press & hold (no need to select first), then drag left/right to move in time,
+                        // up/down to move to another lane. Uses root coordinates because the item itself
+                        // moves under the finger while dragging.
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            val c0 = coords ?: return@awaitEachGesture
+                            val startRoot = c0.localToRoot(down.position)
+                            val long = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                                while (true) {
+                                    val e = awaitPointerEvent()
+                                    val ch = e.changes.firstOrNull { it.id == down.id } ?: return@withTimeoutOrNull false
+                                    if (!ch.pressed) return@withTimeoutOrNull false
+                                    if ((ch.position - down.position).getDistance() > viewConfiguration.touchSlop * 1.5f) return@withTimeoutOrNull false
+                                }
+                                @Suppress("UNREACHABLE_CODE")
+                                false
+                            }
+                            if (long != null) return@awaitEachGesture // released or moved: normal tap / timeline scroll
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                            vm.preview.pause()
+                            vm.selection = me
+                            dragging = true
+                            val origin = startState.value
+                            try {
+                                while (true) {
+                                    val e = awaitPointerEvent()
+                                    val ch = e.changes.firstOrNull { it.id == down.id } ?: break
+                                    if (!ch.pressed) { ch.consume(); break }
+                                    val c = coords ?: break
+                                    val root = c.localToRoot(ch.position)
+                                    e.changes.forEach { it.consume() }
+                                    val dxMs = ((root.x - startRoot.x) / pxState.value).toLong()
+                                    val ns = (origin + dxMs).coerceAtLeast(0)
+                                    if (ns != startState.value) vm.moveItem(me, ns, 0, liveOnly = true)
+                                    dragDy = root.y - startRoot.y
+                                }
+                            } finally {
+                                val steps = (dragDy / laneH).roundToInt()
+                                val laneDelta = if (lanesDownward) steps else -steps
+                                if (laneDelta != 0) vm.moveItem(me, startState.value, laneDelta, liveOnly = true)
+                                dragging = false
+                                dragDy = 0f
+                                vm.endLive()
                             }
                         }
                     } else Modifier,
                 ),
         ) {
-            content(w)
+            content(win)
+            val pad = if (selected && showLeftEdge) HANDLE_W + 2.dp else 6.dp
             if (label != null) Text(
                 label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.align(Alignment.CenterStart).padding(horizontal = if (selected) HANDLE_W + 2.dp else 6.dp),
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = pad, end = 6.dp),
             )
             if (main) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp).background(DkColors.Magenta))
             if (badge != null) Text(
                 badge, color = Color.White, fontSize = 10.sp,
-                modifier = Modifier.align(Alignment.TopStart).padding(start = if (selected) HANDLE_W + 2.dp else 4.dp, top = 2.dp)
+                modifier = Modifier.align(Alignment.TopStart).padding(start = if (selected && showLeftEdge) HANDLE_W + 2.dp else 4.dp, top = 2.dp)
                     .background(Color(0x99000000), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp),
             )
         }
         if (selected) {
             Box(Modifier.fillMaxSize().border(2.dp, DkColors.Yellow, shape))
-            // trim handles
-            TrimHandle(Modifier.align(Alignment.CenterStart), true) { dx, end ->
+            if (showLeftEdge) TrimHandle(Modifier.align(Alignment.CenterStart), true) { dx, end ->
                 if (end) { vm.endLive(); return@TrimHandle }
                 val dMs = (dx / pxPerMs).toLong()
-                if (dMs == 0L) return@TrimHandle
-                trim(vm, me, true, dMs)
+                if (dMs != 0L) trim(vm, me, true, dMs)
             }
-            TrimHandle(Modifier.align(Alignment.CenterEnd), false) { dx, end ->
+            if (showRightEdge) TrimHandle(Modifier.align(Alignment.CenterEnd), false) { dx, end ->
                 if (end) { vm.endLive(); return@TrimHandle }
                 val dMs = (dx / pxPerMs).toLong()
-                if (dMs == 0L) return@TrimHandle
-                trim(vm, me, false, dMs)
+                if (dMs != 0L) trim(vm, me, false, dMs)
             }
         }
     }
-    @Suppress("UNUSED_VARIABLE") val unused = hw
 }
 
 private fun trim(vm: EditorViewModel, me: Selection, left: Boolean, dMs: Long) {
@@ -339,89 +397,148 @@ private fun trim(vm: EditorViewModel, me: Selection, left: Boolean, dMs: Long) {
 
 @Composable
 private fun TrimHandle(modifier: Modifier, left: Boolean, onDrag: (Float, Boolean) -> Unit) {
-    var acc by remember { mutableFloatStateOf(0f) }
     Box(
         modifier.width(HANDLE_W).fillMaxHeight()
             .clip(if (left) RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp) else RoundedCornerShape(topEnd = 6.dp, bottomEnd = 6.dp))
             .background(DkColors.Yellow)
             .pointerInput(left) {
                 detectDragGestures(
-                    onDragStart = { acc = 0f },
                     onDragEnd = { onDrag(0f, true) },
                     onDragCancel = { onDrag(0f, true) },
                 ) { ch, d ->
                     ch.consume()
-                    acc += d.x
-                    onDrag(acc, false)
-                    acc = 0f
+                    onDrag(d.x, false)
                 }
             },
         contentAlignment = Alignment.Center,
     ) { Box(Modifier.width(2.dp).height(16.dp).background(Color.Black.copy(alpha = 0.6f))) }
 }
 
-/** Filmstrip: only visible thumbnails are loaded. */
+/** Filmstrip: only thumbnails inside the visible window are composed and loaded. */
 @Composable
-private fun BoxScope.Strip(vm: EditorViewModel, uri: String, srcStartMs: Long, speed: Float, reversed: Boolean, w: Float, pxPerMs: Float, h: Dp, clip: VideoClip? = null) {
+private fun BoxScope.Strip(vm: EditorViewModel, uri: String, srcStartMs: Long, speed: Float, win: ItemWindow, pxPerMs: Float, h: Dp, clip: VideoClip? = null) {
     val density = LocalDensity.current
     val hPx = with(density) { h.toPx() }
     val thumbW = hPx * 0.75f
-    val n = (w / thumbW).toInt() + 1
+    val first = (win.from / thumbW).toInt()
+    val last = ((win.from + win.width) / thumbW).toInt()
     val thumbH = vm.profile.thumbHeightPx
-    Row(Modifier.fillMaxSize()) {
-        for (i in 0 until n.coerceAtMost(400)) {
-            val rel = (i * thumbW / pxPerMs).toLong()
-            val srcMs = clip?.sourceTimeAt(rel) ?: (srcStartMs + (rel * speed).toLong())
-            Thumb(vm, uri, srcMs, thumbH, Modifier.width(with(density) { thumbW.toDp() }).fillMaxHeight())
+    // quantise thumbnail times so zooming re-uses cached frames
+    val stepMs = when { pxPerMs > 0.2f -> 250L; pxPerMs > 0.05f -> 1000L; pxPerMs > 0.01f -> 5000L; else -> 20000L }
+    for (i in first..last) {
+        val rel = (i * thumbW / pxPerMs).toLong()
+        val srcMs = clip?.sourceTimeAt(rel) ?: (srcStartMs + (rel * speed).toLong())
+        key(i) {
+            Thumb(
+                vm, uri, (srcMs / stepMs) * stepMs, thumbH,
+                Modifier.offset { IntOffset((i * thumbW - win.from).roundToInt(), 0) }.width(with(density) { thumbW.toDp() }).fillMaxHeight(),
+            )
         }
     }
-    @Suppress("UNUSED_EXPRESSION") reversed
 }
 
 @Composable
 private fun Thumb(vm: EditorViewModel, uri: String, ms: Long, h: Int, modifier: Modifier) {
-    val q = (ms / 500) * 500
-    val img by produceState<ImageBitmap?>(vm.thumbs.cached(uri, q, h)?.asImageBitmap(), uri, q) {
-        value = vm.thumbs.get(uri, q, h)?.asImageBitmap()
+    val img by produceState<ImageBitmap?>(vm.thumbs.cached(uri, ms, h)?.asImageBitmap(), uri, ms) {
+        if (value == null) {
+            kotlinx.coroutines.delay(30) // skip thumbs that fly past during a fast scroll
+            value = vm.thumbs.get(uri, ms, h)?.asImageBitmap()
+        }
     }
     val b = img
     if (b != null) Image(b, null, modifier, contentScale = ContentScale.Crop) else Box(modifier.background(Color(0xFF26262B)))
 }
 
+/**
+ * Audio track look: a smooth glowing "current" envelope. While playing, energy pulses flow
+ * along the line and the part at the playhead lights up with the live level; ducked parts
+ * are drawn lower/dimmer and a live "Ducking" badge shows when the music is being lowered.
+ */
 @Composable
-private fun BoxScope.Waveform(peaks: FloatArray?, a: AudioClip, w: Float, pxPerMs: Float) {
+private fun BoxScope.Waveform(vm: EditorViewModel, peaks: FloatArray?, a: AudioClip, win: ItemWindow, pxPerMs: Float) {
+    val playing by vm.preview.playing.collectAsState()
+    val t by vm.preview.position.collectAsState()
+    val flow = if (playing) {
+        val tr = rememberInfiniteTransition(label = "flow")
+        tr.animateFloat(0f, 1f, infiniteRepeatable(tween(900, easing = LinearEasing)), label = "phase").value
+    } else 0f
+    val ducked = vm.duckGainAt(a, t)
     Canvas(Modifier.fillMaxSize()) {
         val hh = size.height
-        if (peaks != null && peaks.isNotEmpty()) {
-            val step = 3f
-            var x = 0f
-            while (x < size.width) {
-                val rel = x / pxPerMs
-                val src = a.trimStartMs + rel * a.speed
-                val idx = (src / 20f).toInt().coerceIn(0, peaks.lastIndex)
-                var g = 1f
-                if (a.gainKeys.isNotEmpty()) g = gainAt(a.gainKeys, rel.toLong())
-                val v = peaks[idx] * a.volume.coerceAtMost(2f) * g
-                val ph = (v * hh * 0.42f).coerceAtLeast(1f)
-                drawLine(Color(0xCCFFFFFF), Offset(x, hh / 2 - ph), Offset(x, hh / 2 + ph), 1.5f)
-                x += step
+        val mid = hh / 2
+        val step = 4f
+        val relNow = (t - a.startMs).toFloat()
+        val headX = relNow * pxPerMs - win.from
+        fun level(x: Float): Float {
+            if (peaks == null || peaks.isEmpty()) return 0.15f
+            val rel = (x + win.from) / pxPerMs
+            val src = a.trimStartMs + rel * a.speed
+            val idx = (src / 20f).toInt().coerceIn(0, peaks.lastIndex)
+            // small window max = smoother envelope
+            var v = 0f
+            val span = (step / pxPerMs * a.speed / 20f).toInt().coerceIn(0, 50)
+            for (k in idx - span..idx + span) v = maxOf(v, peaks[k.coerceIn(0, peaks.lastIndex)])
+            var g = 1f
+            if (a.duckActive) g = com.dk.videoeditor.model.gainAt(a.gainKeys, rel.toLong())
+            return (v * a.volume.coerceAtMost(2f) * g).coerceIn(0f, 1.2f)
+        }
+        // envelope path (mirrored, filled) = the "wire"
+        val top = Path(); val bottom = ArrayList<Offset>()
+        var x = 0f
+        top.moveTo(0f, mid)
+        while (x <= size.width) {
+            val ph = (level(x) * hh * 0.42f).coerceAtLeast(1.2f)
+            top.lineTo(x, mid - ph); bottom += Offset(x, mid + ph)
+            x += step
+        }
+        for (i in bottom.indices.reversed()) top.lineTo(bottom[i].x, bottom[i].y)
+        top.close()
+        val base = Color(0xFFB9A6FF)
+        drawPath(top, Brush.verticalGradient(listOf(base.copy(alpha = 0.35f), Color.White.copy(alpha = 0.75f), base.copy(alpha = 0.35f))))
+        // core line in the middle like a conductor
+        drawLine(Color.White.copy(alpha = 0.55f), Offset(0f, mid), Offset(size.width, mid), 1.2f)
+        // played part is brighter
+        if (headX > 0f) clipRect(right = headX.coerceAtMost(size.width)) {
+            drawPath(top, Color.White.copy(alpha = 0.22f))
+        }
+        if (playing) {
+            // energy pulses flowing left -> right through the wire
+            val period = 90.dp.toPx()
+            val off = flow * period
+            var px = -period + off
+            while (px < size.width + period) {
+                val w = 34.dp.toPx()
+                clipRect(left = px - w, right = px + w) {
+                    drawPath(top, Brush.horizontalGradient(listOf(Color.Transparent, DkColors.Yellow.copy(alpha = 0.55f), Color.Transparent), startX = px - w, endX = px + w))
+                }
+                px += period
+            }
+            // live level spark at the playhead
+            if (headX in 0f..size.width) {
+                val lv = level(headX)
+                val r = 3.dp.toPx() + lv * 7.dp.toPx()
+                drawCircle(DkColors.Yellow.copy(alpha = 0.35f), r * 1.8f, Offset(headX, mid))
+                drawCircle(DkColors.Yellow, r * 0.6f, Offset(headX, mid))
             }
         }
-        // ducking automation line
         if (a.gainKeys.isNotEmpty()) {
             val path = Path()
             a.gainKeys.forEachIndexed { i, k ->
-                val px = k.timeMs * pxPerMs
+                val px = k.timeMs * pxPerMs - win.from
                 val py = hh * (1f - k.gain) * 0.8f + hh * 0.1f
                 if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
             }
-            drawPath(path, DkColors.Yellow, style = Stroke(width = 2f))
+            drawPath(path, if (a.duckOn) DkColors.Yellow else Color.White.copy(alpha = 0.3f), style = Stroke(width = 2f))
         }
-        // beat marks
         a.beats.forEach { b ->
             val rel = (b - a.trimStartMs) / a.speed
-            if (rel >= 0) drawCircle(DkColors.Yellow, 3.dp.toPx(), Offset(rel * pxPerMs, hh - 5.dp.toPx()))
+            val px = rel * pxPerMs - win.from
+            if (px in -5f..size.width + 5f) drawCircle(DkColors.Yellow, 3.dp.toPx(), Offset(px, hh - 5.dp.toPx()))
         }
     }
+    if (ducked != null) Text(
+        "Ducking ${(ducked * 100).toInt()}%", color = Color.Black, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+        modifier = Modifier.align(Alignment.TopEnd).padding(2.dp).background(DkColors.Yellow, RoundedCornerShape(4.dp)).padding(horizontal = 4.dp),
+    )
     if (peaks == null) Icon(Icons.Default.MusicNote, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(14.dp))
 }

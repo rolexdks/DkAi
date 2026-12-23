@@ -259,7 +259,30 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ------------------------------------------------------------------ media info
-    private data class MediaInfo(val durationMs: Long, val width: Int, val height: Int, val hasAudio: Boolean, val name: String)
+    private data class MediaInfo(val durationMs: Long, val width: Int, val height: Int, val hasAudio: Boolean, val name: String, val fps: Float = 0f)
+
+    /** Source frame rate from the container (falls back to frame count / duration). */
+    private fun probeFps(uri: String, r: MediaMetadataRetriever, durationMs: Long): Float {
+        runCatching {
+            val ex = android.media.MediaExtractor()
+            try {
+                ex.setDataSource(ctx, Uri.parse(uri), null)
+                for (i in 0 until ex.trackCount) {
+                    val f = ex.getTrackFormat(i)
+                    if (f.getString(android.media.MediaFormat.KEY_MIME)?.startsWith("video/") == true && f.containsKey(android.media.MediaFormat.KEY_FRAME_RATE)) {
+                        val v = runCatching { f.getInteger(android.media.MediaFormat.KEY_FRAME_RATE).toFloat() }
+                            .getOrElse { f.getFloat(android.media.MediaFormat.KEY_FRAME_RATE) }
+                        if (v in 1f..1000f) return v
+                    }
+                }
+            } finally { ex.release() }
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 28 && durationMs > 0) {
+            val n = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.toLongOrNull() ?: 0
+            if (n > 0) return (n * 1000f / durationMs).coerceIn(1f, 1000f)
+        }
+        return 0f
+    }
 
     private fun probe(uri: String): MediaInfo {
         val r = MediaMetadataRetriever()
@@ -271,7 +294,8 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             val rot = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
             if (rot % 180 != 0) { val t = w; w = h; h = t }
             val a = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) == "yes"
-            return MediaInfo(d, w, h, a, displayName(uri))
+            val fps = if (w > 0) probeFps(uri, r, d) else 0f
+            return MediaInfo(d, w, h, a, displayName(uri), fps)
         } catch (_: Exception) {
             return MediaInfo(PcmDecoder.durationMs(ctx, uri), 0, 0, PcmDecoder.hasAudio(ctx, uri), displayName(uri))
         } finally { r.release() }
@@ -310,7 +334,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                     val info = withContext(Dispatchers.IO) { probe(u.toString()) }
                     if (info.durationMs <= 0) { toast("Unsupported file: ${info.name}"); return@forEachIndexed }
                     clips += VideoClip(uri = u.toString(), name = info.name, hasAudio = info.hasAudio, sourceDurationMs = info.durationMs,
-                        width = info.width, height = info.height)
+                        width = info.width, height = info.height, fps = info.fps)
                 }
                 prog((i + 1f) / uris.size)
             }
@@ -319,8 +343,15 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             if (clips.isEmpty()) return@runBusy
             val list = project.clips.toMutableList()
             val insertAt = if (atPlayhead && list.isNotEmpty()) (project.clipAt(playhead)?.first ?: list.lastIndex) + 1 else list.size
+            val wasEmpty = list.isEmpty()
             list.addAll(insertAt, clips)
-            commit(project.copy(clips = list))
+            var settings = project.settings
+            if (wasEmpty) {
+                // first video decides the canvas: YouTube 16:9 fills a 16:9 frame, Reels 9:16 fills 9:16
+                val first = clips.first()
+                settings = settings.copy(aspect = AspectRatio.closestTo(first.width, first.height))
+            }
+            commit(project.copy(clips = list, settings = settings))
             selection = Selection.Clip(clips.first().id)
         })
     }
@@ -601,6 +632,37 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
      * Canvas gesture on a transformable element. If the element has keyframes, the keyframe at
      * the playhead is created/updated (CapCut-style auto keyframing); otherwise the base transform changes.
      */
+    // ------------------------------------------------------------------ fit / fill
+    private fun fitTargetClip(): Pair<Int, VideoClip>? {
+        (selection as? Selection.Clip)?.let { s -> val i = project.clips.indexOfFirst { it.id == s.id }; if (i >= 0) return i to project.clips[i] }
+        return project.clipAt(playhead)?.let { (i, _) -> i to project.clips[i] }
+    }
+
+    private fun fillScale(c: VideoClip): Float {
+        val (w, h) = project.settings.previewSize(1080)
+        val cw = c.width * (c.crop.right - c.crop.left).coerceAtLeast(0.01f)
+        val ch = c.height * (c.crop.bottom - c.crop.top).coerceAtLeast(0.01f)
+        val fit = minOf(w / cw, h / ch)
+        val fill = maxOf(w / cw, h / ch)
+        return fill / fit
+    }
+
+    /** True when the clip under the playhead currently covers the whole canvas. */
+    fun isClipFilled(): Boolean {
+        val c = fitTargetClip()?.second ?: return false
+        val fs = fillScale(c)
+        return fs > 1.001f && kotlin.math.abs(c.transform.scale - fs) < 0.01f && kotlin.math.abs(c.transform.x - 0.5f) < 0.01f && kotlin.math.abs(c.transform.y - 0.5f) < 0.01f
+    }
+
+    /** One tap: Fit (whole video visible, centred) <-> Fill (covers the selected ratio, no black bars). */
+    fun toggleFit() {
+        val (_, c) = fitTargetClip() ?: return
+        val target = if (isClipFilled()) 1f else fillScale(c)
+        fun tr(t: Transform) = t.copy(x = 0.5f, y = 0.5f, scale = target, rotation = 0f)
+        updateClip(c.id) { it.copy(transform = tr(it.transform), keyframes = it.keyframes.map { k -> k.copy(transform = tr(k.transform)) }) }
+        toast(if (target == 1f) "Fit: full video visible" else "Fill: video covers the frame")
+    }
+
     fun transformSelected(liveOnly: Boolean, f: (Transform) -> Transform) {
         val t = playhead
         fun apply(keys: List<Keyframe>, base: Transform, op: Float, rel: Long): Pair<List<Keyframe>, Transform> {
@@ -738,11 +800,30 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             when (r) {
                 DuckResult.NoSpeech -> toast("Unable to duck volume because no speech was detected.")
                 is DuckResult.Success -> {
-                    updateAudio(a.id) { it.copy(gainKeys = r.keys, duckLevel = level, duckSource = source) }
+                    updateAudio(a.id) { it.copy(gainKeys = r.keys, duckOn = true, duckLevel = level, duckSource = source) }
                     toast("Ducking applied to ${r.speech.size} speech parts")
                 }
             }
         })
+    }
+
+    /** One-tap ducking switch: first tap analyses, then toggles on/off without re-analysing. */
+    fun toggleDucking() {
+        val a = selectedAudio() ?: return
+        if (a.gainKeys.isEmpty()) {
+            val src = if (project.audio.any { it.isVoiceover && it.id != a.id }) DuckSource.VOICEOVER else a.duckSource
+            applyDucking(src, a.duckLevel)
+        } else {
+            updateAudio(a.id) { it.copy(duckOn = !it.duckOn) }
+            toast(if (!a.duckOn) "Ducking ON" else "Ducking OFF")
+        }
+    }
+
+    /** Ducked gain (0..1) of [a] at timeline time [t], or null when not ducking right now. */
+    fun duckGainAt(a: AudioClip, t: Long): Float? {
+        if (!a.duckActive || t < a.startMs || t > a.endMs) return null
+        val g = com.dk.videoeditor.model.gainAt(a.gainKeys, t - a.startMs)
+        return if (g < 0.97f) g else null
     }
 
     fun clearDucking() { selectedAudio()?.let { a -> updateAudio(a.id) { it.copy(gainKeys = emptyList()) } } }
@@ -755,6 +836,31 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             is Selection.Text -> updateText(sel.id, liveOnly) { it.copy(startMs = s, lane = (it.lane + laneDelta).coerceAtLeast(0)) }
             is Selection.Overlay -> updateOverlay(sel.id, liveOnly) { it.copy(startMs = s, lane = (it.lane + laneDelta).coerceAtLeast(0)) }
             is Selection.Adjustment -> updateAdjustment(sel.id, liveOnly) { it.copy(startMs = s, lane = (it.lane + laneDelta).coerceAtLeast(0)) }
+            else -> {}
+        }
+    }
+
+    /**
+     * Stretches a layer along the video. [full] = cover the whole video (start at 0),
+     * otherwise extend from its current start up to the end of the video.
+     */
+    fun extendItem(sel: Selection, full: Boolean) {
+        val end = project.videoDurationMs.takeIf { it > 0 } ?: run { toast("Add a video first"); return }
+        fun range(start: Long): Pair<Long, Long> { val s = if (full) 0L else start.coerceAtMost(end - 100); return s to (end - s).coerceAtLeast(100) }
+        when (sel) {
+            is Selection.Text -> updateText(sel.id) { x -> val (s, d) = range(x.startMs); x.copy(startMs = s, durationMs = d) }
+            is Selection.Adjustment -> updateAdjustment(sel.id) { x -> val (s, d) = range(x.startMs); x.copy(startMs = s, durationMs = d) }
+            is Selection.Overlay -> updateOverlay(sel.id) { x ->
+                val (s, d) = range(x.startMs)
+                val limited = x.kind == OverlayKind.VIDEO || x.kind == OverlayKind.CUTOUT_SEQUENCE
+                x.copy(startMs = s, durationMs = if (limited) d.coerceAtMost(x.sourceDurationMs - x.trimStartMs) else d)
+            }
+            is Selection.Audio -> updateAudio(sel.id) { a ->
+                val (s, d) = range(a.startMs)
+                val e = (a.trimStartMs + (d * a.speed).toLong()).coerceAtMost(a.sourceDurationMs)
+                if (e - a.trimStartMs < (d * a.speed).toLong()) toast("Audio is shorter than the video, extended to its full length")
+                a.copy(startMs = s, trimEndMs = e.coerceAtLeast(a.trimStartMs + 100))
+            }
             else -> {}
         }
     }
@@ -1020,3 +1126,4 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         super.onCleared()
     }
 }
+

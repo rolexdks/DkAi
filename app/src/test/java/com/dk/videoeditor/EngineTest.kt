@@ -57,4 +57,26 @@ class EngineTest {
         assertEquals(4000L, p.videoDurationMs)
         assertEquals(1 to 500L, p.clipAt(2500)?.let { it.first to it.second })
     }
+
+    @Test fun canvasAspectMatchesSourceVideo() {
+        assertEquals(AspectRatio.R16_9, AspectRatio.closestTo(1920, 1080))
+        assertEquals(AspectRatio.R9_16, AspectRatio.closestTo(1080, 1920))
+        assertEquals(AspectRatio.R1_1, AspectRatio.closestTo(1080, 1080))
+        assertEquals(AspectRatio.R3_4, AspectRatio.closestTo(1080, 1440))
+    }
+
+    @Test fun longVideoKeepsFullDuration() {
+        val fiftyMin = 50L * 60_000
+        val c = VideoClip(uri = "x", sourceDurationMs = fiftyMin)
+        val p = Project(clips = listOf(c))
+        assertEquals(fiftyMin, p.videoDurationMs)
+        assertEquals(0 to 45L * 60_000, p.clipAt(45L * 60_000)?.let { it.first to it.second })
+    }
+
+    @Test fun duckingSwitchKeepsKeys() {
+        val a = AudioClip(uri = "m", name = "m", startMs = 0, sourceDurationMs = 10_000, gainKeys = listOf(GainKey(0, 1f), GainKey(1000, 0.25f)))
+        assertTrue(a.duckActive)
+        val off = a.copy(duckOn = false)
+        assertTrue(!off.duckActive && off.gainKeys.size == 2)
+    }
 }

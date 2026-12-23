@@ -13,6 +13,15 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.FitScreen
+import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -58,9 +67,40 @@ fun PreviewCanvas(
     Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
         Box(Modifier.aspectRatio(aspect, matchHeightConstraintsFirst = aspect < 1f).clipToBounds().background(Color(0xFF0B0B0C))) {
             VideoSurface(vm)
+            StillLayer(vm)
             OverlayLayer(vm, editingTextId, doodle)
         }
+        if (p.clips.isNotEmpty() && doodle == null) {
+            val filled = vm.isClipFilled()
+            Row(
+                Modifier.align(Alignment.BottomEnd).padding(8.dp)
+                    .clip(RoundedCornerShape(14.dp)).background(Color(0xCC1C1C1E))
+                    .clickable { vm.toggleFit() }.padding(horizontal = 10.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(if (filled) Icons.Default.FitScreen else Icons.Default.Fullscreen, null, tint = DkColors.Yellow, modifier = Modifier.size(16.dp))
+                Text(if (filled) " Fit" else " Fill", color = Color.White, fontSize = 12.sp)
+            }
+        }
     }
+}
+
+/** GPU still-frame preview shown while paused: every edit is visible instantly. */
+@Composable
+private fun StillLayer(vm: EditorViewModel) {
+    val still by vm.preview.still.collectAsState()
+    val playing by vm.preview.playing.collectAsState()
+    val scrubbing by vm.preview.scrubbing.collectAsState()
+    val t by vm.preview.position.collectAsState()
+    val params by vm.preview.paramsFlow.collectAsState()
+    val f = still
+    val show = f != null && !playing && !scrubbing && f.timelineMs == t
+    if (!show) return
+    AndroidView(
+        factory = { c -> StillPreviewView(c) },
+        update = { v -> v.setFrame(f!!.bitmap); v.setParams(params) },
+        modifier = Modifier.fillMaxSize(),
+    )
 }
 
 @Composable

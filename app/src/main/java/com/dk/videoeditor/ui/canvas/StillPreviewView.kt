@@ -1,0 +1,79 @@
+package com.dk.videoeditor.ui.canvas
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.opengl.GLES20
+import android.opengl.GLSurfaceView
+import android.opengl.GLUtils
+import com.dk.videoeditor.engine.opengl.DkGlRenderer
+import com.dk.videoeditor.engine.opengl.FrameParams
+import javax.microedition.khronos.egl.EGLConfig
+import javax.microedition.khronos.opengles.GL10
+
+/**
+ * Paused preview: runs the exact same DK GLSL compositor on a still frame, so colour grading,
+ * curves, HSL, filters, transforms, masks and chroma key update instantly on every slider
+ * move without re-seeking/decoding the video.
+ */
+class StillPreviewView(context: Context) : GLSurfaceView(context) {
+    @Volatile private var pendingBitmap: Bitmap? = null
+    @Volatile private var params: FrameParams = FrameParams()
+    private val r = object : Renderer {
+        private val gl = DkGlRenderer()
+        private var tex = 0
+        private var texW = 1
+        private var texH = 1
+        private var viewW = 1
+        private var viewH = 1
+        private var hasFrame = false
+
+        override fun onSurfaceCreated(g: GL10?, config: EGLConfig?) {
+            tex = 0; hasFrame = false
+            gl.resetContext()
+            // a new context needs the frame uploaded again
+            lastUploaded?.let { if (!it.isRecycled) pendingBitmap = it }
+        }
+
+        override fun onSurfaceChanged(g: GL10?, width: Int, height: Int) { viewW = width; viewH = height }
+
+        override fun onDrawFrame(g: GL10?) {
+            pendingBitmap?.let { b ->
+                pendingBitmap = null
+                if (!b.isRecycled) {
+                    if (tex == 0) { val t = IntArray(1); GLES20.glGenTextures(1, t, 0); tex = t[0] }
+                    GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, tex)
+                    GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+                    GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+                    GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, b, 0)
+                    texW = b.width; texH = b.height; hasFrame = true
+                    lastUploaded = b
+                }
+            }
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0)
+            GLES20.glViewport(0, 0, viewW, viewH)
+            GLES20.glClearColor(0f, 0f, 0f, 1f)
+            GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT)
+            if (hasFrame) gl.draw(tex, texW, texH, viewW, viewH, params)
+        }
+    }
+    @Volatile private var lastUploaded: Bitmap? = null
+
+    init {
+        setEGLContextClientVersion(2)
+        setZOrderMediaOverlay(true) // above the ExoPlayer surface, below the Compose overlays
+        preserveEGLContextOnPause = true
+        setRenderer(r)
+        renderMode = RENDERMODE_WHEN_DIRTY
+    }
+
+    fun setFrame(b: Bitmap?) {
+        if (b == null || b === lastUploaded) return
+        pendingBitmap = b
+        requestRender()
+    }
+
+    fun setParams(p: FrameParams) {
+        params = p
+        requestRender()
+    }
+}

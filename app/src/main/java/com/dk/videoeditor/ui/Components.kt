@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -60,6 +61,7 @@ fun ToolPanel(
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     onClose: (() -> Unit)? = null,
+    scroll: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
@@ -69,7 +71,13 @@ fun ToolPanel(
             Text(title, color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(start = 6.dp))
             IconButton(onClick = onDone) { Icon(Icons.Default.Check, "Done", tint = DkColors.Yellow) }
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(bottom = 10.dp), content = content)
+        // The panel area has a bounded height (it replaces the timeline), extra content scrolls.
+        Column(
+            Modifier.weight(1f, fill = false).fillMaxWidth()
+                .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                .padding(horizontal = 14.dp).padding(bottom = 10.dp),
+            content = content,
+        )
     }
 }
 

@@ -121,32 +121,66 @@ fun EditorScreen(vm: EditorViewModel) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding().imePadding()) {
-        if (!fullscreen) TopBar(vm, onSettings = { showSettings = true })
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            PreviewCanvas(vm, Modifier.fillMaxSize().padding(horizontal = if (fullscreen) 0.dp else 12.dp, vertical = 4.dp), editingTextId, if (panel == Panel.DOODLE) doodle else null)
+    val openPanel: (Panel) -> Unit = { panel = it; if (it == Panel.TEXT) editingTextId = vm.selectedText()?.id }
+    val preview: @Composable (Modifier) -> Unit = { m ->
+        Box(m) {
+            PreviewCanvas(vm, Modifier.fillMaxSize(), editingTextId, if (panel == Panel.DOODLE) doodle else null)
             if (editingTextId != null) OnCanvasTextField(vm, editingTextId!!) { editingTextId = null }
         }
-        // chevron toggles fullscreen preview
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+    }
+    val chevron: @Composable () -> Unit = {
+        Box(Modifier.fillMaxWidth().height(22.dp), contentAlignment = Alignment.Center) {
             Icon(
                 if (fullscreen) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, "Fullscreen", tint = DkColors.TextDim,
-                modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).clickable { fullscreen = !fullscreen },
+                modifier = Modifier.size(26.dp).clip(RoundedCornerShape(13.dp)).clickable { fullscreen = !fullscreen },
             )
         }
-        PlaybackRow(vm)
-        if (!fullscreen) {
-            val panelOpen = panel != Panel.NONE
-            if (!panelOpen || panel == Panel.SLIP) {
-                Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, modifier = Modifier.height(if (panelOpen) 150.dp else 232.dp))
+    }
+    val panelOpen = panel != Panel.NONE
+    val panelContent: @Composable (Modifier) -> Unit = { m ->
+        Box(m.background(DkColors.Panel)) { PanelHost(vm, panel, { panel = it }, pickers, doodle, onEditText = { editingTextId = it }) }
+    }
+    val toolbar: @Composable () -> Unit = {
+        if (vm.selection == Selection.None) MainToolbar(vm, pickers, openPanel) else ContextToolbar(vm, pickers, openPanel)
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding().imePadding()) {
+        val landscape = maxWidth > maxHeight
+        val h = maxHeight
+        when {
+            fullscreen -> Column(Modifier.fillMaxSize()) {
+                preview(Modifier.weight(1f).fillMaxWidth())
+                chevron()
+                PlaybackRow(vm)
             }
-            if (panelOpen) {
-                Box(Modifier.heightIn(max = 380.dp)) {
-                    PanelHost(vm, panel, { panel = it }, pickers, doodle, onEditText = { editingTextId = it })
+            // Landscape + tool open: video on the left, the full tool panel on the right.
+            landscape && panelOpen && panel != Panel.SLIP -> Column(Modifier.fillMaxSize()) {
+                TopBar(vm, compact = true, onSettings = { showSettings = true })
+                Row(Modifier.weight(1f).fillMaxWidth()) {
+                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                        preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp))
+                        PlaybackRow(vm)
+                    }
+                    panelContent(Modifier.weight(1f).fillMaxHeight())
                 }
-            } else {
-                if (vm.selection == Selection.None) MainToolbar(vm, pickers) { panel = it; if (it == Panel.TEXT) editingTextId = vm.selectedText()?.id }
-                else ContextToolbar(vm, pickers) { panel = it; if (it == Panel.TEXT) editingTextId = vm.selectedText()?.id }
+            }
+            // Portrait and landscape: video on top (as big as possible), timeline below (~42%), scrolls.
+            else -> Column(Modifier.fillMaxSize()) {
+                TopBar(vm, compact = landscape, onSettings = { showSettings = true })
+                preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 2.dp))
+                chevron()
+                PlaybackRow(vm)
+                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST) 0.54f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
+                Column(Modifier.fillMaxWidth().height(bottomH)) {
+                    if (panelOpen) {
+                        // tool panel replaces the timeline (Slip keeps a small timeline to see the clip)
+                        if (panel == Panel.SLIP) Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, modifier = Modifier.weight(0.45f))
+                        panelContent(Modifier.weight(1f).fillMaxWidth())
+                    } else {
+                        Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, modifier = Modifier.weight(1f))
+                        toolbar()
+                    }
+                }
             }
         }
     }
@@ -158,12 +192,12 @@ fun EditorScreen(vm: EditorViewModel) {
 }
 
 @Composable
-private fun TopBar(vm: EditorViewModel, onSettings: () -> Unit) {
+private fun TopBar(vm: EditorViewModel, compact: Boolean = false, onSettings: () -> Unit) {
     var editing by remember { mutableStateOf(false) }
     var title by remember(vm.project.id) { mutableStateOf(vm.project.title) }
     val focus = remember { FocusRequester() }
     val fm = LocalFocusManager.current
-    Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(if (compact) 42.dp else 50.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { vm.closeEditor() }) { Icon(Icons.Default.Close, "Close", tint = DkColors.Text) }
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
             if (editing) {
@@ -280,7 +314,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Waves, "Fade audio", enabled = c.hasAudio) { open(Panel.FADE_CLIP) }
                 ToolButton(Icons.Default.AcUnit, "Freeze") { vm.freezeFrame() }
                 ToolButton(Icons.Default.FastRewind, "Reverse", active = c.reversed, enabled = !c.isPhoto) { vm.reverseClip() }
-                ToolButton(Icons.Default.Wallpaper, "Green screen") { open(Panel.GREEN_SCREEN) }
+                ToolButton(Icons.Default.Wallpaper, "Chroma key") { open(Panel.GREEN_SCREEN) }
                 ToolButton(Icons.Default.VolumeOff, "Cut silence", enabled = c.hasAudio && !c.isPhoto) { vm.cutSilence() }
                 ToolButton(Icons.Default.ChevronLeft, "Move left") { vm.moveClip(c.id, -1) }
                 ToolButton(Icons.Default.ChevronRight, "Move right") { vm.moveClip(c.id, 1) }
@@ -291,9 +325,12 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
             ToolRow {
                 back()
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitAudio() }
+                ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
+                ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
                 ToolButton(Icons.Default.VolumeUp, "Volume") { open(Panel.AUDIO_EDIT) }
                 ToolButton(Icons.Default.Waves, "Fade audio") { open(Panel.AUDIO_EDIT) }
-                ToolButton(Icons.Default.VolumeDown, "Volume ducking", active = a.gainKeys.isNotEmpty()) { open(Panel.AUDIO_EDIT) }
+                ToolButton(Icons.Default.VolumeDown, if (a.duckActive) "Ducking ON" else "Ducking OFF", active = a.duckActive) { vm.toggleDucking() }
+                ToolButton(Icons.Default.Tune, "Duck settings") { open(Panel.AUDIO_EDIT) }
                 ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
                 ToolButton(Icons.Default.GraphicEq, "Beats", active = a.beats.isNotEmpty()) { vm.detectBeats() }
                 ToolButton(Icons.Default.SwapHoriz, "Replace") { pickers.replaceAudio() }
@@ -307,6 +344,8 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
         }
         is Selection.Adjustment -> ToolRow {
             back()
+            ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
+            ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
             ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
             ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
             ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
@@ -317,6 +356,8 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
         is Selection.Text -> ToolRow {
             back()
             ToolButton(Icons.Default.Edit, "Edit") { open(Panel.TEXT) }
+            ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
+            ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
             ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
             ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
             ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
@@ -327,11 +368,13 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
             val o = vm.selectedOverlay() ?: return
             ToolRow {
                 back()
+                ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
+                ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.STICKER_IMAGE) ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
                 ToolButton(Icons.Default.Flip, "Mirror", active = o.mirror) { vm.updateOverlay(o.id) { it.copy(mirror = !it.mirror) } }
                 ToolButton(Icons.Default.Opacity, "Opacity") { open(Panel.OPACITY) }
-                if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.VIDEO) ToolButton(Icons.Default.Wallpaper, "Green screen") { open(Panel.GREEN_SCREEN) }
+                if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.VIDEO) ToolButton(Icons.Default.Wallpaper, "Chroma key") { open(Panel.GREEN_SCREEN) }
                 ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
                 ToolButton(Icons.Default.LibraryAdd, "Duplicate") { vm.duplicateSelected() }
                 ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
@@ -385,15 +428,27 @@ private fun ExportSettingsDialog(vm: EditorViewModel, onDismiss: () -> Unit) {
             Spacer(Modifier.height(10.dp))
             Text("Frame rate", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
-            ChipRow { ExportSettings.FPS_OPTIONS.forEach { f -> Chip(ExportSettings.fpsLabel(f), s.fps == f) { vm.setSettings(s.copy(fps = f)) } } }
-            Text("Auto keeps the source frame rate. Higher than the source can't add new frames.", color = DkColors.TextDim, fontSize = 11.sp)
+            val src = vm.project.clips.maxOfOrNull { it.fps } ?: 0f
+            val srcLabel = if (src > 0f) "${Math.round(src)}" else null
+            ChipRow { ExportSettings.FPS_OPTIONS.forEach { f -> Chip(if (f == 0 && srcLabel != null) "Auto ($srcLabel)" else ExportSettings.fpsLabel(f), s.fps == f) { vm.setSettings(s.copy(fps = f)) } } }
+            Text(
+                if (srcLabel != null) "Video detected at $srcLabel fps. Auto keeps it. Choosing higher than $srcLabel keeps the source smoothness (no new frames are invented)."
+                else "Auto keeps the source frame rate.",
+                color = DkColors.TextDim, fontSize = 11.sp,
+            )
             Spacer(Modifier.height(10.dp))
             Text("Aspect ratio", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
-            ChipRow { AspectRatio.entries.forEach { a -> Chip(a.label, s.aspect == a) { vm.setSettings(s.copy(aspect = a)) } } }
+            ChipRow {
+                vm.project.clips.firstOrNull()?.let { c ->
+                    val m = AspectRatio.closestTo(c.width, c.height)
+                    Chip("Match video (${m.label})", false) { vm.setSettings(s.copy(aspect = m)) }
+                }
+                AspectRatio.entries.forEach { a -> Chip(a.label, s.aspect == a) { vm.setSettings(s.copy(aspect = a)) } }
+            }
             Spacer(Modifier.height(10.dp))
             val (w, h) = s.outputSize()
-            Text("Output: ${w}×${h} · ${ExportSettings.fpsLabel(s.fps)} fps · H.264 + AAC", color = DkColors.TextDim, fontSize = 12.sp)
+            Text("Output: ${w}×${h} · ${if (s.fps == 0) (srcLabel ?: "Auto") else s.fps} fps · H.264 + AAC", color = DkColors.TextDim, fontSize = 12.sp)
             if (s.resolution == Resolution.K4 && vm.profile.tier == com.dk.videoeditor.data.DeviceProfile.Tier.LOW)
                 Text("This phone may be slow to export 4K.", color = DkColors.Yellow, fontSize = 12.sp)
             Spacer(Modifier.height(14.dp))

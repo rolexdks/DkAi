@@ -84,6 +84,13 @@ fun AudioEditPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 ToggleRow("Voice enhance", a.voiceEnhance) { vm.updateAudio(a.id) { x -> x.copy(voiceEnhance = it) } }
             }
             2 -> {
+                if (a.gainKeys.isNotEmpty()) ToggleRow("Ducking", a.duckOn) { on -> vm.updateAudio(a.id) { x -> x.copy(duckOn = on) } }
+                val t by vm.preview.position.collectAsState()
+                val g = vm.duckGainAt(a, t)
+                Text(
+                    when { a.gainKeys.isEmpty() -> "Ducking is off. Tap Apply to analyse speech."; !a.duckOn -> "Ducking is OFF (speech parts are kept, turn on anytime)."; g != null -> "Ducking now: music at ${(g * 100).toInt()}%"; else -> "Ducking ON - no speech at the playhead" },
+                    color = if (g != null) DkColors.Yellow else DkColors.TextDim, fontSize = 12.sp,
+                )
                 Text("Detect", color = DkColors.TextDim, fontSize = 12.sp)
                 ChipRow { DuckSource.entries.forEach { s -> Chip(s.label, source == s) { source = s } } }
                 DkSlider("Music volume when someone's talking", level, 0f..100f, format = { "${it.toInt()}%" }, onChange = { level = it })
