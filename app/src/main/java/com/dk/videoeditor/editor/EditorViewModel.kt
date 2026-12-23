@@ -572,6 +572,18 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    private val autoOptimized = HashSet<String>()
+    init {
+        // Settings → Smooth playback: a clip that keeps freezing gets its light editing copy automatically
+        preview.onClipStalls = { c ->
+            if (com.dk.videoeditor.engine.media3.PlaybackPrefs.autoOptimize(ctx) && !c.isPhoto && c.proxyUri == null &&
+                optimizeJob?.isActive != true && autoOptimized.add(c.uri)) {
+                toast("This clip keeps freezing - making a smooth editing copy (export keeps the original quality)")
+                optimize(listOf(c))
+            }
+        }
+    }
+
     fun cancelOptimize() { optimizeCancelled = true; optimizeJob?.cancel(); optimizeStatus = null }
 
     fun splitClip() {
