@@ -42,6 +42,8 @@ fun SettingsScreen(onBack: () -> Unit) {
             Text("Settings", color = DkColors.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            SectionTitle("AI background remover")
+            HdModelCard(compact = false)
             SectionTitle("App updates")
             Card {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -49,7 +51,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text("DK Video Editor", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
-                        Text("Version ${AppUpdater.currentVersionName} · build ${AppUpdater.currentVersionCode}", color = DkColors.TextDim, fontSize = 12.sp)
+                        Text("Version ${AppUpdater.currentVersionName}", color = DkColors.TextDim, fontSize = 12.sp)
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -59,7 +61,7 @@ fun SettingsScreen(onBack: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Check for updates automatically", color = DkColors.Text, fontSize = 14.sp)
-                        Text("When the app opens, a popup shows if a new build is available.", color = DkColors.TextDim, fontSize = 12.sp)
+                        Text("When the app opens, a popup shows if a new version is available.", color = DkColors.TextDim, fontSize = 12.sp)
                     }
                     Switch(
                         checked = auto,
@@ -104,13 +106,13 @@ private fun UpdateStatus(state: UpdateState) {
             PrimaryButton("Download & install") { AppUpdater.download(ctx, state.info) }
         }
         is UpdateState.Downloading -> Column {
-            Text("Downloading build ${state.info.versionCode}… ${(state.progress * 100).toInt()}%", color = DkColors.Text)
+            Text("Downloading version ${state.info.versionName}… ${(state.progress * 100).toInt()}%", color = DkColors.Text)
             Spacer(Modifier.height(8.dp))
             LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)), color = DkColors.Yellow, trackColor = DkColors.Panel3)
             TextButton(onClick = { AppUpdater.cancel() }) { Text("Cancel", color = DkColors.TextDim) }
         }
         is UpdateState.ReadyToInstall -> Column {
-            Text("Build ${state.info.versionCode} is downloaded. Tap Update / Install in the Android window.", color = DkColors.Text, fontSize = 14.sp)
+            Text("Version ${state.info.versionName} is downloaded. Tap Update / Install in the Android window.", color = DkColors.Text, fontSize = 14.sp)
             Spacer(Modifier.height(10.dp))
             PrimaryButton("Install now") { AppUpdater.install(ctx, state.info, state.file) }
         }
@@ -133,7 +135,7 @@ private fun UpdateStatus(state: UpdateState) {
 
 @Composable
 fun UpdateDetails(info: UpdateInfo) {
-    Text("New update available: build ${info.versionCode}", color = DkColors.Yellow, fontWeight = FontWeight.SemiBold)
+    Text("New version available: ${info.versionName}", color = DkColors.Yellow, fontWeight = FontWeight.SemiBold)
     val mb = if (info.sizeBytes > 0) String.format(Locale.US, "%.1f MB", info.sizeBytes / 1_048_576.0) else ""
     val date = info.publishedAt.take(10)
     Text(listOf(mb, date).filter { it.isNotEmpty() }.joinToString(" · "), color = DkColors.TextDim, fontSize = 12.sp)

@@ -1403,13 +1403,13 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     // ------------------------------------------------------------------ cutout
     /** Auto cutout (ML Kit) or custom brush mask, for the selected clip or photo overlay. */
-    fun cutout(customMask: Bitmap?) {
+    fun cutout(customMask: Bitmap?, hd: Boolean = com.dk.videoeditor.engine.cutout.HdSegmenter.isReady) {
         val clip = selectedClip()
         val ov = selectedOverlay()
         if (ov != null && (ov.kind == OverlayKind.PHOTO || ov.kind == OverlayKind.STICKER_IMAGE)) {
-            runBusy(if (customMask != null) "Cutting out…" else "Cutting out (on-device AI)…", block = {
+            runBusy(if (customMask != null) "Cutting out…" else if (hd) "Removing background (HD AI)…" else "Cutting out (on-device AI)…", block = {
                 val src = withContext(Dispatchers.IO) { cutout.loadPhoto(ov.uri!!) } ?: error("Cannot read image")
-                val res = if (customMask != null) cutout.customCut(src, customMask) else cutout.autoCut(src)
+                val res = if (customMask != null) cutout.customCut(src, customMask) else cutout.autoCut(src, hd)
                 withContext(Dispatchers.IO) { cutout.savePng(res, "cut_${ov.id}_${System.currentTimeMillis()}") } to res
             }, done = { (f, b) -> updateOverlay(ov.id) { it.copy(uri = Uri.fromFile(f).toString(), width = b.width, height = b.height, kind = OverlayKind.STICKER_IMAGE) } })
             return
@@ -1424,7 +1424,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         val fps = when (profile.tier) { DeviceProfile.Tier.LOW -> 8f; DeviceProfile.Tier.MID -> 12f; DeviceProfile.Tier.HIGH -> 15f }
         viewModelScope.launch {
             try {
-                val res = cutout.cutVideo(clip, fps, customMask) { pr ->
+                val res = cutout.cutVideo(clip, fps, customMask, hd) { pr ->
                     viewModelScope.launch(Dispatchers.Main) {
                         project = project.copy(overlays = project.overlays.map { if (it.id == ph.id) it.copy(status = "Cutting out... ${(pr * 100).toInt()}%") else it })
                     }

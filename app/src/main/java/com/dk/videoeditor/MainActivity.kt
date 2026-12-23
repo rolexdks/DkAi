@@ -20,6 +20,7 @@ class MainActivity : ComponentActivity() {
         setContent { DkTheme { DkApp(vm, tvm) } }
         if (savedInstanceState == null) handleShare(intent)
         com.dk.videoeditor.update.AppUpdater.checkOnStart(this)
+        com.dk.videoeditor.engine.cutout.HdSegmenter.init(this)
     }
 
     override fun onNewIntent(intent: Intent) {

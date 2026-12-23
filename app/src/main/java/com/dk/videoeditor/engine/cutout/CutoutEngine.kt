@@ -29,6 +29,7 @@ data class CutoutFrames(val dir: String, val fps: Float, val count: Int, val wid
 
 /**
  * On-device background removal.
+ * Auto HD: RMBG-1.4 model downloaded once (see [HdSegmenter]), best quality.
  * Auto: ML Kit Subject Segmentation (Google Play services, free, on-device) with a fully bundled
  * Selfie Segmentation fallback when the subject model is not available yet.
  * Custom: a user-painted brush mask.
@@ -44,8 +45,16 @@ class CutoutEngine(private val context: Context) {
     private var subjectFailed = false
 
     /** Returns the frame with transparent background. */
-    suspend fun autoCut(src: Bitmap): Bitmap {
+    suspend fun autoCut(src: Bitmap, hd: Boolean = HdSegmenter.isReady): Bitmap {
         val bmp = if (src.config == Bitmap.Config.ARGB_8888) src else src.copy(Bitmap.Config.ARGB_8888, false)
+        // HD model (downloaded once from the internet): best edges, hair and objects
+        if (hd && HdSegmenter.isReady) {
+            try {
+                return withContext(Dispatchers.Default) { HdSegmenter.cut(context, bmp) }
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) {
+                // out of memory / broken model file -> basic ML Kit cut below
+            }
+        }
         if (!subjectFailed) {
             try {
                 val res = subject.process(InputImage.fromBitmap(bmp, 0)).await()
@@ -113,7 +122,7 @@ class CutoutEngine(private val context: Context) {
         else r.getFrameAtTime(ms * 1000, MediaMetadataRetriever.OPTION_CLOSEST)?.let { MediaFrameCache.scaleDown(it, max) }
 
     /** Cuts out every frame of a video clip (timeline-relative, [fps] frames/s) into PNG frames. */
-    suspend fun cutVideo(clip: VideoClip, fps: Float, customMask: Bitmap?, progress: (Float) -> Unit): CutoutFrames = withContext(Dispatchers.Default) {
+    suspend fun cutVideo(clip: VideoClip, fps: Float, customMask: Bitmap?, hd: Boolean = HdSegmenter.isReady, progress: (Float) -> Unit): CutoutFrames = withContext(Dispatchers.Default) {
         val dir = File(context.filesDir, "cutout_${clip.id}_${System.currentTimeMillis()}").apply { mkdirs() }
         val count = ((clip.durationMs / 1000f) * fps).toInt().coerceAtLeast(1)
         val r = MediaMetadataRetriever()
@@ -124,7 +133,7 @@ class CutoutEngine(private val context: Context) {
                 coroutineContext.ensureActive()
                 val rel = (i * 1000f / fps).toLong()
                 val frame = frameAt(r, clip.sourceTimeAt(rel), 720) ?: continue
-                val cut = if (customMask != null) customCut(frame, customMask) else autoCut(frame)
+                val cut = if (customMask != null) customCut(frame, customMask) else autoCut(frame, hd)
                 w = cut.width; h = cut.height
                 FileOutputStream(MediaFrameCache.cutoutFramePath(dir.absolutePath, i)).use { cut.compress(Bitmap.CompressFormat.PNG, 90, it) }
                 progress((i + 1f) / count)

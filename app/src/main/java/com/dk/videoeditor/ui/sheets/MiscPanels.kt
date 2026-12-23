@@ -215,10 +215,14 @@ private fun previewFilter(g: ColorGrade): ColorFilter? {
 fun CutoutMenu(vm: EditorViewModel, onDone: () -> Unit, onCustom: () -> Unit) {
     ToolPanel("Cutout", onDone) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            CutCard(Modifier.weight(1f), Icons.Default.AutoAwesome, "Auto", "AI finds the person/subject") { vm.cutout(null); onDone() }
+            val hd = com.dk.videoeditor.engine.cutout.HdSegmenter.isReady
+            CutCard(Modifier.weight(1f), Icons.Default.AutoAwesome, if (hd) "Auto HD" else "Auto", if (hd) "HD AI: perfect edges & hair" else "AI finds the person/subject") { vm.cutout(null); onDone() }
             CutCard(Modifier.weight(1f), Icons.Default.Brush, "Custom", "Paint what to keep") { onCustom() }
         }
-        Text("Works on this phone. The cut-out appears as a new layer on top (\"Cutting out...\").", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
+        com.dk.videoeditor.ui.HdModelCard(Modifier.padding(top = 10.dp))
+        if (com.dk.videoeditor.engine.cutout.HdSegmenter.isReady && vm.selectedClip() != null)
+            TextButton(onClick = { vm.cutout(null, hd = false); onDone() }) { Text("Quick auto (faster for long videos, basic edges)", color = DkColors.TextDim, fontSize = 12.sp) }
+        Text("Works on this phone. The cut-out appears as a new layer on top (\"Cutting out...\"). HD on videos takes longer: every frame goes through the big model.", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(top = 6.dp))
     }
 }
 

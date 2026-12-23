@@ -59,6 +59,7 @@ class ThumbRenderer(private val context: Context) {
         val uri: String, val videoMs: Long, val crop: CropBox, val removeBg: Boolean, val art: ArtStyle, val artAmount: Float,
         val pixel: PhotoAdjust, val mask: List<MaskStroke>, val outline: Outline, val maxPx: Int,
         val grade: com.dk.videoeditor.model.ColorGrade = com.dk.videoeditor.model.ColorGrade(),
+        val hd: Boolean = false,
     )
 
     private val cutout by lazy { CutoutEngine(context) }
@@ -309,7 +310,7 @@ class ThumbRenderer(private val context: Context) {
 
     // ------------------------------------------------------------------ photo pipeline
 
-    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx, l.grade)
+    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx, l.grade, l.removeBg && com.dk.videoeditor.engine.cutout.HdSegmenter.isReady)
 
     /** Cached processed photo. In the preview a missing / outdated one is (re)made in the background. */
     fun processedFor(l: ThumbLayer, maxPx: Int, allowAsync: Boolean): Processed? {
@@ -422,10 +423,10 @@ class ThumbRenderer(private val context: Context) {
         // full colour grade (same maths as the video editor's Adjust / Curves / Wheels / HSL)
         if (!l.grade.isIdentity) px = com.dk.videoeditor.engine.opengl.CpuGrade.apply(px, w, h, l.grade)
         val base = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(px, 0, w, 0, 0, w, h) }
-        // remove background (on-device ML Kit segmentation, the same engine as the video cut-out)
+        // remove background (HD model if downloaded, else ML Kit; the same engine as the video cut-out)
         var out = base
         if (l.removeBg) {
-            val ck = "$uri#${l.videoMs}#$maxPx#${l.crop}"
+            val ck = "$uri#${l.videoMs}#$maxPx#${l.crop}#hd=${com.dk.videoeditor.engine.cutout.HdSegmenter.isReady}"
             val cut = synchronized(cutCache) { cutCache[ck] } ?: cutout.autoCut(src).let {
                 val s = if (it.width != w || it.height != h) Bitmap.createScaledBitmap(it, w, h, true) else it
                 synchronized(cutCache) { cutCache[ck] = s }; s
