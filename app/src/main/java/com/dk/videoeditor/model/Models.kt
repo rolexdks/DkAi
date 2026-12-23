@@ -221,6 +221,8 @@ data class AudioClip(
     /** Ducking on/off switch (keys are kept so it can be turned back on instantly). */
     val duckOn: Boolean = true,
     val duckLevel: Float = 0.25f,
+    /** Music level in pauses / between dialogue (balanced, never jumps to full). */
+    val duckGapLevel: Float = 0.40f,
     val duckSource: DuckSource = DuckSource.VOICE_IN_VIDEO,
     val beats: List<Long> = emptyList(),
     val voiceEnhance: Boolean = false,

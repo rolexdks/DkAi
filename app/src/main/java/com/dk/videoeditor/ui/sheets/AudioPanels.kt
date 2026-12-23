@@ -69,6 +69,7 @@ fun AudioEditPanel(vm: EditorViewModel, onDone: () -> Unit) {
     var tab by remember { mutableIntStateOf(2) }
     var source by remember(a.id) { mutableStateOf(if (vm.project.audio.any { it.isVoiceover && it.id != a.id }) DuckSource.VOICEOVER else a.duckSource) }
     var level by remember(a.id) { mutableFloatStateOf(a.duckLevel * 100f) }
+    var gapLevel by remember(a.id) { mutableFloatStateOf(a.duckGapLevel * 100f) }
     ToolPanel("Audio", onDone) {
         ChipRow { listOf("Auto", "Volume", "Ducking", "Fade").forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
         when (tab) {
@@ -76,7 +77,7 @@ fun AudioEditPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 Text("One-tap tools that analyse this track on the phone.", color = DkColors.TextDim, fontSize = 12.sp)
                 Spacer(Modifier.height(6.dp))
                 BigOption(Icons.Default.GraphicEq, "Detect beats", if (a.beats.isEmpty()) "Mark the beats on the track" else "${a.beats.size} beats marked") { vm.detectBeats() }
-                BigOption(Icons.Default.VolumeDown, "Auto duck", "Lower the music while someone talks") { vm.applyDucking(source, level / 100f) }
+                BigOption(Icons.Default.VolumeDown, "Auto duck", "Lower the music while someone talks") { vm.applyDucking(source, level / 100f, maxOf(level, gapLevel) / 100f) }
             }
             1 -> {
                 DkSlider("Volume", a.volume * 100f, 0f..200f, format = { "${it.toInt()}%" },
@@ -93,11 +94,16 @@ fun AudioEditPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 )
                 Text("Detect", color = DkColors.TextDim, fontSize = 12.sp)
                 ChipRow { DuckSource.entries.forEach { s -> Chip(s.label, source == s) { source = s } } }
-                DkSlider("Music volume when someone's talking", level, 0f..100f, format = { "${it.toInt()}%" }, onChange = { level = it })
-                Text("Fades down in 150 ms and back up in 400 ms around speech.", color = DkColors.TextDim, fontSize = 11.sp)
+                DkSlider("Music volume when someone's talking", level, 0f..100f, format = { "${it.toInt()}%" }, onChange = { level = it; if (gapLevel < it) gapLevel = it })
+                DkSlider("Music volume between dialogue", maxOf(level, gapLevel), 0f..100f, format = { "${it.toInt()}%" }, onChange = { gapLevel = maxOf(level, it) })
+                Text(
+                    "Short pauses (under 1.2 s) stay at the talking level. Longer pauses rise slowly (about 1 s) to the between level, never jumping to full. " +
+                        "Fades down 300 ms before speech. Loud and quiet parts of the music are evened out (max ±4 dB) so the voice stays on top.",
+                    color = DkColors.TextDim, fontSize = 11.sp,
+                )
                 Spacer(Modifier.height(6.dp))
                 Row {
-                    PrimaryButton("Apply ducking", Modifier.weight(1f)) { vm.applyDucking(source, level / 100f) }
+                    PrimaryButton("Apply ducking", Modifier.weight(1f)) { vm.applyDucking(source, level / 100f, maxOf(level, gapLevel) / 100f) }
                     if (a.gainKeys.isNotEmpty()) {
                         Spacer(Modifier.width(8.dp))
                         OutlinedButton(onClick = { vm.clearDucking() }, modifier = Modifier.height(46.dp), shape = RoundedCornerShape(12.dp)) { Text("Remove", color = DkColors.Text) }

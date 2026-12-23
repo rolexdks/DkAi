@@ -274,7 +274,10 @@ private fun PlaybackRow(vm: EditorViewModel, onFullscreen: (() -> Unit)? = null)
 
 @Composable
 private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> Unit) {
+    var moveMode by remember { mutableStateOf(false) }
+    if (moveMode) { com.dk.videoeditor.ui.timeline.MoveBar(vm) { moveMode = false }; return }
     ToolRow {
+        ToolButton(Icons.Default.SyncAlt, "Move") { moveMode = true }
         ToolButton(Icons.Default.MusicNote, "Audio") { open(Panel.AUDIO_ADD) }
         ToolButton(Icons.Default.TextFields, "Text") { vm.addText(); open(Panel.TEXT) }
         ToolButton(Icons.Default.Mic, "Voice") { open(Panel.VOICE) }
@@ -301,7 +304,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
     }
     // Move tool: opens the back / forward hold buttons in place of the tools, back arrow returns.
     var moveMode by remember(vm.selection) { mutableStateOf(false) }
-    if (moveMode && vm.selection != Selection.None && vm.selection != Selection.CaptionsTrack) {
+    if (moveMode && vm.selection != Selection.None) {
         com.dk.videoeditor.ui.timeline.MoveBar(vm) { moveMode = false }
         return
     }
@@ -413,6 +416,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
         }
         is Selection.CaptionsTrack -> ToolRow {
             back()
+            moveBtn()
             ToolButton(Icons.Default.Edit, "Edit") { open(Panel.CAPTION_EDIT) }
             ToolButton(Icons.Default.Style, "Styles") { open(Panel.CAPTIONS) }
             ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }

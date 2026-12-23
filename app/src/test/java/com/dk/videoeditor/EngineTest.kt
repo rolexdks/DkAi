@@ -34,6 +34,28 @@ class EngineTest {
         assertEquals(1f, gainAt(keys, 4000 + DuckingEngine.RELEASE_MS), 1e-3f)
     }
 
+    @Test fun duckingPausesStayBalanced() {
+        // two sentences 3 s apart: the pause rises only to the between-dialogue level, never to 100 %
+        val keys = DuckingEngine.buildKeys(listOf(TimeRange(1000, 3000), TimeRange(6000, 8000)), 0, 12_000, 0.25f, gapLevel = 0.4f)
+        assertEquals(0.25f, gainAt(keys, 2000), 1e-3f)
+        assertEquals(0.4f, gainAt(keys, 5000), 1e-3f)
+        assertTrue((0 until 12_000 step 50).all { gainAt(keys, it.toLong()) <= 0.4001f })
+        // a breath (0.6 s) between words stays ducked
+        val k2 = DuckingEngine.buildKeys(listOf(TimeRange(1000, 2000), TimeRange(2600, 3500)), 0, 6000, 0.25f, gapLevel = 0.4f)
+        assertEquals(0.25f, gainAt(k2, 2300), 1e-3f)
+        // smooth: no step bigger than the release/attack rate
+        val all = (0 until 12_000 step 50).map { gainAt(keys, it.toLong()) }
+        assertTrue(all.zipWithNext().all { (a, b) -> kotlin.math.abs(a - b) <= 0.17f })
+    }
+
+    @Test fun duckingBalancesLoudMusic() {
+        // music twice as loud in its second half -> ducked level is lowered there, not raised
+        val env = FloatArray(201) { if (it < 100) 0.1f else 0.2f }
+        val keys = DuckingEngine.buildKeys(listOf(TimeRange(0, 10_000)), 0, 10_000, 0.25f, gapLevel = 0.4f, musicEnv = env)
+        assertTrue(gainAt(keys, 8000) < gainAt(keys, 2000))
+        assertTrue(gainAt(keys, 8000) >= 0.25f * 0.63f - 1e-3f)
+    }
+
     @Test fun duckingMergesCloseSpeech() {
         val keys = DuckingEngine.buildKeys(listOf(TimeRange(1000, 2000), TimeRange(2200, 3000)), 0, 8000, 0.3f)
         assertEquals(0.3f, gainAt(keys, 2100), 1e-3f)

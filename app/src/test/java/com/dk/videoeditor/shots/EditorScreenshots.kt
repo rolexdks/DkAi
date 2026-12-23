@@ -83,6 +83,7 @@ class EditorScreenshots {
         compose.onRoot().captureRoboImage("build/shots/$name.png")
     }
 
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitDuckPanel() = shot("portrait_duck_panel", Panel.AUDIO_EDIT) { it.selection = Selection.Audio(it.project.audio[0].id) }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitMove() = shot("portrait_move", tap = "Move") { it.selection = Selection.Audio(it.project.audio[0].id) }
 
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portrait() = shot("portrait")

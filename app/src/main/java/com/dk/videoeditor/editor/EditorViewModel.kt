@@ -1050,16 +1050,17 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Auto volume ducking of the selected music clip. */
-    fun applyDucking(source: DuckSource, level: Float) {
+    fun applyDucking(source: DuckSource, level: Float, gapLevel: Float? = null) {
         val a = selectedAudio() ?: return
+        val gap = (gapLevel ?: a.duckGapLevel).coerceIn(level, 1f)
         runBusy("Detecting speech…", cancellable = true, block = { prog ->
             val job = coroutineContext[Job]
-            withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, project, a, source, level, { job?.isActive == false }, prog) }
+            withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, project, a, source, level, gap, { job?.isActive == false }, prog) }
         }, done = { r ->
             when (r) {
                 DuckResult.NoSpeech -> toast("Unable to duck volume because no speech was detected.")
                 is DuckResult.Success -> {
-                    updateAudio(a.id) { it.copy(gainKeys = r.keys, duckOn = true, duckLevel = level, duckSource = source) }
+                    updateAudio(a.id) { it.copy(gainKeys = r.keys, duckOn = true, duckLevel = level, duckGapLevel = gap, duckSource = source) }
                     toast("Ducking applied to ${r.speech.size} speech parts")
                 }
             }
@@ -1111,24 +1112,40 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private var nudging = false
+    private var gliding = false
 
-    /** Shifts the selected layer by [deltaMs] (live); false when it already sits at 0. */
-    fun nudgeSelected(deltaMs: Long, live: Boolean): Boolean {
+    /**
+     * Shifts the selected layer by [deltaMs] (live). The cursor / timeline moves by the same
+     * amount, so the item glides along under the finger instead of jumping to the cursor.
+     * False when it already sits at 0.
+     */
+    fun nudgeSelected(deltaMs: Long): Boolean {
         val sel = selection
         val cur = layerStartMs(sel) ?: return false
         val to = (cur + deltaMs).coerceAtLeast(0)
         if (to == cur) return false
-        moveItem(sel, to, 0, liveOnly = live)
+        if (preview.playing.value) preview.pause()
+        moveItem(sel, to, 0, liveOnly = true)
         nudging = true
+        gliding = true
+        preview.scrubTo(preview.position.value + (to - cur))
+        return true
+    }
+
+    /** Glides the timeline (white cursor) by [deltaMs]; nothing on the timeline changes. */
+    fun glideTimeline(deltaMs: Long): Boolean {
+        val cur = preview.position.value
+        val to = (cur + deltaMs).coerceIn(0, maxOf(0, project.durationMs))
+        if (to == cur) return false
+        if (preview.playing.value) preview.pause()
+        gliding = true
         preview.scrubTo(to)
         return true
     }
 
-    fun endNudge() {
-        if (!nudging) return
-        nudging = false
-        endLive()
-        preview.endScrub()
+    fun endGlide() {
+        if (nudging) { nudging = false; endLive() }
+        if (gliding) { gliding = false; preview.endScrub() }
     }
 
     // ------------------------------------------------------------------ generic timeline moves
