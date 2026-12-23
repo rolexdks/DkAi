@@ -18,7 +18,7 @@ import java.util.concurrent.Executors
  * - sync mode (export): blocks until the exact bitmap is ready.
  * - async mode (preview): returns the best cached bitmap and loads in background.
  */
-class MediaFrameCache(private val context: Context, maxBytes: Int = 64 * 1024 * 1024) {
+class MediaFrameCache(private val context: Context, maxBytes: Int = (Runtime.getRuntime().maxMemory() / 6).toInt().coerceIn(64 shl 20, 192 shl 20)) {
 
     private val cache = object : LruCache<String, Bitmap>(maxBytes) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
@@ -26,6 +26,8 @@ class MediaFrameCache(private val context: Context, maxBytes: Int = 64 * 1024 * 
     private val lastForGroup = ConcurrentHashMap<String, String>()
     private val pending = ConcurrentHashMap.newKeySet<String>()
     private val executor = Executors.newFixedThreadPool(2)
+    /** Read-ahead for cut-out frames (separate threads, so the frame on screen is never queued behind them). */
+    private val ahead = Executors.newFixedThreadPool(2)
     private val retrievers = HashMap<String, MediaMetadataRetriever>()
     var onAsyncLoaded: (() -> Unit)? = null
 
@@ -44,6 +46,18 @@ class MediaFrameCache(private val context: Context, maxBytes: Int = 64 * 1024 * 
         val key = "f|$path|${chroma.hashCode()}"
         return get(key, group, sync) {
             BitmapFactory.decodeFile(path)?.let { applyChroma(it, chroma) }
+        }
+    }
+
+    /** Loads cut-out frames that will be needed soon (playback), so the cut-out person never freezes. */
+    fun prefetchPng(path: String, chroma: ChromaKey) {
+        val key = "f|$path|${chroma.hashCode()}"
+        if (cache.get(key) != null || !pending.add(key)) return
+        ahead.execute {
+            try {
+                if (File(path).exists()) BitmapFactory.decodeFile(path)?.let { cache.put(key, applyChroma(it, chroma)) }
+            } catch (_: Throwable) {
+            } finally { pending.remove(key) }
         }
     }
 

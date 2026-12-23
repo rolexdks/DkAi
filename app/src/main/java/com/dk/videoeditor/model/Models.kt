@@ -547,6 +547,27 @@ enum class TransitionType(val id: Int, val label: String) {
     PIXELATE(15, "Pixelate"),
     DOORWAY(16, "Doorway"),
     SWIRL(17, "Swirl"),
+    // ---- cartoon / 2D story transitions
+    HEART(18, "Heart"),
+    STAR(19, "Star"),
+    DIAMOND(20, "Diamond"),
+    CLOCK(21, "Clock wipe"),
+    BLINDS(22, "Blinds"),
+    CHECKER(23, "Checker"),
+    DIAGONAL(24, "Diagonal"),
+    BARS(25, "Falling bars"),
+    FLIP(26, "Card flip"),
+    BOUNCE(27, "Bounce drop"),
+    RIPPLE(28, "Ripple"),
+    CARTOON_IRIS(29, "Cartoon iris"),
+    INK(30, "Ink splash"),
+    SHUTTER(31, "Shutter"),
+    SPLIT(32, "Split open"),
+    COLOR_SWIPE(33, "Color swipe"),
+    DREAM(34, "Dream wave"),
+    COMIC_BURST(35, "Comic burst"),
+    SQUEEZE(36, "Squeeze"),
+    WIND(37, "Wind"),
 }
 
 /** Speed curve of a cut transition (maps linear time 0..1 to animation progress 0..1). */

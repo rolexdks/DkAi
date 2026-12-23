@@ -22,6 +22,18 @@ vec4 fromC(vec2 uv) { return texture2D(uFrom, clamp(uv, vec2(0.0), vec2(1.0))); 
 vec4 toC(vec2 uv) { return texture2D(uTo, clamp(uv, vec2(0.0), vec2(1.0))); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float ease(float t) { return t * t * (3.0 - 2.0 * t); }
+float vnoise(vec2 p) {
+    vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    float a = hash(i); float b = hash(i + vec2(1.0, 0.0)); float c2 = hash(i + vec2(0.0, 1.0)); float d = hash(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c2, d, f.x), f.y);
+}
+float fbm(vec2 p) { return 0.5 * vnoise(p) + 0.3 * vnoise(p * 2.1) + 0.2 * vnoise(p * 4.3); }
+float bounceOut(float t) {
+    if (t < 1.0 / 2.75) return 7.5625 * t * t;
+    if (t < 2.0 / 2.75) { t -= 1.5 / 2.75; return 7.5625 * t * t + 0.75; }
+    if (t < 2.5 / 2.75) { t -= 2.25 / 2.75; return 7.5625 * t * t + 0.9375; }
+    t -= 2.625 / 2.75; return 7.5625 * t * t + 0.984375;
+}
 vec2 rot(vec2 v, float a) { float c = cos(a); float s = sin(a); return vec2(c * v.x - s * v.y, s * v.x + c * v.y); }
 
 void main() {
@@ -115,6 +127,106 @@ void main() {
         if (l < R) { float k = (R - l) / R; d = rot(d, k * k * r * 9.0); }
         vec2 s = d / asp + c;
         col = mix(fromC(s), toC(s), smoothstep(0.4, 0.6, p));
+    } else if (t == 18) {                      // heart opens
+        vec2 d = (uv - c) * asp;
+        float s = max(q * 2.3, 0.0001);
+        vec2 h = d / s * 1.25 + vec2(0.0, 0.15);
+        float a2 = h.x * h.x + h.y * h.y - 1.0;
+        float f = a2 * a2 * a2 - h.x * h.x * h.y * h.y * h.y;
+        float m = q < 0.001 ? 0.0 : 1.0 - smoothstep(-0.02, 0.02, f);
+        col = mix(fromC(uv), toC(uv), m);
+    } else if (t == 19) {                      // star opens
+        vec2 d = (uv - c) * asp;
+        float a = atan(d.y, d.x) - 1.5708;
+        float R = q * 2.4 * (0.42 + 0.58 * pow(abs(cos(2.5 * a)), 4.0));
+        float m = 1.0 - smoothstep(R - 0.01, R + 0.01, length(d));
+        col = mix(fromC(uv), toC(uv), m);
+    } else if (t == 20) {                      // diamond opens
+        vec2 d = abs((uv - c) * asp);
+        float R = q * 1.45;
+        col = mix(fromC(uv), toC(uv), 1.0 - smoothstep(R - 0.01, R + 0.01, d.x + d.y));
+    } else if (t == 21) {                      // clock wipe (clockwise from 12)
+        vec2 d = (uv - c) * asp;
+        float a = atan(d.x, d.y);
+        if (a < 0.0) a += 6.28318;
+        col = mix(fromC(uv), toC(uv), 1.0 - smoothstep(q * 6.2832 - 0.03, q * 6.2832, a));
+    } else if (t == 22) {                      // blinds
+        float f = fract((1.0 - uv.y) * 10.0);
+        col = f < q ? toC(uv) : fromC(uv);
+    } else if (t == 23) {                      // checker
+        vec2 cell = floor(vec2(uv.x * 5.0 * uRatio, uv.y * 5.0));
+        float par = mod(cell.x + cell.y, 2.0);
+        float tc = par * 0.45 + hash(cell) * 0.3;
+        col = mix(fromC(uv), toC(uv), smoothstep(tc, tc + 0.25, q));
+    } else if (t == 24) {                      // diagonal wipe
+        float v = (uv.x + (1.0 - uv.y)) * 0.5;
+        col = mix(fromC(uv), toC(uv), 1.0 - smoothstep(q * 1.12 - 0.12, q * 1.12, v));
+    } else if (t == 25) {                      // falling bars
+        float i = floor(uv.x * 12.0);
+        float td = hash(vec2(i, 3.7)) * 0.5;
+        float l = bounceOut(clamp((q - td) / 0.5, 0.0, 1.0));
+        col = uv.y > 1.0 - l ? toC(uv) : fromC(uv);
+    } else if (t == 26) {                      // card flip
+        float sx = abs(cos(q * 3.14159));
+        vec2 a = vec2((uv.x - 0.5) / max(sx, 0.001) + 0.5, uv.y);
+        col = q < 0.5 ? getFrom(a) : getTo(a);
+        col.rgb *= 0.6 + 0.4 * sx;
+    } else if (t == 27) {                      // bounce drop (new clip falls in and bounces)
+        float off = 1.0 - bounceOut(q);
+        vec2 a = uv - vec2(0.0, off);
+        col = a.y < 0.0 ? fromC(uv) : toC(a);
+        if (a.y >= 0.0 && a.y < 0.012) col.rgb *= 0.4;
+    } else if (t == 28) {                      // ripple
+        vec2 d = (uv - c) * asp;
+        float l = length(d);
+        vec2 o = (l > 0.0001 ? d / l : vec2(0.0)) * sin(l * 45.0 - p * 30.0) * 0.025 * r;
+        vec2 s = uv + o / asp;
+        col = mix(fromC(s), toC(s), smoothstep(0.35, 0.65, p));
+    } else if (t == 29) {                      // cartoon iris: closes on the old clip, opens on the new one
+        float d = length((uv - vec2(0.5, 0.52)) * asp);
+        float R = 0.5 * length(asp) * 1.03 * abs(p * 2.0 - 1.0);
+        float m = 1.0 - smoothstep(R - 0.006, R + 0.006, d);
+        col = mix(vec4(0.0, 0.0, 0.0, 1.0), p < 0.5 ? fromC(uv) : toC(uv), m);
+    } else if (t == 30) {                      // ink splash
+        float n = fbm(uv * asp * 3.5);
+        float th = q * 1.3;
+        float m = 1.0 - smoothstep(th - 0.15, th, n);
+        col = mix(fromC(uv), toC(uv), m);
+        float e = 1.0 - smoothstep(0.0, 0.035, abs(n - (th - 0.075)));
+        col = mix(col, vec4(0.06, 0.05, 0.1, 1.0), e * 0.85 * step(0.02, q) * step(q, 0.98));
+    } else if (t == 31) {                      // shutter (close and open)
+        float h = r * 0.5;
+        col = p < 0.5 ? fromC(uv) : toC(uv);
+        if (uv.y > 1.0 - h || uv.y < h) col = vec4(0.1, 0.1, 0.12, 1.0);
+        if (abs(uv.y - (1.0 - h)) < 0.006 || abs(uv.y - h) < 0.006) col = vec4(1.0, 0.84, 0.04, 1.0);
+    } else if (t == 32) {                      // split open (top up, bottom down)
+        float o = q * 0.5;
+        if (uv.y >= 0.5) { vec2 a = uv - vec2(0.0, o); col = a.y < 0.5 ? toC(uv) : fromC(a); }
+        else { vec2 a = uv + vec2(0.0, o); col = a.y >= 0.5 ? toC(uv) : fromC(a); }
+    } else if (t == 33) {                      // color swipe (bright band)
+        float v = uv.x + (uv.y - 0.5) * 0.25;
+        float x0 = q * 1.7 - 0.4;
+        if (v < x0) col = toC(uv);
+        else if (v < x0 + 0.3) col = mix(vec4(1.0, 0.84, 0.04, 1.0), vec4(1.0, 0.35, 0.2, 1.0), (v - x0) / 0.3);
+        else col = fromC(uv);
+    } else if (t == 34) {                      // dream wave
+        vec2 s = uv + vec2(sin(uv.y * 28.0 + p * 12.0) * 0.03 * r, 0.0);
+        col = mix(fromC(s), toC(s), smoothstep(0.3, 0.7, p));
+        col.rgb = mix(col.rgb, vec3(1.0), r * 0.25);
+    } else if (t == 35) {                      // comic burst
+        vec4 base = p < 0.5 ? fromC(uv) : toC(uv);
+        vec2 d = (uv - c) * asp;
+        float a = atan(d.y, d.x);
+        float ray = step(0.5, fract(a / 6.28318 * 18.0 + p * 2.0));
+        float R = r * 1.25;
+        vec4 burst = mix(vec4(1.0, 0.84, 0.1, 1.0), vec4(1.0, 0.45, 0.1, 1.0), ray);
+        col = length(d) < R ? mix(base, burst, smoothstep(0.0, 0.25, r)) : base;
+    } else if (t == 36) {                      // squeeze
+        float k = 1.0 - q;
+        col = uv.x < k ? fromC(vec2(uv.x / max(k, 0.001), uv.y)) : toC(vec2((uv.x - k) / max(q, 0.001), uv.y));
+    } else if (t == 37) {                      // wind streaks
+        float v = uv.x + hash(vec2(floor(uv.y * 70.0), 1.3)) * 0.4;
+        col = mix(fromC(uv), toC(uv), 1.0 - smoothstep(q * 1.6 - 0.2, q * 1.6, v));
     } else {
         col = p < 0.5 ? fromC(uv) : toC(uv);
     }

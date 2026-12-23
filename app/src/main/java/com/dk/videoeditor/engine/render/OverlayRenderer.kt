@@ -117,6 +117,11 @@ class OverlayRenderer(private val context: Context, val frames: MediaFrameCache)
                         if (o.frameCount <= 0) null else {
                             val idx = ((rel / 1000f) * o.frameFps).toInt().coerceIn(0, o.frameCount - 1)
                             val path = MediaFrameCache.cutoutFramePath(dir, idx)
+                            // preview: read the next frames ahead (about 0.6 s) so playback stays smooth
+                            if (!sync) {
+                                val n = (o.frameFps * 0.6f).toInt().coerceIn(3, 12)
+                                for (k in 1..n) { val j = idx + k; if (j < o.frameCount) frames.prefetchPng(MediaFrameCache.cutoutFramePath(dir, j), o.chroma) }
+                            }
                             if (File(path).exists()) frames.pngFrame(path, o.chroma, sync, "c|" + o.id) else null
                         }
                     }

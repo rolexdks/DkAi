@@ -145,7 +145,12 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private fun createVideoPlayer(p: Project) {
         _player.value?.release()
         val (w, h) = p.settings.previewSize(shortEdge)
-        val exo = ExoPlayer.Builder(context).build()
+        // local files: start again quickly after a short wait at a cut (default waits for 5 s of data)
+        val load = androidx.media3.exoplayer.DefaultLoadControl.Builder()
+            .setBufferDurationsMs(15_000, 30_000, 250, 400)
+            .setPrioritizeTimeOverSizeThresholds(true)
+            .build()
+        val exo = ExoPlayer.Builder(context).setLoadControl(load).build()
         if (!effectsOff) exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params }) { transitionFrames.peek(it) }))
         exo.addListener(object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { applySpeed() }
