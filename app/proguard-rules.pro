@@ -19,3 +19,7 @@
 
 # In-app updater (parses GitHub JSON manually, nothing reflective, kept for safety)
 -keep class com.dk.videoeditor.update.** { *; }
+
+# ONNX Runtime (HD background remover) uses JNI
+-keep class ai.onnxruntime.** { *; }
+-dontwarn ai.onnxruntime.**

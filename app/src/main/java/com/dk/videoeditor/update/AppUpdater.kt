@@ -36,7 +36,10 @@ data class UpdateInfo(
     val apkUrl: String,
     val sizeBytes: Long,
     val publishedAt: String,
-)
+) {
+    /** Same format as the app's versionName (build.gradle.kts): 1.0.<versionCode> */
+    val versionName: String get() = "1.0.$versionCode"
+}
 
 sealed interface UpdateState {
     data object Idle : UpdateState

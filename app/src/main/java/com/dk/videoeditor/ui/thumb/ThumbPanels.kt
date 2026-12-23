@@ -142,8 +142,10 @@ private fun LayerPanel(vm: ThumbViewModel, l: ThumbLayer, done: () -> Unit, mod:
             TextButton(onClick = { vm.updateSelected { it.copy(adjust = com.dk.videoeditor.thumb.PhotoAdjust()) } }) { Text("Reset", color = DkColors.Yellow) }
         }
         ThumbTool.PHOTO_CUT -> ToolPanel("Remove background / brush", done, mod) {
-            ToggleRow("Auto remove background (on-device AI)", l.removeBg) { on -> vm.updateSelected { it.copy(removeBg = on) } }
-            Text("Brush on the photo with your finger:", color = DkColors.TextDim, fontSize = 12.sp)
+            val hd = com.dk.videoeditor.engine.cutout.HdSegmenter.isReady
+            ToggleRow(if (hd) "Auto remove background (HD AI)" else "Auto remove background (basic AI)", l.removeBg) { on -> vm.updateSelected { it.copy(removeBg = on) } }
+            com.dk.videoeditor.ui.HdModelCard(Modifier.padding(vertical = 6.dp))
+            Text("Custom: brush on the photo with your finger to erase or bring back parts:", color = DkColors.TextDim, fontSize = 12.sp)
             ChipRow {
                 Chip("Erase", vm.maskMode == true) { vm.maskMode = true }
                 Chip("Restore", vm.maskMode == false) { vm.maskMode = false }

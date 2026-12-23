@@ -107,6 +107,9 @@ dependencies {
 
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 
+    // HD background remover: runs the downloaded RMBG-1.4 ONNX model on the phone
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.13")
     testImplementation("io.github.takahirom.roborazzi:roborazzi:1.20.0")
