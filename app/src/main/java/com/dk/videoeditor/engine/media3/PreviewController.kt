@@ -212,6 +212,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
             if (key != itemsKey) {
                 // new / replaced clips (e.g. the optimized copy is ready): give the video a fresh chance
                 videoBroken = false; errorCount = 0
+                if (autoEffectsOff) { autoEffectsOff = false; effectsOff = false; createVideoPlayer(p) }
                 rebuildItems(p, _position.value.coerceAtMost(p.durationMs))
             }
         }
@@ -302,12 +303,36 @@ class PreviewController(private val context: Context, private val scope: Corouti
             var holdSince = 0L
             var n = 0
             var audioOn = false
-            // stall watchdog: a frozen decoder at a cut / transition is restarted at the same place
-            // (what the user did by hand by moving the timeline)
+            // stall watchdog ("Smooth playback" setting): a frozen decoder at a cut / transition is fixed
+            // step by step - re-seek, fast keyframe seek, new player, plain video without live effects
             var lastPlayerPos = -1L; var posSince = last
-            var lastNudge = last; var nudges = 0
+            var stallStart = 0L; var level = 0; var lastFix = 0L
             val playStart = last
+            val autoFix = PlaybackPrefs.autoFix(context)
             com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = last
+            fun escalate(now: Long, t: Long) {
+                val stalled = now - stallStart
+                val maxLevel = if (autoFix) 4 else 2
+                if (level >= maxLevel || now - lastFix < 700) return
+                val need = when (level) { 0 -> 700L; 1 -> 2000L; 2 -> 3500L; else -> 5500L }
+                if (stalled < need) return
+                lastFix = now; level++
+                when (level) {
+                    1 -> nudgeVideo(t + 40, fast = false)
+                    2 -> { nudgeVideo(t + 250, fast = true); if (autoFix) _audioStatus.value = FIXING }
+                    3 -> hardRestart(t)
+                    4 -> {
+                        if (!effectsOff) {
+                            effectsOff = true; autoEffectsOff = true
+                            _problem.value = "Video kept freezing here, so the live effects preview is paused for smooth playback. Export still applies every effect."
+                        }
+                        hardRestart(t + 300)
+                        project.clipAt(t)?.let { onClipStalls?.invoke(project.clips[it.first]) }
+                    }
+                }
+                posSince = now; lastPlayerPos = -1L
+                com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = now
+            }
             while (isActive && wantPlay) {
                 val now = android.os.SystemClock.elapsedRealtime()
                 val dt = (now - last).coerceIn(0, 200)
@@ -323,36 +348,36 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             val raw = exo.currentMediaItemIndex * 1_000_000_000L + exo.currentPosition
                             if (raw != lastPlayerPos) { lastPlayerPos = raw; posSince = now }
                             val clip = project.clipAt(t)?.let { project.clips[it.first] }
-                            val posFrozen = now - posSince > 700
+                            val posFrozen = now - posSince > 600
                             // picture frozen while the clock (and the dialogue) keeps going
                             val picFrozen = !effectsOff && clip != null && !clip.isPhoto && now - playStart > 1500 &&
-                                now - com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt > 1500
-                            if ((posFrozen || picFrozen) && now - lastNudge > 1200) {
-                                lastNudge = now; nudges++
-                                nudgeVideo(t + if (nudges >= 3) 300 else 40)
-                                posSince = now
-                                com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = now
-                            } else if (!posFrozen && !picFrozen && now - lastNudge > 5000) nudges = 0
+                                now - com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt > 1200
+                            if (posFrozen || picFrozen) {
+                                if (stallStart == 0L) stallStart = now - 600
+                                escalate(now, t)
+                            } else if (stallStart != 0L && now - lastFix > 2500) {
+                                stallStart = 0; level = 0
+                                exo.setSeekParameters(SeekParameters.EXACT)
+                                if (_audioStatus.value == FIXING) _audioStatus.value = null
+                            }
                         }
                         exo.playbackState == Player.STATE_ENDED -> t = project.videoDurationMs // continue on the clock (audio tail)
                         else -> {
                             if (exo.playbackState == Player.STATE_IDLE && exo.mediaItemCount > 0) exo.prepare()
                             if (!exo.playWhenReady) exo.play()
                             if (holdSince == 0L) holdSince = now
+                            if (stallStart == 0L) stallStart = now
                             val waited = now - holdSince
-                            // stuck at a cut: restart the decoder a little further on (instead of waiting forever)
-                            if (waited > 900 && now - lastNudge > 1200) {
-                                lastNudge = now; nudges++
-                                nudgeVideo(t + if (nudges >= 3) 300 else 40)
-                            }
-                            if (waited > 12_000) {
-                                // the decoder is stuck: keep the timeline + audio going instead of a frozen Play
+                            escalate(now, t)
+                            val giveUp = if (autoFix) 8_000 else 12_000
+                            if (now - stallStart > giveUp) {
+                                // the decoder is still stuck: keep the timeline + audio going instead of a frozen Play
                                 t += dt; _buffering.value = false
-                                if (waited - dt <= 12_000) _problem.value = slowHint(true)
+                                if (_problem.value == null) _problem.value = slowHint(true)
                             } else {
                                 run = false
                                 _buffering.value = waited > 150
-                                if (waited > 4000 && _problem.value == null) _problem.value = slowHint(false)
+                                if (!autoFix && waited > 4000 && _problem.value == null) _problem.value = slowHint(false)
                             }
                         }
                     }
@@ -371,22 +396,40 @@ class PreviewController(private val context: Context, private val scope: Corouti
     }
 
     /** Re-seeks the video to [timelineMs] (flushes a stuck decoder / effects pipeline) and keeps playing. */
-    private fun nudgeVideo(timelineMs: Long) {
+    private fun nudgeVideo(timelineMs: Long, fast: Boolean = false) {
         val exo = _player.value ?: return
         val t = timelineMs.coerceIn(0, maxOf(0, project.videoDurationMs - 1))
         val (idx, rel) = project.clipAt(t) ?: return
         runCatching {
             if (exo.playbackState == Player.STATE_IDLE) exo.prepare()
+            // fast = jump to the nearest keyframe (no long decode from far away)
+            exo.setSeekParameters(if (fast) SeekParameters.CLOSEST_SYNC else SeekParameters.EXACT)
             exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
             applySpeed()
             exo.play()
         }
     }
 
+    /** A brand-new video player at [timelineMs] (frees a hung hardware decoder completely). */
+    private fun hardRestart(timelineMs: Long) {
+        val t = timelineMs.coerceIn(0, maxOf(0, project.videoDurationMs - 1))
+        _position.value = t
+        aspectKey = null
+        update(project)
+        _player.value?.let { if (wantPlay) it.play() }
+    }
+
+    /** Called when a clip keeps freezing (the editor can make its light editing copy automatically). */
+    var onClipStalls: ((com.dk.videoeditor.model.VideoClip) -> Unit)? = null
+    /** Live effects were switched off by the auto-fix (back on when the clips change, e.g. optimized copy). */
+    private var autoEffectsOff = false
+
+    private companion object { const val FIXING = "Video was stuck - fixing playback automatically…" }
+
     private fun slowHint(stuck: Boolean): String {
         val c = project.clipAt(_position.value)?.let { project.clips[it.first] }
         val heavy = c != null && c.proxyUri == null && ProxyMaker.worthOptimizing(c, 720)
-        val base = if (stuck) "Video decoder is not answering - audio and timeline keep playing." else "Video is loading slowly…"
+        val base = if (stuck) "Video is still stuck here after auto-fix - audio and timeline keep playing." else "Video is loading slowly…"
         return when {
             c == null -> base
             heavy -> "$base This clip is ${c.width}×${c.height}${if (c.fps > 31f) " ${c.fps.toInt()}fps" else ""} and not optimized: tap the clip → Optimize for smooth editing."

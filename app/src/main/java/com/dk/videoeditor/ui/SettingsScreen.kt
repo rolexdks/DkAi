@@ -44,6 +44,8 @@ fun SettingsScreen(onBack: () -> Unit) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             SectionTitle("AI background remover")
             HdModelCard(compact = false)
+            SectionTitle("Smooth playback")
+            PlaybackSettings()
             SectionTitle("App updates")
             Card {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -80,6 +82,33 @@ fun SettingsScreen(onBack: () -> Unit) {
         }
     }
 }
+
+@Composable
+private fun PlaybackSettings() {
+    val ctx = LocalContext.current
+    var fix by remember { mutableStateOf(com.dk.videoeditor.engine.media3.PlaybackPrefs.autoFix(ctx)) }
+    var opt by remember { mutableStateOf(com.dk.videoeditor.engine.media3.PlaybackPrefs.autoOptimize(ctx)) }
+    Card {
+        SwitchRow("Auto-fix frozen video", "If the video stops at a cut / transition or the picture freezes while the sound plays, the app restarts the video by itself (new decoder, new player, and if needed the plain video without live effects).", fix) {
+            fix = it; com.dk.videoeditor.engine.media3.PlaybackPrefs.setAutoFix(ctx, it)
+        }
+        Spacer(Modifier.height(12.dp))
+        SwitchRow("Auto-optimize clips that freeze", "Makes a light editing copy of a clip that keeps freezing, in the background. Export always uses the original quality.", opt) {
+            opt = it; com.dk.videoeditor.engine.media3.PlaybackPrefs.setAutoOptimize(ctx, it)
+        }
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, sub: String, checked: Boolean, onChange: (Boolean) -> Unit) =
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = DkColors.Text, fontSize = 14.sp)
+            Text(sub, color = DkColors.TextDim, fontSize = 12.sp)
+        }
+        Spacer(Modifier.width(8.dp))
+        Switch(checked = checked, onCheckedChange = onChange, colors = SwitchDefaults.colors(checkedThumbColor = Color.Black, checkedTrackColor = DkColors.Yellow))
+    }
 
 @Composable
 private fun UpdateStatus(state: UpdateState) {
