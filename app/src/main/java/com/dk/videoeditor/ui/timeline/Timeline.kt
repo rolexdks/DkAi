@@ -72,13 +72,21 @@ private val HANDLE_W = 14.dp
 @Composable
 fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit, onTransition: (Int) -> Unit = {}, modifier: Modifier = Modifier) {
     val p = vm.project
-    val t by vm.preview.position.collectAsState()
+    val posState = vm.preview.position.collectAsState()
     val density = LocalDensity.current
     var pxPerSec by remember { mutableFloatStateOf(with(density) { 64.dp.toPx() }) }
     var widthPx by remember { mutableIntStateOf(0) }
     val pxPerMs = pxPerSec / 1000f
     val center = widthPx / 2f
     val sel = vm.selection
+    // Anti-lag: the lanes are only re-composed when the playhead moves by a third of the screen.
+    // In between, the whole strip is shifted on the GPU (graphicsLayer), so playback and scrubbing
+    // stay smooth even with many layers, thumbnails and waveforms.
+    val chunkPx = (widthPx / 3f).coerceAtLeast(1f)
+    val chunkMs = (chunkPx / pxPerMs).toLong().coerceAtLeast(1L)
+    val t by remember(chunkMs) { derivedStateOf { (posState.value / chunkMs) * chunkMs } }
+    val shift: () -> Float = { (posState.value - t) * pxPerMs }
+    val viewW = widthPx + chunkPx.toInt() + 2
     fun xOf(ms: Long) = center + (ms - t) * pxPerMs
 
     Box(
@@ -114,7 +122,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
             },
     ) {
         Column(Modifier.fillMaxSize()) {
-            Ruler(t, pxPerSec, widthPx)
+            Ruler({ posState.value }, pxPerSec, widthPx)
             val vScroll = rememberScrollState()
             // keep the main video track (bottom lane) in view; extra lanes scroll up
             LaunchedEffect(vScroll.maxValue) { vScroll.scrollTo(vScroll.maxValue) }
@@ -122,7 +130,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                 // ---- overlay lanes (top)
                 val overlayLanes = (p.overlays.maxOfOrNull { it.lane } ?: -1) + 1
                 for (lane in overlayLanes - 1 downTo 0) {
-                    Lane(TRACK_H) {
+                    Lane(TRACK_H, viewW, shift) {
                         p.overlays.filter { it.lane == lane }.forEach { o ->
                             val label = o.status ?: when (o.kind) {
                                 OverlayKind.STICKER_EMOJI -> "${o.emoji} Sticker"
@@ -131,7 +139,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                                 OverlayKind.VIDEO -> "▶ ${o.name}"
                                 else -> o.name
                             }
-                            Item(vm, Selection.Overlay(o.id), sel, o.startMs, o.durationMs, xOf(o.startMs), pxPerMs, widthPx, DkColors.Overlay, label, o.status != null) { w ->
+                            Item(vm, Selection.Overlay(o.id), sel, o.startMs, o.durationMs, xOf(o.startMs), pxPerMs, viewW, DkColors.Overlay, label, o.status != null) { w ->
                                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.VIDEO || o.kind == OverlayKind.STICKER_IMAGE) o.uri?.let { u ->
                                     if (o.kind == OverlayKind.VIDEO) Strip(vm, u, o.trimStartMs, 1f, w, pxPerMs, TRACK_H)
                                 }
@@ -142,19 +150,19 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                 // ---- text lanes
                 val textLanes = (p.texts.maxOfOrNull { it.lane } ?: -1) + 1
                 for (lane in textLanes - 1 downTo 0) {
-                    Lane(TRACK_H) {
+                    Lane(TRACK_H, viewW, shift) {
                         p.texts.filter { it.lane == lane }.forEach { x ->
-                            Item(vm, Selection.Text(x.id), sel, x.startMs, x.durationMs, xOf(x.startMs), pxPerMs, widthPx, DkColors.TextTrack, "T  ${x.text.ifBlank { "Text" }}") {}
+                            Item(vm, Selection.Text(x.id), sel, x.startMs, x.durationMs, xOf(x.startMs), pxPerMs, viewW, DkColors.TextTrack, "T  ${x.text.ifBlank { "Text" }}") {}
                         }
                     }
                 }
                 // ---- captions
                 if (p.captions.segments.isNotEmpty()) {
-                    Lane(TRACK_H) {
+                    Lane(TRACK_H, viewW, shift) {
                         p.captions.segments.forEach { c ->
                             val x = xOf(c.startMs)
                             val w = (c.endMs - c.startMs) * pxPerMs
-                            if (x + w < 0 || x > widthPx) return@forEach
+                            if (x + w < 0 || x > viewW) return@forEach
                             val selected = sel == Selection.CaptionsTrack
                             Box(
                                 Modifier.offset { IntOffset(x.roundToInt(), 0) }
@@ -169,16 +177,16 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                 // ---- adjustment lanes
                 val adjLanes = (p.adjustments.maxOfOrNull { it.lane } ?: -1) + 1
                 for (lane in adjLanes - 1 downTo 0) {
-                    Lane(TRACK_H) {
+                    Lane(TRACK_H, viewW, shift) {
                         p.adjustments.filter { it.lane == lane }.forEach { a ->
-                            Item(vm, Selection.Adjustment(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, widthPx, DkColors.Adjust, "◐ ${a.name}") {}
+                            Item(vm, Selection.Adjustment(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, viewW, DkColors.Adjust, "◐ ${a.name}") {}
                         }
                     }
                 }
                 // ---- audio lanes
                 val audioLanes = (p.audio.maxOfOrNull { it.lane } ?: -1) + 1
                 if (audioLanes == 0) {
-                    Lane(TRACK_H) {
+                    Lane(TRACK_H, viewW, shift) {
                         Row(
                             Modifier.offset { IntOffset(center.roundToInt() + 8, 0) }.padding(vertical = 5.dp).clip(RoundedCornerShape(8.dp))
                                 .background(DkColors.Panel2).clickable(onClick = onAddAudio).padding(horizontal = 12.dp).fillMaxHeight(),
@@ -190,22 +198,22 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                     }
                 }
                 for (lane in 0 until audioLanes) {
-                    Lane(TRACK_H) {
+                    Lane(TRACK_H, viewW, shift) {
                         p.audio.filter { it.lane == lane }.forEach { a ->
                             val status = vm.analysing[a.uri]
-                            Item(vm, Selection.Audio(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, widthPx, DkColors.Audio, status ?: a.name, status != null, lanesDownward = true) { w ->
+                            Item(vm, Selection.Audio(a.id), sel, a.startMs, a.durationMs, xOf(a.startMs), pxPerMs, viewW, DkColors.Audio, status ?: a.name, status != null, lanesDownward = true) { w ->
                                 Waveform(vm, vm.waveforms[a.uri], a, w, pxPerMs)
                             }
                         }
                     }
                 }
                 // ---- main video track
-                Lane(MAIN_H) {
+                Lane(MAIN_H, viewW, shift) {
                     var acc = 0L
                     p.clips.forEach { c ->
                         val start = acc
                         acc += c.durationMs
-                        Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, widthPx, DkColors.Panel3, null, main = true, badge = if (c.durationMs >= 60_000) com.dk.videoeditor.ui.formatTime(c.durationMs) else formatSec(c.durationMs)) { w ->
+                        Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, viewW, DkColors.Panel3, null, main = true, badge = if (c.durationMs >= 60_000) com.dk.videoeditor.ui.formatTime(c.durationMs) else formatSec(c.durationMs)) { w ->
                             Strip(vm, c.uri, 0, c.speed, w, pxPerMs, MAIN_H, c)
                         }
                     }
@@ -215,7 +223,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                         cutAt += c.durationMs
                         if (i == p.clips.lastIndex) return@forEachIndexed
                         val cx = xOf(cutAt)
-                        if (cx < -40f || cx > widthPx + 40f) return@forEachIndexed
+                        if (cx < -40f || cx > viewW + 40f) return@forEachIndexed
                         val set = c.transition != com.dk.videoeditor.model.TransitionType.NONE
                         val btn = 26.dp
                         Box(
@@ -247,8 +255,9 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
 }
 
 @Composable
-private fun Ruler(t: Long, pxPerSec: Float, widthPx: Int) {
+private fun Ruler(pos: () -> Long, pxPerSec: Float, widthPx: Int) {
     Canvas(Modifier.fillMaxWidth().height(22.dp)) {
+        val t = pos()
         val center = size.width / 2f
         val stepSec = when { pxPerSec > 600 -> 0.25f; pxPerSec > 250 -> 0.5f; pxPerSec > 90 -> 1f; pxPerSec > 40 -> 2f; pxPerSec > 18 -> 5f; else -> 10f }
         val startSec = ((t / 1000f) - center / pxPerSec).coerceAtLeast(0f)
@@ -269,8 +278,16 @@ private fun Ruler(t: Long, pxPerSec: Float, widthPx: Int) {
 }
 
 @Composable
-private fun Lane(h: Dp, content: @Composable BoxScope.() -> Unit) {
-    Box(Modifier.fillMaxWidth().height(h).clipToBounds(), content = content)
+private fun Lane(h: Dp, innerW: Int, shift: () -> Float, content: @Composable BoxScope.() -> Unit) {
+    val d = LocalDensity.current
+    Box(Modifier.fillMaxWidth().height(h).clipToBounds()) {
+        Box(
+            Modifier.wrapContentWidth(Alignment.Start, unbounded = true)
+                .requiredWidth(with(d) { innerW.coerceAtLeast(1).toDp() }).fillMaxHeight()
+                .graphicsLayer { translationX = -shift() },
+            content = content,
+        )
+    }
 }
 
 /** Part of an item that is on screen: [from] = px from the item's start, [width] = visible px. */
@@ -478,39 +495,91 @@ private fun Thumb(vm: EditorViewModel, uri: String, ms: Long, h: Int, modifier: 
 }
 
 /**
- * Audio track look: a smooth glowing "current" envelope. While playing, energy pulses flow
- * along the line and the part at the playhead lights up with the live level; ducked parts
- * are drawn lower/dimmer and a live "Ducking" badge shows when the music is being lowered.
+ * Audio track look: a smooth glowing "current" envelope. When ducking is on a "water" layer
+ * shows the music level: tall bright flowing water where the music is up (no dialogue) and a
+ * low dim stream where it is lowered under speech. While playing the water flows left -> right.
+ * The playhead position is read only while drawing, so playback does not recompose the timeline.
  */
 @Composable
 private fun BoxScope.Waveform(vm: EditorViewModel, peaks: FloatArray?, a: AudioClip, win: ItemWindow, pxPerMs: Float) {
     val playing by vm.preview.playing.collectAsState()
-    val t by vm.preview.position.collectAsState()
-    val flow = if (playing) {
+    val posState = vm.preview.position.collectAsState()
+    val duck = a.gainKeys.isNotEmpty() && a.duckOn
+    val flowState: State<Float>? = if (playing) {
         val tr = rememberInfiniteTransition(label = "flow")
-        tr.animateFloat(0f, 1f, infiniteRepeatable(tween(900, easing = LinearEasing)), label = "phase").value
-    } else 0f
-    val ducked = vm.duckGainAt(a, t)
+        tr.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "phase")
+    } else null
+    val textPaint = remember { android.graphics.Paint().apply { isAntiAlias = true; isFakeBoldText = true } }
+    // ducked (dialogue) ranges in clip-relative ms, for labels
+    val lowRanges = remember(a.gainKeys) { duckedRanges(a.gainKeys) }
     Canvas(Modifier.fillMaxSize()) {
+        val t = posState.value
+        val flow = flowState?.value ?: 0f
         val hh = size.height
         val mid = hh / 2
         val step = 4f
         val relNow = (t - a.startMs).toFloat()
         val headX = relNow * pxPerMs - win.from
+        fun gain(x: Float): Float = com.dk.videoeditor.model.gainAt(a.gainKeys, ((x + win.from) / pxPerMs).toLong())
         fun level(x: Float): Float {
             if (peaks == null || peaks.isEmpty()) return 0.15f
             val rel = (x + win.from) / pxPerMs
             val src = a.trimStartMs + rel * a.speed
             val idx = (src / 20f).toInt().coerceIn(0, peaks.lastIndex)
-            // small window max = smoother envelope
             var v = 0f
             val span = (step / pxPerMs * a.speed / 20f).toInt().coerceIn(0, 50)
             for (k in idx - span..idx + span) v = maxOf(v, peaks[k.coerceIn(0, peaks.lastIndex)])
-            var g = 1f
-            if (a.duckActive) g = com.dk.videoeditor.model.gainAt(a.gainKeys, rel.toLong())
+            val g = if (a.duckActive) gain(x) else 1f
             return (v * a.volume.coerceAtMost(2f) * g).coerceIn(0f, 1.2f)
         }
-        // envelope path (mirrored, filled) = the "wire"
+        // ---- water layer (ducking)
+        if (duck) {
+            val water = Path(); val surface = Path()
+            val period = 46.dp.toPx()
+            var x = 0f
+            water.moveTo(0f, hh)
+            while (x <= size.width + step) {
+                val g = gain(x)
+                val amp = (1.2f + 3.2f * g).dp.toPx() * 0.5f
+                val y = hh - hh * (0.12f + 0.7f * g) + amp * kotlin.math.sin(((x + win.from) / period + flow) * 2f * Math.PI.toFloat())
+                water.lineTo(x, y)
+                if (x == 0f) surface.moveTo(x, y) else surface.lineTo(x, y)
+                x += step
+            }
+            water.lineTo(size.width, hh); water.close()
+            drawPath(water, Brush.verticalGradient(listOf(Color(0xCC3EDCFF), Color(0x5530A0FF), Color(0x22104080)), startY = hh * 0.15f, endY = hh))
+            drawPath(surface, Color(0xFFBFF6FF), style = Stroke(width = 1.6.dp.toPx()))
+            // ducked parts: darker stream + label
+            textPaint.textSize = 9.sp.toPx()
+            for ((s0, e0) in lowRanges) {
+                val l = s0 * pxPerMs - win.from; val r = e0 * pxPerMs - win.from
+                if (r < 0f || l > size.width) continue
+                clipRect(left = l.coerceAtLeast(0f), right = r.coerceAtMost(size.width)) {
+                    drawPath(water, Color(0x99061226))
+                    drawPath(surface, Color(0xFFFFD60A).copy(alpha = 0.9f), style = Stroke(width = 1.6.dp.toPx()))
+                }
+                val g = com.dk.videoeditor.model.gainAt(a.gainKeys, (s0 + e0) / 2)
+                val label = "▼ Dialogue ${(g * 100).toInt()}%"
+                val tw = textPaint.measureText(label)
+                if (r - l > tw + 8f) {
+                    val cx = ((maxOf(l, 0f) + minOf(r, size.width)) / 2f).coerceIn(l + tw / 2, r - tw / 2)
+                    textPaint.color = 0xFFFFD60A.toInt()
+                    drawContext.canvas.nativeCanvas.drawText(label, cx - tw / 2, hh - 3.dp.toPx(), textPaint)
+                }
+            }
+            // flowing bubbles: faster/brighter where the music is up
+            if (flowState != null) {
+                val sp = 28.dp.toPx()
+                var bx = -sp + (flow * sp * 2f) % sp
+                while (bx < size.width + sp) {
+                    val g = gain(bx.coerceIn(0f, size.width))
+                    val y = hh - hh * (0.12f + 0.7f * g) * 0.55f
+                    drawCircle(Color.White.copy(alpha = 0.25f + 0.5f * g), (1.2f + 1.8f * g).dp.toPx(), Offset(bx, y))
+                    bx += sp
+                }
+            }
+        }
+        // ---- envelope path (mirrored, filled) = the "wire"
         val top = Path(); val bottom = ArrayList<Offset>()
         var x = 0f
         top.moveTo(0f, mid)
@@ -522,18 +591,12 @@ private fun BoxScope.Waveform(vm: EditorViewModel, peaks: FloatArray?, a: AudioC
         for (i in bottom.indices.reversed()) top.lineTo(bottom[i].x, bottom[i].y)
         top.close()
         val base = Color(0xFFB9A6FF)
-        drawPath(top, Brush.verticalGradient(listOf(base.copy(alpha = 0.35f), Color.White.copy(alpha = 0.75f), base.copy(alpha = 0.35f))))
-        // core line in the middle like a conductor
+        drawPath(top, Brush.verticalGradient(listOf(base.copy(alpha = 0.35f), Color.White.copy(alpha = if (duck) 0.55f else 0.75f), base.copy(alpha = 0.35f))))
         drawLine(Color.White.copy(alpha = 0.55f), Offset(0f, mid), Offset(size.width, mid), 1.2f)
-        // played part is brighter
-        if (headX > 0f) clipRect(right = headX.coerceAtMost(size.width)) {
-            drawPath(top, Color.White.copy(alpha = 0.22f))
-        }
-        if (playing) {
-            // energy pulses flowing left -> right through the wire
+        if (headX > 0f) clipRect(right = headX.coerceAtMost(size.width)) { drawPath(top, Color.White.copy(alpha = 0.22f)) }
+        if (flowState != null) {
             val period = 90.dp.toPx()
-            val off = flow * period
-            var px = -period + off
+            var px = -period + flow * period
             while (px < size.width + period) {
                 val w = 34.dp.toPx()
                 clipRect(left = px - w, right = px + w) {
@@ -541,7 +604,6 @@ private fun BoxScope.Waveform(vm: EditorViewModel, peaks: FloatArray?, a: AudioC
                 }
                 px += period
             }
-            // live level spark at the playhead
             if (headX in 0f..size.width) {
                 val lv = level(headX)
                 val r = 3.dp.toPx() + lv * 7.dp.toPx()
@@ -549,24 +611,51 @@ private fun BoxScope.Waveform(vm: EditorViewModel, peaks: FloatArray?, a: AudioC
                 drawCircle(DkColors.Yellow, r * 0.6f, Offset(headX, mid))
             }
         }
-        if (a.gainKeys.isNotEmpty()) {
+        if (a.gainKeys.isNotEmpty() && !a.duckOn) {
             val path = Path()
             a.gainKeys.forEachIndexed { i, k ->
                 val px = k.timeMs * pxPerMs - win.from
                 val py = hh * (1f - k.gain) * 0.8f + hh * 0.1f
                 if (i == 0) path.moveTo(px, py) else path.lineTo(px, py)
             }
-            drawPath(path, if (a.duckOn) DkColors.Yellow else Color.White.copy(alpha = 0.3f), style = Stroke(width = 2f))
+            drawPath(path, Color.White.copy(alpha = 0.3f), style = Stroke(width = 2f))
         }
         a.beats.forEach { b ->
             val rel = (b - a.trimStartMs) / a.speed
             val px = rel * pxPerMs - win.from
-            if (px in -5f..size.width + 5f) drawCircle(DkColors.Yellow, 3.dp.toPx(), Offset(px, hh - 5.dp.toPx()))
+            if (px in -5f..size.width + 5f) drawCircle(DkColors.Yellow, 3.dp.toPx(), Offset(px, 5.dp.toPx()))
         }
     }
-    if (ducked != null) Text(
-        "Ducking ${(ducked * 100).toInt()}%", color = Color.Black, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-        modifier = Modifier.align(Alignment.TopEnd).padding(2.dp).background(DkColors.Yellow, RoundedCornerShape(4.dp)).padding(horizontal = 4.dp),
-    )
+    DuckBadge(vm, a)
     if (peaks == null) Icon(Icons.Default.MusicNote, null, tint = Color.White.copy(alpha = 0.5f), modifier = Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(14.dp))
+}
+
+/** Live badge: only this small text recomposes with the playhead. */
+@Composable
+private fun BoxScope.DuckBadge(vm: EditorViewModel, a: AudioClip) {
+    if (!a.duckActive) return
+    val t by vm.preview.position.collectAsState()
+    val g = vm.duckGainAt(a, t)
+    val up = g == null && t in a.startMs..a.endMs
+    if (g == null && !up) return
+    Text(
+        if (g != null) "Ducking ${(g * 100).toInt()}%" else "Music ▲ 100%",
+        color = Color.Black, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+        modifier = Modifier.align(Alignment.TopEnd).padding(2.dp)
+            .background(if (g != null) DkColors.Yellow else Color(0xFF3EDCFF), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp),
+    )
+}
+
+/** Clip-relative ms ranges where the gain is lowered (speech). */
+fun duckedRanges(keys: List<com.dk.videoeditor.model.GainKey>): List<Pair<Long, Long>> {
+    if (keys.size < 2) return emptyList()
+    val out = ArrayList<Pair<Long, Long>>()
+    var s = -1L
+    for (k in keys) {
+        val low = k.gain < 0.97f
+        if (low && s < 0) s = k.timeMs
+        if (!low && s >= 0) { out += s to k.timeMs; s = -1 }
+    }
+    if (s >= 0) out += s to keys.last().timeMs
+    return out.filter { it.second > it.first }
 }

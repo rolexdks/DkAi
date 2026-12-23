@@ -25,20 +25,21 @@ object DuckingEngine {
     const val ATTACK_MS = 150L
     const val RELEASE_MS = 400L
 
-    fun detectSpeech(context: Context, project: Project, source: DuckSource, excludeClipId: String?): List<TimeRange> {
+    fun detectSpeech(context: Context, project: Project, source: DuckSource, excludeClipId: String?, cancel: () -> Boolean = { false }): List<TimeRange> {
         val signal = TimelineMixer.renderMonoAnalysis(context, project, { seg ->
             when (source) {
                 DuckSource.VOICE_IN_VIDEO -> seg.kind == AudioSegment.Kind.VIDEO
                 DuckSource.VOICEOVER -> seg.kind == AudioSegment.Kind.VOICEOVER
             }
-        })
+        }, cancel = cancel)
+        if (cancel()) throw kotlin.coroutines.cancellation.CancellationException("Ducking cancelled")
         return AudioAnalysis.detectSpeech(signal, TimelineMixer.ANALYSIS_SR)
     }
 
-    fun duck(context: Context, project: Project, music: AudioClip, source: DuckSource, level: Float): DuckResult {
+    fun duck(context: Context, project: Project, music: AudioClip, source: DuckSource, level: Float, cancel: () -> Boolean = { false }): DuckResult {
         // the music clip itself must not be used as a dialogue source
         val p = project.copy(audio = project.audio.filter { it.id != music.id })
-        val speech = detectSpeech(context, p, source, music.id)
+        val speech = detectSpeech(context, p, source, music.id, cancel)
             .filter { it.endMs > music.startMs && it.startMs < music.endMs }
         if (speech.isEmpty()) return DuckResult.NoSpeech
         return DuckResult.Success(buildKeys(speech, music.startMs, music.durationMs, level), speech)

@@ -134,18 +134,50 @@ class ExportEngine(private val context: Context) {
                 .setEffects(Effects(ImmutableList.of<AudioProcessor>(), ImmutableList.copyOf(fx)))
                 .build()
         }
+        val fpsOut = if (project.settings.fps > 0) project.settings.fps.toDouble() else (project.clips.maxOfOrNull { it.fps }?.toDouble()?.takeIf { it > 1 } ?: 30.0)
+        val bitrate = ExportQuality.bitrateFor(project.settings.resolution, w, h, fpsOut)
+        val pick = ExportQuality.pickEncoder(w, h, fpsOut)
         val composition = Composition.Builder(ImmutableList.of(EditedMediaItemSequence(items))).build()
+        try {
+            // Exact size + exact bitrate. No silent downscale.
+            runTransformer(composition, out, pick?.first ?: MimeTypes.VIDEO_H264, pick?.second, bitrate, fallback = false, progress)
+        } catch (e: ExportCancelled) {
+            throw e
+        } catch (e: Exception) {
+            if (cancelled) throw ExportCancelled()
+            // The phone's encoder refused the exact settings: last resort keeps the export working
+            // and the result dialog tells the user the real size that was written.
+            out.delete()
+            runTransformer(composition, out, MimeTypes.VIDEO_H264, null, bitrate, fallback = true, progress)
+        }
+        renderer.frames.release()
+        runCatching { trFrames.release() }
+    }
 
+    private suspend fun runTransformer(
+        composition: Composition, out: File, mime: String, encoder: android.media.MediaCodecInfo?,
+        bitrate: Int, fallback: Boolean, progress: (Float) -> Unit,
+    ) {
         withContext(Dispatchers.Main) {
             suspendCancellableCoroutine { cont: CancellableContinuation<Unit> ->
                 val handler = Handler(Looper.getMainLooper())
                 val holder = ProgressHolder()
                 val t = Transformer.Builder(context)
-                    .setVideoMimeType(MimeTypes.VIDEO_H264)
+                    .setVideoMimeType(mime)
                     .setEncoderFactory(
                         DefaultEncoderFactory.Builder(context)
-                            .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(project.settings.resolution.bitrate).build())
-                            .setEnableFallback(true)
+                            .setRequestedVideoEncoderSettings(
+                                VideoEncoderSettings.Builder()
+                                    .setBitrate(bitrate)
+                                    .setBitrateMode(android.media.MediaCodecInfo.EncoderCapabilities.BITRATE_MODE_VBR)
+                                    .build(),
+                            )
+                            .apply {
+                                if (encoder != null) setVideoEncoderSelector { m ->
+                                    if (m == mime) ImmutableList.of(encoder) else androidx.media3.transformer.EncoderSelector.DEFAULT.selectEncoderInfos(m)
+                                }
+                            }
+                            .setEnableFallback(fallback)
                             .build(),
                     )
                     .addListener(object : Transformer.Listener {
@@ -177,8 +209,6 @@ class ExportEngine(private val context: Context) {
                 cont.invokeOnCancellation { handler.post { t.cancel() } }
             }
         }
-        renderer.frames.release()
-        runCatching { trFrames.release() }
     }
 
     private fun hasOverlaysDuring(p: Project, s: Long, e: Long): Boolean =
@@ -233,6 +263,7 @@ class ExportEngine(private val context: Context) {
         require(vTrackIn >= 0) { "Rendered video has no video track" }
         vex.selectTrack(vTrackIn)
         val vFormat = vex.getTrackFormat(vTrackIn)
+        if (vFormat.containsKey(MediaFormat.KEY_ROTATION)) runCatching { muxer.setOrientationHint(vFormat.getInteger(MediaFormat.KEY_ROTATION)) }
         val vTrack = muxer.addTrack(vFormat)
 
         // AAC encoder

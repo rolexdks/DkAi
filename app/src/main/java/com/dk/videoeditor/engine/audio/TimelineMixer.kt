@@ -213,11 +213,15 @@ object TimelineMixer {
     const val ANALYSIS_SR = 11025
 
     /** Mono analysis signal (11.025 kHz) of the selected segments over the timeline. */
-    fun renderMonoAnalysis(context: Context, p: Project, filter: (AudioSegment) -> Boolean, applyDsp: Boolean = false): FloatArray {
+    fun renderMonoAnalysis(context: Context, p: Project, filter: (AudioSegment) -> Boolean, applyDsp: Boolean = false, cancel: () -> Boolean = { false }): FloatArray {
         val totalOut = (p.durationMs * ANALYSIS_SR / 1000).toInt() + 1
         val arr = FloatArray(totalOut)
+        var n = 0
+        var stop = false
         segments(p, includeGainKeys = false).filter(filter).forEach { s ->
+            if (stop || cancel()) { stop = true; return@forEach }
             renderSegment(context, s, { f, l, r ->
+                if (++n and 0x3FFF == 0 && cancel()) { stop = true; throw kotlin.coroutines.cancellation.CancellationException("cancelled") }
                 val i = (f / 4).toInt()
                 if (i in arr.indices) arr[i] += (l + r) * 0.125f
             }, applyDsp = applyDsp)

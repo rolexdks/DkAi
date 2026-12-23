@@ -70,9 +70,33 @@ class PreviewController(private val context: Context, private val scope: Corouti
     /** True when the native ExoPlayer audio is used (no mix needed) - instant even for 50 min videos. */
     private var nativeAudio = true
 
+    /** Live preview resolution; lowered automatically when this phone starts dropping frames. */
+    private var shortEdge = previewShortEdge
+    private var lastTune = 0L
+
+    private fun onDroppedFrames(dropped: Int, elapsedMs: Long) {
+        if (elapsedMs <= 0 || !_playing.value) return
+        if (dropped * 1000f / elapsedMs < 4f) return // < 4 dropped frames per second is fine
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - lastTune < 4000) return
+        val next = when { shortEdge > 720 -> 720; shortEdge > 540 -> 540; shortEdge > 400 -> 400; else -> return }
+        lastTune = now
+        shortEdge = next
+        scope.launch {
+            val wasPlaying = _playing.value
+            aspectKey = null
+            update(project)
+            if (wasPlaying) play()
+            val msg = "Preview tuned to ${next}p for smooth playback (export quality unchanged)"
+            _audioStatus.value = msg
+            delay(3000)
+            if (_audioStatus.value == msg) _audioStatus.value = null
+        }
+    }
+
     private fun createVideoPlayer(p: Project) {
         _player.value?.release()
-        val (w, h) = p.settings.previewSize(previewShortEdge)
+        val (w, h) = p.settings.previewSize(shortEdge)
         val exo = ExoPlayer.Builder(context).build()
         exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params }) { transitionFrames.peek(it) }))
         exo.addListener(object : Player.Listener {
@@ -83,6 +107,11 @@ class PreviewController(private val context: Context, private val scope: Corouti
             }
             override fun onPlaybackStateChanged(state: Int) {
                 if (state == Player.STATE_ENDED) { _playing.value = false; audioPlayer.pause() }
+            }
+        })
+        exo.addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
+            override fun onDroppedVideoFrames(eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
+                onDroppedFrames(droppedFrames, elapsedMs)
             }
         })
         exo.volume = if (mixReady && !nativeAudio) 0f else nativeVolume()
@@ -117,7 +146,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
     /** Call on every project change. Cheap when only parameters changed. */
     fun update(p: Project) {
         project = p
-        val ak = p.settings.aspect to previewShortEdge
+        val ak = p.settings.aspect to shortEdge
         if (ak != aspectKey || _player.value == null) {
             aspectKey = ak
             val pos = _position.value
@@ -166,7 +195,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val t = _position.value
         val (idx, rel) = p.clipAt(t) ?: run { params = FrameParams.BLACK; return }
         params = FrameParams.buildAt(p, idx, rel)
-        _paramsFlow.value = params
+        // the paused GL still is the only consumer; skip the flow while playing (less UI work)
+        if (!_playing.value) _paramsFlow.value = params
     }
 
     /** Grabs the exact frame under the playhead for the paused GL preview. */

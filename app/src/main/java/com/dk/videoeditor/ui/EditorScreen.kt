@@ -9,6 +9,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -124,7 +125,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     val openPanel: (Panel) -> Unit = { panel = it; if (it == Panel.TEXT) editingTextId = vm.selectedText()?.id }
     val preview: @Composable (Modifier) -> Unit = { m ->
         Box(m) {
-            PreviewCanvas(vm, Modifier.fillMaxSize(), editingTextId, if (panel == Panel.DOODLE) doodle else null)
+            PreviewCanvas(vm, Modifier.fillMaxSize(), null, if (panel == Panel.DOODLE) doodle else null)
             if (editingTextId != null) OnCanvasTextField(vm, editingTextId!!) { editingTextId = null }
         }
     }
@@ -396,26 +397,34 @@ private fun OnCanvasTextField(vm: EditorViewModel, id: String, onDone: () -> Uni
     val item = vm.project.texts.firstOrNull { it.id == id } ?: return
     var value by remember(id) { mutableStateOf(item.text) }
     val focus = remember { FocusRequester() }
-    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-        BasicTextField(
-            value, {
-                value = it
-                vm.updateText(id, liveOnly = true) { t -> t.copy(text = it) }
-            },
-            textStyle = TextStyle(color = Color(item.style.color), fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
-            cursorBrush = SolidColor(DkColors.Yellow),
-            decorationBox = { inner ->
-                Box(Modifier.background(Color(0x66000000), RoundedCornerShape(8.dp)).padding(10.dp)) {
-                    if (value.isEmpty()) Text("Text...", color = Color(0x99FFFFFF), fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                    inner()
-                }
-            },
-            modifier = Modifier.focusRequester(focus).widthIn(min = 120.dp),
-        )
+    // Typing bar at the top of the preview. The text itself is drawn live on the video by the real
+    // renderer, so every font / size / colour / style / animation change is visible immediately.
+    Box(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.TopCenter) {
+        Row(
+            Modifier.fillMaxWidth().background(Color(0xE6141416), RoundedCornerShape(12.dp)).border(1.dp, DkColors.Yellow.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+                .padding(start = 12.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BasicTextField(
+                value, {
+                    value = it
+                    vm.updateText(id, liveOnly = true) { t -> t.copy(text = it) }
+                },
+                textStyle = TextStyle(color = Color.White, fontSize = 16.sp),
+                cursorBrush = SolidColor(DkColors.Yellow),
+                decorationBox = { inner ->
+                    Box(Modifier.padding(vertical = 10.dp)) {
+                        if (value.isEmpty()) Text("Type your text…", color = Color(0x99FFFFFF), fontSize = 16.sp)
+                        inner()
+                    }
+                },
+                modifier = Modifier.weight(1f).focusRequester(focus),
+            )
+            IconButton(onClick = onDone) { Icon(Icons.Default.Check, "Done", tint = DkColors.Yellow) }
+        }
     }
     LaunchedEffect(id) { focus.requestFocus() }
     DisposableEffect(id) { onDispose { vm.endLive() } }
-    @Suppress("UNUSED_EXPRESSION") onDone
 }
 
 @Composable

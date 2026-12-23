@@ -16,6 +16,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -35,14 +39,26 @@ import com.dk.videoeditor.ui.theme.DkColors
 import kotlin.math.atan2
 import kotlin.math.hypot
 
+/** Screenshot tests: opening tab (and animation sub-tab = tab / 10). */
+val LocalTextPanelTab = androidx.compose.runtime.staticCompositionLocalOf { 0 }
+/** Screenshot tests: fixed animation clock instead of an infinite animation. */
+val LocalTextAnimClock = androidx.compose.runtime.staticCompositionLocalOf<Float?> { null }
+
 @Composable
 fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
     val item = vm.selectedText() ?: run { onFinished(); return }
-    var tab by remember { mutableIntStateOf(0) }
+    val startTab = LocalTextPanelTab.current
+    var tab by remember { mutableIntStateOf(startTab % 10) }
     var applyToTrack by remember { mutableStateOf(false) }
     val st = item.style
     fun set(ns: TextStyle) {
         if (applyToTrack) vm.applyTextStyleToAll(ns) else vm.updateText(item.id) { it.copy(style = ns) }
+    }
+    // slider changes are live (no undo spam); the final value is committed on release
+    fun live(f: (TextStyle) -> TextStyle) = vm.updateText(item.id, true) { t -> t.copy(style = f(t.style)) }
+    val end: () -> Unit = {
+        vm.endLive()
+        if (applyToTrack) vm.selectedText()?.let { vm.applyTextStyleToAll(it.style) }
     }
     Column(Modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).padding(horizontal = 14.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -53,22 +69,15 @@ fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
                 Text("Finished", fontWeight = FontWeight.SemiBold)
             }
         }
-        ChipRow { listOf("Aa Font", "Color", "Style", "Animation", "Alignment").forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
-        Box(Modifier.heightIn(max = 230.dp)) {
+        ChipRow { listOf("Aa Font", "Cinematic", "Color", "Style", "Animation", "Alignment").forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
+        Box(Modifier.heightIn(max = 250.dp)) {
             when (tab) {
                 0 -> FontTab(st.fontId) { set(st.copy(fontId = it)) }
-                1 -> ColorTab(st.color) { set(st.copy(color = it)) }
-                2 -> Column {
-                    Text("Background", color = DkColors.TextDim, fontSize = 12.sp)
-                    ChipRow { TextBg.entries.forEach { b -> Chip(b.label, st.bg == b) { set(st.copy(bg = b)) } } }
-                    if (st.bg != TextBg.NONE) Row { PALETTE.take(10).forEach { c -> ColorDot(Color(c), st.bgColor == c, 26) { set(st.copy(bgColor = c)) } } }
-                    DkSlider("Size", st.sizeSp, 10f..96f, onChange = { vm.updateText(item.id, true) { t -> t.copy(style = t.style.copy(sizeSp = it)) } }, onEnd = { vm.endLive() })
-                    ToggleRow("Bold", st.bold) { set(st.copy(bold = it)) }
-                    DkSlider("Duration (s)", item.durationMs / 1000f, 0.5f..30f, format = { "%.1f".format(it) },
-                        onChange = { vm.updateText(item.id, true) { t -> t.copy(durationMs = (it * 1000).toLong()) } }, onEnd = { vm.endLive() })
-                }
-                3 -> ChipRow2 { TextAnim.entries.forEach { a -> Chip(a.label, st.anim == a) { set(st.copy(anim = a)) } } }
-                4 -> ChipRow { com.dk.videoeditor.model.TextAlign.entries.forEach { a -> Chip(a.label, st.align == a) { set(st.copy(align = a)) } } }
+                1 -> PresetTab(st) { p -> set(p.apply(st)); vm.previewText(item.id, true) }
+                2 -> ColorTab(st.color) { set(st.copy(color = it, gradientColor = if (st.gradientColor != 0) st.gradientColor else 0)) }
+                3 -> StyleTab(st, item.durationMs, ::set, ::live, end) { ms -> vm.updateText(item.id, true) { t -> t.copy(durationMs = ms) } }
+                4 -> AnimationTab(st, ::set, ::live, end) { inPhase -> vm.previewText(item.id, inPhase) }
+                5 -> ChipRow { com.dk.videoeditor.model.TextAlign.entries.forEach { a -> Chip(a.label, st.align == a) { set(st.copy(align = a)) } } }
             }
         }
     }
@@ -80,12 +89,178 @@ private fun ChipRow2(content: @Composable () -> Unit) {
     FlowRow { content() }
 }
 
+private val SIZE_PRESETS = listOf("S" to 18f, "M" to 28f, "L" to 40f, "XL" to 56f, "XXL" to 80f, "Title" to 110f, "Huge" to 150f)
+
+@Composable
+private fun StyleTab(
+    st: TextStyle, durationMs: Long, set: (TextStyle) -> Unit, live: ((TextStyle) -> TextStyle) -> Unit, end: () -> Unit,
+    setDuration: (Long) -> Unit,
+) {
+    Column(Modifier.verticalScroll(rememberScrollState())) {
+        Text("Size", color = DkColors.TextDim, fontSize = 12.sp)
+        ChipRow { SIZE_PRESETS.forEach { (n, v) -> Chip(n, kotlin.math.abs(st.sizeSp - v) < 0.5f) { set(st.copy(sizeSp = v)) } } }
+        DkSlider("Font size", st.sizeSp, 8f..200f, onChange = { v -> live { it.copy(sizeSp = v) } }, onEnd = end)
+        ChipRow {
+            Chip("Bold", st.bold) { set(st.copy(bold = !st.bold)) }
+            Chip("Italic", st.italic) { set(st.copy(italic = !st.italic)) }
+            Chip("CAPS", st.caps) { set(st.copy(caps = !st.caps)) }
+        }
+        Text("Background / effect", color = DkColors.TextDim, fontSize = 12.sp)
+        ChipRow { TextBg.entries.forEach { b -> Chip(b.label, st.bg == b) { set(st.copy(bg = b)) } } }
+        if (st.bg != TextBg.NONE && st.bg != TextBg.GOLD && st.bg != TextBg.CHROME && st.bg != TextBg.LINES)
+            ChipRow { PALETTE.forEach { c -> ColorDot(Color(c), st.bgColor == c, 26) { set(st.copy(bgColor = c)) } } }
+        DkSlider("Letter spacing", st.letterSpacing * 100f, -5f..100f, onChange = { v -> live { it.copy(letterSpacing = v / 100f) } }, onEnd = end)
+        DkSlider("Line height", st.lineHeight * 100f, 60f..250f, format = { "${it.toInt()}%" }, onChange = { v -> live { it.copy(lineHeight = v / 100f) } }, onEnd = end)
+        DkSlider("Outline", st.strokeWidth * 100f, 0f..25f, onChange = { v -> live { it.copy(strokeWidth = v / 100f) } }, onEnd = end)
+        if (st.strokeWidth > 0f) ChipRow { PALETTE.forEach { c -> ColorDot(Color(c), st.strokeColor == c, 26) { set(st.copy(strokeColor = c)) } } }
+        Text("Gradient (second colour)", color = DkColors.TextDim, fontSize = 12.sp)
+        ChipRow {
+            Chip("Off", st.gradientColor == 0) { set(st.copy(gradientColor = 0)) }
+            PALETTE.forEach { c -> ColorDot(Color(c), st.gradientColor == c, 26) { set(st.copy(gradientColor = c)) } }
+        }
+        DkSlider("Duration (s)", durationMs / 1000f, 0.5f..30f, format = { "%.1f".format(it) }, onChange = { setDuration((it * 1000).toLong()) }, onEnd = end)
+    }
+}
+
+/** Ready-made cinematic looks (font + effect + spacing + animations). */
+data class TextPreset(val name: String, val apply: (TextStyle) -> TextStyle, val previewFont: String)
+
+val TEXT_PRESETS: List<TextPreset> = listOf(
+    TextPreset("Blockbuster", { it.copy(fontId = "cinzel", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.SHADOW, letterSpacing = 0.25f, caps = true, bold = true, animIn = TextMotion.CINEMATIC, inMs = 1400, animOut = TextMotion.FADE, outMs = 700, loop = TextLoop.NONE) }, "cinzel"),
+    TextPreset("Gold Title", { it.copy(fontId = "cinzeldeco", bg = TextBg.GOLD, gradientColor = 0, letterSpacing = 0.1f, caps = true, animIn = TextMotion.ZOOM_OUT, inMs = 1000, animOut = TextMotion.FADE, outMs = 600, loop = TextLoop.SHIMMER) }, "cinzeldeco"),
+    TextPreset("Trailer", { it.copy(fontId = "bebas", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.LINES, letterSpacing = 0.35f, caps = true, animIn = TextMotion.BLUR, inMs = 900, animOut = TextMotion.CINEMATIC, outMs = 900, loop = TextLoop.NONE) }, "bebas"),
+    TextPreset("Chrome", { it.copy(fontId = "michroma", bg = TextBg.CHROME, gradientColor = 0, letterSpacing = 0.08f, caps = true, animIn = TextMotion.WIPE, inMs = 900, animOut = TextMotion.WIPE, outMs = 700, loop = TextLoop.SHIMMER) }, "michroma"),
+    TextPreset("Red Title", { it.copy(fontId = "bebas", color = 0xFFE50914.toInt(), gradientColor = 0, bg = TextBg.SHADOW, letterSpacing = 0.05f, caps = true, animIn = TextMotion.ZOOM_IN, inMs = 800, animOut = TextMotion.ZOOM_OUT, outMs = 600, loop = TextLoop.NONE) }, "bebas"),
+    TextPreset("Horror", { it.copy(fontId = "creepster", color = 0xFFD0021B.toInt(), gradientColor = 0, bg = TextBg.GLOW, bgColor = 0xFF8B0000.toInt(), letterSpacing = 0.05f, animIn = TextMotion.FLICKER, inMs = 1200, animOut = TextMotion.FLICKER, outMs = 800, loop = TextLoop.SHAKE) }, "creepster"),
+    TextPreset("Sci-Fi", { it.copy(fontId = "orbitron", color = 0xFFE8FDFF.toInt(), gradientColor = 0, bg = TextBg.NEON, bgColor = 0xFF00E5FF.toInt(), letterSpacing = 0.2f, caps = true, animIn = TextMotion.GLITCH, inMs = 800, animOut = TextMotion.GLITCH, outMs = 600, loop = TextLoop.NONE) }, "orbitron"),
+    TextPreset("Elegant", { it.copy(fontId = "playfair", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.NONE, italic = true, letterSpacing = 0.04f, caps = false, animIn = TextMotion.RISE, inMs = 1000, animOut = TextMotion.FADE, outMs = 700, loop = TextLoop.FLOAT) }, "playfair"),
+    TextPreset("Wedding", { it.copy(fontId = "greatvibes", color = 0xFFF6D46A.toInt(), gradientColor = 0, bg = TextBg.GLOW, bgColor = 0xFFE8B23A.toInt(), letterSpacing = 0f, caps = false, animIn = TextMotion.LETTERS, inMs = 1500, animOut = TextMotion.FADE, outMs = 800, loop = TextLoop.BREATHE) }, "greatvibes"),
+    TextPreset("Action", { it.copy(fontId = "blackops", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.EXTRUDE, bgColor = 0xFFFF6A00.toInt(), strokeWidth = 0.04f, strokeColor = 0xFF000000.toInt(), caps = true, animIn = TextMotion.SLIDE_LEFT, inMs = 500, animOut = TextMotion.SLIDE_LEFT, outMs = 400, loop = TextLoop.NONE) }, "blackops"),
+    TextPreset("Documentary", { it.copy(fontId = "oswald", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.BAR, bgColor = 0xCC000000.toInt(), letterSpacing = 0.12f, caps = true, animIn = TextMotion.WIPE, inMs = 800, animOut = TextMotion.WIPE, outMs = 600, loop = TextLoop.NONE) }, "oswald"),
+    TextPreset("Typewriter", { it.copy(fontId = "specialelite", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.BOX, bgColor = 0xAA000000.toInt(), caps = false, animIn = TextMotion.TYPEWRITER, inMs = 1600, animOut = TextMotion.FADE, outMs = 500, loop = TextLoop.NONE) }, "specialelite"),
+    TextPreset("Retro 80s", { it.copy(fontId = "audiowide", color = 0xFFFF4FD8.toInt(), gradientColor = 0xFF00E5FF.toInt(), bg = TextBg.NEON, bgColor = 0xFFFF2D95.toInt(), letterSpacing = 0.1f, caps = true, animIn = TextMotion.STRETCH, inMs = 700, animOut = TextMotion.ZOOM_IN, outMs = 500, loop = TextLoop.PULSE) }, "audiowide"),
+    TextPreset("Bollywood", { it.copy(fontId = "yatra", color = 0xFFFFE08A.toInt(), gradientColor = 0xFFE8862A.toInt(), bg = TextBg.EXTRUDE, bgColor = 0xFF7A1E00.toInt(), caps = false, animIn = TextMotion.BOUNCE, inMs = 1000, animOut = TextMotion.ZOOM_IN, outMs = 500, loop = TextLoop.NONE) }, "yatra"),
+    TextPreset("हिंदी Title", { it.copy(fontId = "rozha", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.SHADOW, letterSpacing = 0.02f, caps = false, animIn = TextMotion.CINEMATIC, inMs = 1200, animOut = TextMotion.FADE, outMs = 600, loop = TextLoop.NONE) }, "rozha"),
+    TextPreset("Neon Sign", { it.copy(fontId = "monoton", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.NEON, bgColor = 0xFFFF2D95.toInt(), caps = true, animIn = TextMotion.FLICKER, inMs = 1000, animOut = TextMotion.FADE, outMs = 500, loop = TextLoop.BREATHE) }, "monoton"),
+    TextPreset("Epic Fraktur", { it.copy(fontId = "unifraktur", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.SHADOW, caps = false, animIn = TextMotion.BLUR, inMs = 1200, animOut = TextMotion.BLUR, outMs = 800, loop = TextLoop.NONE) }, "unifraktur"),
+    TextPreset("Subtitle", { it.copy(fontId = "poppins", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.ROUNDED, bgColor = 0x99000000.toInt(), sizeSp = 20f, letterSpacing = 0f, caps = false, italic = false, animIn = TextMotion.FADE, inMs = 250, animOut = TextMotion.FADE, outMs = 250, loop = TextLoop.NONE) }, "poppins"),
+    TextPreset("Comic", { it.copy(fontId = "bangers", color = 0xFFFFD60A.toInt(), gradientColor = 0, bg = TextBg.EXTRUDE, bgColor = 0xFF000000.toInt(), strokeWidth = 0.05f, strokeColor = 0xFF000000.toInt(), caps = true, letterSpacing = 0.04f, animIn = TextMotion.POP, inMs = 500, animOut = TextMotion.POP, outMs = 400, loop = TextLoop.WIGGLE) }, "bangers"),
+    TextPreset("Ocean Wave", { it.copy(fontId = "baloo", color = 0xFF64D2FF.toInt(), gradientColor = 0xFFFFFFFF.toInt(), bg = TextBg.GLOW, bgColor = 0xFF0A84FF.toInt(), caps = false, animIn = TextMotion.LETTERS, inMs = 1000, animOut = TextMotion.FADE, outMs = 500, loop = TextLoop.WAVE) }, "baloo"),
+)
+
+@Composable
+private fun PresetTab(st: TextStyle, onPick: (TextPreset) -> Unit) {
+    LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(230.dp)) {
+        items(TEXT_PRESETS, key = { it.name }) { p ->
+            val f = FontLibrary.fonts.firstOrNull { it.id == p.previewFont }
+            val fam = remember(p.previewFont) { f?.let { FontFamily(Font(it.resId)) } ?: FontFamily.Default }
+            val look = remember(p.name) { p.apply(TextStyle()) }
+            val sel = st.fontId == look.fontId && st.bg == look.bg && st.inMotion == look.animIn
+            Column(
+                Modifier.padding(4.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF0B0B0D))
+                    .border(2.dp, if (sel) DkColors.Yellow else Color.Transparent, RoundedCornerShape(10.dp))
+                    .clickable { onPick(p) }.padding(vertical = 8.dp, horizontal = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                val brush = when (look.bg) {
+                    TextBg.GOLD -> Brush.verticalGradient(listOf(Color(0xFFFFF2B0), Color(0xFFE8B23A), Color(0xFF9C6A10), Color(0xFFF6D46A)))
+                    TextBg.CHROME -> Brush.verticalGradient(listOf(Color.White, Color(0xFFB8C2CC), Color(0xFF4A5560), Color(0xFFE6EEF5)))
+                    else -> if (look.gradientColor != 0) Brush.verticalGradient(listOf(Color(look.color), Color(look.gradientColor))) else null
+                }
+                val shadow = if (look.bg == TextBg.NEON || look.bg == TextBg.GLOW) androidx.compose.ui.graphics.Shadow(Color(look.bgColor), blurRadius = 18f)
+                    else androidx.compose.ui.graphics.Shadow(Color.Black, Offset(3f, 4f), 6f)
+                val label = if (look.caps) "Title".uppercase() else "Title"
+                val ts = androidx.compose.ui.text.TextStyle(
+                    fontFamily = fam, fontSize = 20.sp, color = Color(look.color), shadow = shadow,
+                    letterSpacing = (look.letterSpacing * 20).sp,
+                    fontStyle = if (look.italic) androidx.compose.ui.text.font.FontStyle.Italic else null,
+                    fontWeight = if (look.bold) FontWeight.Bold else null,
+                )
+                if (brush != null) Text(label, style = ts.copy(brush = brush), maxLines = 1) else Text(label, style = ts, maxLines = 1)
+                Text(p.name, color = DkColors.TextDim, fontSize = 11.sp, maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnimationTab(
+    st: TextStyle, set: (TextStyle) -> Unit, live: ((TextStyle) -> TextStyle) -> Unit, end: () -> Unit, preview: (Boolean) -> Unit,
+) {
+    val startSub = LocalTextPanelTab.current / 10
+    var sub by remember { mutableIntStateOf(startSub) }
+    val fixed = LocalTextAnimClock.current
+    val clock: State<Float> = if (fixed != null) remember { mutableFloatStateOf(fixed) }
+        else rememberInfiniteTransition(label = "txt").animateFloat(0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing)), label = "c")
+    Column {
+        ChipRow {
+            Chip("In" + if (st.inMotion != TextMotion.NONE) " •" else "", sub == 0) { sub = 0 }
+            Chip("Out" + if (st.outMotion != TextMotion.NONE) " •" else "", sub == 1) { sub = 1 }
+            Chip("Loop" + if (st.loop != TextLoop.NONE) " •" else "", sub == 2) { sub = 2 }
+        }
+        when (sub) {
+            0 -> DkSlider("In duration", st.inMs / 1000f, 0.1f..3f, format = { "%.1fs".format(it) }, onChange = { v -> live { it.copy(inMs = (v * 1000).toInt()) } }, onEnd = { end(); preview(true) })
+            1 -> DkSlider("Out duration", st.outMs / 1000f, 0.1f..3f, format = { "%.1fs".format(it) }, onChange = { v -> live { it.copy(outMs = (v * 1000).toInt()) } }, onEnd = { end(); preview(false) })
+        }
+        LazyVerticalGrid(GridCells.Adaptive(76.dp), Modifier.height(if (sub == 2) 200.dp else 160.dp)) {
+            if (sub < 2) items(TextMotion.entries.toList(), key = { it.name }) { mo ->
+                val selected = if (sub == 0) st.inMotion == mo else st.outMotion == mo
+                MotionTile(mo.label, selected, clock, { ms, w, h ->
+                    val m = com.dk.videoeditor.engine.render.TextRenderer.Motion()
+                    val k = if (sub == 0) (ms / 900f).coerceIn(0f, 1f) else (1f - ((ms - 700f) / 900f)).coerceIn(0f, 1f)
+                    com.dk.videoeditor.engine.render.TextRenderer.apply(m, mo, k, sub == 1, w, h, ms.toLong())
+                    m
+                }) {
+                    if (sub == 0) { set(st.copy(animIn = mo, anim = TextAnim.NONE)); preview(true) }
+                    else { set(st.copy(animOut = mo, anim = TextAnim.NONE)); preview(false) }
+                }
+            } else items(TextLoop.entries.toList(), key = { it.name }) { lo ->
+                MotionTile(lo.label, st.loop == lo, clock, { ms, w, h ->
+                    val m = com.dk.videoeditor.engine.render.TextRenderer.Motion()
+                    com.dk.videoeditor.engine.render.TextRenderer.applyLoop(m, lo, ms.toLong(), w, h)
+                    m
+                }) { set(st.copy(loop = lo)); preview(true) }
+            }
+        }
+    }
+}
+
+/** Small tile that plays the motion on "Aa" (uses the same maths as the real renderer). */
+@Composable
+private fun MotionTile(
+    label: String, selected: Boolean, clock: State<Float>,
+    motion: (Float, Int, Int) -> com.dk.videoeditor.engine.render.TextRenderer.Motion, onClick: () -> Unit,
+) {
+    Column(
+        Modifier.padding(3.dp).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2)
+            .border(2.dp, if (selected) DkColors.Yellow else Color.Transparent, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick).padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.size(width = 64.dp, height = 34.dp).clip(RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
+            Text(
+                "Aa", color = if (selected) DkColors.Yellow else Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold,
+                modifier = Modifier.graphicsLayer {
+                    val m = motion(clock.value * 1800f, size.width.toInt() * 2, size.height.toInt() * 3)
+                    alpha = (m.alpha * (if (m.chars in 0f..0.5f) 0.4f else 1f) * (if (m.letters in 0f..0.6f) m.letters / 0.6f else 1f)).coerceIn(0f, 1f)
+                    scaleX = m.scale * m.sx; scaleY = m.scale * m.sy
+                    translationX = m.dx * 0.25f; translationY = m.dy * 0.25f
+                    rotationZ = m.rot
+                    if (m.revealTo < 1f || m.revealFrom > 0f) alpha *= (m.revealTo - m.revealFrom).coerceIn(0f, 1f)
+                    if (m.blur > 0.05f) alpha *= (1f - m.blur * 0.6f)
+                },
+            )
+        }
+        Text(label, color = if (selected) DkColors.Yellow else DkColors.TextDim, fontSize = 10.sp, maxLines = 1)
+    }
+}
+
 @Composable
 private fun FontTab(selected: String, onPick: (String) -> Unit) {
     var cat by remember { mutableStateOf("All") }
     Column {
         ChipRow { FontLibrary.categories.forEach { c -> Chip(c, cat == c) { cat = c } } }
-        LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(170.dp)) {
+        LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(190.dp)) {
             items(FontLibrary.inCategory(cat), key = { it.id }) { f ->
                 val fam = remember(f.id) { FontFamily(Font(f.resId)) }
                 Box(

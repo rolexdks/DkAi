@@ -54,7 +54,7 @@ class OverlayRenderer(private val context: Context, val frames: MediaFrameCache)
     /** True if the content changes frame-to-frame (animations / video) in this range. */
     fun isAnimatedAt(p: Project, t: Long): Boolean =
         p.overlays.any { t >= it.startMs && t < it.endMs && (it.kind == OverlayKind.VIDEO || it.kind == OverlayKind.CUTOUT_SEQUENCE || it.keyframes.isNotEmpty()) } ||
-            p.texts.any { t >= it.startMs && t < it.endMs && (it.style.anim != TextAnim.NONE || it.keyframes.isNotEmpty()) } ||
+            p.texts.any { t >= it.startMs && t < it.endMs && (it.style.isAnimated || it.keyframes.isNotEmpty()) } ||
             p.captions.segments.any { t >= it.startMs && t < it.endMs && p.captions.style == CaptionStyle.KARAOKE }
 
     fun draw(canvas: Canvas, p: Project, t: Long, w: Int, h: Int, sync: Boolean, skipTextId: String? = null) {
@@ -166,64 +166,11 @@ class OverlayRenderer(private val context: Context, val frames: MediaFrameCache)
             .setAlignment(a).setIncludePad(false).build()
     }
 
-    fun textBounds(tx: TextItem, t: Long, w: Int, h: Int): ItemBounds {
-        val (tr, _) = interpolate(tx.keyframes, tx.transform, tx.opacity, t - tx.startMs)
-        val l = layout(tx.text, textPaint(tx, w), (w * 0.9f).toInt(), tx.style.align)
-        val pad = w * 0.03f
-        return ItemBounds(tr.x * w, tr.y * h, (l.width + pad * 2) * tr.scale, (l.height + pad * 2) * tr.scale, tr.rotation)
-    }
+    val text = TextRenderer(context)
 
-    private fun drawText(c: Canvas, tx: TextItem, t: Long, w: Int, h: Int) {
-        val rel = t - tx.startMs
-        val (tr, op) = interpolate(tx.keyframes, tx.transform, tx.opacity, rel)
-        var alpha = op
-        var scale = tr.scale
-        var dy = 0f
-        var text = tx.text
-        val inT = (rel / 400f).coerceIn(0f, 1f)
-        val outT = ((tx.durationMs - rel) / 300f).coerceIn(0f, 1f)
-        when (tx.style.anim) {
-            TextAnim.NONE -> {}
-            TextAnim.FADE -> alpha *= min(inT, outT)
-            TextAnim.POP -> { val k = (rel / 350f).coerceIn(0f, 1f); scale *= if (k < 0.7f) 0.6f + 0.5f * (k / 0.7f) else 1.1f - 0.1f * ((k - 0.7f) / 0.3f); alpha *= outT }
-            TextAnim.SLIDE_UP -> { dy = (1f - easeOut(inT)) * h * 0.08f; alpha *= inT * outT }
-            TextAnim.TYPEWRITER -> { val n = (text.length * (rel / min(1200f, tx.durationMs * 0.6f))).toInt().coerceIn(0, text.length); text = text.take(n) }
-            TextAnim.BOUNCE -> { val s = rel / 1000f; dy = -(exp(-4f * s) * sin(s * 2 * PI.toFloat() * 2.5f)).toFloat() * h * 0.05f }
-            TextAnim.ZOOM -> { scale *= 1.4f - 0.4f * easeOut(inT); alpha *= inT * outT }
-        }
-        val a255 = (alpha.coerceIn(0f, 1f) * 255).toInt()
-        if (a255 <= 0) return
-        val paint = textPaint(tx, w)
-        val full = layout(tx.text, paint, (w * 0.9f).toInt(), tx.style.align)
-        val l = layout(text, paint, full.width, tx.style.align)
-        val pad = w * 0.03f
-        c.save()
-        c.translate(tr.x * w, tr.y * h + dy)
-        c.rotate(tr.rotation)
-        c.scale(scale, scale)
-        c.translate(-full.width / 2f, -full.height / 2f)
-        val box = RectF(-pad, -pad * 0.6f, full.width + pad, full.height + pad * 0.6f)
-        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = tx.style.bgColor; this.alpha = Color.alpha(tx.style.bgColor) * a255 / 255 }
-        when (tx.style.bg) {
-            TextBg.BOX -> c.drawRect(box, bgPaint)
-            TextBg.ROUNDED -> c.drawRoundRect(box, pad, pad, bgPaint)
-            TextBg.OUTLINE -> {
-                val sp = TextPaint(paint).apply { style = Paint.Style.STROKE; strokeWidth = paint.textSize * 0.12f; color = tx.style.bgColor; strokeJoin = Paint.Join.ROUND; this.alpha = a255 }
-                layout(text, sp, full.width, tx.style.align).draw(c)
-            }
-            TextBg.SHADOW -> paint.setShadowLayer(paint.textSize * 0.12f, paint.textSize * 0.05f, paint.textSize * 0.06f, Color.argb(200, 0, 0, 0))
-            TextBg.NEON -> {
-                val glow = TextPaint(paint).apply { maskFilter = BlurMaskFilter(paint.textSize * 0.25f, BlurMaskFilter.Blur.NORMAL); color = tx.style.bgColor or 0xFF000000.toInt(); this.alpha = a255 }
-                layout(text, glow, full.width, tx.style.align).draw(c)
-            }
-            TextBg.NONE -> {}
-        }
-        paint.alpha = a255
-        layout(text, paint, full.width, tx.style.align).draw(c)
-        c.restore()
-    }
+    fun textBounds(tx: TextItem, t: Long, w: Int, h: Int): ItemBounds = text.bounds(tx, t, w, h)
 
-    private fun easeOut(x: Float) = 1f - (1f - x) * (1f - x)
+    private fun drawText(c: Canvas, tx: TextItem, t: Long, w: Int, h: Int) = text.draw(c, tx, t, w, h)
 
     // ------------------------------------------------------------------ captions
 

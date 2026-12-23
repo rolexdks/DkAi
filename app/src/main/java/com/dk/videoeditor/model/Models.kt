@@ -230,7 +230,27 @@ enum class DuckSource(val label: String) { VOICEOVER("Voiceover"), VOICE_IN_VIDE
 @Serializable
 enum class TextAnim(val label: String) { NONE("None"), FADE("Fade"), POP("Pop"), SLIDE_UP("Slide up"), TYPEWRITER("Typewriter"), BOUNCE("Bounce"), ZOOM("Zoom in") }
 @Serializable
-enum class TextBg(val label: String) { NONE("None"), BOX("Box"), ROUNDED("Rounded"), OUTLINE("Outline"), SHADOW("Shadow"), NEON("Neon") }
+enum class TextBg(val label: String) {
+    NONE("None"), BOX("Box"), ROUNDED("Rounded"), OUTLINE("Outline"), SHADOW("Shadow"), NEON("Neon"),
+    GLOW("Soft glow"), EXTRUDE("3D"), BAR("Cinema bar"), LINES("Title lines"), GOLD("Gold"), CHROME("Chrome"),
+}
+
+/** One entrance / exit motion. As "In" it plays at the start, as "Out" the same motion runs backwards at the end. */
+@Serializable
+enum class TextMotion(val label: String) {
+    NONE("None"), FADE("Fade"), POP("Pop"), ZOOM_IN("Zoom in"), ZOOM_OUT("Zoom out"),
+    SLIDE_UP("Slide up"), SLIDE_DOWN("Slide down"), SLIDE_LEFT("Slide left"), SLIDE_RIGHT("Slide right"),
+    RISE("Rise"), DROP("Drop"), BOUNCE("Bounce"), SPIN("Spin"), FLIP("Flip"), SWING("Swing"),
+    BLUR("Blur"), WIPE("Wipe"), TYPEWRITER("Typewriter"), LETTERS("Letter by letter"),
+    CINEMATIC("Cinematic"), STRETCH("Stretch"), FLICKER("Flicker"), GLITCH("Glitch"),
+}
+
+/** Motion that repeats while the text is on screen. */
+@Serializable
+enum class TextLoop(val label: String) {
+    NONE("None"), PULSE("Pulse"), HEARTBEAT("Heartbeat"), BREATHE("Breathe"), FLOAT("Float"),
+    WIGGLE("Wiggle"), SWAY("Sway"), SHAKE("Shake"), BLINK("Blink"), WAVE("Wave"), SHIMMER("Shimmer"),
+}
 @Serializable
 enum class TextAlign(val label: String) { LEFT("Left"), CENTER("Center"), RIGHT("Right") }
 
@@ -244,7 +264,34 @@ data class TextStyle(
     val align: TextAlign = TextAlign.CENTER,
     val anim: TextAnim = TextAnim.NONE,
     val bold: Boolean = false,
-)
+    val animIn: TextMotion = TextMotion.NONE,
+    val animOut: TextMotion = TextMotion.NONE,
+    val loop: TextLoop = TextLoop.NONE,
+    val inMs: Int = 600,
+    val outMs: Int = 500,
+    /** Extra space between letters in em (0 = normal, 0.3 = wide cinematic tracking). */
+    val letterSpacing: Float = 0f,
+    val italic: Boolean = false,
+    val caps: Boolean = false,
+    /** Outline thickness as a fraction of the text size (0 = none). */
+    val strokeWidth: Float = 0f,
+    val strokeColor: Int = 0xFF000000.toInt(),
+    /** Second colour for a vertical gradient fill (0 = solid colour). */
+    val gradientColor: Int = 0,
+    val lineHeight: Float = 1f,
+) {
+    /** Entrance motion, including projects saved before In/Out existed. */
+    val inMotion: TextMotion get() = if (animIn != TextMotion.NONE || anim == TextAnim.NONE) animIn else when (anim) {
+        TextAnim.FADE -> TextMotion.FADE; TextAnim.POP -> TextMotion.POP; TextAnim.SLIDE_UP -> TextMotion.SLIDE_UP
+        TextAnim.TYPEWRITER -> TextMotion.TYPEWRITER; TextAnim.BOUNCE -> TextMotion.BOUNCE; TextAnim.ZOOM -> TextMotion.ZOOM_IN
+        TextAnim.NONE -> TextMotion.NONE
+    }
+    val outMotion: TextMotion get() = if (animOut != TextMotion.NONE || anim == TextAnim.NONE) animOut else when (anim) {
+        TextAnim.FADE, TextAnim.POP, TextAnim.SLIDE_UP, TextAnim.ZOOM -> TextMotion.FADE
+        else -> TextMotion.NONE
+    }
+    val isAnimated: Boolean get() = inMotion != TextMotion.NONE || outMotion != TextMotion.NONE || loop != TextLoop.NONE
+}
 
 @Serializable
 data class TextItem(

@@ -118,4 +118,39 @@ class EngineTest {
         assertEquals(2000L, com.dk.videoeditor.engine.opengl.FrameParams.transitionLength(p, 1))
         TransitionEasing.entries.forEach { assertEquals(0f, it.apply(0f), 1e-4f); assertEquals(1f, it.apply(1f), 1e-4f) }
     }
+
+    @Test fun textMotionInOutAndLegacy() {
+        val R = com.dk.videoeditor.engine.render.TextRenderer
+        val tx = TextItem(text = "Hi", startMs = 0, durationMs = 4000,
+            style = TextStyle(animIn = TextMotion.FADE, inMs = 1000, animOut = TextMotion.ZOOM_IN, outMs = 500))
+        assertEquals(0f, R.motionAt(tx, 0, 1080, 1920).alpha, 1e-3f)          // hidden at the start
+        assertEquals(1f, R.motionAt(tx, 2000, 1080, 1920).alpha, 1e-3f)       // fully shown in the middle
+        assertTrue(R.motionAt(tx, 3950, 1080, 1920).scale < 0.6f)            // zooming away at the end
+        // every motion: hidden-ish at k=0 and exactly normal at k=1
+        TextMotion.entries.forEach { mo ->
+            val m = com.dk.videoeditor.engine.render.TextRenderer.Motion()
+            R.apply(m, mo, 1f, false, 1080, 1920, 5000)
+            assertEquals("$mo alpha", 1f, m.alpha, 1e-3f); assertEquals("$mo scale", 1f, m.scale, 1e-3f)
+            assertEquals("$mo dx", 0f, m.dx, 1e-2f); assertEquals("$mo dy", 0f, m.dy, 1e-2f)
+        }
+        // short text: in + out are squeezed to fit
+        val (kin, _) = R.phase(tx.style, 100, 600)
+        assertTrue(kin != null && kin > 0.1f)
+        // old projects keep their animation
+        assertEquals(TextMotion.POP, TextStyle(anim = TextAnim.POP).inMotion)
+        assertTrue(TextStyle(loop = TextLoop.PULSE).isAnimated)
+    }
+
+    @Test fun duckedRangesForFlow() {
+        val r = com.dk.videoeditor.ui.timeline.duckedRanges(listOf(GainKey(0, 1f), GainKey(4000, 1f), GainKey(4150, 0.25f), GainKey(9000, 0.25f), GainKey(9400, 1f)))
+        assertEquals(listOf(4150L to 9400L), r)
+    }
+
+    @Test fun exportBitrateKeepsQuality() {
+        val q = com.dk.videoeditor.engine.media3.ExportQuality
+        val fhd30 = q.bitrateFor(Resolution.FHD, 1920, 1080, 30.0)
+        assertEquals(Resolution.FHD.bitrate, fhd30)
+        assertTrue(q.bitrateFor(Resolution.FHD, 1920, 1080, 60.0) > fhd30)
+        assertTrue(q.bitrateFor(Resolution.K4, 3840, 2160, 30.0) >= Resolution.K4.bitrate)
+    }
 }

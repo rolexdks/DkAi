@@ -1,5 +1,6 @@
 package com.dk.videoeditor.editor
 
+import kotlin.coroutines.coroutineContext
 import android.app.Application
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
@@ -306,13 +307,17 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     private fun overlayLane(start: Long, end: Long, exclude: String? = null) = freeLane(project.overlays.filter { it.id != exclude }.map { Triple(it.lane, it.startMs, it.endMs) }, start, end)
     private fun adjustLane(start: Long, end: Long, exclude: String? = null) = freeLane(project.adjustments.filter { it.id != exclude }.map { Triple(it.lane, it.startMs, it.endMs) }, start, end)
 
+    private var busyJob: Job? = null
+
     private fun <T> runBusy(label: String, cancellable: Boolean = false, block: suspend ((Float) -> Unit) -> T, done: (T) -> Unit = {}) {
-        viewModelScope.launch {
+        busyJob = viewModelScope.launch {
             busy = Busy(label, 0f, cancellable)
             try {
                 val r = block { pr -> viewModelScope.launch(Dispatchers.Main) { busy = busy?.copy(progress = pr) } }
                 done(r)
             } catch (e: kotlinx.coroutines.CancellationException) {
+                busy = null
+                if (cancellable) toast("Cancelled")
                 throw e
             } catch (e: Throwable) {
                 toast(e.message ?: "Something went wrong")
@@ -858,8 +863,9 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     /** Auto volume ducking of the selected music clip. */
     fun applyDucking(source: DuckSource, level: Float) {
         val a = selectedAudio() ?: return
-        runBusy("Detecting speech…", block = {
-            withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, project, a, source, level) }
+        runBusy("Detecting speech…", cancellable = true, block = {
+            val job = coroutineContext[Job]
+            withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, project, a, source, level) { job?.isActive == false } }
         }, done = { r ->
             when (r) {
                 DuckResult.NoSpeech -> toast("Unable to duck volume because no speech was detected.")
@@ -996,6 +1002,25 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         commit(project.copy(texts = project.texts + x2))
         selection = Selection.Text(x2.id)
         return x2
+    }
+
+    private var textPreviewJob: Job? = null
+
+    /** Plays the In (or Out) part of a text so a newly picked animation is seen right away. */
+    fun previewText(id: String, inPhase: Boolean) {
+        val tx = project.texts.firstOrNull { it.id == id } ?: return
+        val st = tx.style
+        val from = if (inPhase) tx.startMs else (tx.endMs - st.outMs - 300).coerceAtLeast(tx.startMs)
+        val len = if (inPhase) (st.inMs + 400).toLong() else (tx.endMs - from)
+        textPreviewJob?.cancel()
+        preview.seekTo(from)
+        if (project.clips.isEmpty()) return
+        preview.play()
+        textPreviewJob = viewModelScope.launch {
+            delay(len.coerceIn(300, 4000))
+            preview.pause()
+            if (!inPhase) preview.seekTo(tx.startMs + tx.durationMs / 2)
+        }
     }
 
     fun applyTextStyleToAll(style: TextStyle) = commit(project.copy(texts = project.texts.map { it.copy(style = style) }))
@@ -1179,7 +1204,8 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun cancelBusy() {
-        exporter?.cancel()
+        val e = exporter
+        if (e != null) e.cancel() else { busyJob?.cancel(); busy = null }
     }
 
     override fun onCleared() {

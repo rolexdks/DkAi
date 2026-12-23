@@ -60,13 +60,18 @@ class EditorScreenshots {
         vm.transitionCut = 0
     }
 
-    private fun shot(name: String, panel: Panel = Panel.NONE, setup: (EditorViewModel) -> Unit = {}) {
+    private fun shot(name: String, panel: Panel = Panel.NONE, textTab: Int = 0, setup: (EditorViewModel) -> Unit = {}) {
         val vm = vm()
         setup(vm)
         val frame = javaClass.classLoader!!.getResourceAsStream("sample_frame.png")?.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
         compose.setContent {
             androidx.compose.runtime.CompositionLocalProvider(LocalPreviewPlaceholder provides frame) {
-                androidx.compose.runtime.CompositionLocalProvider(com.dk.videoeditor.ui.sheets.LocalTransitionThumbTime provides 0.42f) { DkTheme { EditorScreen(vm, panel) } }
+                androidx.compose.runtime.CompositionLocalProvider(com.dk.videoeditor.ui.sheets.LocalTransitionThumbTime provides 0.42f) {
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        com.dk.videoeditor.ui.sheets.LocalTextPanelTab provides textTab,
+                        com.dk.videoeditor.ui.sheets.LocalTextAnimClock provides 0.3f,
+                    ) { DkTheme { EditorScreen(vm, panel) } }
+                }
             }
         }
         compose.waitForIdle()
@@ -85,4 +90,23 @@ class EditorScreenshots {
         it.updateClip(it.project.clips[0].id) { c -> c.copy(crop = CropRect(0.22f, 0f, 0.54f, 1f)) }
     }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitAudio() = shot("portrait_audio") { it.selection = Selection.Audio(it.project.audio[0].id) }
+
+    private fun styledText(vm: EditorViewModel, preset: String) {
+        val tx = vm.project.texts[0]
+        val p = com.dk.videoeditor.ui.sheets.TEXT_PRESETS.first { it.name == preset }
+        vm.updateText(tx.id) { it.copy(text = "DK FILMS", style = p.apply(it.style).copy(sizeSp = 44f), transform = it.transform.copy(y = 0.45f)) }
+        vm.selection = Selection.Text(tx.id)
+        vm.preview.seekTo(5_000)
+    }
+
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextCinematic() = shot("portrait_text_cinematic", Panel.TEXT, 1) { styledText(it, "Gold Title") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextStyle() = shot("portrait_text_style", Panel.TEXT, 3) { styledText(it, "Sci-Fi") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextAnim() = shot("portrait_text_anim", Panel.TEXT, 4) { styledText(it, "Blockbuster") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextFont() = shot("portrait_text_font", Panel.TEXT, 0) { styledText(it, "Action") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitDuckFlow() = shot("portrait_duck_flow") {
+        val a = it.project.audio[0]
+        it.updateAudio(a.id) { x -> x.copy(duckOn = true) }
+        it.selection = Selection.Audio(a.id)
+        it.preview.seekTo(6_000)
+    }
 }
