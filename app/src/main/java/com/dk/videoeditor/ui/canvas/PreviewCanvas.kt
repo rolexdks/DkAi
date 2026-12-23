@@ -95,10 +95,11 @@ private fun StillLayer(vm: EditorViewModel) {
     val still by vm.preview.still.collectAsState()
     val playing by vm.preview.playing.collectAsState()
     val scrubbing by vm.preview.scrubbing.collectAsState()
+    if (playing) return // nothing to show while playing; avoids recomposing ~60x per second
     val t by vm.preview.position.collectAsState()
     val params by vm.preview.paramsFlow.collectAsState()
     val f = still
-    val show = f != null && !playing && !scrubbing && f.timelineMs == t
+    val show = f != null && !scrubbing && f.timelineMs == t
     if (!show) return
     AndroidView(
         factory = { c -> StillPreviewView(c).apply { setFrames { vm.preview.transitionFrames.peek(it) } } },
@@ -127,7 +128,8 @@ private fun VideoSurface(vm: EditorViewModel) {
 
 @Composable
 private fun OverlayLayer(vm: EditorViewModel, editingTextId: String?, doodle: DoodleState?) {
-    val t by vm.preview.position.collectAsState()
+    // read in the draw phase only: playback redraws this canvas without recomposing the screen
+    val tState = vm.preview.position.collectAsState()
     var size by remember { mutableStateOf(IntSize.Zero) }
     val tick = vm.overlayTick
     val p = vm.project
@@ -199,6 +201,7 @@ private fun OverlayLayer(vm: EditorViewModel, editingTextId: String?, doodle: Do
     Box(Modifier.fillMaxSize().onSizeChanged { size = it }.then(gestureMod)) {
         Canvas(Modifier.fillMaxSize()) {
             @Suppress("UNUSED_EXPRESSION") tick
+            val t = tState.value
             if (size.width == 0) return@Canvas
             val w = this.size.width.toInt(); val h = this.size.height.toInt()
             vm.renderer.draw(drawContext.canvas.nativeCanvas, p, t, w, h, sync = false, skipTextId = editingTextId)

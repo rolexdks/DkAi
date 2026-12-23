@@ -149,7 +149,7 @@ val TEXT_PRESETS: List<TextPreset> = listOf(
 )
 
 @Composable
-private fun PresetTab(st: TextStyle, onPick: (TextPreset) -> Unit) {
+internal fun PresetTab(st: TextStyle, onPick: (TextPreset) -> Unit) {
     LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(230.dp)) {
         items(TEXT_PRESETS, key = { it.name }) { p ->
             val f = FontLibrary.fonts.firstOrNull { it.id == p.previewFont }
@@ -256,7 +256,7 @@ private fun MotionTile(
 }
 
 @Composable
-private fun FontTab(selected: String, onPick: (String) -> Unit) {
+internal fun FontTab(selected: String, onPick: (String) -> Unit) {
     var cat by remember { mutableStateOf("All") }
     Column {
         ChipRow { FontLibrary.categories.forEach { c -> Chip(c, cat == c) { cat = c } } }
@@ -275,7 +275,7 @@ private fun FontTab(selected: String, onPick: (String) -> Unit) {
 }
 
 @Composable
-private fun ColorTab(color: Int, onPick: (Int) -> Unit) {
+internal fun ColorTab(color: Int, onPick: (Int) -> Unit) {
     var hsv by remember(color) { mutableStateOf(FloatArray(3).also { android.graphics.Color.colorToHSV(color, it) }) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         HueSatWheel(hsv[0], hsv[1], Modifier.size(140.dp)) { h, s ->

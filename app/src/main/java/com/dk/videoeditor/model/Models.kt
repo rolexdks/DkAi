@@ -10,10 +10,16 @@ fun newId(): String = UUID.randomUUID().toString().take(8)
 
 @Serializable
 enum class Resolution(val label: String, val shortLabel: String, val shortEdge: Int, val bitrate: Int) {
+    P144("144p", "144p", 144, 250_000),
+    P240("240p", "240p", 240, 600_000),
+    P360("360p", "360p", 360, 1_200_000),
+    P480("480p (SD)", "480p", 480, 2_500_000),
+    P540("540p (qHD)", "540p", 540, 3_500_000),
     HD("HD (720p)", "HD", 720, 6_000_000),
     FHD("Full HD (1080p)", "FHD", 1080, 12_000_000),
-    K2("2K", "2K", 1440, 20_000_000),
-    K4("4K", "4K", 2160, 40_000_000),
+    K2("2K (1440p)", "2K", 1440, 20_000_000),
+    K4("4K (2160p)", "4K", 2160, 40_000_000),
+    K8("8K (4320p)", "8K", 4320, 100_000_000),
 }
 
 @Serializable
@@ -148,6 +154,8 @@ data class VideoClip(
     val reversed: Boolean = false,
     /** Pre-rendered reversed copy of the source (video only). */
     val reversedUri: String? = null,
+    /** Light editing copy made by "Optimize for editing" (null = edit the original). */
+    val proxyUri: String? = null,
     /** Source range (original media time) that [reversedUri] covers, reversed. */
     val reversedRangeStartMs: Long = 0,
     val reversedRangeEndMs: Long = 0,
@@ -173,7 +181,10 @@ data class VideoClip(
     val transitionEasing: TransitionEasing = TransitionEasing.SMOOTH,
 ) {
     val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
-    val playUri: String get() = if (reversed && reversedUri != null) reversedUri else uri
+    /** What the live preview plays: the light editing copy when optimized (same timing). */
+    val playUri: String get() = if (reversed && reversedUri != null) reversedUri else (proxyUri ?: uri)
+    /** What the export reads: always the original quality file. */
+    val exportUri: String get() = if (reversed && reversedUri != null) reversedUri else uri
 
     /** Source position (in the *original* media) for a time relative to clip start on timeline. */
     fun sourceTimeAt(relMs: Long): Long {

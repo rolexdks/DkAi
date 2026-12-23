@@ -79,6 +79,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     val doodle = remember { DoodleState() }
 
     LaunchedEffect(Unit) { vm.toast.collect { Toast.makeText(ctx, it, Toast.LENGTH_SHORT).show() } }
+    if (vm.optimizeAsk.isNotEmpty()) OptimizeDialog(vm)
 
     // ---- pickers (all local storage, no network)
     val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(50)) { list ->
@@ -236,20 +237,29 @@ private fun TopBar(vm: EditorViewModel, compact: Boolean = false, onSettings: ()
 @Composable
 private fun PlaybackRow(vm: EditorViewModel, onFullscreen: (() -> Unit)? = null) {
     val playing by vm.preview.playing.collectAsState()
-    val t by vm.preview.position.collectAsState()
-    val hasKey = remember(t, vm.project, vm.selection) { vm.keyframeAtPlayhead() }
+    val tState = vm.preview.position.collectAsState()
+    // recomposes only when the answer changes, not on every playback tick
+    val hasKey by remember(vm.project, vm.selection) { derivedStateOf { tState.value; vm.keyframeAtPlayhead() } }
     val audioStatus by vm.preview.audioStatus.collectAsState()
     Row(Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        val buffering by vm.preview.buffering.collectAsState()
         IconButton(onClick = { vm.preview.toggle() }) {
-            Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, "Play", tint = DkColors.Text)
+            if (buffering) CircularProgressIndicator(color = DkColors.Yellow, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+            else Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, "Play", tint = DkColors.Text)
         }
         if (onFullscreen != null) IconButton(onClick = onFullscreen) { Icon(Icons.Default.Fullscreen, "Fullscreen", tint = DkColors.Text) }
         IconButton(onClick = { vm.toggleKeyframe() }) {
             Icon(Icons.Default.Diamond, "Keyframe", tint = if (hasKey) DkColors.Yellow else DkColors.Text, modifier = Modifier.size(20.dp))
         }
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("${formatTime(t)} / ${formatTime(vm.project.durationMs)}", color = DkColors.Text, fontSize = 13.sp)
-            audioStatus?.let { Text(it, color = DkColors.TextDim, fontSize = 10.sp) }
+            TimeLabel(tState, vm.project.durationMs)
+            audioStatus?.let { Text(it, color = DkColors.TextDim, fontSize = 10.sp, maxLines = 1) }
+            vm.optimizeStatus?.let { st ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(st, color = DkColors.Yellow, fontSize = 10.sp, maxLines = 1)
+                    Text("  Cancel", color = DkColors.TextDim, fontSize = 10.sp, modifier = Modifier.clickable { vm.cancelOptimize() })
+                }
+            }
         }
         IconButton(onClick = { vm.undo() }, enabled = vm.canUndo) { Icon(Icons.AutoMirrored.Filled.Undo, "Undo", tint = if (vm.canUndo) DkColors.Text else DkColors.TextDim.copy(alpha = 0.4f)) }
         IconButton(onClick = { vm.redo() }, enabled = vm.canRedo) { Icon(Icons.AutoMirrored.Filled.Redo, "Redo", tint = if (vm.canRedo) DkColors.Text else DkColors.TextDim.copy(alpha = 0.4f)) }
@@ -316,6 +326,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Waves, "Fade audio", enabled = c.hasAudio) { open(Panel.FADE_CLIP) }
                 ToolButton(Icons.Default.AcUnit, "Freeze") { vm.freezeFrame() }
                 ToolButton(Icons.Default.FastRewind, "Reverse", active = c.reversed, enabled = !c.isPhoto) { vm.reverseClip() }
+                ToolButton(Icons.Default.Bolt, if (c.proxyUri != null) "Use original" else "Optimize", active = c.proxyUri != null, enabled = !c.isPhoto && vm.optimizeStatus == null) { vm.toggleOptimizeSelected() }
                 ToolButton(Icons.Default.Wallpaper, "Chroma key") { open(Panel.GREEN_SCREEN) }
                 ToolButton(Icons.Default.VolumeOff, "Cut silence", enabled = c.hasAudio && !c.isPhoto) { vm.cutSilence() }
                 ToolButton(Icons.Default.ChevronLeft, "Move left") { vm.moveClip(c.id, -1) }
@@ -434,7 +445,19 @@ private fun ExportSettingsDialog(vm: EditorViewModel, onDismiss: () -> Unit) {
         Column(Modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(18.dp)).padding(18.dp)) {
             Text("Resolution", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
-            ChipRow { Resolution.entries.forEach { r -> Chip(r.label, s.resolution == r) { vm.setSettings(s.copy(resolution = r)) } } }
+            val fpsCheck = (if (s.fps > 0) s.fps.toDouble() else (vm.project.clips.maxOfOrNull { it.fps }?.toDouble()?.takeIf { it > 1 } ?: 30.0))
+            // which sizes this phone's encoder can REALLY write (checked once per aspect / fps)
+            val support = remember(s.aspect, fpsCheck) {
+                Resolution.entries.associateWith { r -> val (w, h) = s.copy(resolution = r).outputSize(); com.dk.videoeditor.engine.media3.ExportQuality.canEncode(w, h, fpsCheck) }
+            }
+            ChipRow { Resolution.entries.forEach { r -> Chip(if (support[r] == false) "${r.label} ✕" else r.label, s.resolution == r) { vm.setSettings(s.copy(resolution = r)) } } }
+            val ok = support[s.resolution] != false
+            val best = Resolution.entries.lastOrNull { support[it] == true }
+            Text(
+                if (ok) "✓ Real ${s.resolution.shortLabel}: this phone's encoder writes this exact size. Editing uses a light preview, the export is rendered from the original files."
+                else "✕ This phone's video encoder cannot write ${s.resolution.shortLabel}. Highest real quality here: ${best?.label ?: "-"}.",
+                color = if (ok) DkColors.TextDim else DkColors.Danger, fontSize = 11.sp,
+            )
             Spacer(Modifier.height(10.dp))
             Text("Frame rate", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
@@ -508,4 +531,44 @@ private fun ExportDoneDialog(uri: Uri, onDismiss: () -> Unit) {
             TextButton(onClick = onDismiss) { Text("Keep editing", color = DkColors.TextDim) }
         }
     }
+}
+
+
+@Composable
+private fun TimeLabel(t: State<Long>, durationMs: Long) {
+    // only this text recomposes while playing (and only when the shown tenth of a second changes)
+    val shown by remember { derivedStateOf { t.value / 1000 } }
+    Text("${formatTime(shown * 1000)} / ${formatTime(durationMs)}", color = DkColors.Text, fontSize = 13.sp)
+}
+
+
+/** Asked after importing heavy (4K / 60fps / long) videos. Skip keeps editing on the original file. */
+@Composable
+private fun OptimizeDialog(vm: EditorViewModel) {
+    var remember by remember { mutableStateOf(false) }
+    val clips = vm.optimizeAsk
+    AlertDialog(
+        onDismissRequest = { vm.answerOptimize(false, false) },
+        containerColor = DkColors.Panel,
+        title = { Text("Optimize for smooth editing?", color = DkColors.Text, fontWeight = FontWeight.Bold) },
+        text = {
+            Column {
+                val c = clips.first()
+                Text(
+                    "${if (clips.size > 1) "${clips.size} videos are" else "This video is"} heavy (${c.width}×${c.height}, ${c.fps.toInt()} fps). " +
+                        "DK makes a light ${vm.proxyEdge}p / ${vm.proxyFps} fps copy only for the editing preview, so playback and scrubbing do not lag.",
+                    color = DkColors.TextDim, fontSize = 13.sp,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text("Export is still rendered from your original files at the quality you choose (144p up to 4K / 8K). No quality is lost.", color = DkColors.Text, fontSize = 13.sp)
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clickable { remember = !remember }) {
+                    Checkbox(checked = remember, onCheckedChange = { remember = it }, colors = CheckboxDefaults.colors(checkedColor = DkColors.Yellow, checkmarkColor = Color.Black))
+                    Text("Remember my choice", color = DkColors.TextDim, fontSize = 12.sp)
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { vm.answerOptimize(true, remember) }) { Text("Optimize", color = DkColors.Yellow, fontWeight = FontWeight.Bold) } },
+        dismissButton = { TextButton(onClick = { vm.answerOptimize(false, remember) }) { Text("Skip (use original)", color = DkColors.TextDim) } },
+    )
 }

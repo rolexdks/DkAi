@@ -109,4 +109,12 @@ class EditorScreenshots {
         it.selection = Selection.Audio(a.id)
         it.preview.seekTo(6_000)
     }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitKeyframes() = shot("portrait_keyframes") {
+        val tx = it.project.texts[0]
+        it.updateText(tx.id) { t -> t.copy(keyframes = listOf(
+            Keyframe(0, t.transform, 1f), Keyframe(1500, t.transform.copy(x = 0.3f), 1f), Keyframe(3000, t.transform.copy(scale = 1.4f), 1f), Keyframe(5200, t.transform, 0.6f),
+        )) }
+        it.selection = Selection.Text(tx.id)
+        it.preview.seekTo(5_000)
+    }
 }

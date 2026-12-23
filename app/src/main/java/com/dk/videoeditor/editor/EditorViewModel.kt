@@ -422,8 +422,81 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             }
             commit(project.copy(clips = list, settings = settings))
             selection = Selection.Clip(clips.first().id)
+            offerOptimize(clips)
         })
     }
+
+    // ------------------------------------------------------------------ optimize for editing (proxy)
+    private val prefs = ctx.getSharedPreferences("dk_prefs", android.content.Context.MODE_PRIVATE)
+    /** Clips waiting for the user's "Optimize / Skip" answer (shows the dialog). */
+    var optimizeAsk by mutableStateOf<List<VideoClip>>(emptyList())
+    /** "Optimizing 1/2 · 45%" while proxies are being made (editing continues meanwhile). */
+    var optimizeStatus by mutableStateOf<String?>(null)
+    private var optimizeJob: Job? = null
+    @Volatile private var optimizeCancelled = false
+    val proxyEdge: Int get() = if (profile.tier == com.dk.videoeditor.data.DeviceProfile.Tier.LOW) 540 else 720
+    val proxyFps = 30
+    /** "ask", "always" or "never". */
+    var optimizeMode: String
+        get() = prefs.getString("optimize_mode", "ask") ?: "ask"
+        set(v) { prefs.edit().putString("optimize_mode", v).apply() }
+
+    private fun offerOptimize(clips: List<VideoClip>) {
+        val heavy = clips.filter { com.dk.videoeditor.engine.media3.ProxyMaker.worthOptimizing(it, proxyEdge) }
+        if (heavy.isEmpty()) return
+        when (optimizeMode) {
+            "always" -> optimize(heavy)
+            "never" -> {}
+            else -> optimizeAsk = heavy
+        }
+    }
+
+    /** Optimize button in the clip tools: makes / removes the light editing copy of the selected clip. */
+    fun toggleOptimizeSelected() {
+        val c = selectedClip() ?: run { toast("Select a video clip"); return }
+        if (c.isPhoto) { toast("Photos are already light"); return }
+        if (c.proxyUri != null) {
+            commit(project.copy(clips = project.clips.map { if (it.uri == c.uri) it.copy(proxyUri = null) else it }))
+            toast("Editing the original file now")
+        } else optimize(listOf(c))
+    }
+
+    fun answerOptimize(optimize: Boolean, remember: Boolean) {
+        val list = optimizeAsk
+        optimizeAsk = emptyList()
+        if (remember) optimizeMode = if (optimize) "always" else "never"
+        if (optimize) optimize(list) else toast("Skipped. You can optimize later from the clip tools.")
+    }
+
+    fun optimize(clips: List<VideoClip>) {
+        val todo = clips.distinctBy { it.uri }.filter { !it.isPhoto }
+        if (todo.isEmpty()) return
+        optimizeJob?.cancel()
+        optimizeCancelled = false
+        optimizeJob = viewModelScope.launch {
+            todo.forEachIndexed { i, c ->
+                val label = if (todo.size > 1) "Optimizing ${i + 1}/${todo.size}" else "Optimizing for smooth editing"
+                optimizeStatus = "$label · 0%"
+                val f = try {
+                    com.dk.videoeditor.engine.media3.ProxyMaker.make(ctx, c, proxyEdge, proxyFps, { optimizeCancelled }) { pr ->
+                        optimizeStatus = "$label · ${(pr * 100).toInt()}%"
+                    }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    optimizeStatus = null; toast("Optimizing cancelled - editing the original"); return@launch
+                } catch (e: Exception) {
+                    toast("Could not optimize ${c.name}: editing the original instead"); null
+                }
+                if (f != null) {
+                    // swap in without an undo step (same timing, only the preview source changes)
+                    setProjectInternal(project.copy(clips = project.clips.map { if (it.uri == c.uri) it.copy(proxyUri = f.absolutePath) else it }))
+                }
+            }
+            optimizeStatus = null
+            toast("Optimized: smooth editing. Export still uses the original quality.")
+        }
+    }
+
+    fun cancelOptimize() { optimizeCancelled = true; optimizeJob?.cancel(); optimizeStatus = null }
 
     fun splitClip() {
         val c = selectedClip() ?: return
@@ -680,9 +753,81 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Start time on the timeline of a clip / text / overlay (keyframe times are relative to it). */
+    fun itemStartMs(sel: Selection): Long? = when (sel) {
+        is Selection.Clip -> project.clips.indexOfFirst { it.id == sel.id }.takeIf { it >= 0 }?.let { project.clipStartMs(it) }
+        is Selection.Text -> project.texts.firstOrNull { it.id == sel.id }?.startMs
+        is Selection.Overlay -> project.overlays.firstOrNull { it.id == sel.id }?.startMs
+        else -> null
+    }
+
+    fun keyframesOf(sel: Selection): List<Keyframe> = when (sel) {
+        is Selection.Clip -> project.clips.firstOrNull { it.id == sel.id }?.keyframes
+        is Selection.Text -> project.texts.firstOrNull { it.id == sel.id }?.keyframes
+        is Selection.Overlay -> project.overlays.firstOrNull { it.id == sel.id }?.keyframes
+        else -> null
+    } ?: emptyList()
+
+    private fun itemDurationMs(sel: Selection): Long = when (sel) {
+        is Selection.Clip -> project.clips.firstOrNull { it.id == sel.id }?.durationMs
+        is Selection.Text -> project.texts.firstOrNull { it.id == sel.id }?.durationMs
+        is Selection.Overlay -> project.overlays.firstOrNull { it.id == sel.id }?.durationMs
+        else -> null
+    } ?: 0L
+
+    private fun setKeys(sel: Selection, liveOnly: Boolean, f: (List<Keyframe>) -> List<Keyframe>) {
+        when (sel) {
+            is Selection.Clip -> updateClip(sel.id, liveOnly) { it.copy(keyframes = f(it.keyframes).sortedBy { k -> k.timeMs }) }
+            is Selection.Text -> updateText(sel.id, liveOnly) { it.copy(keyframes = f(it.keyframes).sortedBy { k -> k.timeMs }) }
+            is Selection.Overlay -> updateOverlay(sel.id, liveOnly) { it.copy(keyframes = f(it.keyframes).sortedBy { k -> k.timeMs }) }
+            else -> {}
+        }
+    }
+
+    /** Moves the keyframe at [fromMs] (item-relative) to [toMs]; returns the time it actually landed on. */
+    fun moveKeyframe(sel: Selection, fromMs: Long, toMs: Long, liveOnly: Boolean): Long {
+        val keys = keyframesOf(sel)
+        val k = keys.firstOrNull { it.timeMs == fromMs } ?: return fromMs
+        var to = toMs.coerceIn(0L, itemDurationMs(sel).coerceAtLeast(0L))
+        // never land exactly on another keyframe (keeps every diamond grabbable)
+        while (keys.any { it !== k && kotlin.math.abs(it.timeMs - to) < 1 }) to += 1
+        if (to == fromMs) return fromMs
+        setKeys(sel, liveOnly) { list -> list.map { if (it.timeMs == fromMs) it.copy(timeMs = to) else it } }
+        return to
+    }
+
+    fun deleteKeyframe(sel: Selection, atMs: Long) {
+        setKeys(sel, false) { list -> list.filterNot { it.timeMs == atMs } }
+        toast("Keyframe removed")
+    }
+
+    fun clearKeyframes(sel: Selection) {
+        if (keyframesOf(sel).isEmpty()) return
+        setKeys(sel, false) { emptyList() }
+        toast("All keyframes removed")
+    }
+
+    /** Jumps the playhead to the keyframe (item-relative time). */
+    fun seekToKeyframe(sel: Selection, relMs: Long) {
+        val s = itemStartMs(sel) ?: return
+        preview.pause()
+        preview.seekTo(s + relMs)
+    }
+
+    /** Next / previous keyframe of the selected item relative to the playhead. */
+    fun jumpKeyframe(next: Boolean) {
+        val sel = selection
+        val s = itemStartMs(sel) ?: return
+        val rel = playhead - s
+        val keys = keyframesOf(sel)
+        val k = if (next) keys.firstOrNull { it.timeMs > rel + 40 } else keys.lastOrNull { it.timeMs < rel - 40 }
+        if (k != null) seekToKeyframe(sel, k.timeMs) else toast(if (next) "No keyframe after the playhead" else "No keyframe before the playhead")
+    }
+
     private fun toggleKey(keys: List<Keyframe>, base: Transform, op: Float, rel: Long): List<Keyframe> {
         val near = keys.firstOrNull { kotlin.math.abs(it.timeMs - rel) < 80 }
-        if (near != null) return keys - near
+        if (near != null) { toast("Keyframe removed"); return keys - near }
+        toast("Keyframe added at %.1fs · press & hold the diamond to move it".format(rel / 1000f))
         val (tr, o) = interpolate(keys, base, op, rel)
         return (keys + Keyframe(rel, tr, o)).sortedBy { it.timeMs }
     }
@@ -1191,7 +1336,12 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val uri = e.export(project) { p, label -> viewModelScope.launch(Dispatchers.Main) { busy = Busy("$label ${(p * 100).toInt()}%", p, true) } }
                 exportedUri = uri
-                toast("Saved to Movies/DK Video Editor")
+                val (ew, eh) = project.settings.outputSize()
+                val real = e.lastResult
+                toast(
+                    if (e.lastDownscaled && real != null) "Saved $real: this phone's encoder refused ${ew}×${eh}" else
+                        "Saved ${real ?: "${ew}×${eh}"} to Movies/DK Video Editor",
+                )
             } catch (ex: ExportEngine.ExportCancelled) {
                 toast("Export cancelled")
             } catch (ex: Throwable) {

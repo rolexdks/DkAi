@@ -59,6 +59,8 @@ import com.dk.videoeditor.model.*
 import com.dk.videoeditor.ui.formatSec
 import com.dk.videoeditor.ui.theme.DkColors
 import kotlin.math.abs
+import kotlinx.coroutines.launch
+import androidx.compose.animation.core.animateDecay
 import kotlin.math.roundToInt
 
 private val TRACK_H = 44.dp
@@ -82,12 +84,18 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
     // Anti-lag: the lanes are only re-composed when the playhead moves by a third of the screen.
     // In between, the whole strip is shifted on the GPU (graphicsLayer), so playback and scrubbing
     // stay smooth even with many layers, thumbnails and waveforms.
-    val chunkPx = (widthPx / 3f).coerceAtLeast(1f)
+    val chunkPx = (widthPx / 2f).coerceAtLeast(1f)
     val chunkMs = (chunkPx / pxPerMs).toLong().coerceAtLeast(1L)
     val t by remember(chunkMs) { derivedStateOf { (posState.value / chunkMs) * chunkMs } }
-    val shift: () -> Float = { (posState.value - t) * pxPerMs }
-    val viewW = widthPx + chunkPx.toInt() + 2
-    fun xOf(ms: Long) = center + (ms - t) * pxPerMs
+    // The white playhead can be dragged left / right (cursorOff = px from the screen centre).
+    // Content never recomposes for that: only the GPU translation below changes.
+    val cursorOff = remember { mutableFloatStateOf(0f) }
+    val margin = (widthPx / 2f).coerceAtLeast(1f)
+    val shift: () -> Float = { (posState.value - t) * pxPerMs - cursorOff.floatValue + margin }
+    val viewW = widthPx + chunkPx.toInt() + 2 * margin.toInt() + 2
+    fun xOf(ms: Long) = margin + center + (ms - t) * pxPerMs
+    val scope = rememberCoroutineScope()
+    var flingJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
 
     Box(
         modifier
@@ -95,34 +103,61 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
             .background(DkColors.Bg)
             .onSizeChanged { widthPx = it.width }
             .pointerInput(Unit) {
-                // one finger: scrub; two fingers: pinch zoom
+                // one finger: scrub (with fling); two fingers: pinch zoom
                 awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false)
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    flingJob?.cancel()
                     vm.preview.pause()
+                    val vt = androidx.compose.ui.input.pointer.util.VelocityTracker()
+                    vt.addPosition(down.uptimeMillis, down.position)
+                    var pinched = false
+                    var moved = false
                     do {
                         val e = awaitPointerEvent()
                         val pressed = e.changes.filter { it.pressed }
                         if (pressed.size >= 2) {
+                            pinched = true
                             val z = e.calculateZoom()
                             if (z != 1f) pxPerSec = (pxPerSec * z).coerceIn(8f, 2400f)
                             e.changes.forEach { it.consume() }
                         } else if (pressed.size == 1) {
                             val ch = pressed.first()
                             if (!ch.isConsumed) {
+                                vt.addPosition(ch.uptimeMillis, ch.position)
                                 val dx = ch.positionChange().x
                                 if (dx != 0f) {
+                                    moved = true
                                     val cur = vm.preview.position.value
                                     vm.preview.scrubTo((cur - dx / (pxPerSec / 1000f)).toLong())
                                 }
                             }
                         }
                     } while (e.changes.any { it.pressed })
-                    vm.preview.endScrub()
+                    val v = if (moved && !pinched) vt.calculateVelocity().x else 0f
+                    if (kotlin.math.abs(v) > 300f) {
+                        // momentum: keeps sliding after the finger is lifted, like a native list
+                        flingJob = scope.launch {
+                            var last = 0f
+                            try {
+                                androidx.compose.animation.core.AnimationState(0f, v).animateDecay(androidx.compose.animation.core.exponentialDecay(frictionMultiplier = 1.6f)) {
+                                    val d = value - last
+                                    last = value
+                                    val cur = vm.preview.position.value
+                                    val next = (cur - d / (pxPerSec / 1000f)).toLong()
+                                    vm.preview.scrubTo(next)
+                                    if (next <= 0L || next >= vm.project.durationMs) cancelAnimation()
+                                }
+                            } finally { vm.preview.endScrub() }
+                        }
+                    } else vm.preview.endScrub()
                 }
             },
     ) {
         Column(Modifier.fillMaxSize()) {
-            Ruler({ posState.value }, pxPerSec, widthPx)
+            KeyframeBar(vm, posState)
+            Ruler({ posState.value }, { cursorOff.floatValue }, pxPerSec, widthPx) { dx, end, tapX ->
+                moveCursor(vm, cursorOff, widthPx, pxPerSec, dx, end, tapX, density.density)
+            }
             val vScroll = rememberScrollState()
             // keep the main video track (bottom lane) in view; extra lanes scroll up
             LaunchedEffect(vScroll.maxValue) { vScroll.scrollTo(vScroll.maxValue) }
@@ -139,7 +174,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                                 OverlayKind.VIDEO -> "▶ ${o.name}"
                                 else -> o.name
                             }
-                            Item(vm, Selection.Overlay(o.id), sel, o.startMs, o.durationMs, xOf(o.startMs), pxPerMs, viewW, DkColors.Overlay, label, o.status != null) { w ->
+                            Item(vm, Selection.Overlay(o.id), sel, o.startMs, o.durationMs, xOf(o.startMs), pxPerMs, viewW, DkColors.Overlay, label, o.status != null, keys = o.keyframes) { w ->
                                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.VIDEO || o.kind == OverlayKind.STICKER_IMAGE) o.uri?.let { u ->
                                     if (o.kind == OverlayKind.VIDEO) Strip(vm, u, o.trimStartMs, 1f, w, pxPerMs, TRACK_H)
                                 }
@@ -152,7 +187,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                 for (lane in textLanes - 1 downTo 0) {
                     Lane(TRACK_H, viewW, shift) {
                         p.texts.filter { it.lane == lane }.forEach { x ->
-                            Item(vm, Selection.Text(x.id), sel, x.startMs, x.durationMs, xOf(x.startMs), pxPerMs, viewW, DkColors.TextTrack, "T  ${x.text.ifBlank { "Text" }}") {}
+                            Item(vm, Selection.Text(x.id), sel, x.startMs, x.durationMs, xOf(x.startMs), pxPerMs, viewW, DkColors.TextTrack, "T  ${x.text.ifBlank { "Text" }}", keys = x.keyframes) {}
                         }
                     }
                 }
@@ -188,7 +223,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                 if (audioLanes == 0) {
                     Lane(TRACK_H, viewW, shift) {
                         Row(
-                            Modifier.offset { IntOffset(center.roundToInt() + 8, 0) }.padding(vertical = 5.dp).clip(RoundedCornerShape(8.dp))
+                            Modifier.offset { IntOffset((margin + center).roundToInt() + 8, 0) }.padding(vertical = 5.dp).clip(RoundedCornerShape(8.dp))
                                 .background(DkColors.Panel2).clickable(onClick = onAddAudio).padding(horizontal = 12.dp).fillMaxHeight(),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -213,7 +248,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                     p.clips.forEach { c ->
                         val start = acc
                         acc += c.durationMs
-                        Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, viewW, DkColors.Panel3, null, main = true, badge = if (c.durationMs >= 60_000) com.dk.videoeditor.ui.formatTime(c.durationMs) else formatSec(c.durationMs)) { w ->
+                        Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, viewW, DkColors.Panel3, null, main = true, badge = if (c.durationMs >= 60_000) com.dk.videoeditor.ui.formatTime(c.durationMs) else formatSec(c.durationMs), keys = c.keyframes) { w ->
                             Strip(vm, c.uri, 0, c.speed, w, pxPerMs, MAIN_H, c)
                         }
                     }
@@ -242,26 +277,54 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                     }
                     val endX = xOf(acc)
                     Box(
-                        Modifier.offset { IntOffset((if (p.clips.isEmpty()) center - with(density) { 22.dp.toPx() } else endX + 8f).roundToInt(), 0) }
+                        Modifier.offset { IntOffset((if (p.clips.isEmpty()) margin + center - with(density) { 22.dp.toPx() } else endX + 8f).roundToInt(), 0) }
                             .padding(vertical = 9.dp).size(40.dp).clip(RoundedCornerShape(8.dp)).background(Color.White).clickable(onClick = onAddClip),
                         contentAlignment = Alignment.Center,
                     ) { Icon(Icons.Default.Add, "Add clip", tint = Color.Black) }
                 }
             }
         }
-        // fixed centre playhead
-        Box(Modifier.align(Alignment.TopCenter).padding(top = 2.dp).width(2.dp).fillMaxHeight().background(Color.White))
+        // playhead: white line + a knob on the ruler; drag the knob / ruler to move it, tap the ruler to jump
+        Box(
+            Modifier.align(Alignment.TopCenter).offset { IntOffset(cursorOff.floatValue.roundToInt(), 0) }
+                .padding(top = if (vm.keyframesOf(vm.selection).isNotEmpty()) 30.dp else 0.dp).fillMaxHeight().width(18.dp),
+        ) {
+            Box(Modifier.align(Alignment.TopCenter).padding(top = 2.dp).width(2.dp).fillMaxHeight().background(Color.White))
+            Canvas(Modifier.align(Alignment.TopCenter).size(14.dp, 14.dp)) {
+                val path = Path().apply { moveTo(0f, 0f); lineTo(size.width, 0f); lineTo(size.width, size.height * 0.55f); lineTo(size.width / 2, size.height); lineTo(0f, size.height * 0.55f); close() }
+                drawPath(path, Color.White)
+            }
+        }
     }
 }
 
 @Composable
-private fun Ruler(pos: () -> Long, pxPerSec: Float, widthPx: Int) {
-    Canvas(Modifier.fillMaxWidth().height(22.dp)) {
+private fun Ruler(pos: () -> Long, cursorOff: () -> Float, pxPerSec: Float, widthPx: Int, onCursor: (dx: Float, end: Boolean, tapX: Float?) -> Unit) {
+    Canvas(
+        Modifier.fillMaxWidth().height(26.dp).pointerInput(Unit) {
+            // the ruler belongs to the playhead: drag = move the white cursor, tap = jump the cursor there
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                down.consume()
+                var moved = false
+                while (true) {
+                    val e = awaitPointerEvent()
+                    val ch = e.changes.firstOrNull { it.id == down.id } ?: break
+                    if (!ch.pressed) { ch.consume(); break }
+                    val dx = ch.positionChange().x
+                    if (!moved && (ch.position - down.position).getDistance() > viewConfiguration.touchSlop) moved = true
+                    if (moved && dx != 0f) onCursor(dx, false, null)
+                    ch.consume()
+                }
+                onCursor(0f, true, if (moved) null else down.position.x)
+            }
+        },
+    ) {
         val t = pos()
-        val center = size.width / 2f
+        val center = size.width / 2f + cursorOff()
         val stepSec = when { pxPerSec > 600 -> 0.25f; pxPerSec > 250 -> 0.5f; pxPerSec > 90 -> 1f; pxPerSec > 40 -> 2f; pxPerSec > 18 -> 5f; else -> 10f }
         val startSec = ((t / 1000f) - center / pxPerSec).coerceAtLeast(0f)
-        val endSec = (t / 1000f) + center / pxPerSec
+        val endSec = (t / 1000f) + (size.width - center) / pxPerSec
         var s = (kotlin.math.floor(startSec / stepSec) * stepSec)
         val paint = android.graphics.Paint().apply { color = 0xFF9A9AA2.toInt(); textSize = 10.sp.toPx(); isAntiAlias = true; textAlign = android.graphics.Paint.Align.CENTER }
         while (s <= endSec) {
@@ -275,6 +338,29 @@ private fun Ruler(pos: () -> Long, pxPerSec: Float, widthPx: Int) {
             s += stepSec
         }
     }
+}
+
+/**
+ * Moves the white playhead on screen. The clips stay where they are (time changes with the cursor);
+ * at the screen edges the cursor stops and the timeline scrolls instead.
+ */
+private fun moveCursor(vm: EditorViewModel, off: MutableFloatState, widthPx: Int, pxPerSec: Float, dx: Float, end: Boolean, tapX: Float?, density: Float) {
+    val pxPerMs = pxPerSec / 1000f
+    val lim = (widthPx / 2f - 14f * density).coerceAtLeast(0f)
+    vm.preview.pause()
+    if (tapX != null) {
+        val target = tapX - widthPx / 2f
+        val d = target.coerceIn(-lim, lim) - off.floatValue
+        val newT = (vm.preview.position.value + d / pxPerMs).toLong()
+        if (newT in 0..vm.project.durationMs) { off.floatValue += d; vm.preview.seekTo(newT) }
+        return
+    }
+    if (end) { vm.preview.endScrub(); return }
+    val cur = vm.preview.position.value
+    val newT = (cur + dx / pxPerMs).toLong().coerceIn(0, vm.project.durationMs)
+    val realDx = (newT - cur) * pxPerMs
+    off.floatValue = (off.floatValue + realDx).coerceIn(-lim, lim) // past the edge: timeline scrolls instead
+    vm.preview.scrubTo(newT)
 }
 
 @Composable
@@ -309,6 +395,7 @@ private fun Item(
     main: Boolean = false,
     badge: String? = null,
     lanesDownward: Boolean = false,
+    keys: List<Keyframe> = emptyList(),
     content: @Composable BoxScope.(ItemWindow) -> Unit,
 ) {
     val w = durationMs * pxPerMs
@@ -353,6 +440,7 @@ private fun Item(
                         // moves under the finger while dragging.
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
+                            if (down.isConsumed) return@awaitEachGesture // a keyframe diamond took this touch
                             val c0 = coords ?: return@awaitEachGesture
                             val startRoot = c0.localToRoot(down.position)
                             val long = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
@@ -403,6 +491,7 @@ private fun Item(
                 modifier = Modifier.align(Alignment.CenterStart).padding(start = pad, end = 6.dp),
             )
             if (main) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(3.dp).background(DkColors.Magenta))
+            if (keys.isNotEmpty()) KeyframeMarks(vm, me, keys, win, pxPerMs, selected)
             if (badge != null) Text(
                 badge, color = Color.White, fontSize = 10.sp,
                 modifier = Modifier.align(Alignment.TopStart).padding(start = if (selected && showLeftEdge) HANDLE_W + 2.dp else 4.dp, top = 2.dp)
@@ -658,4 +747,127 @@ fun duckedRanges(keys: List<com.dk.videoeditor.model.GainKey>): List<Pair<Long, 
     }
     if (s >= 0) out += s to keys.last().timeMs
     return out.filter { it.second > it.first }
+}
+
+
+// ---------------------------------------------------------------------------------- keyframes
+
+/**
+ * Diamonds for every keyframe of a clip / text / overlay, drawn right on its timeline bar.
+ * Tap = jump the playhead to it. Press & hold, then drag = move the keyframe earlier / later.
+ */
+@Composable
+private fun BoxScope.KeyframeMarks(
+    vm: EditorViewModel, me: Selection, keys: List<Keyframe>, win: ItemWindow, pxPerMs: Float, selected: Boolean,
+
+) {
+    val density = LocalDensity.current
+    val hitW = 26.dp
+    val hitPx = with(density) { hitW.toPx() }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val pxState = rememberUpdatedState(pxPerMs)
+    val keysState = rememberUpdatedState(keys)
+    var dragIndex by remember { mutableIntStateOf(-1) }
+    keys.forEachIndexed { i, k ->
+        val x = k.timeMs * pxPerMs - win.from
+        if (x < -hitPx || x > win.width + hitPx) return@forEachIndexed
+        key(i) {
+            val active = dragIndex == i
+            var myCoords by remember { mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
+            Box(
+                Modifier.align(Alignment.BottomStart)
+                    .offset { IntOffset((x - hitPx / 2).roundToInt(), 0) }
+                    .zIndex(30f)
+                    .size(width = hitW, height = 22.dp)
+                    .onGloballyPositioned { myCoords = it }
+                    .pointerInput(me, i) {
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            down.consume()
+                            vm.preview.pause()
+                            val downRoot = myCoords?.localToRoot(down.position) ?: return@awaitEachGesture
+                            // true = released (tap), false = moved before the hold, null = held -> drag
+                            val tap = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                                while (true) {
+                                    val e = awaitPointerEvent()
+                                    val ch = e.changes.firstOrNull { it.id == down.id } ?: return@withTimeoutOrNull false
+                                    if (!ch.pressed) { ch.consume(); return@withTimeoutOrNull true }
+                                    if ((ch.position - down.position).getDistance() > viewConfiguration.touchSlop * 1.5f) return@withTimeoutOrNull false
+                                }
+                                @Suppress("UNREACHABLE_CODE")
+                                false
+                            }
+                            val t0 = keysState.value.getOrNull(i)?.timeMs ?: return@awaitEachGesture
+                            if (tap == true) {
+                                vm.selection = me
+                                vm.seekToKeyframe(me, t0)
+                                return@awaitEachGesture
+                            }
+                            if (tap == false) return@awaitEachGesture
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                            vm.selection = me
+                            dragIndex = i
+                            var cur = t0
+                            try {
+                                while (true) {
+                                    val e = awaitPointerEvent()
+                                    val ch = e.changes.firstOrNull { it.id == down.id } ?: break
+                                    e.changes.forEach { it.consume() }
+                                    if (!ch.pressed) break
+                                    // root space: the diamond itself moves under the finger while dragging
+                                    val root = myCoords?.localToRoot(ch.position) ?: break
+                                    val target = t0 + ((root.x - downRoot.x) / pxState.value).toLong()
+                                    if (target != cur) cur = vm.moveKeyframe(me, cur, target, liveOnly = true)
+                                }
+                            } finally {
+                                dragIndex = -1
+                                vm.endLive()
+                                vm.seekToKeyframe(me, cur)
+                            }
+                        }
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                val fill = when { active -> Color.White; selected -> DkColors.Yellow; else -> Color.White.copy(alpha = 0.85f) }
+                Canvas(Modifier.size(if (active) 16.dp else 12.dp)) {
+                    val path = Path().apply {
+                        moveTo(size.width / 2, 0f); lineTo(size.width, size.height / 2)
+                        lineTo(size.width / 2, size.height); lineTo(0f, size.height / 2); close()
+                    }
+                    drawPath(path, fill)
+                    drawPath(path, Color.Black, style = Stroke(1.5.dp.toPx()))
+                }
+            }
+        }
+    }
+}
+
+/** Shown when the selected item has keyframes: count, previous / next, delete the one at the playhead, clear all. */
+@Composable
+private fun KeyframeBar(vm: EditorViewModel, pos: State<Long>) {
+    val sel = vm.selection
+    val keys = vm.keyframesOf(sel)
+    if (keys.isEmpty()) return
+    val start = vm.itemStartMs(sel) ?: return
+    val rel = pos.value - start
+    val atKey = keys.firstOrNull { abs(it.timeMs - rel) < 80 }
+    Row(
+        Modifier.fillMaxWidth().height(30.dp).padding(horizontal = 8.dp).background(DkColors.Panel, RoundedCornerShape(8.dp)).padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("◆ ${keys.size} keyframe${if (keys.size == 1) "" else "s"}", color = DkColors.Yellow, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        Text(if (atKey != null) "  · at playhead" else "  · tap ◆ to jump, hold ◆ to move", color = DkColors.TextDim, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+        BarBtn("‹") { vm.jumpKeyframe(false) }
+        BarBtn("›") { vm.jumpKeyframe(true) }
+        if (atKey != null) BarBtn("Delete", DkColors.Danger) { vm.deleteKeyframe(sel, atKey.timeMs) }
+        BarBtn("Clear", DkColors.TextDim) { vm.clearKeyframes(sel) }
+    }
+}
+
+@Composable
+private fun BarBtn(label: String, color: Color = DkColors.Text, onClick: () -> Unit) {
+    Text(
+        label, color = color, fontSize = if (label.length == 1) 18.sp else 12.sp, fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 2.dp),
+    )
 }

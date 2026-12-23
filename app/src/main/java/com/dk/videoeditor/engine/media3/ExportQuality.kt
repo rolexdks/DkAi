@@ -20,8 +20,15 @@ object ExportQuality {
         val area = w.toLong() * h.toLong()
         val areaK = (area.toDouble() / ref).coerceIn(0.5, 2.5)
         val fpsK = (fps / 30.0).coerceIn(0.8, 2.0).let { if (it > 1.0) 1.0 + (it - 1.0) * 0.6 else it }
-        return (r.bitrate * areaK * fpsK).toLong().coerceIn(2_000_000L, 120_000_000L).toInt()
+        return (r.bitrate * areaK * fpsK).toLong().coerceIn(150_000L, 120_000_000L).toInt()
     }
+
+    /** True when this phone's video encoder can really write [w]x[h] (no fake / upscaled quality). */
+    fun canEncode(w: Int, h: Int, fps: Double): Boolean = pickEncoder(w, h, fps) != null
+
+    /** Highest resolution this phone can export exactly for the given settings. */
+    fun maxExact(s: com.dk.videoeditor.model.ExportSettings, fps: Double): Resolution? =
+        Resolution.entries.reversed().firstOrNull { r -> val (w, h) = s.copy(resolution = r).outputSize(); canEncode(w, h, fps) }
 
     /** Encoder (mime + codec) that supports the exact output size and frame rate, or null. */
     fun pickEncoder(w: Int, h: Int, fps: Double): Pair<String, MediaCodecInfo>? = runCatching {

@@ -10,15 +10,17 @@ import com.dk.videoeditor.ui.theme.DkTheme
 
 class MainActivity : ComponentActivity() {
     private val vm: EditorViewModel by viewModels()
+    private val tvm: com.dk.videoeditor.thumb.ThumbViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { DkTheme { DkApp(vm) } }
+        setContent { DkTheme { DkApp(vm, tvm) } }
     }
 
     override fun onPause() {
         super.onPause()
         vm.preview.pause()
         vm.saveNow()
+        if (tvm.open) tvm.saveNow()
     }
 }

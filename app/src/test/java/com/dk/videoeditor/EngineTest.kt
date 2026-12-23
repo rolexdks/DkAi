@@ -153,4 +153,37 @@ class EngineTest {
         assertTrue(q.bitrateFor(Resolution.FHD, 1920, 1080, 60.0) > fhd30)
         assertTrue(q.bitrateFor(Resolution.K4, 3840, 2160, 30.0) >= Resolution.K4.bitrate)
     }
+
+    @Test fun artFiltersKeepTransparencyAndSize() {
+        val w = 48; val h = 32
+        val px = IntArray(w * h) { i ->
+            val x = i % w; val y = i / w
+            val a = if (x < 8) 0 else 255 // transparent strip like a PNG sticker
+            (a shl 24) or ((x * 5 and 255) shl 16) or ((y * 7 and 255) shl 8) or ((x * y) and 255)
+        }
+        for (st in com.dk.videoeditor.thumb.ArtStyle.entries) {
+            val out = com.dk.videoeditor.thumb.ArtFilters.apply(px, w, h, st)
+            assertEquals(st.name, px.size, out.size)
+            for (i in px.indices) assertEquals("${st.name} alpha", px[i] ushr 24, out[i] ushr 24)
+            if (st != com.dk.videoeditor.thumb.ArtStyle.NONE) assertTrue("${st.name} changes pixels", out.indices.any { out[it] != px[it] && (px[it] ushr 24) > 0 })
+        }
+        val adj = com.dk.videoeditor.thumb.ArtFilters.adjust(px, w, h, com.dk.videoeditor.thumb.PhotoAdjust(sharpen = 60f, vignette = 50f, shadows = 30f))
+        assertEquals(px.size, adj.size)
+    }
+
+    @Test fun resolutionsFrom144pTo8k() {
+        val labels = Resolution.entries.map { it.shortLabel }
+        assertTrue(labels.containsAll(listOf("144p", "240p", "360p", "480p", "HD", "FHD", "2K", "4K", "8K")))
+        assertEquals(256 to 144, ExportSettings(aspect = AspectRatio.R16_9, resolution = Resolution.P144).outputSize())
+        assertEquals(3840 to 2160, ExportSettings(aspect = AspectRatio.R16_9, resolution = Resolution.K4).outputSize())
+        assertEquals(7680 to 4320, ExportSettings(aspect = AspectRatio.R16_9, resolution = Resolution.K8).outputSize())
+        assertEquals(1080 to 1920, ExportSettings(aspect = AspectRatio.R9_16, resolution = Resolution.FHD).outputSize())
+    }
+
+    @Test fun proxyOnlyForPreview() {
+        val c = VideoClip(uri = "content://orig", name = "a", sourceDurationMs = 1000, width = 3840, height = 2160, fps = 60f, proxyUri = "/data/proxy.mp4")
+        assertEquals("/data/proxy.mp4", c.playUri)
+        assertEquals("content://orig", c.exportUri)
+        assertTrue(com.dk.videoeditor.engine.media3.ProxyMaker.worthOptimizing(c.copy(proxyUri = null), 720))
+    }
 }

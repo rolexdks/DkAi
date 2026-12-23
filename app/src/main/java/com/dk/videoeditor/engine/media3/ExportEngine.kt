@@ -75,9 +75,24 @@ class ExportEngine(private val context: Context) {
         Handler(Looper.getMainLooper()).post { transformer?.cancel() }
     }
 
+    /** Real size / frame rate of the last saved file, read back from the file itself. */
+    var lastResult: String? = null; private set
+    /** Set when the phone's encoder refused the exact size and a smaller one was written. */
+    var lastDownscaled = false; private set
+
     suspend fun export(project: Project, progress: (Float, String) -> Unit): Uri {
         cancelled = false
+        lastDownscaled = false
         require(project.clips.isNotEmpty()) { "Add a video or photo first" }
+        run {
+            // Never pretend: if this phone's encoder cannot write the chosen size, say so up-front.
+            val (w, h) = project.settings.outputSize()
+            val fps = if (project.settings.fps > 0) project.settings.fps.toDouble() else (project.clips.maxOfOrNull { it.fps }?.toDouble()?.takeIf { it > 1 } ?: 30.0)
+            if (!ExportQuality.canEncode(w, h, fps)) {
+                val best = ExportQuality.maxExact(project.settings, fps)
+                throw IllegalStateException("this phone's video encoder cannot make ${w}×${h}. " + (best?.let { "Highest real quality on this phone: ${it.label}." } ?: ""))
+            }
+        }
         val work = File(context.cacheDir, "export").apply { mkdirs() }
         val wav = File(work, "mix.wav")
         val videoOnly = File(work, "video.mp4")
@@ -99,6 +114,7 @@ class ExportEngine(private val context: Context) {
 
         progress(0.9f, "Saving…")
         withContext(Dispatchers.IO) { mux(videoOnly, if (hasAudio) wav else null, final, videoDur) }
+        lastResult = runCatching { readRealSize(final) }.getOrNull()
         val uri = withContext(Dispatchers.IO) { saveToGallery(final) }
         listOf(wav, videoOnly, final).forEach { it.delete() }
         progress(1f, "Saved")
@@ -115,7 +131,7 @@ class ExportEngine(private val context: Context) {
         val items = project.clips.mapIndexed { i, clip ->
             val clipStart = project.clipStartMs(i)
             val media = MediaItem.Builder()
-                .setUri(Uri.parse(clip.playUri).let { if (clip.playUri.startsWith("/")) Uri.fromFile(File(clip.playUri)) else it })
+                .setUri(Uri.parse(clip.exportUri).let { if (clip.exportUri.startsWith("/")) Uri.fromFile(File(clip.exportUri)) else it })
                 .setClippingConfiguration(
                     MediaItem.ClippingConfiguration.Builder()
                         .setStartPositionMs(clip.playClipStartMs())
@@ -148,6 +164,7 @@ class ExportEngine(private val context: Context) {
             // The phone's encoder refused the exact settings: last resort keeps the export working
             // and the result dialog tells the user the real size that was written.
             out.delete()
+            lastDownscaled = true
             runTransformer(composition, out, MimeTypes.VIDEO_H264, null, bitrate, fallback = true, progress)
         }
         renderer.frames.release()
@@ -209,6 +226,18 @@ class ExportEngine(private val context: Context) {
                 cont.invokeOnCancellation { handler.post { t.cancel() } }
             }
         }
+    }
+
+    private fun readRealSize(f: File): String {
+        val r = android.media.MediaMetadataRetriever()
+        try {
+            r.setDataSource(f.absolutePath)
+            var w = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
+            var h = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0
+            val rot = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+            if (rot == 90 || rot == 270) { val t = w; w = h; h = t }
+            return "${w}×${h}"
+        } finally { r.release() }
     }
 
     private fun hasOverlaysDuring(p: Project, s: Long, e: Long): Boolean =

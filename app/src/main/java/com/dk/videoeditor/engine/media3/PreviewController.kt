@@ -51,6 +51,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private var mixFile: File? = null
     private var mixReady = false
     private val audioPlayer: ExoPlayer = ExoPlayer.Builder(context).build()
+    /** Added music / voice-over / SFX tracks, playing live (instant, no pre-mix). */
+    private val live = LiveAudioTracks(context)
 
     // ---- paused still preview (instant grading without re-seeking the decoder)
     private val stillSource = StillFrameSource(context, maxOf(720, previewShortEdge * 16 / 9))
@@ -65,6 +67,11 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private val _paramsFlow = MutableStateFlow(FrameParams())
     /** Current compositor params, emitted on every change (drives the paused GL preview). */
     val paramsFlow: StateFlow<FrameParams> = _paramsFlow
+    private val _buffering = MutableStateFlow(false)
+    /** Play was pressed but the video is still loading (shows a spinner instead of a fake "playing"). */
+    val buffering: StateFlow<Boolean> = _buffering
+    private var errorCount = 0
+    private var lastError = 0L
     private val _scrubbing = MutableStateFlow(false)
     val scrubbing: StateFlow<Boolean> = _scrubbing
     /** True when the native ExoPlayer audio is used (no mix needed) - instant even for 50 min videos. */
@@ -103,10 +110,18 @@ class PreviewController(private val context: Context, private val scope: Corouti
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { applySpeed() }
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 _playing.value = isPlaying
-                if (isPlaying) startTicker() else { syncAudio(force = true); audioPlayer.pause(); _position.value = timelineFromPlayer(); updateParams(); requestStill(0) }
+                if (isPlaying) { live.tick(timelineFromPlayer(), true, forceSeek = true); startTicker() }
+                else { syncAudio(force = true); audioPlayer.pause(); live.pause(); _position.value = timelineFromPlayer(); updateParams(); requestStill(0) }
             }
             override fun onPlaybackStateChanged(state: Int) {
-                if (state == Player.STATE_ENDED) { _playing.value = false; audioPlayer.pause() }
+                _buffering.value = state == Player.STATE_BUFFERING && exo.playWhenReady
+                if (state == Player.STATE_ENDED) { _playing.value = false; audioPlayer.pause(); live.pause() }
+            }
+            override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                // e.g. the phone ran out of video decoders: recover instead of a dead Play button
+                _playing.value = false; _buffering.value = false
+                audioPlayer.pause(); live.pause()
+                recoverFromError(error)
             }
         })
         exo.addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
@@ -138,10 +153,11 @@ class PreviewController(private val context: Context, private val scope: Corouti
      * own audio straight from ExoPlayer, so long videos have sound immediately.
      */
     private fun needsMix(p: Project): Boolean =
-        p.audio.any { it.volume > 0f } || p.clips.any { c ->
-            c.hasAudio && !c.audioExtracted && !c.isPhoto && c.volume > 0f &&
-                (c.volume > 1f || c.fadeInMs > 0 || c.fadeOutMs > 0 || c.voiceEnhance || c.audioFx != com.dk.videoeditor.model.AudioFx.NONE || (c.reversed))
-        }
+        p.audio.any { it.volume > 0f && (it.voiceEnhance || it.audioFx != com.dk.videoeditor.model.AudioFx.NONE || it.volume > 1f) } ||
+            p.clips.any { c ->
+                c.hasAudio && !c.audioExtracted && !c.isPhoto && c.volume > 0f &&
+                    (c.volume > 1f || c.fadeInMs > 0 || c.fadeOutMs > 0 || c.voiceEnhance || c.audioFx != com.dk.videoeditor.model.AudioFx.NONE || (c.reversed))
+            }
 
     /** Call on every project change. Cheap when only parameters changed. */
     fun update(p: Project) {
@@ -158,6 +174,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         }
         updateParams()
         requestStill()
+        live.sync(p)
         scheduleAudioMix(p)
         prefetchTransitions(p)
     }
@@ -234,9 +251,11 @@ class PreviewController(private val context: Context, private val scope: Corouti
         tickJob = scope.launch {
             var n = 0
             while (isActive && _playing.value) {
-                _position.value = timelineFromPlayer()
+                val now = timelineFromPlayer()
+                _position.value = now
                 updateParams()
-                if (++n % 30 == 0) syncAudio(force = false)
+                live.tick(now, true)
+                if (++n % 60 == 0) syncAudio(force = false)
                 delay(16)
             }
         }
@@ -245,34 +264,89 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private fun syncAudio(force: Boolean) {
         if (!mixReady || nativeAudio) return
         val t = _position.value
-        if (force || kotlin.math.abs(audioPlayer.currentPosition - t) > 90) audioPlayer.seekTo(t)
+        // only correct real drift; seeking on tiny drifts made the sound stutter
+        if (force || kotlin.math.abs(audioPlayer.currentPosition - t) > 250) audioPlayer.seekTo(t)
+    }
+
+    private fun recoverFromError(error: androidx.media3.common.PlaybackException) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        errorCount = if (now - lastError < 10_000) errorCount + 1 else 1
+        lastError = now
+        scope.launch {
+            val msg = if (errorCount >= 2 && shortEdge > 400) {
+                shortEdge = when { shortEdge > 720 -> 720; shortEdge > 540 -> 540; else -> 400 }
+                "Video decoder was busy - preview lowered to ${shortEdge}p. Tip: Optimize the clip for smooth editing."
+            } else "Video decoder restarted"
+            aspectKey = null
+            update(project)
+            _audioStatus.value = msg
+            delay(3500)
+            if (_audioStatus.value == msg) _audioStatus.value = null
+        }
     }
 
     fun play() {
         val exo = _player.value ?: return
         if (project.clips.isEmpty()) return
+        // a player that hit an error / was never prepared would ignore play(): prepare it again
+        if (exo.playbackState == Player.STATE_IDLE) {
+            if (exo.mediaItemCount == 0) rebuildItems(project, _position.value) else exo.prepare()
+        }
+        if (_scrubbing.value) endScrub()
         if (_position.value >= project.videoDurationMs - 30) seekTo(0)
         _scrubbing.value = false
         if (mixReady && !nativeAudio) { audioPlayer.seekTo(_position.value); audioPlayer.play() }
         exo.play()
     }
 
-    fun pause() { _player.value?.pause(); audioPlayer.pause() }
+    fun pause() { _player.value?.pause(); audioPlayer.pause(); live.pause(); _buffering.value = false }
     fun toggle() = if (_playing.value) pause() else play()
 
-    /** Fast seek while the finger drags the timeline (nearest keyframe, no lag). */
+    private var scrubTarget = -1L
+    private var scrubJob: Job? = null
+
+    /**
+     * Seek while the finger drags the timeline. The playhead / timeline move instantly with the finger;
+     * the actual video seek is coalesced (max ~25 per second, nearest keyframe) so the drag never
+     * queues up seeks and stutters, even on long 4K videos.
+     */
     fun scrubTo(timelineMs: Long) {
         if (!_scrubbing.value) {
             _scrubbing.value = true
             _player.value?.setSeekParameters(SeekParameters.CLOSEST_SYNC)
         }
-        seekTo(timelineMs)
+        val t = timelineMs.coerceIn(0, maxOf(0, project.durationMs))
+        _position.value = t
+        scrubTarget = t
+        if (scrubJob?.isActive == true) return
+        scrubJob = scope.launch {
+            var last = -1L
+            while (isActive && _scrubbing.value) {
+                val target = scrubTarget
+                if (target != last) {
+                    last = target
+                    seekPlayerOnly(target)
+                    delay(40)
+                } else break
+            }
+        }
+    }
+
+    private fun seekPlayerOnly(t: Long) {
+        val exo = _player.value
+        val at = project.clipAt(t)
+        if (exo != null && at != null && exo.mediaItemCount > 0) {
+            val (idx, rel) = at
+            exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
+        }
+        updateParams()
     }
 
     /** Finger lifted: land exactly on the frame. */
     fun endScrub() {
         if (!_scrubbing.value) return
         _scrubbing.value = false
+        scrubJob?.cancel()
         _player.value?.setSeekParameters(SeekParameters.EXACT)
         seekTo(_position.value)
     }
@@ -288,6 +362,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
             applySpeed()
         }
         if (mixReady && !nativeAudio) audioPlayer.seekTo(t)
+        live.tick(t, _playing.value, forceSeek = true)
         updateParams()
         requestStill()
     }
@@ -301,12 +376,13 @@ class PreviewController(private val context: Context, private val scope: Corouti
         if (native || segs.isEmpty()) {
             nativeAudio = true
             mixReady = false; audioPlayer.pause(); audioPlayer.clearMediaItems(); _audioStatus.value = null
+            live.muted = false
             _player.value?.volume = nativeVolume()
             return
         }
         audioJob = scope.launch {
             delay(500)
-            _audioStatus.value = "Mixing audio…"
+            _audioStatus.value = "Preparing audio effects… (tracks already play live)"
             val f = File(context.cacheDir, "preview_mix_${System.nanoTime()}.wav")
             val ok = withContext(Dispatchers.IO) { runCatching { TimelineMixer.renderMixWav(context, p, f) }.getOrDefault(false) }
             _audioStatus.value = null
@@ -318,6 +394,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
             audioPlayer.seekTo(_position.value)
             mixReady = true
             nativeAudio = false
+            live.muted = true // the DK mix already contains the tracks (with their effects)
             _player.value?.volume = 0f
             if (_playing.value) audioPlayer.play()
             old?.delete()
@@ -328,6 +405,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         tickJob?.cancel(); audioJob?.cancel()
         _player.value?.release(); _player.value = null
         audioPlayer.release()
+        live.release()
         mixFile?.delete()
         stillJob?.cancel()
         runCatching { stillSource.release() }
