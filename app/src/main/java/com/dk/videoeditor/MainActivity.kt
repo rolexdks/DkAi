@@ -19,6 +19,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent { DkTheme { DkApp(vm, tvm) } }
         if (savedInstanceState == null) handleShare(intent)
+        com.dk.videoeditor.update.AppUpdater.checkOnStart(this)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -47,6 +48,11 @@ class MainActivity : ComponentActivity() {
         vm.pendingShare = uris.toList()
         // consume, so rotating the screen does not import the same files again
         setIntent(Intent(Intent.ACTION_MAIN))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        com.dk.videoeditor.update.AppUpdater.onResume(this)
     }
 
     override fun onPause() {

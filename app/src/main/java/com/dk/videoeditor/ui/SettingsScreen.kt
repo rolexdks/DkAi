@@ -1,0 +1,151 @@
+package com.dk.videoeditor.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.dk.videoeditor.ui.theme.DkColors
+import com.dk.videoeditor.update.AppUpdater
+import com.dk.videoeditor.update.UpdateInfo
+import com.dk.videoeditor.update.UpdateState
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+@Composable
+fun SettingsScreen(onBack: () -> Unit) {
+    BackHandler(onBack = onBack)
+    val ctx = LocalContext.current
+    var auto by remember { mutableStateOf(AppUpdater.isAutoCheck(ctx)) }
+    val state = AppUpdater.state
+
+    Column(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = DkColors.Text) }
+            Text("Settings", color = DkColors.Text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        }
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            SectionTitle("App updates")
+            Card {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.SystemUpdate, null, tint = DkColors.Yellow, modifier = Modifier.size(28.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("DK Video Editor", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
+                        Text("Version ${AppUpdater.currentVersionName} · build ${AppUpdater.currentVersionCode}", color = DkColors.TextDim, fontSize = 12.sp)
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                UpdateStatus(state)
+            }
+            Card {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Check for updates automatically", color = DkColors.Text, fontSize = 14.sp)
+                        Text("When the app opens, a popup shows if a new build is available.", color = DkColors.TextDim, fontSize = 12.sp)
+                    }
+                    Switch(
+                        checked = auto,
+                        onCheckedChange = { auto = it; AppUpdater.setAutoCheck(ctx, it) },
+                        colors = SwitchDefaults.colors(checkedThumbColor = Color.Black, checkedTrackColor = DkColors.Yellow),
+                    )
+                }
+                val last = AppUpdater.lastCheck(ctx)
+                if (last > 0) Text(
+                    "Last checked " + SimpleDateFormat("d MMM, HH:mm", Locale.getDefault()).format(Date(last)),
+                    color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+            Text("Updates come from github.com/${AppUpdater.repo} releases. Your projects stay on the phone when you update.", color = DkColors.TextDim, fontSize = 12.sp)
+            Spacer(Modifier.height(20.dp))
+        }
+    }
+}
+
+@Composable
+private fun UpdateStatus(state: UpdateState) {
+    val ctx = LocalContext.current
+    when (state) {
+        UpdateState.Idle -> PrimaryButton("Check for updates") { AppUpdater.check(ctx) }
+        UpdateState.Checking -> Row(verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(Modifier.size(20.dp), color = DkColors.Yellow, strokeWidth = 2.dp)
+            Spacer(Modifier.width(10.dp))
+            Text("Checking for updates…", color = DkColors.Text)
+        }
+        UpdateState.UpToDate -> Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.CheckCircle, null, tint = Color(0xFF30D158), modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("You have the latest version", color = DkColors.Text)
+            }
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(onClick = { AppUpdater.check(ctx) }, modifier = Modifier.fillMaxWidth()) { Text("Check again", color = DkColors.Text) }
+        }
+        is UpdateState.Available -> Column {
+            UpdateDetails(state.info)
+            Spacer(Modifier.height(10.dp))
+            PrimaryButton("Download & install") { AppUpdater.download(ctx, state.info) }
+        }
+        is UpdateState.Downloading -> Column {
+            Text("Downloading build ${state.info.versionCode}… ${(state.progress * 100).toInt()}%", color = DkColors.Text)
+            Spacer(Modifier.height(8.dp))
+            LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)), color = DkColors.Yellow, trackColor = DkColors.Panel3)
+            TextButton(onClick = { AppUpdater.cancel() }) { Text("Cancel", color = DkColors.TextDim) }
+        }
+        is UpdateState.ReadyToInstall -> Column {
+            Text("Build ${state.info.versionCode} is downloaded. Tap Update / Install in the Android window.", color = DkColors.Text, fontSize = 14.sp)
+            Spacer(Modifier.height(10.dp))
+            PrimaryButton("Install now") { AppUpdater.install(ctx, state.info, state.file) }
+        }
+        is UpdateState.NeedsPermission -> Column {
+            Text("One-time step: allow DK Video Editor to install updates. Turn on \"Allow from this source\", then come back.", color = DkColors.Text, fontSize = 14.sp)
+            Spacer(Modifier.height(10.dp))
+            PrimaryButton("Open permission setting") { AppUpdater.openInstallPermission(ctx) }
+        }
+        is UpdateState.Error -> Column {
+            Row(verticalAlignment = Alignment.Top) {
+                Icon(Icons.Default.ErrorOutline, null, tint = DkColors.Danger, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(state.message, color = DkColors.Text, fontSize = 13.sp)
+            }
+            Spacer(Modifier.height(10.dp))
+            PrimaryButton("Try again") { AppUpdater.check(ctx) }
+        }
+    }
+}
+
+@Composable
+fun UpdateDetails(info: UpdateInfo) {
+    Text("New update available: build ${info.versionCode}", color = DkColors.Yellow, fontWeight = FontWeight.SemiBold)
+    val mb = if (info.sizeBytes > 0) String.format(Locale.US, "%.1f MB", info.sizeBytes / 1_048_576.0) else ""
+    val date = info.publishedAt.take(10)
+    Text(listOf(mb, date).filter { it.isNotEmpty() }.joinToString(" · "), color = DkColors.TextDim, fontSize = 12.sp)
+    if (info.notes.isNotEmpty()) {
+        Spacer(Modifier.height(6.dp))
+        Text(info.notes.take(600), color = DkColors.Text, fontSize = 13.sp)
+    }
+}
+
+@Composable
+private fun SectionTitle(t: String) = Text(t, color = DkColors.TextDim, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+
+@Composable
+private fun Card(content: @Composable ColumnScope.() -> Unit) =
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(DkColors.Panel).padding(14.dp), content = content)

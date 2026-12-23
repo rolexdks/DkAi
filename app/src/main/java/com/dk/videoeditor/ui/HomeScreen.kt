@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material3.*
@@ -38,7 +39,7 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel) {
+fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel, onSettings: () -> Unit = {}) {
     val ctx = LocalContext.current
     LaunchedEffect(Unit) { vm.refreshProjects() }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(50)) { list ->
@@ -58,8 +59,17 @@ fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel
 
     Column(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding().padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(16.dp))
-        Text("DK Video Editor", color = DkColors.Text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text("Offline · Free · No watermark", color = DkColors.TextDim, fontSize = 13.sp)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("DK Video Editor", color = DkColors.Text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+                Text("Offline · Free · No watermark", color = DkColors.TextDim, fontSize = 13.sp)
+            }
+            val hasUpdate = com.dk.videoeditor.update.AppUpdater.state is com.dk.videoeditor.update.UpdateState.Available
+            Box {
+                IconButton(onClick = onSettings) { Icon(androidx.compose.material.icons.Icons.Default.Settings, "Settings", tint = DkColors.Text, modifier = Modifier.size(28.dp)) }
+                if (hasUpdate) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(10.dp).clip(androidx.compose.foundation.shape.CircleShape).background(DkColors.Yellow))
+            }
+        }
         Spacer(Modifier.height(18.dp))
         Row(Modifier.fillMaxWidth().height(146.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Column(
