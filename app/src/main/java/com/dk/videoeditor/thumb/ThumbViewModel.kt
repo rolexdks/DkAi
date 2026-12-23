@@ -33,7 +33,7 @@ import java.io.FileOutputStream
 
 /** Tool tabs of the thumbnail designer. */
 enum class ThumbTool { NONE, TEMPLATES, BACKGROUND, SIZE, LAYERS, ADD, SHAPES, DRAW, TEXT_EDIT, TEXT_FONT, TEXT_STYLE, TEXT_COLOR, TEXT_PRESET,
-    PHOTO_ART, PHOTO_ADJUST, PHOTO_CUT, PHOTO_OUTLINE, PHOTO_CROP, ARRANGE, SHAPE_STYLE, EXPORT }
+    PHOTO_ART, PHOTO_ADJUST, PHOTO_GRADE, TEXT_EFFECTS, PHOTO_CUT, PHOTO_OUTLINE, PHOTO_CROP, ARRANGE, SHAPE_STYLE, EXPORT }
 
 enum class ExportFormat(val label: String, val mime: String, val ext: String) { PNG("PNG (best, keeps transparency)", "image/png", "png"), JPG("JPG (smaller file)", "image/jpeg", "jpg") }
 
@@ -162,6 +162,10 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updateLayer(id: String, f: (ThumbLayer) -> ThumbLayer) = commit(project.copy(layers = project.layers.map { if (it.id == id) f(it) else it }))
     fun liveLayer(id: String, f: (ThumbLayer) -> ThumbLayer) = live(project.copy(layers = project.layers.map { if (it.id == id) f(it) else it }))
+    fun applyGradeToAllPhotos(g: com.dk.videoeditor.model.ColorGrade) {
+        commit(project.copy(layers = project.layers.map { if (it.type == LayerType.PHOTO) it.copy(grade = g) else it }))
+        toast("Grade applied to all photos")
+    }
     fun updateSelected(f: (ThumbLayer) -> ThumbLayer) { selectedId?.let { updateLayer(it, f) } }
     fun liveSelected(f: (ThumbLayer) -> ThumbLayer) { selectedId?.let { liveLayer(it, f) } }
 
@@ -307,24 +311,32 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
 
     // ------------------------------------------------------------------ export
 
-    fun export(format: ExportFormat, quality: Int = 95, share: Boolean = false, context: Context? = null) {
+    /** Largest export multiplier that keeps the output within 7680 px on the long side (8K). */
+    fun maxExportScale(p: ThumbProject = project): Int = (7680 / maxOf(p.w, p.h)).coerceIn(1, 4)
+
+    fun export(format: ExportFormat, quality: Int = 98, share: Boolean = false, context: Context? = null, scale: Int = 1, fitBytes: Int = 0) {
         if (busy != null) return
         val p = project
+        val sc = scale.coerceIn(1, maxExportScale(p))
+        val ow = p.w * sc; val oh = p.h * sc
         viewModelScope.launch {
-            busy = "Rendering ${p.w}×${p.h}…"
+            busy = "Rendering ${ow}×${oh}…"
             try {
-                renderer.prepareExport(p)
+                renderer.prepareExport(p, sc.toFloat())
                 val uri = withContext(Dispatchers.Default) {
-                    val b = renderer.render(p)
+                    val b = renderer.render(p, scale = sc.toFloat())
                     val out = if (format == ExportFormat.JPG) flatten(b) else b
-                    saveToGallery(out, format, quality, p.title)
+                    val bytes = if (fitBytes > 0 && format == ExportFormat.JPG) jpegUnder(out, fitBytes) else null
+                    saveToGallery(out, format, quality, p.title, bytes)
                 }
                 lastExport = uri
-                toast("Saved ${p.w}×${p.h} ${format.ext.uppercase()} to Pictures/DK Thumbnails")
+                toast("Saved ${ow}×${oh} ${format.ext.uppercase()} to Pictures/DK Thumbnails")
                 if (share && context != null) shareUri(context, uri, format.mime)
+            } catch (e: OutOfMemoryError) {
+                toast("Not enough memory for ${ow}×${oh}. Try a smaller size.")
             } catch (e: Throwable) {
                 toast("Export failed: ${e.message}")
-            } finally { busy = null }
+            } finally { busy = null; renderer.exportScale = 1f }
         }
     }
 
@@ -334,7 +346,19 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         return o
     }
 
-    private fun saveToGallery(b: Bitmap, f: ExportFormat, quality: Int, title: String): Uri {
+    /** Highest JPG quality whose file still fits in [limit] bytes (binary search, YouTube's 2 MB rule). */
+    private fun jpegUnder(b: Bitmap, limit: Int): ByteArray {
+        fun enc(q: Int) = java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, q, it) }.toByteArray()
+        var lo = 40; var hi = 100; var best = enc(lo)
+        while (lo <= hi) {
+            val mid = (lo + hi) / 2
+            val e = enc(mid)
+            if (e.size <= limit) { best = e; lo = mid + 1 } else hi = mid - 1
+        }
+        return best
+    }
+
+    private fun saveToGallery(b: Bitmap, f: ExportFormat, quality: Int, title: String, bytes: ByteArray? = null): Uri {
         val safe = title.replace(Regex("[^\\p{L}\\p{N} _-]"), "").trim().ifBlank { "Thumbnail" }
         val name = "DK_${safe}_${System.currentTimeMillis()}.${f.ext}"
         val cf = if (f == ExportFormat.PNG) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG
@@ -347,7 +371,7 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
                 put(MediaStore.Images.Media.IS_PENDING, 1)
             }
             val uri = resolver.insert(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values)!!
-            resolver.openOutputStream(uri)!!.use { b.compress(cf, quality, it) }
+            resolver.openOutputStream(uri)!!.use { if (bytes != null) it.write(bytes) else b.compress(cf, quality, it) }
             values.clear(); values.put(MediaStore.Images.Media.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
             uri
@@ -355,7 +379,7 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
             @Suppress("DEPRECATION")
             val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "DK Thumbnails").apply { mkdirs() }
             val dst = File(dir, name)
-            FileOutputStream(dst).use { b.compress(cf, quality, it) }
+            FileOutputStream(dst).use { if (bytes != null) it.write(bytes) else b.compress(cf, quality, it) }
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, name)
                 put(MediaStore.Images.Media.MIME_TYPE, f.mime)

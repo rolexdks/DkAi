@@ -246,6 +246,8 @@ enum class TextAnim(val label: String) { NONE("None"), FADE("Fade"), POP("Pop"),
 enum class TextBg(val label: String) {
     NONE("None"), BOX("Box"), ROUNDED("Rounded"), OUTLINE("Outline"), SHADOW("Shadow"), NEON("Neon"),
     GLOW("Soft glow"), EXTRUDE("3D"), BAR("Cinema bar"), LINES("Title lines"), GOLD("Gold"), CHROME("Chrome"),
+    PILL("Pill"), HIGHLIGHT("Marker"), RAINBOW("Rainbow"), FIRE("Fire"), ICE("Ice"), LONG_SHADOW("Long shadow"),
+    STICKER("Sticker"), SPLIT("Two-tone"), RETRO("Retro 80s"), COMIC("Comic"),
 }
 
 /** One entrance / exit motion. As "In" it plays at the start, as "Out" the same motion runs backwards at the end. */
@@ -256,6 +258,8 @@ enum class TextMotion(val label: String) {
     RISE("Rise"), DROP("Drop"), BOUNCE("Bounce"), SPIN("Spin"), FLIP("Flip"), SWING("Swing"),
     BLUR("Blur"), WIPE("Wipe"), TYPEWRITER("Typewriter"), LETTERS("Letter by letter"),
     CINEMATIC("Cinematic"), STRETCH("Stretch"), FLICKER("Flicker"), GLITCH("Glitch"),
+    ELASTIC("Elastic"), ROLL("Roll in"), UNFOLD("Unfold"), SKEW("Skew"), SQUEEZE("Squeeze"), FALL("Fall & land"),
+    ZOOM_BLUR("Zoom blur"), WAVE_IN("Wave in"), SHUTTER("Shutter"),
 }
 
 /** Motion that repeats while the text is on screen. */
@@ -263,6 +267,7 @@ enum class TextMotion(val label: String) {
 enum class TextLoop(val label: String) {
     NONE("None"), PULSE("Pulse"), HEARTBEAT("Heartbeat"), BREATHE("Breathe"), FLOAT("Float"),
     WIGGLE("Wiggle"), SWAY("Sway"), SHAKE("Shake"), BLINK("Blink"), WAVE("Wave"), SHIMMER("Shimmer"),
+    ROTATE("Rotate"), JELLY("Jelly"), BOUNCE("Bounce"), SWING3D("3D swing"), GLITCH("Glitch"), ZOOM("Slow zoom"), TILT("Tilt"),
 }
 @Serializable
 enum class TextAlign(val label: String) { LEFT("Left"), CENTER("Center"), RIGHT("Right") }
@@ -292,6 +297,23 @@ data class TextStyle(
     /** Second colour for a vertical gradient fill (0 = solid colour). */
     val gradientColor: Int = 0,
     val lineHeight: Float = 1f,
+    /** Drop shadow: strength 0 = off .. 1 = solid. */
+    val shadowAlpha: Float = 0f,
+    val shadowColor: Int = 0xFF000000.toInt(),
+    /** Softness 0 (hard) .. 1 (very soft), as a fraction of the text size. */
+    val shadowBlur: Float = 0.25f,
+    /** Distance 0..1 of the text size, direction in degrees (0 = right, 90 = down). */
+    val shadowDistance: Float = 0.12f,
+    val shadowAngle: Float = 45f,
+    /** Second (outer) outline, drawn outside the first one: thickness fraction of text size (0 = none). */
+    val outline2Width: Float = 0f,
+    val outline2Color: Int = 0xFFFFFFFF.toInt(),
+    /** Real 3D extrusion: depth 0 = off .. 1 = very deep, direction in degrees, side colour (0 = auto darker shade). */
+    val depth3d: Float = 0f,
+    val depthAngle: Float = 45f,
+    val depthColor: Int = 0,
+    /** Shade the 3D side from light (front) to dark (back) for a lit, solid look. */
+    val depthShade: Boolean = true,
 ) {
     /** Entrance motion, including projects saved before In/Out existed. */
     val inMotion: TextMotion get() = if (animIn != TextMotion.NONE || anim == TextAnim.NONE) animIn else when (anim) {

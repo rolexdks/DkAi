@@ -70,7 +70,7 @@ fun AdjustPanel(vm: EditorViewModel, onDone: () -> Unit) {
     var tab by remember { mutableIntStateOf(vm.adjustTab) }
     LaunchedEffect(tab) { vm.adjustTab = tab }
     var saved by remember { mutableStateOf(GradePresets.load(ctx)) }
-    val tabs = listOf("Adjust", "WB", "HSL", "Style", "Wheels", "Curves")
+    val tabs = GRADE_TABS
     fun set(ng: ColorGrade) = target.set(ng, live = true)
     val end = { vm.endLive() }
 
@@ -92,34 +92,42 @@ fun AdjustPanel(vm: EditorViewModel, onDone: () -> Unit) {
         }
         ChipRow { tabs.forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-            when (tab) {
-                0 -> {
-                    DkSlider("Brightness", g.brightness, onChange = { set(g.copy(brightness = it)) }, onEnd = end)
-                    DkSlider("Contrast", g.contrast, onChange = { set(g.copy(contrast = it)) }, onEnd = end)
-                    DkSlider("Blacks", g.blacks, onChange = { set(g.copy(blacks = it)) }, onEnd = end)
-                    DkSlider("Clarity", g.clarity, onChange = { set(g.copy(clarity = it)) }, onEnd = end)
-                    DkSlider("Exposure", g.exposure, onChange = { set(g.copy(exposure = it)) }, onEnd = end)
-                    DkSlider("Highlights", g.highlights, onChange = { set(g.copy(highlights = it)) }, onEnd = end)
-                    DkSlider("Shadows", g.shadows, onChange = { set(g.copy(shadows = it)) }, onEnd = end)
-                    DkSlider("Whites", g.whites, onChange = { set(g.copy(whites = it)) }, onEnd = end)
-                    DkSlider("Saturation", g.saturation, onChange = { set(g.copy(saturation = it)) }, onEnd = end)
-                }
-                1 -> {
-                    DkSlider("Temperature", g.temperature, track = Brush.horizontalGradient(listOf(Color(0xFF2E7BFF), Color(0xFFDDDDDD), Color(0xFFFFC107))), onChange = { set(g.copy(temperature = it)) }, onEnd = end)
-                    DkSlider("Tint", g.tint, track = Brush.horizontalGradient(listOf(Color(0xFF2ECC40), Color(0xFFDDDDDD), Color(0xFFE91E63))), onChange = { set(g.copy(tint = it)) }, onEnd = end)
-                }
-                2 -> HslTab(g, ::set, end)
-                3 -> {
-                    DkSlider("Sharpen", g.sharpen, 0f..100f, onChange = { set(g.copy(sharpen = it)) }, onEnd = end)
-                    DkSlider("Vignette", g.vignette, 0f..100f, onChange = { set(g.copy(vignette = it)) }, onEnd = end)
-                    DkSlider("Fade", g.fade, 0f..100f, onChange = { set(g.copy(fade = it)) }, onEnd = end)
-                    DkSlider("Noise reduction", g.noiseReduction, 0f..100f, onChange = { set(g.copy(noiseReduction = it)) }, onEnd = end)
-                }
-                4 -> WheelsTab(g, ::set, end)
-                5 -> CurvesTab(g, ::set, end)
-            }
+            GradeTabContent(tab, g, ::set, end)
         }
         TextButton(onClick = { target.set(ColorGrade(), false) }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Reset", color = DkColors.Text) }
+    }
+}
+
+val GRADE_TABS = listOf("Adjust", "WB", "HSL", "Style", "Wheels", "Curves")
+
+/** The grading controls of one tab; shared by the video editor and the Thumbnail Designer. */
+@Composable
+fun GradeTabContent(tab: Int, g: ColorGrade, set: (ColorGrade) -> Unit, end: () -> Unit) {
+    when (tab) {
+        0 -> {
+            DkSlider("Brightness", g.brightness, onChange = { set(g.copy(brightness = it)) }, onEnd = end)
+            DkSlider("Contrast", g.contrast, onChange = { set(g.copy(contrast = it)) }, onEnd = end)
+            DkSlider("Blacks", g.blacks, onChange = { set(g.copy(blacks = it)) }, onEnd = end)
+            DkSlider("Clarity", g.clarity, onChange = { set(g.copy(clarity = it)) }, onEnd = end)
+            DkSlider("Exposure", g.exposure, onChange = { set(g.copy(exposure = it)) }, onEnd = end)
+            DkSlider("Highlights", g.highlights, onChange = { set(g.copy(highlights = it)) }, onEnd = end)
+            DkSlider("Shadows", g.shadows, onChange = { set(g.copy(shadows = it)) }, onEnd = end)
+            DkSlider("Whites", g.whites, onChange = { set(g.copy(whites = it)) }, onEnd = end)
+            DkSlider("Saturation", g.saturation, onChange = { set(g.copy(saturation = it)) }, onEnd = end)
+        }
+        1 -> {
+            DkSlider("Temperature", g.temperature, track = Brush.horizontalGradient(listOf(Color(0xFF2E7BFF), Color(0xFFDDDDDD), Color(0xFFFFC107))), onChange = { set(g.copy(temperature = it)) }, onEnd = end)
+            DkSlider("Tint", g.tint, track = Brush.horizontalGradient(listOf(Color(0xFF2ECC40), Color(0xFFDDDDDD), Color(0xFFE91E63))), onChange = { set(g.copy(tint = it)) }, onEnd = end)
+        }
+        2 -> HslTab(g, set, end)
+        3 -> {
+            DkSlider("Sharpen", g.sharpen, 0f..100f, onChange = { set(g.copy(sharpen = it)) }, onEnd = end)
+            DkSlider("Vignette", g.vignette, 0f..100f, onChange = { set(g.copy(vignette = it)) }, onEnd = end)
+            DkSlider("Fade", g.fade, 0f..100f, onChange = { set(g.copy(fade = it)) }, onEnd = end)
+            DkSlider("Noise reduction", g.noiseReduction, 0f..100f, onChange = { set(g.copy(noiseReduction = it)) }, onEnd = end)
+        }
+        4 -> WheelsTab(g, set, end)
+        5 -> CurvesTab(g, set, end)
     }
 }
 

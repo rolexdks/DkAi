@@ -1,0 +1,172 @@
+package com.dk.videoeditor.engine.opengl
+
+import com.dk.videoeditor.model.ColorGrade
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+
+/**
+ * CPU version of the video editor's GL colour grade (same maths as Shaders.kt), used for photos
+ * in the Thumbnail Designer so a grade looks the same on a thumbnail as on a video clip.
+ * The per-pixel colour part is baked into a 33³ 3D LUT (trilinear), the spatial part
+ * (clarity, sharpen, noise reduction, vignette) runs on the pixels. Alpha is preserved.
+ */
+object CpuGrade {
+    private const val N = 33
+
+    private fun luma(r: Float, g: Float, b: Float) = 0.2126f * r + 0.7152f * g + 0.0722f * b
+    private fun smooth(e0: Float, e1: Float, x: Float): Float { val t = ((x - e0) / (e1 - e0)).coerceIn(0f, 1f); return t * t * (3 - 2 * t) }
+    private fun fract(x: Float) = x - kotlin.math.floor(x)
+
+    /** Pointwise grade of one colour (0..1), exactly the order of the GL shader. */
+    fun colour(g: ColorGrade, rgb: FloatArray, curve: ByteArray?) {
+        fun n(v: Float) = (v / 100f).coerceIn(-1f, 1f)
+        var r = rgb[0]; var gg = rgb[1]; var b = rgb[2]
+        val ex = 2f.pow(n(g.exposure) * 2f); r *= ex; gg *= ex; b *= ex
+        val temp = n(g.temperature); r += temp * 0.12f; b -= temp * 0.12f
+        val tint = n(g.tint); gg -= tint * 0.10f; r += tint * 0.04f; b += tint * 0.04f
+        val br = n(g.brightness) * 0.25f; r += br; gg += br; b += br
+        val ct = 1f + n(g.contrast); r = (r - 0.5f) * ct + 0.5f; gg = (gg - 0.5f) * ct + 0.5f; b = (b - 0.5f) * ct + 0.5f
+        val L = luma(r, gg, b).coerceIn(0f, 1f)
+        val tone = n(g.shadows) * 0.3f * (1f - smooth(0f, 0.55f, L)) + n(g.highlights) * 0.3f * smooth(0.45f, 1f, L) +
+            n(g.whites) * 0.2f * smooth(0.7f, 1f, L) + n(g.blacks) * 0.2f * (1f - smooth(0f, 0.3f, L))
+        r += tone; gg += tone; b += tone
+        val wg = g.wheelGlobal.toRgb(); val ws = g.wheelShadows.toRgb(); val wm = g.wheelMidtones.toRgb(); val wh = g.wheelHighlights.toRgb()
+        val ks = 1f - smooth(0f, 0.5f, L); val km = 1f - abs(L - 0.5f) * 2f; val kh = smooth(0.5f, 1f, L)
+        r += wg[0] + ws[0] * ks + wm[0] * km + wh[0] * kh
+        gg += wg[1] + ws[1] * ks + wm[1] * km + wh[1] * kh
+        b += wg[2] + ws[2] * ks + wm[2] * km + wh[2] * kh
+        r = r.coerceIn(0f, 1f); gg = gg.coerceIn(0f, 1f); b = b.coerceIn(0f, 1f)
+        val l2 = luma(r, gg, b); val s = 1f + n(g.saturation)
+        r = (l2 + (r - l2) * s).coerceIn(0f, 1f); gg = (l2 + (gg - l2) * s).coerceIn(0f, 1f); b = (l2 + (b - l2) * s).coerceIn(0f, 1f)
+        if (g.hsl.any { !it.isZero }) {
+            val hsv = FloatArray(3); android.graphics.Color.RGBToHSV((r * 255).toInt(), (gg * 255).toInt(), (b * 255).toInt(), hsv)
+            var h = hsv[0] / 360f; var sa = hsv[1]; var v = max(r, max(gg, b))
+            val w0 = smooth(0.02f, 0.2f, sa)
+            var ah = 0f; var asat = 0f; var al = 0f
+            val centers = floatArrayOf(0f, 30f, 60f, 120f, 180f, 230f, 275f, 315f)
+            for (i in 0 until 8) {
+                val d0 = abs(h - centers[i] / 360f); val d = min(d0, 1f - d0)
+                val w = max(0f, 1f - d / 0.11f) * w0
+                val band = g.hsl[i]
+                ah += n(band.hue) * w; asat += n(band.saturation) * w; al += n(band.luminance) * w
+            }
+            h = fract(h + ah * (30f / 360f) + 1f)
+            sa = (sa * (1f + asat)).coerceIn(0f, 1f)
+            v = (v * (1f + al * 0.6f)).coerceIn(0f, 1f)
+            val c = android.graphics.Color.HSVToColor(floatArrayOf(h * 360f, sa, v))
+            r = ((c shr 16) and 255) / 255f; gg = ((c shr 8) and 255) / 255f; b = (c and 255) / 255f
+        }
+        if (curve != null) {
+            r = (curve[(r * 255f + 0.5f).toInt().coerceIn(0, 255) * 3].toInt() and 255) / 255f
+            gg = (curve[(gg * 255f + 0.5f).toInt().coerceIn(0, 255) * 3 + 1].toInt() and 255) / 255f
+            b = (curve[(b * 255f + 0.5f).toInt().coerceIn(0, 255) * 3 + 2].toInt() and 255) / 255f
+        }
+        val fade = n(g.fade).coerceAtLeast(0f)
+        r = r * (1f - fade * 0.35f) + fade * 0.12f; gg = gg * (1f - fade * 0.35f) + fade * 0.12f; b = b * (1f - fade * 0.35f) + fade * 0.12f
+        rgb[0] = r.coerceIn(0f, 1f); rgb[1] = gg.coerceIn(0f, 1f); rgb[2] = b.coerceIn(0f, 1f)
+    }
+
+    fun lut(g: ColorGrade): FloatArray {
+        val curve = if (g.curves.isIdentity) null else CurveLut.build(listOf(g.curves))
+        val out = FloatArray(N * N * N * 3)
+        val c = FloatArray(3)
+        var i = 0
+        for (bi in 0 until N) for (gi in 0 until N) for (ri in 0 until N) {
+            c[0] = ri / (N - 1f); c[1] = gi / (N - 1f); c[2] = bi / (N - 1f)
+            colour(g, c, curve)
+            out[i++] = c[0]; out[i++] = c[1]; out[i++] = c[2]
+        }
+        return out
+    }
+
+    private fun boxBlur(src: IntArray, w: Int, h: Int, rad: Int): IntArray {
+        // separable box blur on RGB (two passes), alpha ignored
+        val tmp = IntArray(src.size); val out = IntArray(src.size)
+        fun pass(a: IntArray, o: IntArray, horizontal: Boolean) {
+            val len = if (horizontal) w else h; val lines = if (horizontal) h else w
+            for (line in 0 until lines) {
+                var sr = 0; var sg = 0; var sb = 0
+                fun at(k: Int): Int { val kk = k.coerceIn(0, len - 1); return if (horizontal) a[line * w + kk] else a[kk * w + line] }
+                for (k in -rad..rad) { val p = at(k); sr += (p shr 16) and 255; sg += (p shr 8) and 255; sb += p and 255 }
+                val div = 2 * rad + 1
+                for (k in 0 until len) {
+                    val idx = if (horizontal) line * w + k else k * w + line
+                    o[idx] = (0xFF shl 24) or ((sr / div) shl 16) or ((sg / div) shl 8) or (sb / div)
+                    val pin = at(k + rad + 1); val pout = at(k - rad)
+                    sr += ((pin shr 16) and 255) - ((pout shr 16) and 255)
+                    sg += ((pin shr 8) and 255) - ((pout shr 8) and 255)
+                    sb += (pin and 255) - (pout and 255)
+                }
+            }
+        }
+        pass(src, tmp, true); pass(tmp, out, false)
+        return out
+    }
+
+    /** Grades ARGB pixels (not premultiplied) of a [w]×[h] image. */
+    fun apply(px: IntArray, w: Int, h: Int, g: ColorGrade): IntArray {
+        if (g.isIdentity) return px
+        fun n(v: Float) = (v / 100f).coerceIn(-1f, 1f)
+        val out = px.copyOf()
+        val clarity = n(g.clarity); val sharpen = n(g.sharpen).coerceAtLeast(0f); val nr = n(g.noiseReduction).coerceAtLeast(0f)
+        val scale = max(w, h) / 1280f
+        val b1 = if (sharpen > 0.001f || nr > 0.001f) boxBlur(px, w, h, max(1, (1.5f * scale).toInt())) else null
+        val b2 = if (abs(clarity) > 0.001f) boxBlur(px, w, h, max(2, (7f * scale).toInt())) else null
+        val lut = lut(g)
+        val vg = n(g.vignette)
+        val aspect = w.toFloat() / h
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, 8)
+        val rowsPer = (h + threads - 1) / threads
+        val jobs = (0 until threads).map { t ->
+            Thread {
+                for (y in t * rowsPer until min(h, (t + 1) * rowsPer)) for (x in 0 until w) {
+                    val i = y * w + x
+                    val p = px[i]
+                    val a = p ushr 24
+                    if (a == 0) continue
+                    var r = ((p shr 16) and 255) / 255f; var gg = ((p shr 8) and 255) / 255f; var b = (p and 255) / 255f
+                    if (b1 != null) {
+                        val q = b1[i]; val br = ((q shr 16) and 255) / 255f; val bg = ((q shr 8) and 255) / 255f; val bb = (q and 255) / 255f
+                        if (nr > 0.001f) {
+                            val d = kotlin.math.sqrt((r - br) * (r - br) + (gg - bg) * (gg - bg) + (b - bb) * (b - bb))
+                            val k = nr * (1f - smooth(0.03f, 0.2f, d))
+                            r += (br - r) * k; gg += (bg - gg) * k; b += (bb - b) * k
+                        }
+                        if (sharpen > 0.001f) { r += (r - br) * sharpen * 2.5f; gg += (gg - bg) * sharpen * 2.5f; b += (b - bb) * sharpen * 2.5f }
+                    }
+                    if (b2 != null) {
+                        val q = b2[i]
+                        val l = luma(r, gg, b)
+                        val lb = luma(((q shr 16) and 255) / 255f, ((q shr 8) and 255) / 255f, (q and 255) / 255f)
+                        val mid = 1f - abs(l - 0.5f) * 2f
+                        val d = (l - lb) * clarity * 2f * mid
+                        r += d; gg += d; b += d
+                    }
+                    r = r.coerceIn(0f, 1f); gg = gg.coerceIn(0f, 1f); b = b.coerceIn(0f, 1f)
+                    // trilinear 3D LUT
+                    val fr = r * (N - 1); val fg = gg * (N - 1); val fb = b * (N - 1)
+                    val r0 = min(fr.toInt(), N - 2); val g0 = min(fg.toInt(), N - 2); val b0 = min(fb.toInt(), N - 2)
+                    val dr = fr - r0; val dg = fg - g0; val db = fb - b0
+                    var rr = 0f; var go = 0f; var bo = 0f
+                    for (k in 0 until 8) {
+                        val ir = r0 + (k and 1); val ig = g0 + ((k shr 1) and 1); val ib = b0 + ((k shr 2) and 1)
+                        val wgt = (if (k and 1 == 1) dr else 1 - dr) * (if ((k shr 1) and 1 == 1) dg else 1 - dg) * (if ((k shr 2) and 1 == 1) db else 1 - db)
+                        val li = ((ib * N + ig) * N + ir) * 3
+                        rr += lut[li] * wgt; go += lut[li + 1] * wgt; bo += lut[li + 2] * wgt
+                    }
+                    if (abs(vg) > 0.001f) {
+                        var dx = x.toFloat() / w - 0.5f; val dy = y.toFloat() / h - 0.5f
+                        dx *= aspect
+                        val vig = smooth(0.3f, 0.95f, kotlin.math.sqrt(dx * dx + dy * dy) * 1.35f)
+                        if (vg > 0) { val k = 1f - vg * vig; rr *= k; go *= k; bo *= k } else { val k = -vg * vig; rr += (1 - rr) * k; go += (1 - go) * k; bo += (1 - bo) * k }
+                    }
+                    out[i] = (a shl 24) or ((rr * 255f + 0.5f).toInt().coerceIn(0, 255) shl 16) or ((go * 255f + 0.5f).toInt().coerceIn(0, 255) shl 8) or (bo * 255f + 0.5f).toInt().coerceIn(0, 255)
+                }
+            }.also { it.start() }
+        }
+        jobs.forEach { it.join() }
+        return out
+    }
+}

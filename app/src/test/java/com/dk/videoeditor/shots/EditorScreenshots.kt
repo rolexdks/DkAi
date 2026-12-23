@@ -110,6 +110,9 @@ class EditorScreenshots {
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextCinematic() = shot("portrait_text_cinematic", Panel.TEXT, 1) { styledText(it, "Gold Title") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextStyle() = shot("portrait_text_style", Panel.TEXT, 3) { styledText(it, "Sci-Fi") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextAnim() = shot("portrait_text_anim", Panel.TEXT, 4) { styledText(it, "Blockbuster") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitText3d() = shot("portrait_text_3d", Panel.TEXT, 6) { styledText(it, "3D Gamer") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextNewStyles() = shot("portrait_text_new_styles", Panel.TEXT, 1) { styledText(it, "Double Outline") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitAutoMotion() = shot("portrait_auto_motion", Panel.AUTO_MOTION) { v -> v.selection = Selection.Clip(v.project.clips[0].id) }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitTextFont() = shot("portrait_text_font", Panel.TEXT, 0) { styledText(it, "Action") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitDuckFlow() = shot("portrait_duck_flow") {
         val a = it.project.audio[0]

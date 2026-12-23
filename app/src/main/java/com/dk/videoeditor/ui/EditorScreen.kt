@@ -51,7 +51,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -319,6 +319,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 if (c.isPhoto) ToolButton(Icons.Default.Timer, "Duration") { open(Panel.PHOTO_DURATION) }
                 ToolButton(Icons.Default.VolumeUp, "Volume", enabled = c.hasAudio && !c.audioExtracted) { open(Panel.CLIP_VOLUME) }
                 ToolButton(Icons.Default.Speed, "Speed") { open(Panel.SPEED) }
+                ToolButton(Icons.Default.ZoomIn, "Auto motion", active = c.keyframes.isNotEmpty()) { open(Panel.AUTO_MOTION) }
                 ToolButton(Icons.Default.AutoAwesome, "Effects") { open(Panel.EFFECTS) }
                 ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
                 ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }

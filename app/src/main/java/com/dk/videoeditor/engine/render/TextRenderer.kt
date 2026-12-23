@@ -165,6 +165,18 @@ class TextRenderer(private val context: Context) {
                     m.dx += (noise(rel / 30f) - 0.5f) * w * 0.05f * (1f - k)
                     m.alpha *= min(1f, k * 2f)
                 }
+                TextMotion.ELASTIC -> { m.sx *= elasticOut(k).coerceAtLeast(0.01f); m.sy *= (0.6f + 0.4f * e); m.alpha *= min(1f, k * 3f) }
+                TextMotion.ROLL -> { m.dx += q * w * 0.4f * dir; m.rot += q * -360f * dir; m.alpha *= min(1f, k * 2f) }
+                TextMotion.UNFOLD -> { m.sy *= e.coerceAtLeast(0.01f); m.alpha *= min(1f, k * 3f) }
+                TextMotion.SKEW -> { m.dx += q * w * 0.3f * dir; m.sx *= 1f + 0.5f * q; m.rot += q * 8f; m.alpha *= e }
+                TextMotion.SQUEEZE -> { m.sx *= (0.05f + 0.95f * backOut(k)).coerceAtLeast(0.01f); m.alpha *= min(1f, k * 3f) }
+                TextMotion.FALL -> {
+                    if (!out) { m.dy -= (1f - bounceOut(k)) * h * 0.5f; m.rot += (1f - k) * 12f } else m.dy += (1f - k) * (1f - k) * h * 0.5f
+                    m.alpha *= min(1f, k * 3f)
+                }
+                TextMotion.ZOOM_BLUR -> { m.scale *= 1f + 2.5f * q * q; m.blur += q * 1.2f; m.alpha *= e }
+                TextMotion.WAVE_IN -> { m.letters = k; m.lettersOut = out; m.wave = max(m.wave, (1f - k) * 0.6f + 0.001f) }
+                TextMotion.SHUTTER -> { m.sy *= (if (k < 0.5f) 0.04f + k * 0.6f else 0.34f + 0.66f * backOut((k - 0.5f) * 2f)).coerceAtLeast(0.01f); m.sx *= 1f + 0.3f * q; m.alpha *= min(1f, k * 4f) }
             }
         }
 
@@ -186,6 +198,13 @@ class TextRenderer(private val context: Context) {
                 TextLoop.BLINK -> if ((lt * 1.5f) % 1f >= 0.75f) m.alpha *= 0.15f
                 TextLoop.WAVE -> m.wave = lt
                 TextLoop.SHIMMER -> m.shimmer = (lt / 1.6f) % 1f
+                TextLoop.ROTATE -> m.rot += (lt * 90f) % 360f
+                TextLoop.JELLY -> { val j = sin(tau * lt * 1.6f); m.sx *= 1f + 0.07f * j; m.sy *= 1f - 0.07f * j }
+                TextLoop.BOUNCE -> m.dy -= kotlin.math.abs(sin(tau * lt * 0.9f)) * h * 0.03f
+                TextLoop.SWING3D -> m.sx *= (0.75f + 0.25f * kotlin.math.cos(tau * lt * 0.5f))
+                TextLoop.GLITCH -> { val g = noise(rel / 90f); if (g > 0.82f) { m.glitch = max(m.glitch, (g - 0.82f) * 5f); m.dx += (noise(rel / 25f) - 0.5f) * w * 0.03f } }
+                TextLoop.ZOOM -> m.scale *= 1f + 0.08f * ((lt / 6f) % 1f)
+                TextLoop.TILT -> m.rot += sin(tau * lt * 0.35f) * 3f
             }
         }
 
@@ -264,7 +283,7 @@ class TextRenderer(private val context: Context) {
             paint.color = color
             paint.alpha = (Color.alpha(color) * alpha / 255)
             paint.style = style
-            if (style == Paint.Style.STROKE) { paint.strokeWidth = stroke; paint.strokeJoin = Paint.Join.ROUND; paint.strokeMiter = 2f }
+            if (style != Paint.Style.FILL) { paint.strokeWidth = stroke; paint.strokeJoin = Paint.Join.ROUND; paint.strokeMiter = 2f }
             paint.shader = shader
             paint.maskFilter = mask
             if (dx != 0f || dy != 0f) { c.save(); c.translate(dx, dy); l.draw(c); c.restore() } else l.draw(c)
@@ -306,6 +325,50 @@ class TextRenderer(private val context: Context) {
                 fillShader = LinearGradient(0f, 0f, 0f, full.height.toFloat(),
                     intArrayOf(0xFFFFF2B0.toInt(), 0xFFE8B23A.toInt(), 0xFF9C6A10.toInt(), 0xFFF6D46A.toInt()), floatArrayOf(0f, 0.45f, 0.55f, 1f), Shader.TileMode.CLAMP)
             }
+            TextBg.PILL -> c.drawRoundRect(RectF(-pad * 1.6f, -pad * 0.6f, full.width + pad * 1.6f, full.height + pad * 0.6f), full.height.toFloat(), full.height.toFloat(), bgPaint)
+            TextBg.HIGHLIGHT -> {
+                bgPaint.color = opaqueBg; bgPaint.alpha = a255 * 230 / 255
+                for (i in 0 until l.lineCount) {
+                    val lt = l.getLineTop(i).toFloat(); val lb = l.getLineBottom(i).toFloat()
+                    val r = RectF(l.getLineLeft(i) - pad * 0.4f, lt + (lb - lt) * 0.45f, l.getLineRight(i) + pad * 0.4f, lb - (lb - lt) * 0.05f)
+                    c.save(); c.rotate(-1.2f, r.centerX(), r.centerY()); c.drawRoundRect(r, pad * 0.3f, pad * 0.3f, bgPaint); c.restore()
+                }
+            }
+            TextBg.RAINBOW -> {
+                layer(Color.BLACK, a255 * 150 / 255, mask = BlurMaskFilter(size * 0.1f, BlurMaskFilter.Blur.NORMAL), dx = size * 0.03f, dy = size * 0.05f)
+                fillShader = LinearGradient(0f, 0f, full.width.toFloat(), 0f,
+                    intArrayOf(0xFFFF3B30.toInt(), 0xFFFF9500.toInt(), 0xFFFFD60A.toInt(), 0xFF34C759.toInt(), 0xFF0A84FF.toInt(), 0xFFBF5AF2.toInt()), null, Shader.TileMode.CLAMP)
+            }
+            TextBg.FIRE -> {
+                layer(0xFFFF3D00.toInt(), a255 * 200 / 255, mask = BlurMaskFilter(size * 0.35f, BlurMaskFilter.Blur.NORMAL), dy = -size * 0.06f)
+                layer(0xFFFFB300.toInt(), a255 * 160 / 255, mask = BlurMaskFilter(size * 0.12f, BlurMaskFilter.Blur.NORMAL))
+                fillShader = LinearGradient(0f, 0f, 0f, full.height.toFloat(), intArrayOf(0xFFFFF59D.toInt(), 0xFFFFC107.toInt(), 0xFFFF5722.toInt(), 0xFFB71C1C.toInt()), null, Shader.TileMode.CLAMP)
+            }
+            TextBg.ICE -> {
+                layer(0xFF00B0FF.toInt(), a255 * 170 / 255, mask = BlurMaskFilter(size * 0.25f, BlurMaskFilter.Blur.NORMAL))
+                layer(0xFF01579B.toInt(), a255, Paint.Style.STROKE, size * 0.05f)
+                fillShader = LinearGradient(0f, 0f, 0f, full.height.toFloat(), intArrayOf(0xFFFFFFFF.toInt(), 0xFFB3E5FC.toInt(), 0xFF4FC3F7.toInt(), 0xFFE1F5FE.toInt()), floatArrayOf(0f, 0.45f, 0.6f, 1f), Shader.TileMode.CLAMP)
+            }
+            TextBg.LONG_SHADOW -> {
+                val steps = 40
+                for (i in steps downTo 1) { val o = i * size * 0.012f; layer(opaqueBg, a255 * (255 - i * 4) / 255, dx = o, dy = o, mask = null) }
+            }
+            TextBg.STICKER -> {
+                layer(Color.BLACK, a255 * 140 / 255, Paint.Style.FILL_AND_STROKE, size * 0.3f, mask = BlurMaskFilter(size * 0.08f, BlurMaskFilter.Blur.NORMAL), dx = size * 0.02f, dy = size * 0.05f)
+                layer(opaqueBg, a255, Paint.Style.FILL_AND_STROKE, size * 0.3f, mask = null)
+            }
+            TextBg.SPLIT -> {
+                fillShader = LinearGradient(0f, 0f, 0f, full.height.toFloat(), intArrayOf(st.color, st.color, opaqueBg, opaqueBg), floatArrayOf(0f, 0.52f, 0.52f, 1f), Shader.TileMode.CLAMP)
+            }
+            TextBg.RETRO -> {
+                for (i in 6 downTo 1) { val o = i * size * 0.018f; layer(if (i % 2 == 0) 0xFFFF2D95.toInt() else 0xFF00E5FF.toInt(), a255, dx = o, dy = o, mask = null) }
+                fillShader = LinearGradient(0f, 0f, 0f, full.height.toFloat(), intArrayOf(0xFFFFF176.toInt(), 0xFFFF8A65.toInt(), 0xFFE040FB.toInt()), null, Shader.TileMode.CLAMP)
+            }
+            TextBg.COMIC -> {
+                layer(Color.BLACK, a255, Paint.Style.FILL_AND_STROKE, size * 0.16f, dx = size * 0.06f, dy = size * 0.07f, mask = null)
+                layer(Color.BLACK, a255, Paint.Style.STROKE, size * 0.16f, mask = null)
+                layer(opaqueBg, a255, Paint.Style.STROKE, size * 0.08f, mask = null)
+            }
             TextBg.CHROME -> {
                 layer(Color.BLACK, a255 * 170 / 255, mask = BlurMaskFilter(size * 0.12f, BlurMaskFilter.Blur.NORMAL), dx = size * 0.03f, dy = size * 0.05f)
                 layer(0xFF1A1E26.toInt(), a255, Paint.Style.STROKE, size * 0.06f)
@@ -319,7 +382,36 @@ class TextRenderer(private val context: Context) {
             layer(0xFFFF2D55.toInt(), a255 * 180 / 255, dx = -o)
             layer(0xFF00E5FF.toInt(), a255 * 180 / 255, dx = o)
         }
-        if (st.strokeWidth > 0f) layer(st.strokeColor or 0xFF000000.toInt(), a255, Paint.Style.STROKE, size * st.strokeWidth * 2f)
+        // outline widths: the outer outline sits around the inner one
+        val inner = if (st.strokeWidth > 0f) size * st.strokeWidth * 2f else 0f
+        val outer = if (st.outline2Width > 0f) inner + size * st.outline2Width * 2f else 0f
+        val silhouette = max(inner, outer)
+        // 3D extrusion: many stacked copies along the depth direction, the whole silhouette (incl. outlines)
+        val depthPx = st.depth3d.coerceIn(0f, 1f) * size * 0.45f
+        val ang = Math.toRadians(st.depthAngle.toDouble())
+        val ddx = (kotlin.math.cos(ang) * depthPx).toFloat(); val ddy = (kotlin.math.sin(ang) * depthPx).toFloat()
+        // drop shadow of the whole (3D) text
+        if (st.shadowAlpha > 0f) {
+            val sa = Math.toRadians(st.shadowAngle.toDouble()); val dist = st.shadowDistance * size
+            val sx = (kotlin.math.cos(sa) * dist).toFloat() + ddx; val sy = (kotlin.math.sin(sa) * dist).toFloat() + ddy
+            val sm = if (st.shadowBlur > 0.01f) BlurMaskFilter(st.shadowBlur * size * 0.5f + 0.5f, BlurMaskFilter.Blur.NORMAL) else blur
+            val sAlpha = (a255 * st.shadowAlpha.coerceIn(0f, 1f)).toInt()
+            if (silhouette > 0f) layer(st.shadowColor or 0xFF000000.toInt(), sAlpha, Paint.Style.FILL_AND_STROKE, silhouette, mask = sm, dx = sx, dy = sy)
+            else layer(st.shadowColor or 0xFF000000.toInt(), sAlpha, mask = sm, dx = sx, dy = sy)
+        }
+        if (depthPx > 0.5f) {
+            val steps = (depthPx / max(0.8f, size * 0.008f)).toInt().coerceIn(4, 60)
+            val sideBase = if (st.depthColor != 0) st.depthColor or 0xFF000000.toInt()
+                else darker(if (outer > 0f) st.outline2Color else if (inner > 0f) st.strokeColor or 0xFF000000.toInt() else st.color, 0.55f)
+            for (i in steps downTo 1) {
+                val k = i.toFloat() / steps
+                val col = if (st.depthShade) darker(sideBase, 1f - 0.55f * k) else sideBase
+                if (silhouette > 0f) layer(col, a255, Paint.Style.FILL_AND_STROKE, silhouette, dx = ddx * k, dy = ddy * k)
+                else layer(col, a255, dx = ddx * k, dy = ddy * k)
+            }
+        }
+        if (outer > 0f) layer(st.outline2Color or 0xFF000000.toInt(), a255, Paint.Style.STROKE, outer)
+        if (inner > 0f) layer(st.strokeColor or 0xFF000000.toInt(), a255, Paint.Style.STROKE, inner)
         layer(if (fillShader != null) Color.WHITE else st.color, a255, shader = fillShader)
         if (m.shimmer >= 0f) {
             val x = -full.width * 0.4f + m.shimmer * full.width * 1.8f

@@ -69,7 +69,7 @@ fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
                 Text("Finished", fontWeight = FontWeight.SemiBold)
             }
         }
-        ChipRow { listOf("Aa Font", "Cinematic", "Color", "Style", "Animation", "Alignment").forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
+        ChipRow { listOf(0 to "Aa Font", 1 to "Cinematic", 2 to "Color", 3 to "Style", 6 to "3D / Shadow", 4 to "Animation", 5 to "Alignment").forEach { (i, t) -> Chip(t, tab == i) { tab = i } } }
         Box(Modifier.heightIn(max = 250.dp)) {
             when (tab) {
                 0 -> FontTab(st.fontId) { set(st.copy(fontId = it)) }
@@ -77,6 +77,7 @@ fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
                 2 -> ColorTab(st.color) { set(st.copy(color = it, gradientColor = if (st.gradientColor != 0) st.gradientColor else 0)) }
                 3 -> StyleTab(st, item.durationMs, ::set, ::live, end) { ms -> vm.updateText(item.id, true) { t -> t.copy(durationMs = ms) } }
                 4 -> AnimationTab(st, ::set, ::live, end) { inPhase -> vm.previewText(item.id, inPhase) }
+                6 -> TextEffectsEditor(st, ::set, ::live, end)
                 5 -> ChipRow { com.dk.videoeditor.model.TextAlign.entries.forEach { a -> Chip(a.label, st.align == a) { set(st.copy(align = a)) } } }
             }
         }
@@ -123,7 +124,10 @@ private fun StyleTab(
 }
 
 /** Ready-made cinematic looks (font + effect + spacing + animations). */
-data class TextPreset(val name: String, val apply: (TextStyle) -> TextStyle, val previewFont: String)
+class TextPreset(val name: String, private val look: (TextStyle) -> TextStyle, val previewFont: String) {
+    /** Applies the look on a clean slate of the extra effects so earlier shadow / 3D settings do not leak in. */
+    val apply: (TextStyle) -> TextStyle = { look(it.copy(shadowAlpha = 0f, outline2Width = 0f, depth3d = 0f, depthColor = 0, strokeWidth = 0f)) }
+}
 
 val TEXT_PRESETS: List<TextPreset> = listOf(
     TextPreset("Blockbuster", { it.copy(fontId = "cinzel", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.SHADOW, letterSpacing = 0.25f, caps = true, bold = true, animIn = TextMotion.CINEMATIC, inMs = 1400, animOut = TextMotion.FADE, outMs = 700, loop = TextLoop.NONE) }, "cinzel"),
@@ -146,6 +150,27 @@ val TEXT_PRESETS: List<TextPreset> = listOf(
     TextPreset("Subtitle", { it.copy(fontId = "poppins", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.ROUNDED, bgColor = 0x99000000.toInt(), sizeSp = 20f, letterSpacing = 0f, caps = false, italic = false, animIn = TextMotion.FADE, inMs = 250, animOut = TextMotion.FADE, outMs = 250, loop = TextLoop.NONE) }, "poppins"),
     TextPreset("Comic", { it.copy(fontId = "bangers", color = 0xFFFFD60A.toInt(), gradientColor = 0, bg = TextBg.EXTRUDE, bgColor = 0xFF000000.toInt(), strokeWidth = 0.05f, strokeColor = 0xFF000000.toInt(), caps = true, letterSpacing = 0.04f, animIn = TextMotion.POP, inMs = 500, animOut = TextMotion.POP, outMs = 400, loop = TextLoop.WIGGLE) }, "bangers"),
     TextPreset("Ocean Wave", { it.copy(fontId = "baloo", color = 0xFF64D2FF.toInt(), gradientColor = 0xFFFFFFFF.toInt(), bg = TextBg.GLOW, bgColor = 0xFF0A84FF.toInt(), caps = false, animIn = TextMotion.LETTERS, inMs = 1000, animOut = TextMotion.FADE, outMs = 500, loop = TextLoop.WAVE) }, "baloo"),
+    // ---- 3D, shadow and outline looks
+    TextPreset("3D Gamer", { it.copy(fontId = "titanone", color = 0xFFFFD60A.toInt(), gradientColor = 0xFFFF9500.toInt(), bg = TextBg.NONE, caps = true, strokeWidth = 0.035f, strokeColor = 0xFF000000.toInt(), depth3d = 0.45f, depthAngle = 60f, depthColor = 0xFFB34700.toInt(), depthShade = true, shadowAlpha = 0.7f, shadowBlur = 0.3f, shadowDistance = 0.1f, shadowAngle = 60f, animIn = TextMotion.ELASTIC, inMs = 700, animOut = TextMotion.ZOOM_OUT, outMs = 400, loop = TextLoop.JELLY) }, "titanone"),
+    TextPreset("YouTube Bold", { it.copy(fontId = "archivoblack", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.NONE, caps = true, strokeWidth = 0.07f, strokeColor = 0xFF000000.toInt(), shadowAlpha = 0.9f, shadowBlur = 0.15f, shadowDistance = 0.1f, shadowAngle = 50f, animIn = TextMotion.POP, inMs = 450, animOut = TextMotion.FADE, outMs = 300, loop = TextLoop.NONE) }, "archivoblack"),
+    TextPreset("Double Outline", { it.copy(fontId = "lilita", color = 0xFFFF2D55.toInt(), gradientColor = 0, bg = TextBg.NONE, caps = true, strokeWidth = 0.05f, strokeColor = 0xFFFFFFFF.toInt(), outline2Width = 0.05f, outline2Color = 0xFF000000.toInt(), shadowAlpha = 0.6f, shadowBlur = 0.3f, shadowDistance = 0.08f, animIn = TextMotion.SQUEEZE, inMs = 500, animOut = TextMotion.FADE, outMs = 300, loop = TextLoop.NONE) }, "lilita"),
+    TextPreset("3D Deep Block", { it.copy(fontId = "bowlby", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.NONE, caps = true, strokeWidth = 0.02f, strokeColor = 0xFF000000.toInt(), depth3d = 0.8f, depthAngle = 45f, depthColor = 0xFF0A84FF.toInt(), depthShade = true, shadowAlpha = 0.6f, shadowBlur = 0.4f, shadowDistance = 0.1f, animIn = TextMotion.FALL, inMs = 900, animOut = TextMotion.ZOOM_BLUR, outMs = 500, loop = TextLoop.NONE) }, "bowlby"),
+    TextPreset("Fire", { it.copy(fontId = "kanit", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.FIRE, caps = true, letterSpacing = 0.03f, animIn = TextMotion.ZOOM_BLUR, inMs = 700, animOut = TextMotion.FLICKER, outMs = 500, loop = TextLoop.SHAKE) }, "kanit"),
+    TextPreset("Ice", { it.copy(fontId = "russo", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.ICE, caps = true, letterSpacing = 0.06f, animIn = TextMotion.SHUTTER, inMs = 700, animOut = TextMotion.BLUR, outMs = 500, loop = TextLoop.SHIMMER) }, "russo"),
+    TextPreset("Rainbow", { it.copy(fontId = "sigmar", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.RAINBOW, strokeWidth = 0.03f, strokeColor = 0xFFFFFFFF.toInt(), animIn = TextMotion.WAVE_IN, inMs = 900, animOut = TextMotion.FADE, outMs = 400, loop = TextLoop.WAVE) }, "sigmar"),
+    TextPreset("Long Shadow", { it.copy(fontId = "fjalla", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.LONG_SHADOW, bgColor = 0xFF5E2CA5.toInt(), caps = true, animIn = TextMotion.SKEW, inMs = 600, animOut = TextMotion.SLIDE_LEFT, outMs = 400, loop = TextLoop.NONE) }, "fjalla"),
+    TextPreset("Sticker", { it.copy(fontId = "chewy", color = 0xFFFF2D95.toInt(), gradientColor = 0, bg = TextBg.STICKER, bgColor = 0xFFFFFFFF.toInt(), animIn = TextMotion.POP, inMs = 500, animOut = TextMotion.POP, outMs = 350, loop = TextLoop.FLOAT) }, "chewy"),
+    TextPreset("Marker", { it.copy(fontId = "barlowcond", color = 0xFF000000.toInt(), gradientColor = 0, bg = TextBg.HIGHLIGHT, bgColor = 0xFFFFD60A.toInt(), caps = true, animIn = TextMotion.WIPE, inMs = 600, animOut = TextMotion.FADE, outMs = 300, loop = TextLoop.NONE) }, "barlowcond"),
+    TextPreset("Pill Tag", { it.copy(fontId = "montserrat", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.PILL, bgColor = 0xFFFF3B30.toInt(), bold = true, caps = true, letterSpacing = 0.05f, animIn = TextMotion.UNFOLD, inMs = 450, animOut = TextMotion.UNFOLD, outMs = 300, loop = TextLoop.PULSE) }, "montserrat"),
+    TextPreset("Retro Wave", { it.copy(fontId = "racing", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.RETRO, caps = true, animIn = TextMotion.ROLL, inMs = 800, animOut = TextMotion.SLIDE_RIGHT, outMs = 400, loop = TextLoop.TILT) }, "racing"),
+    TextPreset("Comic Pow", { it.copy(fontId = "bangers", color = 0xFFFFD60A.toInt(), gradientColor = 0xFFFF9500.toInt(), bg = TextBg.COMIC, bgColor = 0xFFFFFFFF.toInt(), caps = true, animIn = TextMotion.ELASTIC, inMs = 700, animOut = TextMotion.POP, outMs = 300, loop = TextLoop.BOUNCE) }, "bangers"),
+    TextPreset("Two-tone", { it.copy(fontId = "bebas", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.SPLIT, bgColor = 0xFFFFD60A.toInt(), letterSpacing = 0.12f, caps = true, shadowAlpha = 0.7f, shadowBlur = 0.3f, shadowDistance = 0.06f, animIn = TextMotion.CINEMATIC, inMs = 900, animOut = TextMotion.FADE, outMs = 500, loop = TextLoop.NONE) }, "bebas"),
+    TextPreset("Western", { it.copy(fontId = "rye", color = 0xFFF5DEB3.toInt(), gradientColor = 0xFFC08040.toInt(), bg = TextBg.NONE, strokeWidth = 0.03f, strokeColor = 0xFF3E2010.toInt(), depth3d = 0.25f, depthAngle = 90f, depthColor = 0xFF3E2010.toInt(), animIn = TextMotion.DROP, inMs = 800, animOut = TextMotion.FADE, outMs = 500, loop = TextLoop.NONE) }, "rye"),
+    TextPreset("Horror Drip", { it.copy(fontId = "nosifer", color = 0xFFE50914.toInt(), gradientColor = 0, bg = TextBg.NONE, shadowAlpha = 1f, shadowColor = 0xFF8B0000.toInt(), shadowBlur = 0.6f, shadowDistance = 0f, animIn = TextMotion.FLICKER, inMs = 1100, animOut = TextMotion.FLICKER, outMs = 700, loop = TextLoop.GLITCH) }, "nosifer"),
+    TextPreset("हिंदी 3D", { it.copy(fontId = "khand", color = 0xFFFFD60A.toInt(), gradientColor = 0xFFFF9500.toInt(), bg = TextBg.NONE, strokeWidth = 0.035f, strokeColor = 0xFF000000.toInt(), depth3d = 0.4f, depthAngle = 55f, depthColor = 0xFF8B2500.toInt(), shadowAlpha = 0.7f, shadowBlur = 0.3f, shadowDistance = 0.1f, animIn = TextMotion.ELASTIC, inMs = 700, animOut = TextMotion.FADE, outMs = 400, loop = TextLoop.NONE) }, "khand"),
+    TextPreset("हिंदी Sticker", { it.copy(fontId = "modak", color = 0xFFFF3B30.toInt(), gradientColor = 0, bg = TextBg.STICKER, bgColor = 0xFFFFFFFF.toInt(), animIn = TextMotion.POP, inMs = 500, animOut = TextMotion.POP, outMs = 300, loop = TextLoop.JELLY) }, "modak"),
+    TextPreset("हिंदी News", { it.copy(fontId = "mukta", color = 0xFFFFFFFF.toInt(), gradientColor = 0, bg = TextBg.BAR, bgColor = 0xEEC62828.toInt(), bold = true, animIn = TextMotion.WIPE, inMs = 500, animOut = TextMotion.WIPE, outMs = 400, loop = TextLoop.NONE) }, "mukta"),
+    TextPreset("हिंदी Shayari", { it.copy(fontId = "amita", color = 0xFFFFE6F0.toInt(), gradientColor = 0, bg = TextBg.GLOW, bgColor = 0xFFFF4F9A.toInt(), animIn = TextMotion.LETTERS, inMs = 1400, animOut = TextMotion.FADE, outMs = 700, loop = TextLoop.BREATHE) }, "amita"),
 )
 
 @Composable

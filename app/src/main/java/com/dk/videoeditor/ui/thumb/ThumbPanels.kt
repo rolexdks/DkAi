@@ -111,6 +111,22 @@ private fun LayerPanel(vm: ThumbViewModel, l: ThumbLayer, done: () -> Unit, mod:
             }
             if (l.art != ArtStyle.NONE) DkSlider("Strength", l.artAmount * 100, 0f..100f, onChange = { v -> vm.liveSelected { it.copy(artAmount = v / 100f) } }, onEnd = { vm.endLive() })
         }
+        ThumbTool.PHOTO_GRADE -> ToolPanel("Color grading", done, mod) {
+            var tab by remember { mutableIntStateOf(0) }
+            val g = l.grade
+            Text("Same pro grading as the video editor: filters, white balance, HSL, colour wheels and curves.", color = DkColors.TextDim, fontSize = 11.sp)
+            Text("Filters", color = DkColors.Text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            ChipRow { com.dk.videoeditor.engine.opengl.FilterPresets.all.forEach { f -> Chip(f.name, g == f.grade && (f.id != "none" || g.isIdentity)) { vm.updateSelected { it.copy(grade = f.grade) } } } }
+            ChipRow { com.dk.videoeditor.ui.sheets.GRADE_TABS.forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
+            com.dk.videoeditor.ui.sheets.GradeTabContent(tab, g, { ng -> vm.liveSelected { it.copy(grade = ng) } }, { vm.endLive() })
+            ChipRow {
+                Chip("Reset grade", false) { vm.updateSelected { it.copy(grade = com.dk.videoeditor.model.ColorGrade()) } }
+                Chip("Apply to all photos", false) { vm.applyGradeToAllPhotos(g) }
+            }
+        }
+        ThumbTool.TEXT_EFFECTS -> ToolPanel("Shadow, outline & 3D", done, mod) {
+            if (st != null) com.dk.videoeditor.ui.sheets.TextEffectsEditor(st, { ns -> vm.setStyle { ns.copy(sizeSp = it.sizeSp) } }, { f -> vm.liveStyle(f) }, { vm.endLive() }, scroll = false)
+        }
         ThumbTool.PHOTO_ADJUST -> ToolPanel("Adjust", done, mod) {
             val a = l.adjust
             AdjSlider(vm, "Brightness", a.brightness) { p, x -> p.copy(brightness = x) }
@@ -381,14 +397,29 @@ private fun ShapeGrid(onPick: (ShapeKind) -> Unit) {
 private fun ExportPanel(vm: ThumbViewModel) {
     val ctx = LocalContext.current
     var fmt by remember { mutableStateOf(ExportFormat.PNG) }
-    var q by remember { mutableFloatStateOf(95f) }
-    Text("${vm.project.w}×${vm.project.h} px · ${vm.project.size.label}", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
-    Text("Rendered at full size from your original photos. No watermark.", color = DkColors.TextDim, fontSize = 12.sp)
+    var q by remember { mutableFloatStateOf(98f) }
+    val maxSc = vm.maxExportScale()
+    var sc by remember { mutableIntStateOf(if (maxOf(vm.project.w, vm.project.h) <= 2000) minOf(2, maxSc) else 1) }
+    val ow = vm.project.w * sc; val oh = vm.project.h * sc
+    Text("${ow}×${oh} px · ${vm.project.size.label}", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
+    Text("Rendered fresh from your original photos at the chosen size: text, shapes and drawings are redrawn sharp, small photos are enlarged with bicubic + edge sharpening. No watermark.", color = DkColors.TextDim, fontSize = 12.sp)
+    Text("Resolution", color = DkColors.TextDim, fontSize = 12.sp)
+    ChipRow {
+        (1..maxSc).forEach { k ->
+            val label = when (k) { 1 -> "1× ${vm.project.w}×${vm.project.h}"; 2 -> "2× sharp zoom"; else -> "${k}× ${vm.project.w * k}×${vm.project.h * k}" }
+            Chip(label, sc == k) { sc = k }
+        }
+    }
+    if (sc > 1) Text("Tip: YouTube accepts thumbnails up to 2 MB. For upload use 1× JPG; for the best gallery zoom keep 2× PNG.", color = DkColors.TextDim, fontSize = 11.sp)
     ChipRow { ExportFormat.entries.forEach { f -> Chip(f.label, fmt == f) { fmt = f } } }
+    Text(if (fmt == ExportFormat.PNG) "PNG is lossless: no compression blocks at any zoom." else "JPG: keep quality 95+ to avoid blocky artefacts.", color = DkColors.TextDim, fontSize = 11.sp)
     if (fmt == ExportFormat.JPG) DkSlider("JPG quality", q, 60f..100f, onChange = { q = it })
+    OutlinedButton(onClick = { vm.export(ExportFormat.JPG, 100, scale = 1, fitBytes = 2_000_000) }, enabled = vm.busy == null, modifier = Modifier.fillMaxWidth()) {
+        Text("YouTube upload: best JPG under 2 MB (${vm.project.w}×${vm.project.h})", color = DkColors.Text, fontSize = 12.sp)
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        PrimaryButton(if (vm.busy != null) "Saving…" else "Save to gallery", Modifier.weight(1f), enabled = vm.busy == null) { vm.export(fmt, q.toInt()) }
-        OutlinedButton(onClick = { vm.export(fmt, q.toInt(), share = true, context = ctx) }, enabled = vm.busy == null, modifier = Modifier.weight(1f)) { Text("Save & share", color = DkColors.Text) }
+        PrimaryButton(if (vm.busy != null) "Saving…" else "Save to gallery", Modifier.weight(1f), enabled = vm.busy == null) { vm.export(fmt, q.toInt(), scale = sc) }
+        OutlinedButton(onClick = { vm.export(fmt, q.toInt(), share = true, context = ctx, scale = sc) }, enabled = vm.busy == null, modifier = Modifier.weight(1f)) { Text("Save & share", color = DkColors.Text) }
     }
     vm.lastExport?.let { Text("Last saved: Pictures/DK Thumbnails", color = DkColors.Yellow, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp)) }
 }

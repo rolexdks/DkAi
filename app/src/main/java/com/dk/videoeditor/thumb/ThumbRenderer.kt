@@ -58,6 +58,7 @@ class ThumbRenderer(private val context: Context) {
     private data class Key(
         val uri: String, val videoMs: Long, val crop: CropBox, val removeBg: Boolean, val art: ArtStyle, val artAmount: Float,
         val pixel: PhotoAdjust, val mask: List<MaskStroke>, val outline: Outline, val maxPx: Int,
+        val grade: com.dk.videoeditor.model.ColorGrade = com.dk.videoeditor.model.ColorGrade(),
     )
 
     private val cutout by lazy { CutoutEngine(context) }
@@ -232,7 +233,9 @@ class ThumbRenderer(private val context: Context) {
         } else c.drawBitmap(b, null, dst, paint)
     }
 
-    private fun exportPx(bw: Float, bh: Float) = (max(bw, bh) * 1.1f).roundToInt().coerceIn(512, 3072)
+    /** Output size multiplier of the running export (2 = twice the design size, for crisp gallery zoom). */
+    @Volatile var exportScale = 1f
+    private fun exportPx(bw: Float, bh: Float) = (max(bw, bh) * exportScale * 1.1f).roundToInt().coerceIn(512, 7680)
 
     private fun drawShape(c: Canvas, l: ThumbLayer, bw: Float, bh: Float) {
         c.translate(-bw / 2, -bh / 2)
@@ -306,7 +309,7 @@ class ThumbRenderer(private val context: Context) {
 
     // ------------------------------------------------------------------ photo pipeline
 
-    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx)
+    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx, l.grade)
 
     /** Cached processed photo. In the preview a missing / outdated one is (re)made in the background. */
     fun processedFor(l: ThumbLayer, maxPx: Int, allowAsync: Boolean): Processed? {
@@ -341,7 +344,8 @@ class ThumbRenderer(private val context: Context) {
     }
 
     /** Makes sure every photo is processed at full export quality (call before [draw] with forExport). */
-    suspend fun prepareExport(p: ThumbProject) = withContext(Dispatchers.Default) {
+    suspend fun prepareExport(p: ThumbProject, scale: Float = 1f) = withContext(Dispatchers.Default) {
+        exportScale = scale.coerceIn(1f, 4f)
         for (l in p.layers) {
             if (l.type != LayerType.PHOTO || l.hidden || l.uri == null) continue
             val box = boxOf(l, p.w, p.h)
@@ -399,18 +403,24 @@ class ThumbRenderer(private val context: Context) {
         val src0 = loadSource(uri, l.videoMs, maxPx) ?: return null
         // crop
         val cr = l.crop
-        val src = if (cr.isFull) src0 else {
+        val src1 = if (cr.isFull) src0 else {
             val x = (cr.left * src0.width).roundToInt().coerceIn(0, src0.width - 1)
             val y = (cr.top * src0.height).roundToInt().coerceIn(0, src0.height - 1)
             val cw = ((cr.right - cr.left) * src0.width).roundToInt().coerceIn(1, src0.width - x)
             val ch = ((cr.bottom - cr.top) * src0.height).roundToInt().coerceIn(1, src0.height - y)
             Bitmap.createBitmap(src0, x, y, cw, ch)
         }
+        // export: a photo smaller than its place on the thumbnail is enlarged with bicubic + edge-aware
+        // sharpening instead of a blocky stretch, so it does not break into pixels when zoomed
+        val target = (maxPx / 1.1f).roundToInt()
+        val src = if (maxPx != previewMaxPx && max(src1.width, src1.height) * 1.15f < target) Upscale.bicubic(src1, target) else src1
         val w = src.width; val h = src.height
         var px = IntArray(w * h).also { src.getPixels(it, 0, w, 0, 0, w, h) }
         // art style + pixel adjustments (alpha preserved, so PNG stickers stay transparent)
         px = ArtFilters.apply(px, w, h, l.art, l.artAmount)
         if (!l.adjust.pixelPart.isIdentity) px = ArtFilters.adjust(px, w, h, l.adjust.pixelPart)
+        // full colour grade (same maths as the video editor's Adjust / Curves / Wheels / HSL)
+        if (!l.grade.isIdentity) px = com.dk.videoeditor.engine.opengl.CpuGrade.apply(px, w, h, l.grade)
         val base = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(px, 0, w, 0, 0, w, h) }
         // remove background (on-device ML Kit segmentation, the same engine as the video cut-out)
         var out = base
@@ -489,8 +499,8 @@ class ThumbRenderer(private val context: Context) {
 
     // ------------------------------------------------------------------ export
 
-    fun render(p: ThumbProject, maxW: Int = p.w): Bitmap {
-        val s = min(1f, maxW.toFloat() / p.w)
+    fun render(p: ThumbProject, maxW: Int = p.w, scale: Float = 1f): Bitmap {
+        val s = if (scale > 1f) scale else min(1f, maxW.toFloat() / p.w)
         val b = Bitmap.createBitmap((p.w * s).roundToInt().coerceAtLeast(1), (p.h * s).roundToInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888)
         val c = Canvas(b)
         c.scale(s, s)

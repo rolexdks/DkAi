@@ -358,3 +358,47 @@ fun PhotoDurationPanel(vm: EditorViewModel, onDone: () -> Unit) {
             onEnd = { vm.endLive() })
     }
 }
+
+/** Ken Burns style auto motion: writes a start and an end keyframe (rendered + exported by the normal keyframe engine). */
+private enum class AutoMotion(val label: String) {
+    ZOOM_IN("Zoom in"), ZOOM_OUT("Zoom out"), PAN_LEFT("Pan left"), PAN_RIGHT("Pan right"), PAN_UP("Pan up"), PAN_DOWN("Pan down"),
+    ZOOM_ROTATE("Zoom + tilt"), PUNCH("Punch-in"),
+}
+
+@Composable
+fun AutoMotionPanel(vm: EditorViewModel, onDone: () -> Unit) {
+    val c = vm.selectedClip() ?: run { onDone(); return }
+    var strength by remember { mutableFloatStateOf(40f) }
+    var last by remember { mutableStateOf<AutoMotion?>(null) }
+    fun apply(m: AutoMotion) {
+        last = m
+        val k = strength / 100f
+        val base = c.transform
+        val zoom = 1f + 0.35f * k
+        val pan = 0.12f * k
+        val (a, b) = when (m) {
+            AutoMotion.ZOOM_IN -> base.copy(scale = base.scale) to base.copy(scale = base.scale * zoom)
+            AutoMotion.ZOOM_OUT -> base.copy(scale = base.scale * zoom) to base.copy(scale = base.scale)
+            AutoMotion.PAN_LEFT -> base.copy(scale = base.scale * (1f + pan * 2.2f), x = base.x + pan) to base.copy(scale = base.scale * (1f + pan * 2.2f), x = base.x - pan)
+            AutoMotion.PAN_RIGHT -> base.copy(scale = base.scale * (1f + pan * 2.2f), x = base.x - pan) to base.copy(scale = base.scale * (1f + pan * 2.2f), x = base.x + pan)
+            AutoMotion.PAN_UP -> base.copy(scale = base.scale * (1f + pan * 2.2f), y = base.y + pan) to base.copy(scale = base.scale * (1f + pan * 2.2f), y = base.y - pan)
+            AutoMotion.PAN_DOWN -> base.copy(scale = base.scale * (1f + pan * 2.2f), y = base.y - pan) to base.copy(scale = base.scale * (1f + pan * 2.2f), y = base.y + pan)
+            AutoMotion.ZOOM_ROTATE -> base.copy(rotation = base.rotation - 3f * k) to base.copy(scale = base.scale * zoom, rotation = base.rotation + 3f * k)
+            AutoMotion.PUNCH -> base to base.copy(scale = base.scale * zoom)
+        }
+        val d = c.durationMs
+        val keys = if (m == AutoMotion.PUNCH) listOf(
+            com.dk.videoeditor.model.Keyframe(0, a, c.opacity),
+            com.dk.videoeditor.model.Keyframe((d * 0.45f).toLong(), a, c.opacity),
+            com.dk.videoeditor.model.Keyframe((d * 0.55f).toLong(), b, c.opacity),
+            com.dk.videoeditor.model.Keyframe(d, b, c.opacity),
+        ) else listOf(com.dk.videoeditor.model.Keyframe(0, a, c.opacity), com.dk.videoeditor.model.Keyframe(d, b, c.opacity))
+        vm.updateClip(c.id) { it.copy(keyframes = keys) }
+    }
+    ToolPanel("Auto motion", onDone) {
+        Text("Smooth zoom / pan over the whole clip (Ken Burns), great for photos. It writes normal keyframes, so you can still edit them.", color = DkColors.TextDim, fontSize = 11.sp)
+        ChipRow { AutoMotion.entries.forEach { m -> Chip(m.label, last == m) { apply(m) } } }
+        DkSlider("Strength", strength, 5f..100f, format = { "${it.toInt()}%" }, onChange = { strength = it }, onEnd = { last?.let { apply(it) } })
+        ChipRow { Chip("Remove motion", false) { last = null; vm.updateClip(c.id) { it.copy(keyframes = emptyList()) } } }
+    }
+}

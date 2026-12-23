@@ -336,6 +336,7 @@ private fun PhotoTools(vm: ThumbViewModel, l: ThumbLayer) {
     ToolRow {
         ToolButton(Icons.Default.AutoAwesome, "Filters / Art", active = l.art != ArtStyle.NONE) { vm.tool = ThumbTool.PHOTO_ART }
         ToolButton(Icons.Default.Tune, "Adjust", active = !l.adjust.isIdentity) { vm.tool = ThumbTool.PHOTO_ADJUST }
+        ToolButton(Icons.Default.Palette, "Color grade", active = !l.grade.isIdentity) { vm.tool = ThumbTool.PHOTO_GRADE }
         ToolButton(Icons.Default.ContentCut, "Remove BG", active = l.removeBg) { vm.updateSelected { it.copy(removeBg = !it.removeBg) }; if (!l.removeBg) vm.toast("Removing background on this phone…") }
         ToolButton(Icons.Default.AutoFixHigh, "Erase / Restore", active = l.mask.isNotEmpty()) { vm.tool = ThumbTool.PHOTO_CUT; vm.maskMode = true }
         ToolButton(Icons.Default.BorderOuter, "Outline / Glow", active = l.outline != Outline()) { vm.tool = ThumbTool.PHOTO_OUTLINE }
@@ -355,6 +356,7 @@ private fun TextTools(vm: ThumbViewModel) {
         ToolButton(Icons.Default.AutoAwesome, "Styles") { vm.tool = ThumbTool.TEXT_PRESET }
         ToolButton(Icons.Default.FontDownload, "Font") { vm.tool = ThumbTool.TEXT_FONT }
         ToolButton(Icons.Default.FormatSize, "Style") { vm.tool = ThumbTool.TEXT_STYLE }
+        ToolButton(Icons.Default.Layers, "Shadow / 3D") { vm.tool = ThumbTool.TEXT_EFFECTS }
         ToolButton(Icons.Default.Palette, "Colour") { vm.tool = ThumbTool.TEXT_COLOR }
         ToolButton(Icons.Default.Tune, "Arrange") { vm.tool = ThumbTool.ARRANGE }
         ToolButton(Icons.Default.ContentCopy, "Duplicate") { vm.duplicateSelected() }

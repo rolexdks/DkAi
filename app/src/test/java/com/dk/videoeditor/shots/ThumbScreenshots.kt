@@ -76,6 +76,36 @@ class ThumbScreenshots {
         it.openForScreenshot(p, p.layers.first { l -> l.type == LayerType.PHOTO }.id)
     }
 
+    @Test fun thumbGrade() = shot("thumb_grade") {
+        val p0 = design(it, "Movie review")
+        val p = p0.copy(layers = p0.layers.map { l -> if (l.type == LayerType.PHOTO) l.copy(grade = com.dk.videoeditor.engine.opengl.FilterPresets.byId("teal_orange").grade.copy(vignette = 40f)) else l })
+        it.openForScreenshot(p, p.layers.first { l -> l.type == LayerType.PHOTO }.id, ThumbTool.PHOTO_GRADE)
+    }
+    @Test fun thumbText3d() = shot("thumb_text_3d") {
+        val p = design(it, "Challenge")
+        it.openForScreenshot(p, p.layers.first { l -> l.type == LayerType.TEXT }.id, ThumbTool.TEXT_EFFECTS)
+    }
+    @Test fun thumbExport() = shot("thumb_export") { it.openForScreenshot(design(it, "Versus"), null, ThumbTool.EXPORT) }
+    @Test fun thumbNewTemplates() {
+        listOf("Challenge", "Versus", "Mystery", "Travel", "Fitness", "Movie review", "Unboxing", "Study / Exam", "भक्ति", "शायरी", "Comedy", "Finance", "Music", "Minimal", "Sale / Offer", "Before / After").forEachIndexed { i, n ->
+            val vm = ThumbViewModel(app)
+            val p = design(vm, n)
+            vm.renderer.render(p, 640); var w = 0; while (vm.renderer.busyCount > 0 && w++ < 300) Thread.sleep(50)
+            val b = vm.renderer.render(p, 640)
+            File("build/shots").mkdirs()
+            File("build/shots/tpl_%02d.png".format(i)).outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+    @Test fun thumbExport2x() {
+        val vm = ThumbViewModel(app)
+        val p = design(vm, "Challenge")
+        kotlinx.coroutines.runBlocking { vm.renderer.prepareExport(p, 2f) }
+        val b = vm.renderer.render(p, scale = 2f)
+        println("EXPORT2X ${b.width}x${b.height}")
+        File("build/shots").mkdirs()
+        File("build/shots/export_2x.png").outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
     @Test fun homeSections() {
         val vm = EditorViewModel(app)
         val tvm = ThumbViewModel(app)

@@ -131,6 +131,8 @@ data class ThumbLayer(
     /** 0..1 mix of the art style with the original. */
     val artAmount: Float = 1f,
     val adjust: PhotoAdjust = PhotoAdjust(),
+    /** Pro colour grade (filters, adjust, white balance, HSL, wheels, curves). */
+    val grade: com.dk.videoeditor.model.ColorGrade = com.dk.videoeditor.model.ColorGrade(),
     val mask: List<MaskStroke> = emptyList(),
     val outline: Outline = Outline(),
     val cornerRadius: Float = 0f,
