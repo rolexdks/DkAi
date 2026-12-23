@@ -115,6 +115,10 @@ class ExportEngine(private val context: Context) {
         progress(0.9f, "Saving…")
         withContext(Dispatchers.IO) { mux(videoOnly, if (hasAudio) wav else null, final, videoDur) }
         lastResult = runCatching { readRealSize(final) }.getOrNull()
+        run {
+            val (w, h) = project.settings.outputSize()
+            if (lastResult != null && lastResult != "${w}×${h}" && lastResult != "${h}×${w}") lastDownscaled = true
+        }
         val uri = withContext(Dispatchers.IO) { saveToGallery(final) }
         listOf(wav, videoOnly, final).forEach { it.delete() }
         progress(1f, "Saved")
@@ -156,7 +160,25 @@ class ExportEngine(private val context: Context) {
         val composition = Composition.Builder(ImmutableList.of(EditedMediaItemSequence(items))).build()
         try {
             // Exact size + exact bitrate. No silent downscale.
-            runTransformer(composition, out, pick?.first ?: MimeTypes.VIDEO_H264, pick?.second, bitrate, fallback = false, progress)
+            if (pick != null) {
+                runTransformer(composition, out, pick.first, pick.second, bitrate, fallback = false, progress)
+            } else {
+                // Size not in the encoder's table (e.g. 4K on MediaTek tablets) but the encoder really
+                // opened at it on this phone: drive that encoder directly, like VN / CapCut do.
+                val forced = ExportQuality.probedEncoders(w, h, fpsOut)
+                var last: Exception? = null
+                var done = false
+                for ((mime, name) in forced) {
+                    try {
+                        runTransformer(composition, out, mime, null, bitrate, fallback = false, progress, forcedCodec = name, fps = fpsOut)
+                        done = true; break
+                    } catch (e: ExportCancelled) { throw e } catch (e: Exception) {
+                        if (cancelled) throw ExportCancelled()
+                        out.delete(); last = e
+                    }
+                }
+                if (!done) throw last ?: IllegalStateException("no encoder for ${w}x$h")
+            }
         } catch (e: ExportCancelled) {
             throw e
         } catch (e: Exception) {
@@ -174,6 +196,7 @@ class ExportEngine(private val context: Context) {
     private suspend fun runTransformer(
         composition: Composition, out: File, mime: String, encoder: android.media.MediaCodecInfo?,
         bitrate: Int, fallback: Boolean, progress: (Float) -> Unit,
+        forcedCodec: String? = null, fps: Double = 30.0,
     ) {
         withContext(Dispatchers.Main) {
             suspendCancellableCoroutine { cont: CancellableContinuation<Unit> ->
@@ -182,7 +205,9 @@ class ExportEngine(private val context: Context) {
                 val t = Transformer.Builder(context)
                     .setVideoMimeType(mime)
                     .setEncoderFactory(
-                        DefaultEncoderFactory.Builder(context)
+                        forcedCodec?.let { name ->
+                            ForcedSizeEncoderFactory(context, name, mime, bitrate, Math.round(fps).toInt().coerceIn(1, 120), DefaultEncoderFactory.Builder(context).build())
+                        } ?: DefaultEncoderFactory.Builder(context)
                             .setRequestedVideoEncoderSettings(
                                 VideoEncoderSettings.Builder()
                                     .setBitrate(bitrate)

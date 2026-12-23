@@ -55,7 +55,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private val live = LiveAudioTracks(context)
 
     // ---- paused still preview (instant grading without re-seeking the decoder)
-    private val stillSource = StillFrameSource(context, maxOf(720, previewShortEdge * 16 / 9))
+    private var stillSource = StillFrameSource(context, stillEdge(previewShortEdge))
     private val stillDispatcher = Dispatchers.IO.limitedParallelism(1)
     /** Frozen neighbour frames for cut transitions (prefetched, peeked on the GL thread). */
     val transitionFrames = TransitionFrameCache(context, maxOf(720, previewShortEdge * 16 / 9))
@@ -89,12 +89,44 @@ class PreviewController(private val context: Context, private val scope: Corouti
     /** Live preview resolution; lowered automatically when this phone starts dropping frames. */
     private var shortEdge = previewShortEdge
     private var lastTune = 0L
+    /** The user picked a preview quality: never change it automatically (only suggest). */
+    private var userQuality = false
+
+    /** Paused-preview frame size follows the preview quality (so Low / Ultra really look different). */
+    private fun stillEdge(edge: Int) = (edge * 16 / 9).coerceIn(480, 1920)
+
+    /** Current live preview size (short edge in px). */
+    val previewEdge: Int get() = shortEdge
+
+    /**
+     * Preview quality chosen by the user (Low 360p … Ultra 1080p). Only the editing preview changes;
+     * export always renders from the original files at the export quality.
+     */
+    fun setPreviewEdge(edge: Int, byUser: Boolean = true) {
+        userQuality = byUser
+        if (edge == shortEdge) return
+        shortEdge = edge
+        val wasPlaying = wantPlay
+        if (wasPlaying) pause()
+        runCatching { stillSource.release() }
+        stillSource = StillFrameSource(context, stillEdge(edge))
+        _still.value = null
+        aspectKey = null
+        update(project)
+        if (wasPlaying) play()
+    }
 
     private fun onDroppedFrames(dropped: Int, elapsedMs: Long) {
         if (elapsedMs <= 0 || !_playing.value) return
         if (dropped * 1000f / elapsedMs < 4f) return // < 4 dropped frames per second is fine
         val now = android.os.SystemClock.elapsedRealtime()
         if (now - lastTune < 4000) return
+        if (userQuality) {
+            lastTune = now
+            if (shortEdge > 360) _audioStatus.value = "Frames are dropping at ${shortEdge}p - choose a lower Preview quality for smoother playback"
+            scope.launch { delay(4000); if (_audioStatus.value?.startsWith("Frames are dropping") == true) _audioStatus.value = null }
+            return
+        }
         val next = when { shortEdge > 720 -> 720; shortEdge > 540 -> 540; shortEdge > 400 -> 400; else -> return }
         lastTune = now
         shortEdge = next

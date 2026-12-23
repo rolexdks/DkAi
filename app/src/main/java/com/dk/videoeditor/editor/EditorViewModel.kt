@@ -105,6 +105,8 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             if (p == null) { toast("Project could not be opened"); return@launch }
             openInternal(p)
             p.audio.forEach { ensureWaveform(it) }
+            p.clips.filter { it.hasAudio && !it.isPhoto }.map { it.uri }.distinct().forEach { prewarmAudio(it) }
+            prefetchStrips(p.clips.distinctBy { it.proxyUri ?: it.uri })
         }
     }
 
@@ -423,6 +425,8 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             commit(project.copy(clips = list, settings = settings))
             selection = Selection.Clip(clips.first().id)
             offerOptimize(clips)
+            clips.filter { it.hasAudio && !it.isPhoto }.forEach { prewarmAudio(it.uri) }
+            prefetchStrips(clips)
         })
     }
 
@@ -489,6 +493,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 if (f != null) {
                     // swap in without an undo step (same timing, only the preview source changes)
                     setProjectInternal(project.copy(clips = project.clips.map { if (it.uri == c.uri) it.copy(proxyUri = f.absolutePath) else it }))
+                    prefetchStrips(listOf(c.copy(proxyUri = f.absolutePath)))
                 }
             }
             optimizeStatus = null
@@ -921,6 +926,45 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         })
     }
 
+    private val prewarmDispatcher = Dispatchers.IO.limitedParallelism(1)
+
+    // ------------------------------------------------------------------ preview quality
+    private val qPrefs = ctx.getSharedPreferences("dk_prefs", android.content.Context.MODE_PRIVATE)
+    /** Low / Medium / High / Ultra preview. Default follows how strong this phone is. */
+    var previewQuality by mutableStateOf(
+        qPrefs.getString("preview_quality", null)?.let { n -> runCatching { com.dk.videoeditor.model.PreviewQuality.valueOf(n) }.getOrNull() }
+            ?: when (profile.tier) {
+                com.dk.videoeditor.data.DeviceProfile.Tier.LOW -> com.dk.videoeditor.model.PreviewQuality.LOW
+                com.dk.videoeditor.data.DeviceProfile.Tier.MID -> com.dk.videoeditor.model.PreviewQuality.MEDIUM
+                com.dk.videoeditor.data.DeviceProfile.Tier.HIGH -> com.dk.videoeditor.model.PreviewQuality.HIGH
+            }
+    ); private set
+
+    init { preview.setPreviewEdge(previewQuality.edge, byUser = qPrefs.contains("preview_quality")) }
+
+    fun choosePreviewQuality(q: com.dk.videoeditor.model.PreviewQuality) {
+        previewQuality = q
+        qPrefs.edit().putString("preview_quality", q.name).apply()
+        preview.setPreviewEdge(q.edge, byUser = true)
+        toast("Preview: ${q.label} (${q.edge}p). Export quality is not affected.")
+    }
+
+    /** Loads the whole filmstrip of these clips in the background (full video visible on the timeline). */
+    fun prefetchStrips(clips: List<VideoClip>) {
+        clips.filter { !it.isPhoto }.forEach { c ->
+            viewModelScope.launch { runCatching { thumbs.prefetch(c.proxyUri ?: c.uri, 0, c.sourceDurationMs, profile.thumbHeightPx) } }
+        }
+    }
+
+    /**
+     * Decodes a video's / voice-over's sound in the background right after import, so speech
+     * detection (ducking, captions) is almost instant when the user taps it.
+     */
+    fun prewarmAudio(uri: String) {
+        if (PcmDecoder.isCached(ctx, uri)) return
+        viewModelScope.launch(prewarmDispatcher) { runCatching { PcmDecoder.decode(ctx, uri) } }
+    }
+
     fun addVoiceover(path: String, durationMs: Long, startMs: Long) {
         if (durationMs < 200) { toast("Recording too short"); return }
         val a = AudioClip(uri = path, name = "Voiceover ${project.audio.count { it.isVoiceover } + 1}", startMs = startMs, sourceDurationMs = durationMs, isVoiceover = true)
@@ -1008,9 +1052,9 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     /** Auto volume ducking of the selected music clip. */
     fun applyDucking(source: DuckSource, level: Float) {
         val a = selectedAudio() ?: return
-        runBusy("Detecting speech…", cancellable = true, block = {
+        runBusy("Detecting speech…", cancellable = true, block = { prog ->
             val job = coroutineContext[Job]
-            withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, project, a, source, level) { job?.isActive == false } }
+            withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, project, a, source, level, { job?.isActive == false }, prog) }
         }, done = { r ->
             when (r) {
                 DuckResult.NoSpeech -> toast("Unable to duck volume because no speech was detected.")
@@ -1042,6 +1086,50 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun clearDucking() { selectedAudio()?.let { a -> updateAudio(a.id) { it.copy(gainKeys = emptyList()) } } }
+
+    // ------------------------------------------------------------------ Move buttons (tap = step, hold = fast)
+    val uiScope get() = viewModelScope
+
+    fun layerStartMs(sel: Selection): Long? = when (sel) {
+        is Selection.Clip -> project.clips.indexOfFirst { it.id == sel.id }.takeIf { it >= 0 }?.let { project.clipStartMs(it) }
+        is Selection.Audio -> project.audio.firstOrNull { it.id == sel.id }?.startMs
+        is Selection.Text -> project.texts.firstOrNull { it.id == sel.id }?.startMs
+        is Selection.Overlay -> project.overlays.firstOrNull { it.id == sel.id }?.startMs
+        is Selection.Adjustment -> project.adjustments.firstOrNull { it.id == sel.id }?.startMs
+        else -> null
+    }
+
+    fun clipIndex(sel: Selection): Int = (sel as? Selection.Clip)?.let { s -> project.clips.indexOfFirst { it.id == s.id } } ?: -1
+
+    /** Moves the selected main-track clip one place; the playhead jumps to its new start. */
+    fun moveSelectedClip(dir: Int) {
+        val s = selection as? Selection.Clip ?: return
+        val i = clipIndex(s); val j = i + dir
+        if (i < 0 || j !in project.clips.indices) return
+        moveClip(s.id, dir)
+        preview.seekTo(project.clipStartMs(j))
+    }
+
+    private var nudging = false
+
+    /** Shifts the selected layer by [deltaMs] (live); false when it already sits at 0. */
+    fun nudgeSelected(deltaMs: Long, live: Boolean): Boolean {
+        val sel = selection
+        val cur = layerStartMs(sel) ?: return false
+        val to = (cur + deltaMs).coerceAtLeast(0)
+        if (to == cur) return false
+        moveItem(sel, to, 0, liveOnly = live)
+        nudging = true
+        preview.scrubTo(to)
+        return true
+    }
+
+    fun endNudge() {
+        if (!nudging) return
+        nudging = false
+        endLive()
+        preview.endScrub()
+    }
 
     // ------------------------------------------------------------------ generic timeline moves
     fun moveItem(sel: Selection, newStartMs: Long, laneDelta: Int, liveOnly: Boolean) {

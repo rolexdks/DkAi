@@ -3,6 +3,7 @@ package com.dk.videoeditor.shots
 import android.app.Application
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.dk.videoeditor.editor.EditorViewModel
 import com.dk.videoeditor.model.*
@@ -60,7 +61,7 @@ class EditorScreenshots {
         vm.transitionCut = 0
     }
 
-    private fun shot(name: String, panel: Panel = Panel.NONE, textTab: Int = 0, setup: (EditorViewModel) -> Unit = {}) {
+    private fun shot(name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, setup: (EditorViewModel) -> Unit = {}) {
         val vm = vm()
         setup(vm)
         val frame = javaClass.classLoader!!.getResourceAsStream("sample_frame.png")?.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
@@ -75,8 +76,14 @@ class EditorScreenshots {
             }
         }
         compose.waitForIdle()
+        if (tap != null) {
+            compose.onNode(androidx.compose.ui.test.hasText(tap) and androidx.compose.ui.test.hasClickAction()).performClick()
+            compose.waitForIdle()
+        }
         compose.onRoot().captureRoboImage("build/shots/$name.png")
     }
+
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitMove() = shot("portrait_move", tap = "Move") { it.selection = Selection.Audio(it.project.audio[0].id) }
 
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portrait() = shot("portrait")
     @Config(qualifiers = "w852dp-h393dp-land-xxhdpi") @Test fun landscape() = shot("landscape")

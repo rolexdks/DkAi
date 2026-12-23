@@ -19,6 +19,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FitScreen
 import androidx.compose.material.icons.filled.Fullscreen
+import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.ui.unit.sp
@@ -74,6 +77,7 @@ fun PreviewCanvas(
             LocalPreviewPlaceholder.current?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
             OverlayLayer(vm, editingTextId, doodle)
         }
+        if (p.clips.isNotEmpty() && doodle == null) PreviewQualityChip(vm, Modifier.align(Alignment.BottomStart).padding(8.dp))
         if (p.clips.isNotEmpty() && doodle == null) {
             val filled = vm.isClipFilled()
             Row(
@@ -289,4 +293,37 @@ fun hitTest(vm: EditorViewModel, pt: Offset, size: IntSize): Selection? {
         if (inside(clipBounds(c, rel, w, h), pt)) return Selection.Clip(c.id)
     }
     return null
+}
+
+
+/** Low / Medium / High / Ultra editing preview (the difference is visible right away). */
+@Composable
+private fun PreviewQualityChip(vm: EditorViewModel, modifier: Modifier) {
+    var open by remember { mutableStateOf(false) }
+    val q = vm.previewQuality
+    Box(modifier) {
+        Row(
+            Modifier.clip(RoundedCornerShape(14.dp)).background(Color(0xCC1C1C1E))
+                .clickable { open = true }.padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Default.HighQuality, null, tint = DkColors.Yellow, modifier = Modifier.size(16.dp))
+            Text(" ${q.label} ${q.edge}p", color = Color.White, fontSize = 12.sp)
+        }
+        androidx.compose.material3.DropdownMenu(open, { open = false }, Modifier.background(Color(0xFF1C1C1E))) {
+            Text("Preview quality", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
+            com.dk.videoeditor.model.PreviewQuality.entries.forEach { o ->
+                androidx.compose.material3.DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text(o.label, color = if (o == q) DkColors.Yellow else Color.White, fontSize = 14.sp, fontWeight = if (o == q) FontWeight.Bold else FontWeight.Normal)
+                            Text(o.hint, color = DkColors.TextDim, fontSize = 11.sp)
+                        }
+                    },
+                    onClick = { open = false; if (o != q) vm.choosePreviewQuality(o) },
+                )
+            }
+            Text("Export quality is separate (Next → quality).", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
+        }
+    }
 }

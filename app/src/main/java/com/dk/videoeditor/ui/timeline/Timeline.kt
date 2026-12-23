@@ -45,6 +45,7 @@ import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -64,6 +65,8 @@ import androidx.compose.animation.core.animateDecay
 import kotlin.math.roundToInt
 
 private val TRACK_H = 44.dp
+/** Timeline bounds on screen (root px): dragged items auto-scroll the timeline near its edges. */
+private val LocalTimelineBounds = androidx.compose.runtime.compositionLocalOf<androidx.compose.runtime.State<androidx.compose.ui.geometry.Rect?>> { androidx.compose.runtime.mutableStateOf(null) }
 private val MAIN_H = 58.dp
 private val HANDLE_W = 14.dp
 
@@ -96,12 +99,15 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
     fun xOf(ms: Long) = margin + center + (ms - t) * pxPerMs
     val scope = rememberCoroutineScope()
     var flingJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    val bounds = remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
 
+    androidx.compose.runtime.CompositionLocalProvider(LocalTimelineBounds provides bounds) {
     Box(
         modifier
             .fillMaxWidth()
             .background(DkColors.Bg)
             .onSizeChanged { widthPx = it.width }
+            .onGloballyPositioned { bounds.value = it.boundsInRoot() }
             .pointerInput(Unit) {
                 // one finger: scrub (with fling); two fingers: pinch zoom
                 awaitEachGesture {
@@ -139,7 +145,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                         flingJob = scope.launch {
                             var last = 0f
                             try {
-                                androidx.compose.animation.core.AnimationState(0f, v).animateDecay(androidx.compose.animation.core.exponentialDecay(frictionMultiplier = 1.6f)) {
+                                androidx.compose.animation.core.AnimationState(0f, v).animateDecay(androidx.compose.animation.core.exponentialDecay(frictionMultiplier = 1.0f)) {
                                     val d = value - last
                                     last = value
                                     val cur = vm.preview.position.value
@@ -249,7 +255,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                         val start = acc
                         acc += c.durationMs
                         Item(vm, Selection.Clip(c.id), sel, start, c.durationMs, xOf(start), pxPerMs, viewW, DkColors.Panel3, null, main = true, badge = if (c.durationMs >= 60_000) com.dk.videoeditor.ui.formatTime(c.durationMs) else formatSec(c.durationMs), keys = c.keyframes) { w ->
-                            Strip(vm, c.uri, 0, c.speed, w, pxPerMs, MAIN_H, c)
+                            Strip(vm, c.proxyUri ?: c.uri, 0, c.speed, w, pxPerMs, MAIN_H, c)
                         }
                     }
                     // transition buttons on every cut between two clips
@@ -295,6 +301,7 @@ fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit,
                 drawPath(path, Color.White)
             }
         }
+    }
     }
 }
 
@@ -420,6 +427,7 @@ private fun Item(
     var dragging by remember { mutableStateOf(false) }
     var dragDy by remember { mutableFloatStateOf(0f) }
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val bounds = LocalTimelineBounds.current
     Box(
         Modifier
             .offset { IntOffset(visL.roundToInt(), 0) }
@@ -459,20 +467,47 @@ private fun Item(
                             vm.selection = me
                             dragging = true
                             val origin = startState.value
+                            val t0 = vm.preview.position.value
+                            var lastRoot = startRoot
+                            var lastFrame = android.os.SystemClock.uptimeMillis()
+                            val edgePx = 56.dp.toPx()
+                            var scrolled = false
                             try {
                                 while (true) {
-                                    val e = awaitPointerEvent()
-                                    val ch = e.changes.firstOrNull { it.id == down.id } ?: break
-                                    if (!ch.pressed) { ch.consume(); break }
-                                    val c = coords ?: break
-                                    val root = c.localToRoot(ch.position)
-                                    e.changes.forEach { it.consume() }
-                                    val dxMs = ((root.x - startRoot.x) / pxState.value).toLong()
+                                    // wake up every frame even when the finger rests at the edge (auto-scroll)
+                                    val e = withTimeoutOrNull(16) { awaitPointerEvent() }
+                                    if (e != null) {
+                                        val ch = e.changes.firstOrNull { it.id == down.id } ?: break
+                                        if (!ch.pressed) { ch.consume(); break }
+                                        val c = coords ?: break
+                                        lastRoot = c.localToRoot(ch.position)
+                                        e.changes.forEach { it.consume() }
+                                    }
+                                    val now = android.os.SystemClock.uptimeMillis()
+                                    val dt = (now - lastFrame).coerceIn(0, 50); lastFrame = now
+                                    // finger near the left / right edge: the timeline keeps moving that way
+                                    val b = bounds.value
+                                    if (b != null) {
+                                        val depth = when {
+                                            lastRoot.x < b.left + edgePx -> -((b.left + edgePx - lastRoot.x) / edgePx).coerceIn(0f, 1.5f)
+                                            lastRoot.x > b.right - edgePx -> ((lastRoot.x - (b.right - edgePx)) / edgePx).coerceIn(0f, 1.5f)
+                                            else -> 0f
+                                        }
+                                        if (depth != 0f) {
+                                            // up to ~1.2 screen widths per second, faster the deeper the finger is
+                                            val pxPerS = b.width * 1.2f * depth
+                                            val cur = vm.preview.position.value
+                                            val next = (cur + pxPerS * dt / 1000f / pxState.value).toLong().coerceIn(0, maxOf(vm.project.durationMs + 60_000, cur))
+                                            if (next != cur) { vm.preview.scrubTo(next); scrolled = true }
+                                        }
+                                    }
+                                    val dxMs = ((lastRoot.x - startRoot.x) / pxState.value).toLong() + (vm.preview.position.value - t0)
                                     val ns = (origin + dxMs).coerceAtLeast(0)
                                     if (ns != startState.value) vm.moveItem(me, ns, 0, liveOnly = true)
-                                    dragDy = root.y - startRoot.y
+                                    dragDy = lastRoot.y - startRoot.y
                                 }
                             } finally {
+                                if (scrolled) vm.preview.endScrub()
                                 val steps = (dragDy / laneH).roundToInt()
                                 val laneDelta = if (lanesDownward) steps else -steps
                                 if (laneDelta != 0) vm.moveItem(me, startState.value, laneDelta, liveOnly = true)
@@ -573,10 +608,11 @@ private fun BoxScope.Strip(vm: EditorViewModel, uri: String, srcStartMs: Long, s
 
 @Composable
 private fun Thumb(vm: EditorViewModel, uri: String, ms: Long, h: Int, modifier: Modifier) {
-    val img by produceState<ImageBitmap?>(vm.thumbs.cached(uri, ms, h)?.asImageBitmap(), uri, ms) {
-        if (value == null) {
+    val exact = vm.thumbs.cached(uri, ms, h)
+    val img by produceState<ImageBitmap?>((exact ?: vm.thumbs.nearest(uri, ms, h))?.asImageBitmap(), uri, ms) {
+        if (exact == null) {
             kotlinx.coroutines.delay(30) // skip thumbs that fly past during a fast scroll
-            value = vm.thumbs.get(uri, ms, h)?.asImageBitmap()
+            vm.thumbs.get(uri, ms, h)?.let { value = it.asImageBitmap() }
         }
     }
     val b = img

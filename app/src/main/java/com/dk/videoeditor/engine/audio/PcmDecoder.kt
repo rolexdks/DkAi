@@ -85,12 +85,45 @@ object PcmDecoder {
         ex.release(); r
     } catch (_: Exception) { false }
 
-    /** Decodes (once) and returns the cached PCM, or null when the media has no audio track. */
-    @Synchronized
+    private val locks = java.util.concurrent.ConcurrentHashMap<String, Any>()
+
+    /** True when [uri] is already decoded (instant analysis / ducking). */
+    fun isCached(context: Context, uri: String): Boolean {
+        val out = cacheFile(context, uri)
+        return out.exists() && File(out.path + ".ok").exists()
+    }
+
+    /**
+     * Decodes (once) and returns the cached PCM, or null when the media has no audio track.
+     * One lock per file: decoding the music for its waveform never blocks decoding the video's voice.
+     * The codec is driven without fixed waits (feed every free input, then drain), and PCM is written
+     * in large blocks - a 5 minute track decodes in a few seconds instead of ~minutes.
+     */
     fun decode(context: Context, uri: String, progress: ((Float) -> Unit)? = null): PcmFile? {
+        val lock = locks.getOrPut(key(uri)) { Any() }
+        synchronized(lock) { return decodeLocked(context, uri, progress) }
+    }
+
+    private class BlockWriter(file: File) {
+        private val os = FileOutputStream(file)
+        private val buf = ByteArray(1 shl 18)
+        private var pos = 0
+        fun put(l: Float, r: Float) {
+            if (pos + 4 > buf.size) flush()
+            val a = (l.coerceIn(-1f, 1f) * 32767f).toInt()
+            val b = (r.coerceIn(-1f, 1f) * 32767f).toInt()
+            buf[pos] = a.toByte(); buf[pos + 1] = (a shr 8).toByte()
+            buf[pos + 2] = b.toByte(); buf[pos + 3] = (b shr 8).toByte()
+            pos += 4
+        }
+        fun flush() { if (pos > 0) { os.write(buf, 0, pos); pos = 0 } }
+        fun close() { flush(); os.close() }
+    }
+
+    private fun decodeLocked(context: Context, uri: String, progress: ((Float) -> Unit)?): PcmFile? {
         val out = cacheFile(context, uri)
         val done = File(out.path + ".ok")
-        if (out.exists() && done.exists()) return PcmFile(out)
+        if (out.exists() && done.exists()) { progress?.invoke(1f); return PcmFile(out) }
         val ex = extractor(context, uri)
         var track = -1
         for (i in 0 until ex.trackCount) {
@@ -111,28 +144,35 @@ object PcmDecoder {
         var ch = if (fmt.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) fmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT) else 2
         var enc = AudioFormat.ENCODING_PCM_16BIT
         var resampler: LinearResampler? = null
-        val os = BufferedOutputStream(FileOutputStream(out), 1 shl 16)
-        val outBytes = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN)
+        val w = BlockWriter(File(out.path + ".tmp"))
         var lBuf = FloatArray(8192)
         var rBuf = FloatArray(8192)
+        var sBuf = ShortArray(16384)
+        var fBuf = FloatArray(16384)
+        var lastProg = -1f
+        val put: (Float, Float) -> Unit = { a, b -> w.put(a, b) }
+        var ok = false
         try {
             while (!outDone) {
-                if (!inDone) {
-                    val ii = codec.dequeueInputBuffer(10_000)
-                    if (ii >= 0) {
-                        val buf = codec.getInputBuffer(ii)!!
-                        val size = ex.readSampleData(buf, 0)
-                        if (size < 0) {
-                            codec.queueInputBuffer(ii, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
-                            inDone = true
-                        } else {
-                            codec.queueInputBuffer(ii, 0, size, ex.sampleTime, 0)
-                            if (durUs > 0) progress?.invoke((ex.sampleTime.toFloat() / durUs).coerceIn(0f, 1f))
-                            ex.advance()
+                // feed every free input buffer (no waiting)
+                while (!inDone) {
+                    val ii = codec.dequeueInputBuffer(0)
+                    if (ii < 0) break
+                    val buf = codec.getInputBuffer(ii)!!
+                    val size = ex.readSampleData(buf, 0)
+                    if (size < 0) {
+                        codec.queueInputBuffer(ii, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                        inDone = true
+                    } else {
+                        codec.queueInputBuffer(ii, 0, size, ex.sampleTime, 0)
+                        if (durUs > 0 && progress != null) {
+                            val pr = (ex.sampleTime.toFloat() / durUs).coerceIn(0f, 1f)
+                            if (pr - lastProg >= 0.01f) { lastProg = pr; progress(pr * 0.99f) }
                         }
+                        ex.advance()
                     }
                 }
-                val oi = codec.dequeueOutputBuffer(info, 10_000)
+                val oi = codec.dequeueOutputBuffer(info, if (inDone) 2_000 else 500)
                 if (oi == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                     val of = codec.outputFormat
                     sr = of.getInteger(MediaFormat.KEY_SAMPLE_RATE)
@@ -143,44 +183,40 @@ object PcmDecoder {
                     val ob = codec.getOutputBuffer(oi)!!
                     ob.position(info.offset); ob.limit(info.offset + info.size)
                     ob.order(ByteOrder.nativeOrder())
-                    val bytesPerSample = if (enc == AudioFormat.ENCODING_PCM_FLOAT) 4 else 2
+                    val isFloat = enc == AudioFormat.ENCODING_PCM_FLOAT
+                    val bytesPerSample = if (isFloat) 4 else 2
                     val frames = info.size / (bytesPerSample * ch)
+                    val samples = frames * ch
                     if (lBuf.size < frames) { lBuf = FloatArray(frames); rBuf = FloatArray(frames) }
-                    for (f in 0 until frames) {
-                        var l: Float; var r: Float
-                        if (enc == AudioFormat.ENCODING_PCM_FLOAT) {
-                            l = ob.float; r = if (ch > 1) ob.float else l
-                            for (k in 2 until ch) ob.float
-                        } else {
-                            l = ob.short / 32768f; r = if (ch > 1) ob.short / 32768f else l
-                            for (k in 2 until ch) ob.short
-                        }
-                        lBuf[f] = l; rBuf[f] = r
-                    }
-                    val rs = resampler ?: LinearResampler(sr, AudioSpec.SR).also { resampler = it }
-                    if (sr == AudioSpec.SR) {
-                        for (f in 0 until frames) writeFrame(os, outBytes, lBuf[f], rBuf[f])
+                    if (isFloat) {
+                        if (fBuf.size < samples) fBuf = FloatArray(samples)
+                        ob.asFloatBuffer().get(fBuf, 0, samples)
+                        for (f in 0 until frames) { val o = f * ch; lBuf[f] = fBuf[o]; rBuf[f] = if (ch > 1) fBuf[o + 1] else fBuf[o] }
                     } else {
-                        rs.process(lBuf, rBuf, frames) { a, b -> writeFrame(os, outBytes, a, b) }
+                        if (sBuf.size < samples) sBuf = ShortArray(samples)
+                        ob.asShortBuffer().get(sBuf, 0, samples)
+                        for (f in 0 until frames) { val o = f * ch; lBuf[f] = sBuf[o] / 32768f; rBuf[f] = (if (ch > 1) sBuf[o + 1] else sBuf[o]) / 32768f }
+                    }
+                    if (sr == AudioSpec.SR) {
+                        for (f in 0 until frames) w.put(lBuf[f], rBuf[f])
+                    } else {
+                        val rs = resampler ?: LinearResampler(sr, AudioSpec.SR).also { resampler = it }
+                        rs.process(lBuf, rBuf, frames, put)
                     }
                     codec.releaseOutputBuffer(oi, false)
                     if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) outDone = true
                 }
             }
+            ok = true
         } finally {
-            os.flush(); os.close()
+            runCatching { w.close() }
             runCatching { codec.stop() }; codec.release(); ex.release()
         }
+        if (!ok) return null
+        File(out.path + ".tmp").renameTo(out)
         done.writeText("ok")
         progress?.invoke(1f)
         return PcmFile(out)
-    }
-
-    private fun writeFrame(os: BufferedOutputStream, bb: ByteBuffer, l: Float, r: Float) {
-        bb.clear()
-        bb.putShort((l.coerceIn(-1f, 1f) * 32767f).toInt().toShort())
-        bb.putShort((r.coerceIn(-1f, 1f) * 32767f).toInt().toShort())
-        os.write(bb.array(), 0, 4)
     }
 
     /** Media duration in ms via extractor (video or audio). */

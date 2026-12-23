@@ -25,22 +25,37 @@ object DuckingEngine {
     const val ATTACK_MS = 150L
     const val RELEASE_MS = 400L
 
-    fun detectSpeech(context: Context, project: Project, source: DuckSource, excludeClipId: String?, cancel: () -> Boolean = { false }): List<TimeRange> {
-        val signal = TimelineMixer.renderMonoAnalysis(context, project, { seg ->
-            when (source) {
+    fun detectSpeech(
+        context: Context, project: Project, source: DuckSource, excludeClipId: String?,
+        cancel: () -> Boolean = { false }, range: LongRange? = null, progress: (Float) -> Unit = {},
+    ): List<TimeRange> {
+        val want: (AudioSegment) -> Boolean = { seg ->
+            val kindOk = when (source) {
                 DuckSource.VOICE_IN_VIDEO -> seg.kind == AudioSegment.Kind.VIDEO
                 DuckSource.VOICEOVER -> seg.kind == AudioSegment.Kind.VOICEOVER
             }
-        }, cancel = cancel)
+            // only the part of the timeline under the music matters
+            kindOk && (range == null || (seg.timelineStartMs < range.last && seg.timelineStartMs + seg.durationMs > range.first))
+        }
+        // 1) decode the dialogue sources once (cached, with real progress). Later runs are instant.
+        val uris = TimelineMixer.segments(project, includeGainKeys = false).filter(want).map { it.sourceUri }.distinct()
+        uris.forEachIndexed { i, u ->
+            if (cancel()) throw kotlin.coroutines.cancellation.CancellationException("Ducking cancelled")
+            com.dk.videoeditor.engine.audio.PcmDecoder.decode(context, u) { f -> progress(((i + f) / uris.size) * 0.85f) }
+        }
+        // 2) mono 11 kHz analysis signal + VAD (fast, a few hundred ms even for 10 minutes)
+        val signal = TimelineMixer.renderMonoAnalysis(context, project, want, cancel = cancel)
         if (cancel()) throw kotlin.coroutines.cancellation.CancellationException("Ducking cancelled")
+        progress(0.95f)
         return AudioAnalysis.detectSpeech(signal, TimelineMixer.ANALYSIS_SR)
     }
 
-    fun duck(context: Context, project: Project, music: AudioClip, source: DuckSource, level: Float, cancel: () -> Boolean = { false }): DuckResult {
+    fun duck(context: Context, project: Project, music: AudioClip, source: DuckSource, level: Float, cancel: () -> Boolean = { false }, progress: (Float) -> Unit = {}): DuckResult {
         // the music clip itself must not be used as a dialogue source
         val p = project.copy(audio = project.audio.filter { it.id != music.id })
-        val speech = detectSpeech(context, p, source, music.id, cancel)
+        val speech = detectSpeech(context, p, source, music.id, cancel, music.startMs..music.endMs, progress)
             .filter { it.endMs > music.startMs && it.startMs < music.endMs }
+        progress(1f)
         if (speech.isEmpty()) return DuckResult.NoSpeech
         return DuckResult.Success(buildKeys(speech, music.startMs, music.durationMs, level), speech)
     }

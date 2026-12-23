@@ -299,11 +299,19 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
     val back: @Composable () -> Unit = {
         IconButton(onClick = { vm.selection = Selection.None }) { Icon(Icons.Default.KeyboardArrowDown, "Back", tint = DkColors.Text) }
     }
+    // Move tool: opens the back / forward hold buttons in place of the tools, back arrow returns.
+    var moveMode by remember(vm.selection) { mutableStateOf(false) }
+    if (moveMode && vm.selection != Selection.None && vm.selection != Selection.CaptionsTrack) {
+        com.dk.videoeditor.ui.timeline.MoveBar(vm) { moveMode = false }
+        return
+    }
+    val moveBtn: @Composable () -> Unit = { ToolButton(Icons.Default.SyncAlt, "Move") { moveMode = true } }
     when (val s = vm.selection) {
         is Selection.Clip -> {
             val c = vm.selectedClip() ?: return
             ToolRow {
                 back()
+                moveBtn()
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitClip() }
                 if (c.isPhoto) ToolButton(Icons.Default.Timer, "Duration") { open(Panel.PHOTO_DURATION) }
                 ToolButton(Icons.Default.VolumeUp, "Volume", enabled = c.hasAudio && !c.audioExtracted) { open(Panel.CLIP_VOLUME) }
@@ -343,6 +351,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
             val a = vm.selectedAudio() ?: return
             ToolRow {
                 back()
+                moveBtn()
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitAudio() }
                 ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
                 ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
@@ -363,6 +372,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
         }
         is Selection.Adjustment -> ToolRow {
             back()
+            moveBtn()
             ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
             ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
             ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
@@ -374,6 +384,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
         }
         is Selection.Text -> ToolRow {
             back()
+            moveBtn()
             ToolButton(Icons.Default.Edit, "Edit") { open(Panel.TEXT) }
             ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
             ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
@@ -387,6 +398,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
             val o = vm.selectedOverlay() ?: return
             ToolRow {
                 back()
+                moveBtn()
                 ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
                 ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
@@ -454,13 +466,16 @@ private fun ExportSettingsDialog(vm: EditorViewModel, onDismiss: () -> Unit) {
             val fpsCheck = (if (s.fps > 0) s.fps.toDouble() else (vm.project.clips.maxOfOrNull { it.fps }?.toDouble()?.takeIf { it > 1 } ?: 30.0))
             // which sizes this phone's encoder can REALLY write (checked once per aspect / fps)
             val support = remember(s.aspect, fpsCheck) {
-                Resolution.entries.associateWith { r -> val (w, h) = s.copy(resolution = r).outputSize(); com.dk.videoeditor.engine.media3.ExportQuality.canEncode(w, h, fpsCheck) }
+                Resolution.entries.associateWith { r -> val (w, h) = s.copy(resolution = r).outputSize(); com.dk.videoeditor.engine.media3.ExportQuality.support(w, h, fpsCheck) }
             }
-            ChipRow { Resolution.entries.forEach { r -> Chip(if (support[r] == false) "${r.label} ✕" else r.label, s.resolution == r) { vm.setSettings(s.copy(resolution = r)) } } }
-            val ok = support[s.resolution] != false
-            val best = Resolution.entries.lastOrNull { support[it] == true }
+            val No = com.dk.videoeditor.engine.media3.ExportQuality.Support.NO
+            val Probed = com.dk.videoeditor.engine.media3.ExportQuality.Support.PROBED
+            ChipRow { Resolution.entries.forEach { r -> Chip(if (support[r] == No) "${r.label} ✕" else r.label, s.resolution == r) { vm.setSettings(s.copy(resolution = r)) } } }
+            val ok = support[s.resolution] != No
+            val best = Resolution.entries.lastOrNull { support[it] != No }
             Text(
-                if (ok) "✓ Real ${s.resolution.shortLabel}: this phone's encoder writes this exact size. Editing uses a light preview, the export is rendered from the original files."
+                if (support[s.resolution] == Probed) "✓ Real ${s.resolution.shortLabel}: this phone's encoder was opened and started at this exact size (its spec sheet lists less, like on many MediaTek tablets). After saving, the real size of the file is shown."
+                else if (ok) "✓ Real ${s.resolution.shortLabel}: this phone's encoder writes this exact size. Editing uses a light preview, the export is rendered from the original files."
                 else "✕ This phone's video encoder cannot write ${s.resolution.shortLabel}. Highest real quality here: ${best?.label ?: "-"}.",
                 color = if (ok) DkColors.TextDim else DkColors.Danger, fontSize = 11.sp,
             )
@@ -487,7 +502,7 @@ private fun ExportSettingsDialog(vm: EditorViewModel, onDismiss: () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             val (w, h) = s.outputSize()
-            Text("Output: ${w}×${h} · ${if (s.fps == 0) (srcLabel ?: "Auto") else s.fps} fps · H.264 + AAC", color = DkColors.TextDim, fontSize = 12.sp)
+            Text("Output: ${w}×${h} · ${if (s.fps == 0) (srcLabel ?: "Auto") else s.fps} fps · MP4 (H.264 or HEVC) + AAC", color = DkColors.TextDim, fontSize = 12.sp)
             if (s.resolution == Resolution.K4 && vm.profile.tier == com.dk.videoeditor.data.DeviceProfile.Tier.LOW)
                 Text("This phone may be slow to export 4K.", color = DkColors.Yellow, fontSize = 12.sp)
             Spacer(Modifier.height(14.dp))
