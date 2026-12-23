@@ -260,5 +260,155 @@ internal fun DrawScope.drawTransitionThumb(type: TransitionType, p: Float) {
             drawRect(Color.Black)
             rotate(r * 160f) { scale(1f + r * 0.5f) { frame(false, 1f - k); frame(true, k) } }
         }
+        TransitionType.HEART -> { frame(false); clipPath(heartPath(Offset(w / 2, h / 2), q * w * 1.3f)) { frame(true) } }
+        TransitionType.STAR -> { frame(false); clipPath(starPath(Offset(w / 2, h / 2), q * w * 1.5f)) { frame(true) } }
+        TransitionType.DIAMOND -> {
+            frame(false)
+            val d = q * (w + h) * 0.55f
+            clipPath(Path().apply { moveTo(w / 2, h / 2 - d); lineTo(w / 2 + d, h / 2); lineTo(w / 2, h / 2 + d); lineTo(w / 2 - d, h / 2); close() }) { frame(true) }
+        }
+        TransitionType.CLOCK -> {
+            frame(false)
+            val rr = hypot(w, h)
+            clipPath(Path().apply {
+                moveTo(w / 2, h / 2)
+                arcTo(androidx.compose.ui.geometry.Rect(Offset(w / 2, h / 2), rr), -90f, 360f * q, false); close()
+            }) { frame(true) }
+        }
+        TransitionType.BLINDS -> { frame(false); for (k in 0 until 6) clipRect(top = h * k / 6, bottom = h * k / 6 + h / 6 * q) { frame(true) } }
+        TransitionType.CHECKER -> {
+            frame(false)
+            val cw = w / 6; val chh = h / 4
+            for (y in 0 until 4) for (x in 0 until 6) {
+                val tc = ((x + y) % 2) * 0.45f + hash01(x, y) * 0.3f
+                val k = smooth(tc, tc + 0.25f, q)
+                if (k > 0f) clipRect(x * cw, y * chh, (x + 1) * cw, (y + 1) * chh) { frame(true, k) }
+            }
+        }
+        TransitionType.DIAGONAL -> {
+            frame(false)
+            val d = q * (w + h) * 1.05f
+            clipPath(Path().apply { moveTo(0f, 0f); lineTo(d, 0f); lineTo(0f, d); close() }) { frame(true) }
+        }
+        TransitionType.BARS -> {
+            frame(false)
+            for (k in 0 until 8) {
+                val td = hash01(k, 3) * 0.5f
+                val l = bounceOut(((q - td) / 0.5f).coerceIn(0f, 1f))
+                clipRect(w * k / 8, 0f, w * (k + 1) / 8, h * l) { frame(true) }
+            }
+        }
+        TransitionType.FLIP -> {
+            drawRect(Color.Black)
+            val sx = abs(kotlin.math.cos(q * Math.PI.toFloat())).coerceAtLeast(0.01f)
+            scale(sx, 1f) { frame(q >= 0.5f, 0.6f + 0.4f * sx) }
+        }
+        TransitionType.BOUNCE -> { frame(false); translate(top = -(1f - bounceOut(q)) * h) { frame(true) } }
+        TransitionType.RIPPLE -> {
+            val k = smooth(0.35f, 0.65f, p)
+            scale(1f + sin(p * 30f) * 0.03f * r) { frame(false, 1f); frame(true, k) }
+        }
+        TransitionType.CARTOON_IRIS -> {
+            drawRect(Color.Black)
+            val rad = abs(p * 2f - 1f) * hypot(w, h) / 2f * 1.03f
+            clipPath(Path().apply { addOval(androidx.compose.ui.geometry.Rect(Offset(w / 2, h / 2), rad)) }) { frame(p >= 0.5f) }
+        }
+        TransitionType.INK -> {
+            frame(false)
+            val blobs = listOf(0.2f to 0.3f, 0.7f to 0.25f, 0.5f to 0.65f, 0.15f to 0.8f, 0.85f to 0.75f)
+            val path = Path()
+            blobs.forEachIndexed { k, (bx, by) ->
+                val rad = ((q * 1.4f - k * 0.06f).coerceAtLeast(0f)) * w * 0.5f
+                if (rad > 0f) path.addOval(androidx.compose.ui.geometry.Rect(Offset(bx * w, by * h), rad))
+            }
+            clipPath(path) { frame(true) }
+        }
+        TransitionType.SHUTTER -> {
+            frame(p >= 0.5f)
+            val hh = r * h / 2
+            drawRect(Color(0xFF1A1A1F), Offset.Zero, Size(w, hh)); drawRect(Color(0xFF1A1A1F), Offset(0f, h - hh), Size(w, hh))
+            if (r > 0.02f) { drawRect(DkColors.Yellow, Offset(0f, hh - 1.5f), Size(w, 3f)); drawRect(DkColors.Yellow, Offset(0f, h - hh - 1.5f), Size(w, 3f)) }
+        }
+        TransitionType.SPLIT -> {
+            frame(true)
+            clipRect(bottom = h / 2) { translate(top = -q * h / 2) { frame(false) } }
+            clipRect(top = h / 2) { translate(top = q * h / 2) { frame(false) } }
+        }
+        TransitionType.COLOR_SWIPE -> {
+            val x0 = (q * 1.7f - 0.4f) * w
+            frame(false)
+            clipRect(right = x0.coerceAtLeast(0f)) { frame(true) }
+            drawRect(Brush.horizontalGradient(listOf(DkColors.Yellow, Color(0xFFFF5A33)), x0, x0 + 0.3f * w), Offset(x0, 0f), Size(0.3f * w, h))
+        }
+        TransitionType.DREAM -> {
+            val k = smooth(0.3f, 0.7f, p)
+            translate(sin(p * 12f) * r * w * 0.03f) { frame(false); frame(true, k) }
+            drawRect(Color.White, alpha = r * 0.3f)
+        }
+        TransitionType.COMIC_BURST -> {
+            frame(p >= 0.5f)
+            if (r > 0.02f) {
+                val rad = r * hypot(w, h) * 0.65f
+                for (k in 0 until 18) {
+                    val a0 = (k / 18f + p * 2f / 18f) * 2f * Math.PI.toFloat()
+                    val a1 = a0 + Math.PI.toFloat() / 18f
+                    val path = Path().apply {
+                        moveTo(w / 2, h / 2)
+                        lineTo(w / 2 + kotlin.math.cos(a0) * rad, h / 2 + sin(a0) * rad)
+                        lineTo(w / 2 + kotlin.math.cos(a1) * rad, h / 2 + sin(a1) * rad); close()
+                    }
+                    drawPath(path, if (k % 2 == 0) DkColors.Yellow else Color(0xFFFF7A1A), alpha = smooth(0f, 0.25f, r))
+                }
+            }
+        }
+        TransitionType.SQUEEZE -> {
+            val k = (1f - q) * w
+            clipRect(right = k) { scale(1f - q, 1f, pivot = Offset.Zero) { frame(false) } }
+            clipRect(left = k) { translate(k) { scale(q.coerceAtLeast(0.001f), 1f, pivot = Offset.Zero) { frame(true) } } }
+        }
+        TransitionType.WIND -> {
+            frame(false)
+            val rows = 14
+            for (k in 0 until rows) {
+                val x = (q * 1.6f - hash01(k, 1) * 0.4f) * w
+                if (x > 0f) clipRect(0f, h * k / rows, x, h * (k + 1) / rows) { frame(true) }
+            }
+        }
     }
+}
+
+private fun hash01(a: Int, b: Int): Float {
+    val n = sin(a * 12.9898f + b * 78.233f) * 43758.547f
+    return n - kotlin.math.floor(n)
+}
+
+private fun bounceOut(x: Float): Float {
+    var t = x
+    return when {
+        t < 1f / 2.75f -> 7.5625f * t * t
+        t < 2f / 2.75f -> { t -= 1.5f / 2.75f; 7.5625f * t * t + 0.75f }
+        t < 2.5f / 2.75f -> { t -= 2.25f / 2.75f; 7.5625f * t * t + 0.9375f }
+        else -> { t -= 2.625f / 2.75f; 7.5625f * t * t + 0.984375f }
+    }
+}
+
+private fun heartPath(c: Offset, size: Float): Path = Path().apply {
+    val s = size / 2f
+    if (s <= 0.5f) return@apply
+    moveTo(c.x, c.y + s * 0.9f)
+    cubicTo(c.x - s * 1.6f, c.y - s * 0.1f, c.x - s * 0.7f, c.y - s * 1.2f, c.x, c.y - s * 0.45f)
+    cubicTo(c.x + s * 0.7f, c.y - s * 1.2f, c.x + s * 1.6f, c.y - s * 0.1f, c.x, c.y + s * 0.9f)
+    close()
+}
+
+private fun starPath(c: Offset, size: Float): Path = Path().apply {
+    val ro = size / 2f; val ri = ro * 0.45f
+    if (ro <= 0.5f) return@apply
+    for (k in 0 until 10) {
+        val a = -Math.PI / 2 + k * Math.PI / 5
+        val rr = if (k % 2 == 0) ro else ri
+        val x = c.x + (kotlin.math.cos(a) * rr).toFloat(); val y = c.y + (kotlin.math.sin(a) * rr).toFloat()
+        if (k == 0) moveTo(x, y) else lineTo(x, y)
+    }
+    close()
 }

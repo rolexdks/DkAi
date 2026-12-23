@@ -73,6 +73,14 @@ fun persist(ctx: android.content.Context, uri: Uri) {
 @Composable
 fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     val ctx = LocalContext.current
+    // keep the phone screen on while the video plays (and during export / AI work) so it never dims or locks
+    val playingNow by vm.preview.playing.collectAsState()
+    val hostView = androidx.compose.ui.platform.LocalView.current
+    val keepOn = playingNow || vm.busy != null
+    DisposableEffect(keepOn) {
+        hostView.keepScreenOn = keepOn
+        onDispose { hostView.keepScreenOn = false }
+    }
     var panel by remember { mutableStateOf(initialPanel) }
     var fullscreen by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }

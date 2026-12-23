@@ -224,6 +224,10 @@ data class AudioClip(
     /** Music level in pauses / between dialogue (balanced, never jumps to full). */
     val duckGapLevel: Float = 0.40f,
     val duckSource: DuckSource = DuckSource.VOICE_IN_VIDEO,
+    /** Detected speech (timeline ms), kept so level / speed changes apply instantly without re-analysing. */
+    val duckSpeech: List<SpeechSpan> = emptyList(),
+    /** How fast the music goes down / comes back. */
+    val duckSpeed: DuckSpeed = DuckSpeed.FAST,
     val beats: List<Long> = emptyList(),
     val voiceEnhance: Boolean = false,
     val audioFx: AudioFx = AudioFx.NONE,
@@ -236,6 +240,17 @@ data class AudioClip(
 
 @Serializable
 data class GainKey(val timeMs: Long, val gain: Float)
+
+@Serializable
+data class SpeechSpan(val startMs: Long, val endMs: Long)
+
+/** Ducking response: [attackMs] fade down before speech, [releaseMs] rise after, pauses < [holdMs] stay ducked. */
+@Serializable
+enum class DuckSpeed(val label: String, val attackMs: Long, val releaseMs: Long, val holdMs: Long) {
+    FAST("Fast", 100, 300, 500),
+    NORMAL("Normal", 200, 600, 800),
+    SMOOTH("Smooth", 300, 1000, 1200),
+}
 
 @Serializable
 enum class DuckSource(val label: String) { VOICEOVER("Voiceover"), VOICE_IN_VIDEO("Voice in video") }
@@ -532,6 +547,27 @@ enum class TransitionType(val id: Int, val label: String) {
     PIXELATE(15, "Pixelate"),
     DOORWAY(16, "Doorway"),
     SWIRL(17, "Swirl"),
+    // ---- cartoon / 2D story transitions
+    HEART(18, "Heart"),
+    STAR(19, "Star"),
+    DIAMOND(20, "Diamond"),
+    CLOCK(21, "Clock wipe"),
+    BLINDS(22, "Blinds"),
+    CHECKER(23, "Checker"),
+    DIAGONAL(24, "Diagonal"),
+    BARS(25, "Falling bars"),
+    FLIP(26, "Card flip"),
+    BOUNCE(27, "Bounce drop"),
+    RIPPLE(28, "Ripple"),
+    CARTOON_IRIS(29, "Cartoon iris"),
+    INK(30, "Ink splash"),
+    SHUTTER(31, "Shutter"),
+    SPLIT(32, "Split open"),
+    COLOR_SWIPE(33, "Color swipe"),
+    DREAM(34, "Dream wave"),
+    COMIC_BURST(35, "Comic burst"),
+    SQUEEZE(36, "Squeeze"),
+    WIND(37, "Wind"),
 }
 
 /** Speed curve of a cut transition (maps linear time 0..1 to animation progress 0..1). */

@@ -29,11 +29,15 @@ sealed class DuckResult {
  *      bit higher, max ±4 dB), so the background stays even and the voice is always on top.
  */
 object DuckingEngine {
+    // defaults of buildKeys() = the "Smooth" preset; the app uses the clip's DuckSpeed (Fast by default)
     const val ATTACK_MS = 300L
     const val RELEASE_MS = 1000L
     /** Pauses shorter than this stay ducked (words / breaths). */
     const val HOLD_MS = 1200L
     const val STEP_MS = 50L
+
+    /** Music loudness per clip (uri + trim + speed), so changing levels never re-decodes. */
+    private val envCache = java.util.concurrent.ConcurrentHashMap<String, FloatArray>()
 
     fun detectSpeech(
         context: Context, project: Project, source: DuckSource, excludeClipId: String?,
@@ -49,10 +53,25 @@ object DuckingEngine {
         }
         // 1) decode the dialogue sources once (cached, with real progress). Later runs are instant.
         val uris = TimelineMixer.segments(project, includeGainKeys = false).filter(want).map { it.sourceUri }.distinct()
-        uris.forEachIndexed { i, u ->
-            if (cancel()) throw kotlin.coroutines.cancellation.CancellationException("Ducking cancelled")
-            com.dk.videoeditor.engine.audio.PcmDecoder.decode(context, u) { f -> progress(((i + f) / uris.size) * 0.8f) }
-        }
+        // decode all sources at the same time (one thread each, max 3) instead of one after another
+        val prog = FloatArray(uris.size)
+        val pool = java.util.concurrent.Executors.newFixedThreadPool(uris.size.coerceIn(1, 3))
+        try {
+            val fut = uris.mapIndexed { i, u ->
+                pool.submit {
+                    com.dk.videoeditor.engine.audio.PcmDecoder.decode(context, u) { f ->
+                        prog[i] = f
+                        progress(prog.average().toFloat() * 0.8f)
+                    }
+                }
+            }
+            for (f in fut) {
+                while (true) {
+                    if (cancel()) { fut.forEach { it.cancel(true) }; throw kotlin.coroutines.cancellation.CancellationException("Ducking cancelled") }
+                    try { f.get(100, java.util.concurrent.TimeUnit.MILLISECONDS); break } catch (_: java.util.concurrent.TimeoutException) { }
+                }
+            }
+        } finally { pool.shutdown() }
         // 2) mono 11 kHz analysis signal + VAD (fast, a few hundred ms even for 10 minutes)
         val signal = TimelineMixer.renderMonoAnalysis(context, project, want, cancel = cancel)
         if (cancel()) throw kotlin.coroutines.cancellation.CancellationException("Ducking cancelled")
@@ -61,7 +80,16 @@ object DuckingEngine {
     }
 
     /** RMS loudness of the music clip itself every [STEP_MS] (relative to the clip start). */
-    fun musicEnvelope(context: Context, project: Project, music: AudioClip, cancel: () -> Boolean): FloatArray? = runCatching {
+    fun musicEnvelope(context: Context, project: Project, music: AudioClip, cancel: () -> Boolean): FloatArray? {
+        val ck = "${music.uri}#${music.trimStartMs}#${music.trimEndMs}#${music.speed}"
+        envCache[ck]?.let { return it }
+        return computeEnvelope(context, project, music, cancel)?.also { envCache[ck] = it }
+    }
+
+    /** Cached envelope only (instant, used while dragging the level sliders). */
+    fun cachedEnvelope(music: AudioClip): FloatArray? = envCache["${music.uri}#${music.trimStartMs}#${music.trimEndMs}#${music.speed}"]
+
+    private fun computeEnvelope(context: Context, project: Project, music: AudioClip, cancel: () -> Boolean): FloatArray? = runCatching {
         com.dk.videoeditor.engine.audio.PcmDecoder.decode(context, music.uri) { }
         val solo = music.copy(volume = 1f, fadeInMs = 0, fadeOutMs = 0, gainKeys = emptyList())
         val p = project.copy(clips = emptyList(), audio = listOf(solo), texts = emptyList(), overlays = emptyList())
@@ -83,13 +111,16 @@ object DuckingEngine {
     ): DuckResult {
         // the music clip itself must not be used as a dialogue source
         val p = project.copy(audio = project.audio.filter { it.id != music.id })
+        // the music loudness is measured on another thread while speech is detected
+        val envJob = java.util.concurrent.CompletableFuture.supplyAsync { musicEnvelope(context, project, music, cancel) }
         val speech = detectSpeech(context, p, source, music.id, cancel, music.startMs..music.endMs, progress)
             .filter { it.endMs > music.startMs && it.startMs < music.endMs }
         if (speech.isEmpty()) { progress(1f); return DuckResult.NoSpeech }
-        val env = musicEnvelope(context, project, music, cancel)
+        val env = runCatching { envJob.get() }.getOrNull()
         if (cancel()) throw kotlin.coroutines.cancellation.CancellationException("Ducking cancelled")
         progress(1f)
-        return DuckResult.Success(buildKeys(speech, music.startMs, music.durationMs, level, gapLevel, env), speech)
+        val sp = music.duckSpeed
+        return DuckResult.Success(buildKeys(speech, music.startMs, music.durationMs, level, gapLevel, env, sp.attackMs, sp.releaseMs, sp.holdMs), speech)
     }
 
     /**
@@ -100,6 +131,7 @@ object DuckingEngine {
     fun buildKeys(
         speech: List<TimeRange>, clipStartMs: Long, clipDurationMs: Long, level: Float,
         gapLevel: Float = 1f, musicEnv: FloatArray? = null,
+        attackMs: Long = ATTACK_MS, releaseMs: Long = RELEASE_MS, holdMs: Long = HOLD_MS,
     ): List<GainKey> {
         val duck = level.coerceIn(0f, 1f)
         val gap = gapLevel.coerceIn(duck, 1f)
@@ -110,7 +142,7 @@ object DuckingEngine {
         for (r in speech.sortedBy { it.startMs }) {
             var s = r.startMs - clipStartMs
             val e = r.endMs - clipStartMs
-            if (lastEnd != Long.MIN_VALUE && s - lastEnd < HOLD_MS) s = lastEnd
+            if (lastEnd != Long.MIN_VALUE && s - lastEnd < holdMs) s = lastEnd
             val a = (s / STEP_MS).toInt().coerceIn(0, n - 1)
             val b = ((e + STEP_MS - 1) / STEP_MS).toInt().coerceIn(0, n - 1)
             for (i in a..b) talk[i] = true
@@ -136,8 +168,8 @@ object DuckingEngine {
             }
         }
         // 4) smooth fades: release (rise) limited going forward, attack (fall) starts early going backward
-        val up = STEP_MS.toFloat() / RELEASE_MS
-        val down = STEP_MS.toFloat() / ATTACK_MS
+        val up = STEP_MS.toFloat() / releaseMs.coerceAtLeast(STEP_MS)
+        val down = STEP_MS.toFloat() / attackMs.coerceAtLeast(STEP_MS)
         val start = gap
         var prev = start
         for (i in 0 until n) { g[i] = minOf(g[i], prev + up); prev = g[i] }

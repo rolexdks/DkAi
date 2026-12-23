@@ -56,6 +56,14 @@ class EngineTest {
         assertTrue(gainAt(keys, 8000) >= 0.25f * 0.63f - 1e-3f)
     }
 
+    @Test fun duckingFastPresetReactsQuickly() {
+        val f = com.dk.videoeditor.model.DuckSpeed.FAST
+        val keys = DuckingEngine.buildKeys(listOf(TimeRange(2000, 4000)), 0, 10_000, 0.25f, 1f, null, f.attackMs, f.releaseMs, f.holdMs)
+        assertEquals(0.25f, gainAt(keys, 2000), 1e-3f)
+        assertEquals(1f, gainAt(keys, 2000 - f.attackMs - 50), 1e-3f)
+        assertEquals(1f, gainAt(keys, 4000 + f.releaseMs + 50), 1e-3f)
+    }
+
     @Test fun duckingMergesCloseSpeech() {
         val keys = DuckingEngine.buildKeys(listOf(TimeRange(1000, 2000), TimeRange(2200, 3000)), 0, 8000, 0.3f)
         assertEquals(0.3f, gainAt(keys, 2100), 1e-3f)

@@ -50,8 +50,9 @@ class CutoutEngine(private val context: Context) {
         // HD model (downloaded once from the internet): best edges, hair and objects
         if (hd && HdSegmenter.isReady) {
             try {
-                return withContext(Dispatchers.Default) { HdSegmenter.cut(context, bmp) }
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Throwable) {
+                return withContext(Dispatchers.Default) { HdSegmenter.cut(context, bmp) }.also { HdSegmenter.lastError = null }
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (t: Throwable) {
+                HdSegmenter.lastError = if (t is OutOfMemoryError) "HD needs more free memory, basic cut used" else "HD failed (${t.javaClass.simpleName}), basic cut used"
                 // out of memory / broken model file -> basic ML Kit cut below
             }
         }
