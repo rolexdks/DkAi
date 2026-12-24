@@ -69,7 +69,7 @@ fun ThumbScreen(vm: ThumbViewModel) {
             when (pickFor) {
                 PickFor.PHOTO -> vm.addPhoto(uri.toString())
                 PickFor.PNG -> vm.addPhoto(uri.toString(), png = true)
-                PickFor.BACKGROUND -> { vm.addPhoto(uri.toString(), asBackground = true); vm.selectedId?.let { vm.toBack(it) } }
+                PickFor.BACKGROUND -> vm.setBackgroundPhoto(uri.toString())
             }
         }
     }

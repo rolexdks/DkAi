@@ -72,6 +72,8 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         renderer.onReady = { viewModelScope.launch(Dispatchers.Main) { tick++ } }
+        // a font finished downloading -> redraw with the real font
+        viewModelScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) tick++ } }
         refresh()
     }
 
@@ -252,6 +254,21 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         add(ThumbLayer(type = LayerType.PHOTO, name = if (png) "PNG" else if (videoMs >= 0) "Video frame" else "Photo", uri = uri, aspect = a, w = w, videoMs = videoMs), record)
         tool = ThumbTool.NONE
     }
+
+    /** Background picture (library or gallery): covers the canvas, sits at the bottom, replaces the last one. */
+    fun setBackgroundPhoto(uri: String) {
+        val a = aspectOf(uri, -1)
+        val canvasAspect = project.h.toFloat() / project.w
+        val w = if (a < canvasAspect) canvasAspect / a else 1f
+        val old = project.layers.filter { it.type == LayerType.PHOTO && it.name == "Background" }.map { it.id }.toSet()
+        val l = ThumbLayer(type = LayerType.PHOTO, name = "Background", uri = uri, aspect = a, w = w)
+        commit(project.copy(layers = listOf(l) + project.layers.filter { it.id !in old }))
+        toast(if (old.isEmpty()) "बैकग्राउंड लग गया" else "बैकग्राउंड बदल गया")
+    }
+
+    fun removeBackgroundPhoto() = commit(project.copy(layers = project.layers.filter { !(it.type == LayerType.PHOTO && it.name == "Background") }))
+
+    val hasBackgroundPhoto get() = project.layers.any { it.type == LayerType.PHOTO && it.name == "Background" }
 
     fun addText(s: String = "YOUR TITLE", hindi: Boolean = false) {
         val l = ThumbTemplates.text(

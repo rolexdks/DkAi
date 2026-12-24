@@ -18,6 +18,12 @@ Every push to `main` builds an APK with GitHub Actions. Open **Releases** (or th
 - **Export:** HD 720p / FHD 1080p / 2K / 4K, frame rate Auto / 20 / 24 / 25 / 30 / 50 / 60 / 90, H.264 + AAC `.mp4` saved to `Movies/DK Video Editor`, live % progress, cancel, share.
 - **Performance:** device tier detection (RAM/CPU) automatically picks preview resolution, cache sizes and thumbnail density, so low-end phones stay smooth.
 
+## New in this version
+- **Fonts download from the internet:** 160 fonts (40+ Hindi). Only 4 small fonts are inside the APK (about 16 MB smaller). Tap a font to download it; old projects download their fonts by themselves. Fonts live in `fonts/` (run `python3 fonts/build_catalog.py` after adding a `.ttf` to `fonts/files` + `fonts/fonts.json`).
+- **Background export:** the video keeps saving when you leave the app, swipe it away or lock the phone (foreground service + wake lock + Hindi progress notification with Cancel, tap the "saved" notification to watch).
+- **Backgrounds behind a cut-out:** after Cutout, tap Background (बैकग्राउंड) to put one of 96 backgrounds (gradient, studio, bokeh, neon, Diwali/Holi, mountains, city night, space, pastel) or 16 colours / green screen behind the person, or upload your own from the gallery. Same picker in the thumbnail maker. Pictures live in `backgrounds/` (made by `backgrounds/make_backgrounds.py`) and download only when used.
+- **New 3D DK logo** (adaptive + Android 13 themed icon, also on the home screen).
+
 ## Notes
 - Frame rate higher than the source video keeps the source frames (no frame interpolation).
 - Captions use Android's on-device speech recogniser (best on Android 13+ with the offline language pack). Without it, timed caption lines are created that you can type in.

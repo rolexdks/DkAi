@@ -83,7 +83,7 @@ class TextRenderer(private val context: Context) {
 
     private fun layoutFor(st: TextStyle, text: String, w: Int, extraSpacing: Float): StaticLayout {
         val maxW = (w * 0.9f).toInt()
-        val k = Key(text, st.fontId, st.bold, st.sizeSp * (w / 360f), st.letterSpacing + extraSpacing, if (st.italic) 1f else 0f, st.align, maxW, st.lineHeight)
+        val k = Key(text, st.fontId + "#" + FontLibrary.version.value, st.bold, st.sizeSp * (w / 360f), st.letterSpacing + extraSpacing, if (st.italic) 1f else 0f, st.align, maxW, st.lineHeight)
         cache[k]?.let { return it }
         val l = build(text, paintFor(st, w, extraSpacing), maxW, st)
         cache[k] = l

@@ -1,0 +1,1590 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "id": "cinzel",
+   "name": "Cinzel",
+   "cats": [
+    "Cinematic",
+    "Elegant"
+   ],
+   "size": 125468,
+   "sha": "060d1bc090"
+  },
+  {
+   "id": "cinzeldeco",
+   "name": "Cinzel Decorative",
+   "cats": [
+    "Cinematic",
+    "Elegant"
+   ],
+   "size": 62300,
+   "sha": "fad1f64b8d"
+  },
+  {
+   "id": "bodoni",
+   "name": "Bodoni Moda",
+   "cats": [
+    "Cinematic",
+    "Elegant"
+   ],
+   "size": 162104,
+   "sha": "dcd8fa2506"
+  },
+  {
+   "id": "playfair",
+   "name": "Playfair Display",
+   "cats": [
+    "Cinematic",
+    "Elegant"
+   ],
+   "size": 300724,
+   "sha": "a0e3babd3c"
+  },
+  {
+   "id": "marcellus",
+   "name": "Marcellus",
+   "cats": [
+    "Cinematic",
+    "Elegant"
+   ],
+   "size": 46004,
+   "sha": "2ce64972df"
+  },
+  {
+   "id": "oswald",
+   "name": "Oswald",
+   "cats": [
+    "Cinematic",
+    "Bold"
+   ],
+   "size": 172088,
+   "sha": "915239d305"
+  },
+  {
+   "id": "teko",
+   "name": "Teko (हिंदी)",
+   "cats": [
+    "Cinematic",
+    "Bold",
+    "Hindi"
+   ],
+   "size": 292108,
+   "sha": "4b78b2e204"
+  },
+  {
+   "id": "staatliches",
+   "name": "Staatliches",
+   "cats": [
+    "Cinematic",
+    "Bold"
+   ],
+   "size": 63316,
+   "sha": "fe3783e067"
+  },
+  {
+   "id": "blackops",
+   "name": "Black Ops One",
+   "cats": [
+    "Cinematic",
+    "Bold"
+   ],
+   "size": 166532,
+   "sha": "a51bebbc34"
+  },
+  {
+   "id": "russo",
+   "name": "Russo One",
+   "cats": [
+    "Cinematic",
+    "Bold",
+    "Tech"
+   ],
+   "size": 39124,
+   "sha": "c05ca5b6fb"
+  },
+  {
+   "id": "unifraktur",
+   "name": "Unifraktur",
+   "cats": [
+    "Cinematic",
+    "Seasonal"
+   ],
+   "size": 88508,
+   "sha": "200b8c8195"
+  },
+  {
+   "id": "specialelite",
+   "name": "Special Elite",
+   "cats": [
+    "Cinematic",
+    "Retro"
+   ],
+   "size": 166180,
+   "sha": "3aae0badce"
+  },
+  {
+   "id": "orbitron",
+   "name": "Orbitron",
+   "cats": [
+    "Cinematic",
+    "Tech"
+   ],
+   "size": 38576,
+   "sha": "fb5d569411"
+  },
+  {
+   "id": "audiowide",
+   "name": "Audiowide",
+   "cats": [
+    "Tech",
+    "Retro"
+   ],
+   "size": 69916,
+   "sha": "62146c161c"
+  },
+  {
+   "id": "michroma",
+   "name": "Michroma",
+   "cats": [
+    "Cinematic",
+    "Tech"
+   ],
+   "size": 64344,
+   "sha": "0a7c420d18"
+  },
+  {
+   "id": "rajdhani",
+   "name": "Rajdhani (हिंदी)",
+   "cats": [
+    "Tech",
+    "Hindi"
+   ],
+   "size": 400680,
+   "sha": "fb82c1992f"
+  },
+  {
+   "id": "glitch",
+   "name": "Rubik Glitch",
+   "cats": [
+    "Tech",
+    "Playful"
+   ],
+   "size": 407304,
+   "sha": "149ad5001c"
+  },
+  {
+   "id": "montserrat",
+   "name": "Montserrat",
+   "cats": [
+    "Simple",
+    "Bold"
+   ],
+   "size": 744936,
+   "sha": "071f7ef857"
+  },
+  {
+   "id": "bangers",
+   "name": "Bangers",
+   "cats": [
+    "Playful",
+    "Bold"
+   ],
+   "size": 93148,
+   "sha": "f5ad4d08a8"
+  },
+  {
+   "id": "greatvibes",
+   "name": "Great Vibes",
+   "cats": [
+    "Elegant",
+    "Handwritten"
+   ],
+   "size": 457588,
+   "sha": "7904ee6600"
+  },
+  {
+   "id": "sacramento",
+   "name": "Sacramento",
+   "cats": [
+    "Elegant",
+    "Handwritten"
+   ],
+   "size": 79696,
+   "sha": "e3a869a44d"
+  },
+  {
+   "id": "dancing",
+   "name": "Dancing Script",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 133636,
+   "sha": "7b57f8d314"
+  },
+  {
+   "id": "yatra",
+   "name": "Yatra One (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Cinematic"
+   ],
+   "size": 276324,
+   "sha": "a87b3e79cb"
+  },
+  {
+   "id": "rozha",
+   "name": "Rozha One (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 322828,
+   "sha": "f38c89ee74"
+  },
+  {
+   "id": "eczar",
+   "name": "Eczar (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 407304,
+   "sha": "29c4b17e8d"
+  },
+  {
+   "id": "baloo",
+   "name": "Baloo 2 (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Playful"
+   ],
+   "size": 683200,
+   "sha": "42404b3316"
+  },
+  {
+   "id": "bebas",
+   "name": "Bebas Neue",
+   "cats": [
+    "Bold",
+    "Simple"
+   ],
+   "size": 61400,
+   "sha": "76057d206a"
+  },
+  {
+   "id": "abril",
+   "name": "Abril Fatface",
+   "cats": [
+    "Bold",
+    "Retro"
+   ],
+   "size": 67364,
+   "sha": "44f7b1be33"
+  },
+  {
+   "id": "monoton",
+   "name": "Monoton",
+   "cats": [
+    "Retro"
+   ],
+   "size": 51604,
+   "sha": "1da14726b8"
+  },
+  {
+   "id": "pressstart",
+   "name": "Press Start",
+   "cats": [
+    "Retro",
+    "Playful"
+   ],
+   "size": 118204,
+   "sha": "53d0ade1ec"
+  },
+  {
+   "id": "bungee",
+   "name": "Bungee",
+   "cats": [
+    "Playful",
+    "Bold"
+   ],
+   "size": 118996,
+   "sha": "985db0d53f"
+  },
+  {
+   "id": "luckiest",
+   "name": "Luckiest Guy",
+   "cats": [
+    "Playful"
+   ],
+   "size": 73320,
+   "sha": "0bcd76d964"
+  },
+  {
+   "id": "lobster",
+   "name": "Lobster",
+   "cats": [
+    "Retro",
+    "Handwritten"
+   ],
+   "size": 406076,
+   "sha": "f72f086abd"
+  },
+  {
+   "id": "pacifico",
+   "name": "Pacifico",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 329380,
+   "sha": "3d0b9eb17e"
+  },
+  {
+   "id": "caveat",
+   "name": "Caveat",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 403648,
+   "sha": "7eebc2bf2b"
+  },
+  {
+   "id": "kalam",
+   "name": "Kalam (हिंदी)",
+   "cats": [
+    "Handwritten",
+    "Hindi"
+   ],
+   "size": 427360,
+   "sha": "bf663d1f57"
+  },
+  {
+   "id": "marker",
+   "name": "Permanent Marker",
+   "cats": [
+    "Handwritten",
+    "Playful"
+   ],
+   "size": 74632,
+   "sha": "6d0bcddcb3"
+  },
+  {
+   "id": "christmas",
+   "name": "Mountains of Christmas",
+   "cats": [
+    "Seasonal"
+   ],
+   "size": 123172,
+   "sha": "2847c51453"
+  },
+  {
+   "id": "creepster",
+   "name": "Creepster",
+   "cats": [
+    "Seasonal"
+   ],
+   "size": 62724,
+   "sha": "d4ed1dac3f"
+  },
+  {
+   "id": "berkshire",
+   "name": "Berkshire Swash",
+   "cats": [
+    "Seasonal",
+    "Handwritten"
+   ],
+   "size": 58400,
+   "sha": "fd0a231dc7"
+  },
+  {
+   "id": "mukta",
+   "name": "Mukta (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple",
+    "Bold"
+   ],
+   "size": 418416,
+   "sha": "5fa4ca3677"
+  },
+  {
+   "id": "khand",
+   "name": "Khand (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold",
+    "Cinematic"
+   ],
+   "size": 358664,
+   "sha": "2fedc8de10"
+  },
+  {
+   "id": "amita",
+   "name": "Amita (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Handwritten",
+    "Elegant"
+   ],
+   "size": 221116,
+   "sha": "7e91e52978"
+  },
+  {
+   "id": "arya",
+   "name": "Arya (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 186404,
+   "sha": "278bf8424f"
+  },
+  {
+   "id": "sarpanch",
+   "name": "Sarpanch (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold",
+    "Tech"
+   ],
+   "size": 291920,
+   "sha": "aaaf27b44e"
+  },
+  {
+   "id": "tillana",
+   "name": "Tillana (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Playful"
+   ],
+   "size": 306716,
+   "sha": "d7b9e27422"
+  },
+  {
+   "id": "laila",
+   "name": "Laila (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 369496,
+   "sha": "b5e8f6d59b"
+  },
+  {
+   "id": "martel",
+   "name": "Martel (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant",
+    "Cinematic"
+   ],
+   "size": 170240,
+   "sha": "f592d70554"
+  },
+  {
+   "id": "modak",
+   "name": "Modak (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold",
+    "Playful"
+   ],
+   "size": 650188,
+   "sha": "2d49ba79df"
+  },
+  {
+   "id": "palanquindark",
+   "name": "Palanquin Dark (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold"
+   ],
+   "size": 511480,
+   "sha": "401e936cfe"
+  },
+  {
+   "id": "sura",
+   "name": "Sura (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 148800,
+   "sha": "ccb9a8588f"
+  },
+  {
+   "id": "gotu",
+   "name": "Gotu (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 697792,
+   "sha": "a5b7b40fec"
+  },
+  {
+   "id": "karma",
+   "name": "Karma (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 346620,
+   "sha": "db45fe3e59"
+  },
+  {
+   "id": "kurale",
+   "name": "Kurale (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Retro"
+   ],
+   "size": 265304,
+   "sha": "6b4b604a0d"
+  },
+  {
+   "id": "archivoblack",
+   "name": "Archivo Black",
+   "cats": [
+    "Bold",
+    "Simple"
+   ],
+   "size": 90988,
+   "sha": "fe9f8f64a6"
+  },
+  {
+   "id": "alfaslab",
+   "name": "Alfa Slab One",
+   "cats": [
+    "Bold",
+    "Retro"
+   ],
+   "size": 97376,
+   "sha": "08fb3e651e"
+  },
+  {
+   "id": "bowlby",
+   "name": "Bowlby One",
+   "cats": [
+    "Bold",
+    "Playful"
+   ],
+   "size": 59856,
+   "sha": "e27543030b"
+  },
+  {
+   "id": "titanone",
+   "name": "Titan One",
+   "cats": [
+    "Bold",
+    "Playful"
+   ],
+   "size": 55712,
+   "sha": "ae17e555eb"
+  },
+  {
+   "id": "shrikhand",
+   "name": "Shrikhand",
+   "cats": [
+    "Bold",
+    "Retro",
+    "Playful"
+   ],
+   "size": 220804,
+   "sha": "562d3d14f3"
+  },
+  {
+   "id": "rye",
+   "name": "Rye (Western)",
+   "cats": [
+    "Retro",
+    "Cinematic"
+   ],
+   "size": 183244,
+   "sha": "2dcafff1bc"
+  },
+  {
+   "id": "bungeeshade",
+   "name": "Bungee Shade (3D)",
+   "cats": [
+    "Retro",
+    "Bold"
+   ],
+   "size": 304936,
+   "sha": "9ec42efa59"
+  },
+  {
+   "id": "bungeeinline",
+   "name": "Bungee Inline",
+   "cats": [
+    "Retro",
+    "Bold"
+   ],
+   "size": 152376,
+   "sha": "0444b261d5"
+  },
+  {
+   "id": "kanit",
+   "name": "Kanit Black",
+   "cats": [
+    "Bold",
+    "Cinematic"
+   ],
+   "size": 176856,
+   "sha": "ad5e2ec70b"
+  },
+  {
+   "id": "barlowcond",
+   "name": "Barlow Condensed",
+   "cats": [
+    "Bold",
+    "Cinematic",
+    "Simple"
+   ],
+   "size": 110296,
+   "sha": "1a548eb6ec"
+  },
+  {
+   "id": "fjalla",
+   "name": "Fjalla One",
+   "cats": [
+    "Bold",
+    "Simple"
+   ],
+   "size": 209052,
+   "sha": "2dfd63b14b"
+  },
+  {
+   "id": "passion",
+   "name": "Passion One",
+   "cats": [
+    "Bold",
+    "Playful"
+   ],
+   "size": 24940,
+   "sha": "4c4cb44812"
+  },
+  {
+   "id": "lilita",
+   "name": "Lilita One",
+   "cats": [
+    "Bold",
+    "Playful"
+   ],
+   "size": 28092,
+   "sha": "70b4f26a47"
+  },
+  {
+   "id": "chewy",
+   "name": "Chewy",
+   "cats": [
+    "Playful"
+   ],
+   "size": 41248,
+   "sha": "c7c528f50a"
+  },
+  {
+   "id": "knewave",
+   "name": "Knewave",
+   "cats": [
+    "Playful",
+    "Handwritten"
+   ],
+   "size": 32460,
+   "sha": "44caa314c5"
+  },
+  {
+   "id": "satisfy",
+   "name": "Satisfy",
+   "cats": [
+    "Handwritten",
+    "Elegant"
+   ],
+   "size": 47928,
+   "sha": "353b423080"
+  },
+  {
+   "id": "sigmar",
+   "name": "Sigmar",
+   "cats": [
+    "Bold",
+    "Playful"
+   ],
+   "size": 209084,
+   "sha": "fd2245dd3c"
+  },
+  {
+   "id": "ultra",
+   "name": "Ultra",
+   "cats": [
+    "Bold",
+    "Cinematic"
+   ],
+   "size": 52472,
+   "sha": "d5391bc11e"
+  },
+  {
+   "id": "racing",
+   "name": "Racing Sans One",
+   "cats": [
+    "Bold",
+    "Tech"
+   ],
+   "size": 145796,
+   "sha": "cb9536d778"
+  },
+  {
+   "id": "faster",
+   "name": "Faster One (speed)",
+   "cats": [
+    "Retro",
+    "Tech"
+   ],
+   "size": 94044,
+   "sha": "72539e1480"
+  },
+  {
+   "id": "nosifer",
+   "name": "Nosifer (horror)",
+   "cats": [
+    "Seasonal",
+    "Cinematic"
+   ],
+   "size": 43272,
+   "sha": "6de94893eb"
+  },
+  {
+   "id": "biryani",
+   "name": "Biryani (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold"
+   ],
+   "size": 179936,
+   "sha": "8b9b67cb83"
+  },
+  {
+   "id": "halant",
+   "name": "Halant (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 289408,
+   "sha": "808b34c596"
+  },
+  {
+   "id": "jaldi",
+   "name": "Jaldi (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 460664,
+   "sha": "b67dff855b"
+  },
+  {
+   "id": "kadwa",
+   "name": "Kadwa (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 251420,
+   "sha": "98245ddc92"
+  },
+  {
+   "id": "khula",
+   "name": "Khula (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 158356,
+   "sha": "0a3b016eb2"
+  },
+  {
+   "id": "sarala",
+   "name": "Sarala (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 241592,
+   "sha": "ebb4a2f1d7"
+  },
+  {
+   "id": "sumana",
+   "name": "Sumana (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 211548,
+   "sha": "3f52425719"
+  },
+  {
+   "id": "yantramanav",
+   "name": "Yantramanav (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple",
+    "Bold"
+   ],
+   "size": 153872,
+   "sha": "fd87fac04b"
+  },
+  {
+   "id": "pragatinarrow",
+   "name": "Pragati Narrow (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold",
+    "Cinematic"
+   ],
+   "size": 377784,
+   "sha": "05018b5eca"
+  },
+  {
+   "id": "ranga",
+   "name": "Ranga (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Playful"
+   ],
+   "size": 119128,
+   "sha": "ad3de53de4"
+  },
+  {
+   "id": "inknutantiqua",
+   "name": "Inknut Antiqua (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Retro"
+   ],
+   "size": 393736,
+   "sha": "1a88e116fa"
+  },
+  {
+   "id": "akshar",
+   "name": "Akshar (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold"
+   ],
+   "size": 320136,
+   "sha": "362a7fbfb9"
+  },
+  {
+   "id": "notosansdevanagari",
+   "name": "Noto Sans (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 641944,
+   "sha": "13e6eba10a"
+  },
+  {
+   "id": "notoserifdevanagari",
+   "name": "Noto Serif (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 757692,
+   "sha": "9a44f929ec"
+  },
+  {
+   "id": "martelsans",
+   "name": "Martel Sans (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 153396,
+   "sha": "77519c7c9f"
+  },
+  {
+   "id": "ekmukta",
+   "name": "Ek Mukta (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 432280,
+   "sha": "3b9c1374fa"
+  },
+  {
+   "id": "rhodiumlibre",
+   "name": "Rhodium (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Bold"
+   ],
+   "size": 233792,
+   "sha": "9ab1ab59ea"
+  },
+  {
+   "id": "vesperlibre",
+   "name": "Vesper (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 166124,
+   "sha": "3528f1ebeb"
+  },
+  {
+   "id": "sahitya",
+   "name": "Sahitya (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 261652,
+   "sha": "52a8da8c9f"
+  },
+  {
+   "id": "glegoo",
+   "name": "Glegoo (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Retro"
+   ],
+   "size": 271368,
+   "sha": "43b0c5fd6b"
+  },
+  {
+   "id": "amiko",
+   "name": "Amiko (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Simple"
+   ],
+   "size": 192880,
+   "sha": "5f013b0ba2"
+  },
+  {
+   "id": "asar",
+   "name": "Asar (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Elegant"
+   ],
+   "size": 669032,
+   "sha": "59ca1ea403"
+  },
+  {
+   "id": "dekko",
+   "name": "Dekko (हिंदी)",
+   "cats": [
+    "Hindi",
+    "Handwritten"
+   ],
+   "size": 271164,
+   "sha": "fa74c6aad3"
+  },
+  {
+   "id": "kalnia",
+   "name": "Kalnia",
+   "cats": [
+    "Elegant",
+    "Cinematic"
+   ],
+   "size": 116460,
+   "sha": "d8e0accd0d"
+  },
+  {
+   "id": "inter",
+   "name": "Inter",
+   "cats": [
+    "Simple"
+   ],
+   "size": 876576,
+   "sha": "97d4f3722d"
+  },
+  {
+   "id": "lato",
+   "name": "Lato",
+   "cats": [
+    "Simple"
+   ],
+   "size": 656568,
+   "sha": "29eb192629"
+  },
+  {
+   "id": "raleway",
+   "name": "Raleway",
+   "cats": [
+    "Simple",
+    "Elegant"
+   ],
+   "size": 312352,
+   "sha": "c47cb1cc13"
+  },
+  {
+   "id": "nunito",
+   "name": "Nunito",
+   "cats": [
+    "Simple",
+    "Playful"
+   ],
+   "size": 276932,
+   "sha": "3aff2b496d"
+  },
+  {
+   "id": "quicksand",
+   "name": "Quicksand",
+   "cats": [
+    "Simple",
+    "Playful"
+   ],
+   "size": 124824,
+   "sha": "42233ea07c"
+  },
+  {
+   "id": "comfortaa",
+   "name": "Comfortaa",
+   "cats": [
+    "Playful",
+    "Simple"
+   ],
+   "size": 201756,
+   "sha": "9a11b3e21d"
+  },
+  {
+   "id": "fredoka",
+   "name": "Fredoka",
+   "cats": [
+    "Playful",
+    "Bold"
+   ],
+   "size": 159184,
+   "sha": "071c16b87b"
+  },
+  {
+   "id": "worksans",
+   "name": "Work Sans",
+   "cats": [
+    "Simple"
+   ],
+   "size": 361072,
+   "sha": "2a4021bb80"
+  },
+  {
+   "id": "dmserifdisplay",
+   "name": "DM Serif Display",
+   "cats": [
+    "Elegant",
+    "Cinematic"
+   ],
+   "size": 76580,
+   "sha": "212553bf30"
+  },
+  {
+   "id": "spacegrotesk",
+   "name": "Space Grotesk",
+   "cats": [
+    "Tech",
+    "Simple"
+   ],
+   "size": 136676,
+   "sha": "dc03dcd18b"
+  },
+  {
+   "id": "syne",
+   "name": "Syne",
+   "cats": [
+    "Bold",
+    "Tech"
+   ],
+   "size": 146980,
+   "sha": "050a3e3f6b"
+  },
+  {
+   "id": "unbounded",
+   "name": "Unbounded",
+   "cats": [
+    "Bold",
+    "Tech"
+   ],
+   "size": 778272,
+   "sha": "655bdf5d22"
+  },
+  {
+   "id": "bricolagegrotesque",
+   "name": "Bricolage Grotesque",
+   "cats": [
+    "Bold",
+    "Simple"
+   ],
+   "size": 408496,
+   "sha": "eb41484bba"
+  },
+  {
+   "id": "rubikmonoone",
+   "name": "Rubik Mono One",
+   "cats": [
+    "Bold",
+    "Tech"
+   ],
+   "size": 141088,
+   "sha": "898f43896e"
+  },
+  {
+   "id": "rubikbubbles",
+   "name": "Rubik Bubbles",
+   "cats": [
+    "Playful"
+   ],
+   "size": 219564,
+   "sha": "1a8297698e"
+  },
+  {
+   "id": "rubikwetpaint",
+   "name": "Rubik Wet Paint",
+   "cats": [
+    "Seasonal",
+    "Playful"
+   ],
+   "size": 442628,
+   "sha": "bc94519e9c"
+  },
+  {
+   "id": "gloriahallelujah",
+   "name": "Gloria Hallelujah",
+   "cats": [
+    "Handwritten",
+    "Playful"
+   ],
+   "size": 59812,
+   "sha": "1feb56fac9"
+  },
+  {
+   "id": "indieflower",
+   "name": "Indie Flower",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 108196,
+   "sha": "a4e05b6cd5"
+  },
+  {
+   "id": "shadowsintolight",
+   "name": "Shadows Into Light",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 54304,
+   "sha": "08ab8c91cf"
+  },
+  {
+   "id": "amaticsc",
+   "name": "Amatic SC",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 151624,
+   "sha": "c33c7a9030"
+  },
+  {
+   "id": "patrickhand",
+   "name": "Patrick Hand",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 214772,
+   "sha": "0a3c5153b2"
+  },
+  {
+   "id": "allura",
+   "name": "Allura",
+   "cats": [
+    "Elegant",
+    "Handwritten"
+   ],
+   "size": 246632,
+   "sha": "b301dc4388"
+  },
+  {
+   "id": "alexbrush",
+   "name": "Alex Brush",
+   "cats": [
+    "Elegant",
+    "Handwritten"
+   ],
+   "size": 116244,
+   "sha": "c4bf8b453f"
+  },
+  {
+   "id": "parisienne",
+   "name": "Parisienne",
+   "cats": [
+    "Elegant",
+    "Handwritten"
+   ],
+   "size": 61248,
+   "sha": "38ab1f96d6"
+  },
+  {
+   "id": "tangerine",
+   "name": "Tangerine",
+   "cats": [
+    "Elegant",
+    "Handwritten"
+   ],
+   "size": 60648,
+   "sha": "e201c02221"
+  },
+  {
+   "id": "cookie",
+   "name": "Cookie",
+   "cats": [
+    "Handwritten",
+    "Retro"
+   ],
+   "size": 43800,
+   "sha": "a10d4f6d0f"
+  },
+  {
+   "id": "kaushanscript",
+   "name": "Kaushan Script",
+   "cats": [
+    "Handwritten",
+    "Bold"
+   ],
+   "size": 210672,
+   "sha": "65498e14d4"
+  },
+  {
+   "id": "courgette",
+   "name": "Courgette",
+   "cats": [
+    "Handwritten"
+   ],
+   "size": 122072,
+   "sha": "69fdf9b8db"
+  },
+  {
+   "id": "lora",
+   "name": "Lora",
+   "cats": [
+    "Elegant"
+   ],
+   "size": 212196,
+   "sha": "2b770fae41"
+  },
+  {
+   "id": "cormorantgaramond",
+   "name": "Cormorant Garamond",
+   "cats": [
+    "Elegant",
+    "Cinematic"
+   ],
+   "size": 1195560,
+   "sha": "1fd1af212c"
+  },
+  {
+   "id": "ebgaramond",
+   "name": "EB Garamond",
+   "cats": [
+    "Elegant"
+   ],
+   "size": 851176,
+   "sha": "00c7d1e9e7"
+  },
+  {
+   "id": "sora",
+   "name": "Sora",
+   "cats": [
+    "Simple",
+    "Tech"
+   ],
+   "size": 111400,
+   "sha": "dbee2c4c57"
+  },
+  {
+   "id": "exo2",
+   "name": "Exo 2",
+   "cats": [
+    "Tech"
+   ],
+   "size": 303940,
+   "sha": "ee4015e5c5"
+  },
+  {
+   "id": "electrolize",
+   "name": "Electrolize",
+   "cats": [
+    "Tech"
+   ],
+   "size": 55712,
+   "sha": "9054f61b03"
+  },
+  {
+   "id": "sharetechmono",
+   "name": "Share Tech Mono",
+   "cats": [
+    "Tech",
+    "Retro"
+   ],
+   "size": 43272,
+   "sha": "a6378d9adc"
+  },
+  {
+   "id": "vt323",
+   "name": "VT323 (pixel)",
+   "cats": [
+    "Retro",
+    "Tech"
+   ],
+   "size": 153116,
+   "sha": "5b82551f04"
+  },
+  {
+   "id": "silkscreen",
+   "name": "Silkscreen",
+   "cats": [
+    "Retro",
+    "Playful"
+   ],
+   "size": 32220,
+   "sha": "de8dc4f3d8"
+  },
+  {
+   "id": "monofett",
+   "name": "Monofett",
+   "cats": [
+    "Retro"
+   ],
+   "size": 72328,
+   "sha": "d22f638244"
+  },
+  {
+   "id": "codystar",
+   "name": "Codystar",
+   "cats": [
+    "Retro",
+    "Seasonal"
+   ],
+   "size": 106500,
+   "sha": "ee016b9293"
+  },
+  {
+   "id": "frijole",
+   "name": "Frijole",
+   "cats": [
+    "Seasonal",
+    "Playful"
+   ],
+   "size": 227836,
+   "sha": "7f7b0dbcff"
+  },
+  {
+   "id": "eater",
+   "name": "Eater (horror)",
+   "cats": [
+    "Seasonal"
+   ],
+   "size": 83928,
+   "sha": "845927750c"
+  },
+  {
+   "id": "butcherman",
+   "name": "Butcherman (horror)",
+   "cats": [
+    "Seasonal"
+   ],
+   "size": 66100,
+   "sha": "4178ea7944"
+  },
+  {
+   "id": "metalmania",
+   "name": "Metal Mania",
+   "cats": [
+    "Seasonal",
+    "Bold"
+   ],
+   "size": 254568,
+   "sha": "ef15ce7447"
+  },
+  {
+   "id": "pirataone",
+   "name": "Pirata One",
+   "cats": [
+    "Cinematic",
+    "Seasonal"
+   ],
+   "size": 56316,
+   "sha": "663bde04ea"
+  },
+  {
+   "id": "newrocker",
+   "name": "New Rocker",
+   "cats": [
+    "Cinematic",
+    "Retro"
+   ],
+   "size": 173224,
+   "sha": "6a703efce9"
+  },
+  {
+   "id": "fascinate",
+   "name": "Fascinate",
+   "cats": [
+    "Retro",
+    "Bold"
+   ],
+   "size": 51900,
+   "sha": "3c38ceb15e"
+  },
+  {
+   "id": "fugazone",
+   "name": "Fugaz One",
+   "cats": [
+    "Bold",
+    "Tech"
+   ],
+   "size": 27868,
+   "sha": "559deedc35"
+  },
+  {
+   "id": "wallpoet",
+   "name": "Wallpoet",
+   "cats": [
+    "Tech",
+    "Bold"
+   ],
+   "size": 39904,
+   "sha": "af4233deba"
+  },
+  {
+   "id": "carterone",
+   "name": "Carter One",
+   "cats": [
+    "Playful",
+    "Bold"
+   ],
+   "size": 66532,
+   "sha": "e6ba324a74"
+  },
+  {
+   "id": "concertone",
+   "name": "Concert One",
+   "cats": [
+    "Playful",
+    "Bold"
+   ],
+   "size": 71028,
+   "sha": "08d9bb7bf2"
+  },
+  {
+   "id": "boogaloo",
+   "name": "Boogaloo",
+   "cats": [
+    "Playful"
+   ],
+   "size": 33960,
+   "sha": "9e734743e5"
+  },
+  {
+   "id": "gochihand",
+   "name": "Gochi Hand",
+   "cats": [
+    "Handwritten",
+    "Playful"
+   ],
+   "size": 37352,
+   "sha": "8a0fea054c"
+  },
+  {
+   "id": "sedgwickave",
+   "name": "Sedgwick Ave",
+   "cats": [
+    "Handwritten",
+    "Bold"
+   ],
+   "size": 145332,
+   "sha": "6e5e1d7f22"
+  },
+  {
+   "id": "bungeehairline",
+   "name": "Bungee Hairline",
+   "cats": [
+    "Tech",
+    "Retro"
+   ],
+   "size": 104700,
+   "sha": "4134ec9685"
+  },
+  {
+   "id": "blackhansans",
+   "name": "Black Han Sans",
+   "cats": [
+    "Bold"
+   ],
+   "size": 998424,
+   "sha": "5cddca3903"
+  },
+  {
+   "id": "dmsans",
+   "name": "DM Sans",
+   "cats": [
+    "Simple"
+   ],
+   "size": 240164,
+   "sha": "7e47b9a429"
+  },
+  {
+   "id": "archivo",
+   "name": "Archivo",
+   "cats": [
+    "Simple",
+    "Bold"
+   ],
+   "size": 658596,
+   "sha": "7b9deb8883"
+  },
+  {
+   "id": "sixtyfour",
+   "name": "Sixtyfour (pixel)",
+   "cats": [
+    "Retro",
+    "Tech"
+   ],
+   "size": 71536,
+   "sha": "c99ec4aa69"
+  },
+  {
+   "id": "foldit",
+   "name": "Foldit (3D)",
+   "cats": [
+    "Playful",
+    "Tech"
+   ],
+   "size": 520484,
+   "sha": "f37f6f069e"
+  },
+  {
+   "id": "tiltwarp",
+   "name": "Tilt Warp (3D)",
+   "cats": [
+    "Bold",
+    "Playful"
+   ],
+   "size": 256812,
+   "sha": "29c51b95df"
+  },
+  {
+   "id": "tiltprism",
+   "name": "Tilt Prism (3D)",
+   "cats": [
+    "Tech",
+    "Retro"
+   ],
+   "size": 1049672,
+   "sha": "64ff5ea40c"
+  }
+ ]
+}
