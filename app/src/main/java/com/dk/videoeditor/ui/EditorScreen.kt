@@ -51,7 +51,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -64,6 +64,8 @@ class Pickers(
     val sticker: () -> Unit,
     val replaceClip: () -> Unit,
     val replaceAudio: () -> Unit,
+    /** gallery picture as the background behind a cut-out */
+    val background: () -> Unit = {},
 )
 
 fun persist(ctx: android.content.Context, uri: Uri) {
@@ -94,6 +96,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     val pickMedia = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(50)) { list ->
         if (list.isNotEmpty()) { list.forEach { persist(ctx, it) }; vm.addMainMedia(list) }
     }
+    val pickBackground = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> u?.let { vm.setCutoutBackgroundFromGallery(it) } }
     val pickOverlay = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> u?.let { persist(ctx, it); vm.addOverlay(it) } }
     val pickAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addAudioFile(it) } }
     val pickVideoAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addAudioFile(it, extractedFromVideo = true) } }
@@ -111,6 +114,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
             sticker = { pickSticker.launch(arrayOf("image/png", "image/webp", "image/*")) },
             replaceClip = { pickReplace.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
             replaceAudio = { pickReplaceAudio.launch(arrayOf("audio/*", "video/*")) },
+            background = { pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
         )
     }
 
@@ -335,6 +339,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
                 ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
                 ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
+                ToolButton(Icons.Default.Landscape, "बैकग्राउंड") { open(Panel.BACKGROUND) }
                 ToolButton(Icons.Default.RecordVoiceOver, "Voice enhance", active = c.voiceEnhance, enabled = c.hasAudio) {
                     vm.updateClip(c.id) { it.copy(voiceEnhance = !it.voiceEnhance) }
                     vm.toast(if (!c.voiceEnhance) "Voice enhance on" else "Voice enhance off")
@@ -429,6 +434,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
                 ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
+                if (o.kind == OverlayKind.CUTOUT_SEQUENCE || o.kind == OverlayKind.STICKER_IMAGE || o.bgFor != null) ToolButton(Icons.Default.Landscape, "बैकग्राउंड") { open(Panel.BACKGROUND) }
                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.STICKER_IMAGE) ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
                 ToolButton(Icons.Default.Flip, "Mirror", active = o.mirror) { vm.updateOverlay(o.id) { it.copy(mirror = !it.mirror) } }
                 ToolButton(Icons.Default.Opacity, "Opacity") { open(Panel.OPACITY) }

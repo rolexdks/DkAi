@@ -407,6 +407,8 @@ data class OverlayItem(
     @Transient val status: String? = null, // e.g. "Cutting out..."
     val name: String = "Overlay",
     val lane: Int = 0,
+    /** Set on a background picture: id of the cut-out it sits behind. */
+    val bgFor: String? = null,
 ) {
     val endMs get() = startMs + durationMs
 }

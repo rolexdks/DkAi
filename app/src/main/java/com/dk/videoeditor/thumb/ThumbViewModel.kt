@@ -255,6 +255,21 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         tool = ThumbTool.NONE
     }
 
+    /** Background picture (library or gallery): covers the canvas, sits at the bottom, replaces the last one. */
+    fun setBackgroundPhoto(uri: String) {
+        val a = aspectOf(uri, -1)
+        val canvasAspect = project.h.toFloat() / project.w
+        val w = if (a < canvasAspect) canvasAspect / a else 1f
+        val old = project.layers.filter { it.type == LayerType.PHOTO && it.name == "Background" }.map { it.id }.toSet()
+        val l = ThumbLayer(type = LayerType.PHOTO, name = "Background", uri = uri, aspect = a, w = w)
+        commit(project.copy(layers = listOf(l) + project.layers.filter { it.id !in old }))
+        toast(if (old.isEmpty()) "बैकग्राउंड लग गया" else "बैकग्राउंड बदल गया")
+    }
+
+    fun removeBackgroundPhoto() = commit(project.copy(layers = project.layers.filter { !(it.type == LayerType.PHOTO && it.name == "Background") }))
+
+    val hasBackgroundPhoto get() = project.layers.any { it.type == LayerType.PHOTO && it.name == "Background" }
+
     fun addText(s: String = "YOUR TITLE", hindi: Boolean = false) {
         val l = ThumbTemplates.text(
             if (hindi) "आपका टाइटल" else s, 0.5f, 0.5f, if (hindi) "teko" else "anton", 48f, 0xFFFFFFFF.toInt(),

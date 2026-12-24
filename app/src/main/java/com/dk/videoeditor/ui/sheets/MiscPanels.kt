@@ -63,7 +63,8 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.ADJUST -> AdjustPanel(vm, close)
         Panel.FILTERS -> FiltersPanel(vm, close)
         Panel.SFX -> SfxPanel(vm, pickers, close)
-        Panel.CUTOUT_MENU -> CutoutMenu(vm, close) { setPanel(Panel.CUTOUT_BRUSH) }
+        Panel.CUTOUT_MENU -> CutoutMenu(vm, close, onBackground = { setPanel(Panel.BACKGROUND) }) { setPanel(Panel.CUTOUT_BRUSH) }
+        Panel.BACKGROUND -> CutoutBackgroundPanel(vm, pickers, close)
         Panel.CUTOUT_BRUSH -> CutoutBrush(vm, close)
         Panel.STICKER -> StickerPanel(vm, pickers, close)
         Panel.AUDIO_EDIT -> AudioEditPanel(vm, close)
@@ -214,12 +215,15 @@ private fun previewFilter(g: ColorGrade): ColorFilter? {
 
 // ------------------------------------------------------------------ cutout
 @Composable
-fun CutoutMenu(vm: EditorViewModel, onDone: () -> Unit, onCustom: () -> Unit) {
+fun CutoutMenu(vm: EditorViewModel, onDone: () -> Unit, onBackground: () -> Unit = {}, onCustom: () -> Unit) {
     ToolPanel("Cutout", onDone) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val hd = com.dk.videoeditor.engine.cutout.HdSegmenter.isReady
             CutCard(Modifier.weight(1f), Icons.Default.AutoAwesome, if (hd) "Auto HD" else "Auto", if (hd) "HD AI: perfect edges & hair" else "AI finds the person/subject") { vm.cutout(null); onDone() }
             CutCard(Modifier.weight(1f), Icons.Default.Brush, "Custom", "Dots, lasso & zoom - select and remove") { onCustom() }
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+            CutCard(Modifier.weight(1f), Icons.Default.Landscape, "बैकग्राउंड लगाएँ", "कटआउट के पीछे 100+ बैकग्राउंड या गैलरी से अपनी फ़ोटो") { onBackground() }
         }
         com.dk.videoeditor.ui.HdModelCard(Modifier.padding(top = 10.dp))
         if (com.dk.videoeditor.engine.cutout.HdSegmenter.isReady && vm.selectedClip() != null)
@@ -277,5 +281,22 @@ fun StickerPanel(vm: EditorViewModel, pickers: Pickers, onDone: () -> Unit) {
                 }
             }
         }
+    }
+}
+
+// ------------------------------------------------------------------ background behind a cut-out
+@Composable
+fun CutoutBackgroundPanel(vm: EditorViewModel, pickers: Pickers, onDone: () -> Unit) {
+    ToolPanel("बैकग्राउंड (कटआउट के पीछे)", onDone) {
+        val cut = vm.cutoutForBackground()
+        if (cut == null) Text(
+            "अभी कोई कटआउट नहीं है। पहले वीडियो या फ़ोटो चुनें → Cutout → Auto दबाएँ। व्यक्ति/चीज़ अलग होते ही यहाँ से उसके पीछे बैकग्राउंड लगा सकते हैं।",
+            color = DkColors.Yellow, fontSize = 12.sp, modifier = Modifier.padding(bottom = 6.dp),
+        )
+        com.dk.videoeditor.ui.BackgroundPicker(
+            onGallery = pickers.background,
+            onPick = { f -> vm.setCutoutBackground(f.uri.toString(), f.width, f.height) },
+            onRemove = if (vm.hasCutoutBackground()) ({ vm.removeCutoutBackground() }) else null,
+        )
     }
 }

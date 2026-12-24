@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "categories": [
+  "Gradient",
+  "Studio",
+  "Bokeh",
+  "Neon",
+  "Light",
+  "Abstract",
+  "Space",
+  "Festival",
+  "Nature",
+  "City",
+  "Pastel"
+ ],
+ "backgrounds": [
+  {
+   "id": "grad_sunset",
+   "name": "Gradient Sunset",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 161539,
+   "sha": "4fa2fd03ba"
+  },
+  {
+   "id": "grad_ocean",
+   "name": "Gradient Ocean",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 163267,
+   "sha": "5bc97f5383"
+  },
+  {
+   "id": "grad_peach",
+   "name": "Gradient Peach",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 114709,
+   "sha": "6b9d4ab7d9"
+  },
+  {
+   "id": "grad_mint",
+   "name": "Gradient Mint",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 160998,
+   "sha": "1b5a810e6b"
+  },
+  {
+   "id": "grad_royal",
+   "name": "Gradient Royal",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 162943,
+   "sha": "1ca46becad"
+  },
+  {
+   "id": "grad_candy",
+   "name": "Gradient Candy",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 163272,
+   "sha": "a6cb5aaf34"
+  },
+  {
+   "id": "grad_gold",
+   "name": "Gradient Gold",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 162687,
+   "sha": "14f7b7e135"
+  },
+  {
+   "id": "grad_fire",
+   "name": "Gradient Fire",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 169697,
+   "sha": "93733443c2"
+  },
+  {
+   "id": "grad_aqua",
+   "name": "Gradient Aqua",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 153747,
+   "sha": "31b5a849e9"
+  },
+  {
+   "id": "grad_lavender",
+   "name": "Gradient Lavender",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 156819,
+   "sha": "d4e2995395"
+  },
+  {
+   "id": "grad_forest",
+   "name": "Gradient Forest",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 160355,
+   "sha": "d8a6bedb4f"
+  },
+  {
+   "id": "grad_night",
+   "name": "Gradient Night",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 159752,
+   "sha": "017b4bb691"
+  },
+  {
+   "id": "grad_rose",
+   "name": "Gradient Rose",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 161257,
+   "sha": "b31bf89868"
+  },
+  {
+   "id": "grad_lemon",
+   "name": "Gradient Lemon",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 121790,
+   "sha": "c926f5f072"
+  },
+  {
+   "id": "grad_ice",
+   "name": "Gradient Ice",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 145113,
+   "sha": "7662794014"
+  },
+  {
+   "id": "grad_mono",
+   "name": "Gradient Mono",
+   "cat": "Gradient",
+   "w": 1080,
+   "h": 1920,
+   "size": 159105,
+   "sha": "1d07d254f9"
+  },
+  {
+   "id": "studio_royal",
+   "name": "Studio Royal",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 165838,
+   "sha": "665b35ed79"
+  },
+  {
+   "id": "studio_night",
+   "name": "Studio Night",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 137636,
+   "sha": "449b43993d"
+  },
+  {
+   "id": "studio_rose",
+   "name": "Studio Rose",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 172453,
+   "sha": "084ec8ea7a"
+  },
+  {
+   "id": "studio_mono",
+   "name": "Studio Mono",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 166598,
+   "sha": "1195135c47"
+  },
+  {
+   "id": "studio_fire",
+   "name": "Studio Fire",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 162698,
+   "sha": "d72685fe12"
+  },
+  {
+   "id": "studio_forest",
+   "name": "Studio Forest",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 167223,
+   "sha": "10bdd5198a"
+  },
+  {
+   "id": "studio_lavender",
+   "name": "Studio Lavender",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 162992,
+   "sha": "a2c5c03e8c"
+  },
+  {
+   "id": "studio_ocean",
+   "name": "Studio Ocean",
+   "cat": "Studio",
+   "w": 1080,
+   "h": 1920,
+   "size": 165686,
+   "sha": "f399d949c7"
+  },
+  {
+   "id": "bokeh_gold",
+   "name": "Bokeh Gold",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 72158,
+   "sha": "fa04cc6104"
+  },
+  {
+   "id": "bokeh_candy",
+   "name": "Bokeh Candy",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 76549,
+   "sha": "dbeb49dc06"
+  },
+  {
+   "id": "bokeh_aqua",
+   "name": "Bokeh Aqua",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 62222,
+   "sha": "0722e9754a"
+  },
+  {
+   "id": "bokeh_rose",
+   "name": "Bokeh Rose",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 72895,
+   "sha": "706f007852"
+  },
+  {
+   "id": "bokeh_fire",
+   "name": "Bokeh Fire",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 80707,
+   "sha": "9834cb5f34"
+  },
+  {
+   "id": "bokeh_mint",
+   "name": "Bokeh Mint",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 75983,
+   "sha": "abc0ae04e4"
+  },
+  {
+   "id": "bokeh_night",
+   "name": "Bokeh Night",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 58559,
+   "sha": "d69be4fa98"
+  },
+  {
+   "id": "bokeh_lavender",
+   "name": "Bokeh Lavender",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 72514,
+   "sha": "55a83bbc18"
+  },
+  {
+   "id": "bokeh_sunset",
+   "name": "Bokeh Sunset",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 75951,
+   "sha": "927c90d66e"
+  },
+  {
+   "id": "bokeh_ice",
+   "name": "Bokeh Ice",
+   "cat": "Bokeh",
+   "w": 1080,
+   "h": 1920,
+   "size": 69296,
+   "sha": "ec5c429513"
+  },
+  {
+   "id": "neon_purple",
+   "name": "Neon Grid Purple",
+   "cat": "Neon",
+   "w": 1080,
+   "h": 1920,
+   "size": 158493,
+   "sha": "548cb5ed4e"
+  },
+  {
+   "id": "neon_blue",
+   "name": "Neon Grid Blue",
+   "cat": "Neon",
+   "w": 1080,
+   "h": 1920,
+   "size": 179201,
+   "sha": "ae6c4ee9d0"
+  },
+  {
+   "id": "neon_orange",
+   "name": "Neon Grid Orange",
+   "cat": "Neon",
+   "w": 1080,
+   "h": 1920,
+   "size": 187584,
+   "sha": "51217af1a7"
+  },
+  {
+   "id": "neon_green",
+   "name": "Neon Grid Green",
+   "cat": "Neon",
+   "w": 1080,
+   "h": 1920,
+   "size": 189408,
+   "sha": "07082ee3d9"
+  },
+  {
+   "id": "neon_pink",
+   "name": "Neon Grid Pink",
+   "cat": "Neon",
+   "w": 1080,
+   "h": 1920,
+   "size": 167695,
+   "sha": "95b9afaee1"
+  },
+  {
+   "id": "neon_red",
+   "name": "Neon Grid Red",
+   "cat": "Neon",
+   "w": 1080,
+   "h": 1920,
+   "size": 168286,
+   "sha": "5aeb7705c8"
+  },
+  {
+   "id": "rays_gold",
+   "name": "Light Rays Gold",
+   "cat": "Light",
+   "w": 1080,
+   "h": 1920,
+   "size": 179084,
+   "sha": "3cd4572b4f"
+  },
+  {
+   "id": "rays_ocean",
+   "name": "Light Rays Ocean",
+   "cat": "Light",
+   "w": 1080,
+   "h": 1920,
+   "size": 180824,
+   "sha": "eb5e4dc545"
+  },
+  {
+   "id": "rays_rose",
+   "name": "Light Rays Rose",
+   "cat": "Light",
+   "w": 1080,
+   "h": 1920,
+   "size": 181759,
+   "sha": "c30412637a"
+  },
+  {
+   "id": "rays_lavender",
+   "name": "Light Rays Lavender",
+   "cat": "Light",
+   "w": 1080,
+   "h": 1920,
+   "size": 180953,
+   "sha": "721e0aa6b6"
+  },
+  {
+   "id": "rays_forest",
+   "name": "Light Rays Forest",
+   "cat": "Light",
+   "w": 1080,
+   "h": 1920,
+   "size": 180881,
+   "sha": "4dc2a2b6e5"
+  },
+  {
+   "id": "rays_fire",
+   "name": "Light Rays Fire",
+   "cat": "Light",
+   "w": 1080,
+   "h": 1920,
+   "size": 179567,
+   "sha": "1151aa0894"
+  },
+  {
+   "id": "liquid_candy",
+   "name": "Liquid Candy",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 216470,
+   "sha": "f7aada0c25"
+  },
+  {
+   "id": "liquid_peach",
+   "name": "Liquid Peach",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 214151,
+   "sha": "c967efe238"
+  },
+  {
+   "id": "liquid_mint",
+   "name": "Liquid Mint",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 215636,
+   "sha": "dfe24ec919"
+  },
+  {
+   "id": "liquid_aqua",
+   "name": "Liquid Aqua",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 179909,
+   "sha": "047740633d"
+  },
+  {
+   "id": "liquid_lavender",
+   "name": "Liquid Lavender",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 215133,
+   "sha": "a74bc24af1"
+  },
+  {
+   "id": "liquid_sunset",
+   "name": "Liquid Sunset",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 220038,
+   "sha": "207479e098"
+  },
+  {
+   "id": "liquid_lemon",
+   "name": "Liquid Lemon",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 205827,
+   "sha": "6912f9ce36"
+  },
+  {
+   "id": "liquid_ice",
+   "name": "Liquid Ice",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 214102,
+   "sha": "bd068acb45"
+  },
+  {
+   "id": "liquid_rose",
+   "name": "Liquid Rose",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 214163,
+   "sha": "5894cee16c"
+  },
+  {
+   "id": "liquid_royal",
+   "name": "Liquid Royal",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 215571,
+   "sha": "169314552a"
+  },
+  {
+   "id": "space_violet",
+   "name": "Space Violet",
+   "cat": "Space",
+   "w": 1080,
+   "h": 1920,
+   "size": 128588,
+   "sha": "a293f36c75"
+  },
+  {
+   "id": "space_blue",
+   "name": "Space Blue",
+   "cat": "Space",
+   "w": 1080,
+   "h": 1920,
+   "size": 136388,
+   "sha": "21f1f8f666"
+  },
+  {
+   "id": "space_red",
+   "name": "Space Red",
+   "cat": "Space",
+   "w": 1080,
+   "h": 1920,
+   "size": 130917,
+   "sha": "fc414e5ad7"
+  },
+  {
+   "id": "space_teal",
+   "name": "Space Teal",
+   "cat": "Space",
+   "w": 1080,
+   "h": 1920,
+   "size": 137280,
+   "sha": "3a65807597"
+  },
+  {
+   "id": "space_gold",
+   "name": "Space Gold",
+   "cat": "Space",
+   "w": 1080,
+   "h": 1920,
+   "size": 134571,
+   "sha": "351228937b"
+  },
+  {
+   "id": "space_deep",
+   "name": "Space Deep",
+   "cat": "Space",
+   "w": 1080,
+   "h": 1920,
+   "size": 124314,
+   "sha": "8f976b2fa4"
+  },
+  {
+   "id": "fest_diwali_gold",
+   "name": "Diwali Gold",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 143225,
+   "sha": "b62ef26bfe"
+  },
+  {
+   "id": "fest_diwali_red",
+   "name": "Diwali Red",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 145089,
+   "sha": "6c289f19f2"
+  },
+  {
+   "id": "fest_diwali_purple",
+   "name": "Diwali Purple",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 143801,
+   "sha": "c1d4c3c171"
+  },
+  {
+   "id": "fest_wedding_gold",
+   "name": "Wedding Gold",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 140664,
+   "sha": "781bde62ea"
+  },
+  {
+   "id": "holi_1",
+   "name": "Holi Colours 1",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 285257,
+   "sha": "86629741c5"
+  },
+  {
+   "id": "holi_2",
+   "name": "Holi Colours 2",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 275553,
+   "sha": "1b6e8be884"
+  },
+  {
+   "id": "holi_3",
+   "name": "Holi Colours 3",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 283944,
+   "sha": "59e811f10d"
+  },
+  {
+   "id": "holi_4",
+   "name": "Holi Colours 4",
+   "cat": "Festival",
+   "w": 1080,
+   "h": 1920,
+   "size": 284925,
+   "sha": "ccfb9c7a5e"
+  },
+  {
+   "id": "poly_ocean",
+   "name": "Low Poly Ocean",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 36073,
+   "sha": "ae417f87bc"
+  },
+  {
+   "id": "poly_sunset",
+   "name": "Low Poly Sunset",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 49624,
+   "sha": "f7fd1a7328"
+  },
+  {
+   "id": "poly_forest",
+   "name": "Low Poly Forest",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 44088,
+   "sha": "725e9102f9"
+  },
+  {
+   "id": "poly_candy",
+   "name": "Low Poly Candy",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 25677,
+   "sha": "297e7ded44"
+  },
+  {
+   "id": "poly_royal",
+   "name": "Low Poly Royal",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 37398,
+   "sha": "a927f8f444"
+  },
+  {
+   "id": "poly_fire",
+   "name": "Low Poly Fire",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 47336,
+   "sha": "6a04ad8bc4"
+  },
+  {
+   "id": "poly_lavender",
+   "name": "Low Poly Lavender",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 39824,
+   "sha": "e0276d9758"
+  },
+  {
+   "id": "poly_mono",
+   "name": "Low Poly Mono",
+   "cat": "Abstract",
+   "w": 1080,
+   "h": 1920,
+   "size": 41275,
+   "sha": "d65c1095c5"
+  },
+  {
+   "id": "paper_pink",
+   "name": "Pastel Pink",
+   "cat": "Pastel",
+   "w": 1080,
+   "h": 1920,
+   "size": 211755,
+   "sha": "53390653d2"
+  },
+  {
+   "id": "paper_blue",
+   "name": "Pastel Blue",
+   "cat": "Pastel",
+   "w": 1080,
+   "h": 1920,
+   "size": 228038,
+   "sha": "a81b461e48"
+  },
+  {
+   "id": "paper_mint",
+   "name": "Pastel Mint",
+   "cat": "Pastel",
+   "w": 1080,
+   "h": 1920,
+   "size": 230670,
+   "sha": "10acbd4d84"
+  },
+  {
+   "id": "paper_cream",
+   "name": "Pastel Cream",
+   "cat": "Pastel",
+   "w": 1080,
+   "h": 1920,
+   "size": 224283,
+   "sha": "e2c9d638b3"
+  },
+  {
+   "id": "paper_lilac",
+   "name": "Pastel Lilac",
+   "cat": "Pastel",
+   "w": 1080,
+   "h": 1920,
+   "size": 229165,
+   "sha": "5867d5b97c"
+  },
+  {
+   "id": "paper_grey",
+   "name": "Pastel Grey",
+   "cat": "Pastel",
+   "w": 1080,
+   "h": 1920,
+   "size": 233085,
+   "sha": "d81fcffe02"
+  },
+  {
+   "id": "land_sunset",
+   "name": "Mountains Sunset",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 32472,
+   "sha": "5d9577878c"
+  },
+  {
+   "id": "land_dawn",
+   "name": "Mountains Dawn",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 35896,
+   "sha": "b09894671f"
+  },
+  {
+   "id": "land_blue",
+   "name": "Mountains Blue",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 33627,
+   "sha": "e036bfabfa"
+  },
+  {
+   "id": "land_green",
+   "name": "Mountains Green",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 33329,
+   "sha": "42c2f11855"
+  },
+  {
+   "id": "land_night",
+   "name": "Mountains Night",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 28433,
+   "sha": "88ed66f4b0"
+  },
+  {
+   "id": "land_orange",
+   "name": "Mountains Orange",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 34631,
+   "sha": "745bf35a6d"
+  },
+  {
+   "id": "land_pink",
+   "name": "Mountains Pink",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 32782,
+   "sha": "cc087a8f65"
+  },
+  {
+   "id": "land_violet",
+   "name": "Mountains Violet",
+   "cat": "Nature",
+   "w": 1080,
+   "h": 1920,
+   "size": 32485,
+   "sha": "0c346cb8a9"
+  },
+  {
+   "id": "city_blue",
+   "name": "City Night Blue",
+   "cat": "City",
+   "w": 1080,
+   "h": 1920,
+   "size": 89036,
+   "sha": "620c3381df"
+  },
+  {
+   "id": "city_purple",
+   "name": "City Night Purple",
+   "cat": "City",
+   "w": 1080,
+   "h": 1920,
+   "size": 95209,
+   "sha": "fea45093f8"
+  },
+  {
+   "id": "city_orange",
+   "name": "City Night Orange",
+   "cat": "City",
+   "w": 1080,
+   "h": 1920,
+   "size": 98708,
+   "sha": "44387de89f"
+  },
+  {
+   "id": "city_teal",
+   "name": "City Night Teal",
+   "cat": "City",
+   "w": 1080,
+   "h": 1920,
+   "size": 88301,
+   "sha": "99f39047fa"
+  }
+ ]
+}

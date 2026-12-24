@@ -1562,6 +1562,62 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    // ------------------------------------------------------------------ background behind a cut-out
+    private fun isCutout(o: OverlayItem) = o.status == null &&
+        (o.kind == OverlayKind.CUTOUT_SEQUENCE || (o.kind == OverlayKind.STICKER_IMAGE && o.uri?.contains("cut_") == true))
+
+    /** Cut-out the background goes behind: the selected one, else the newest. */
+    fun cutoutForBackground(): OverlayItem? {
+        val sel = selectedOverlay()
+        if (sel != null && isCutout(sel)) return sel
+        if (sel?.bgFor != null) project.overlays.firstOrNull { it.id == sel.bgFor }?.let { return it }
+        return project.overlays.lastOrNull { isCutout(it) }
+    }
+
+    fun hasCutoutBackground(): Boolean = cutoutForBackground()?.let { c -> project.overlays.any { it.bgFor == c.id } } == true
+
+    /**
+     * Puts a picture behind the cut-out (person / object) for the same time, filling the whole frame.
+     * Picking again replaces it. Without a cut-out it explains what to do.
+     */
+    fun setCutoutBackground(uri: String, w: Int, h: Int) {
+        val cut = cutoutForBackground()
+        if (cut == null) { toast("पहले Cutout करें: वीडियो चुनें → Cutout → Auto. फिर बैकग्राउंड लगेगा"); return }
+        val (W, H) = project.settings.outputSize()
+        val a = if (w > 0 && h > 0) h.toFloat() / w else 16f / 9f
+        val scale = maxOf(1f, H / (W * a)) * 1.002f // cover the whole frame
+        val old = project.overlays.firstOrNull { it.bgFor == cut.id }
+        val bg = OverlayItem(
+            id = old?.id ?: newId(), kind = OverlayKind.PHOTO, startMs = cut.startMs, durationMs = cut.durationMs,
+            uri = uri, width = w, height = h, transform = Transform(scale = scale), name = "Background", bgFor = cut.id,
+            lane = old?.lane ?: overlayLane(cut.startMs, cut.endMs),
+        )
+        val rest = project.overlays.filter { it.id != bg.id }
+        val i = rest.indexOfFirst { it.id == cut.id }.coerceAtLeast(0)
+        commit(project.copy(overlays = rest.take(i) + bg + rest.drop(i))) // drawn just under the cut-out
+        selection = Selection.Overlay(cut.id)
+        toast(if (old == null) "बैकग्राउंड लग गया" else "बैकग्राउंड बदल गया")
+    }
+
+    /** Gallery picture as background. */
+    fun setCutoutBackgroundFromGallery(uri: Uri) {
+        persist(uri)
+        viewModelScope.launch {
+            val o = withContext(Dispatchers.IO) {
+                android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { opt ->
+                    runCatching { ctx.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, opt) } }
+                }
+            }
+            setCutoutBackground(uri.toString(), o.outWidth, o.outHeight)
+        }
+    }
+
+    fun removeCutoutBackground() {
+        val cut = cutoutForBackground() ?: return
+        commit(project.copy(overlays = project.overlays.filter { it.bgFor != cut.id }))
+        toast("बैकग्राउंड हटा दिया")
+    }
+
     /** Auto background removal of one picture (HD model when downloaded), used by the select & remove editor. */
     suspend fun autoCutBitmap(b: Bitmap): Bitmap {
         val r = cutout.autoCut(b)

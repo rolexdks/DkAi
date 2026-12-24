@@ -332,7 +332,12 @@ private fun TemplatesPanel(vm: ThumbViewModel) {
 @Composable
 private fun BackgroundPanel(vm: ThumbViewModel, onPickBackground: () -> Unit) {
     val b = vm.project.background
-    PrimaryButton("Use a gallery photo as background", Modifier.fillMaxWidth()) { onPickBackground() }
+    com.dk.videoeditor.ui.BackgroundPicker(
+        onGallery = onPickBackground,
+        onPick = { f -> vm.setBackgroundPhoto(f.uri.toString()) },
+        onRemove = if (vm.hasBackgroundPhoto) ({ vm.removeBackgroundPhoto() }) else null,
+        gridHeight = 190,
+    )
     Text("Solid colour", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
     ChipRow { PALETTE.forEach { c -> ColorDot(Color(c), b.color == c && b.color2 == 0, 26) { vm.setBackground(b.copy(color = c, color2 = 0)) } } }
     Text("Gradient", color = DkColors.TextDim, fontSize = 12.sp)
