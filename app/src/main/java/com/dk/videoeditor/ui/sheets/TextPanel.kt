@@ -25,6 +25,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.asImageBitmap
+import kotlinx.coroutines.launch
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -177,8 +180,7 @@ val TEXT_PRESETS: List<TextPreset> = listOf(
 internal fun PresetTab(st: TextStyle, onPick: (TextPreset) -> Unit) {
     LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(230.dp)) {
         items(TEXT_PRESETS, key = { it.name }) { p ->
-            val f = FontLibrary.fonts.firstOrNull { it.id == p.previewFont }
-            val fam = remember(p.previewFont) { f?.let { FontFamily(Font(it.resId)) } ?: FontFamily.Default }
+            val fam = rememberDkFontFamily(p.previewFont)
             val look = remember(p.name) { p.apply(TextStyle()) }
             val sel = st.fontId == look.fontId && st.bg == look.bg && st.inMotion == look.animIn
             Column(
@@ -280,20 +282,72 @@ private fun MotionTile(
     }
 }
 
+/** Compose FontFamily of a DK font (bundled or downloaded). Default until it is on the phone. */
+@Composable
+internal fun rememberDkFontFamily(id: String): FontFamily {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val installed by FontLibrary.installed.collectAsState()
+    val ok = id in installed
+    LaunchedEffect(id) { FontLibrary.init(ctx); FontLibrary.ensure(listOf(id)) }
+    return remember(id, ok) {
+        if (!ok) FontFamily.Default
+        else runCatching { FontFamily(androidx.compose.ui.text.font.Typeface(FontLibrary.typeface(ctx, id))) }.getOrDefault(FontFamily.Default)
+    }
+}
+
 @Composable
 internal fun FontTab(selected: String, onPick: (String) -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(Unit) { FontLibrary.init(ctx) }
     var cat by remember { mutableStateOf("All") }
+    val all by FontLibrary.all.collectAsState()
+    val installed by FontLibrary.installed.collectAsState()
+    val downloading by FontLibrary.downloading.collectAsState()
+    val status by FontLibrary.status.collectAsState()
+    val scope = rememberCoroutineScope()
+    val list = remember(cat, all, installed) { FontLibrary.inCategory(cat) }
     Column {
-        ChipRow { FontLibrary.categories.forEach { c -> Chip(c, cat == c) { cat = c } } }
+        ChipRow { FontLibrary.categories.forEach { c -> Chip(FontLibrary.categoryHindi[c] ?: c, cat == c) { cat = c } } }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                status ?: "${all.size} फ़ॉन्ट · ${installed.size} फ़ोन में · बाकी टैप करते ही इंटरनेट से डाउनलोड होंगे",
+                color = if (status != null) DkColors.Danger else DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 2,
+            )
+            val missing = list.count { it.id !in installed }
+            if (missing > 0 && cat != "All") TextButton(onClick = { scope.launch { FontLibrary.downloadAll(list.map { it.id }) } }) {
+                Text("सब डाउनलोड ($missing)", color = DkColors.Yellow, fontSize = 11.sp)
+            }
+        }
         LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(190.dp)) {
-            items(FontLibrary.inCategory(cat), key = { it.id }) { f ->
-                val fam = remember(f.id) { FontFamily(Font(f.resId)) }
+            items(list, key = { it.id }) { f ->
+                val have = f.id in installed
+                val busy = f.id in downloading
                 Box(
                     Modifier.padding(4.dp).height(48.dp).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2)
                         .border(2.dp, if (f.id == selected) DkColors.Yellow else Color.Transparent, RoundedCornerShape(10.dp))
-                        .clickable { onPick(f.id) },
+                        .clickable {
+                            if (have) onPick(f.id)
+                            else scope.launch { if (FontLibrary.download(f.id)) onPick(f.id) }
+                        },
                     contentAlignment = Alignment.Center,
-                ) { Text(f.name, fontFamily = fam, color = DkColors.Text, fontSize = 14.sp, maxLines = 1) }
+                ) {
+                    if (have) {
+                        val fam = rememberDkFontFamily(f.id)
+                        Text(f.name, fontFamily = fam, color = DkColors.Text, fontSize = 14.sp, maxLines = 1, modifier = Modifier.padding(horizontal = 4.dp))
+                    } else {
+                        var bmp by remember(f.id) { mutableStateOf<android.graphics.Bitmap?>(null) }
+                        LaunchedEffect(f.id) { bmp = FontLibrary.preview(f.id) }
+                        val b = bmp
+                        if (b != null) androidx.compose.foundation.Image(
+                            b.asImageBitmap(), f.name, Modifier.fillMaxWidth().height(22.dp).padding(horizontal = 6.dp),
+                            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(DkColors.TextDim),
+                        ) else Text(f.name, color = DkColors.TextDim, fontSize = 12.sp, maxLines = 1)
+                        Box(Modifier.align(Alignment.TopEnd).padding(3.dp)) {
+                            if (busy) CircularProgressIndicator(Modifier.size(12.dp), strokeWidth = 1.5.dp, color = DkColors.Yellow)
+                            else Icon(androidx.compose.material.icons.Icons.Filled.Download, "डाउनलोड", Modifier.size(13.dp), tint = DkColors.Yellow)
+                        }
+                    }
+                }
             }
         }
     }

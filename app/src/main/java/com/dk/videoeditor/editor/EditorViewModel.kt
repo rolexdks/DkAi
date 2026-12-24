@@ -89,6 +89,9 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     init {
         frames.onAsyncLoaded = { viewModelScope.launch(Dispatchers.Main) { overlayTick++ } }
         com.dk.videoeditor.engine.effects.EffectLibrary.init(ctx)
+        com.dk.videoeditor.engine.render.FontLibrary.init(ctx)
+        // a font finished downloading -> preview redraws the texts with the real font
+        viewModelScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) overlayTick++ } }
         refreshProjects()
     }
 
@@ -124,6 +127,8 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         selection = Selection.None
         project = p
         inEditor = true
+        // fonts used by this project that are not on the phone yet download by themselves
+        com.dk.videoeditor.engine.render.FontLibrary.ensure(p.texts.map { it.style.fontId }.toSet())
         preview.update(p)
         preview.seekTo(0)
     }
@@ -1619,37 +1624,49 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ------------------------------------------------------------------ export
+    /**
+     * Export runs in [com.dk.videoeditor.engine.export.BackgroundExport]: it keeps going when you
+     * leave the app or lock the phone (foreground service + wake lock + notification).
+     */
     fun export() {
-        if (project.clips.isEmpty()) { toast("Add a video or photo first"); return }
+        if (project.clips.isEmpty()) { toast("पहले कोई वीडियो या फ़ोटो जोड़ें"); return }
+        if (com.dk.videoeditor.engine.export.BackgroundExport.running) { toast("एक्सपोर्ट पहले से चल रहा है"); return }
         preview.pause()
         saveNow()
-        val e = ExportEngine(ctx)
-        exporter = e
+        com.dk.videoeditor.engine.export.BackgroundExport.start(ctx, project)
+    }
+
+    init {
         viewModelScope.launch {
-            busy = Busy("Exporting…", 0f, cancellable = true)
-            try {
-                val uri = e.export(project) { p, label -> viewModelScope.launch(Dispatchers.Main) { busy = Busy("$label ${(p * 100).toInt()}%", p, true) } }
-                exportedUri = uri
-                val (ew, eh) = project.settings.outputSize()
-                val real = e.lastResult
-                toast(
-                    if (e.lastDownscaled && real != null) "Saved $real: this phone's encoder refused ${ew}×${eh}" else
-                        "Saved ${real ?: "${ew}×${eh}"} to Movies/DK Video Editor",
-                )
-            } catch (ex: ExportEngine.ExportCancelled) {
-                toast("Export cancelled")
-            } catch (ex: Throwable) {
-                toast("Export failed: ${ex.message}")
-            } finally {
-                busy = null
-                exporter = null
+            com.dk.videoeditor.engine.export.BackgroundExport.state.collect { s ->
+                when (s) {
+                    is com.dk.videoeditor.engine.export.BackgroundExport.State.Running ->
+                        busy = Busy("${s.label} ${(s.progress * 100).toInt()}%\nऐप बंद करें या फ़ोन लॉक करें, एक्सपोर्ट चलता रहेगा", s.progress, true)
+                    is com.dk.videoeditor.engine.export.BackgroundExport.State.Done -> {
+                        busy = null
+                        exportedUri = s.uri
+                        toast(
+                            if (s.downscaled && s.real != null) "Saved ${s.real}: this phone's encoder refused ${s.w}×${s.h}" else
+                                "सेव हो गया ${s.real ?: "${s.w}×${s.h}"} → Movies/DK Video Editor",
+                        )
+                        com.dk.videoeditor.engine.export.BackgroundExport.consume()
+                    }
+                    is com.dk.videoeditor.engine.export.BackgroundExport.State.Cancelled -> {
+                        busy = null; toast("एक्सपोर्ट रोक दिया गया"); com.dk.videoeditor.engine.export.BackgroundExport.consume()
+                    }
+                    is com.dk.videoeditor.engine.export.BackgroundExport.State.Failed -> {
+                        busy = null; toast("एक्सपोर्ट नहीं हुआ: ${s.message}"); com.dk.videoeditor.engine.export.BackgroundExport.consume()
+                    }
+                    else -> Unit
+                }
             }
         }
     }
 
     fun cancelBusy() {
         val e = exporter
-        if (e != null) e.cancel() else { busyJob?.cancel(); busy = null }
+        if (com.dk.videoeditor.engine.export.BackgroundExport.running) com.dk.videoeditor.engine.export.BackgroundExport.cancel()
+        else if (e != null) e.cancel() else { busyJob?.cancel(); busy = null }
     }
 
     override fun onCleared() {

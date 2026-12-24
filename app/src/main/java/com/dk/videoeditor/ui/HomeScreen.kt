@@ -23,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -60,6 +61,12 @@ fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel
     Column(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding().padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(16.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            // new 3D DK logo
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))) {
+                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.dk.videoeditor.R.drawable.ic_launcher_bg), null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+                androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.dk.videoeditor.R.drawable.ic_launcher_fg), "DK", Modifier.fillMaxSize().graphicsLayer { scaleX = 1.45f; scaleY = 1.45f })
+            }
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text("DK Video Editor", color = DkColors.Text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
                 Text("Offline · Free · No watermark", color = DkColors.TextDim, fontSize = 13.sp)

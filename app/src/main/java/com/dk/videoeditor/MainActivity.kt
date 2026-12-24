@@ -21,6 +21,18 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleShare(intent)
         com.dk.videoeditor.update.AppUpdater.checkOnStart(this)
         com.dk.videoeditor.engine.cutout.HdSegmenter.init(this)
+        com.dk.videoeditor.engine.render.FontLibrary.init(this)
+        askNotifications()
+    }
+
+    /** Android 13+: the export progress / "video saved" notification needs this permission (asked once). */
+    private fun askNotifications() {
+        if (Build.VERSION.SDK_INT < 33) return
+        val prefs = getSharedPreferences("dk_perm", MODE_PRIVATE)
+        if (prefs.getBoolean("asked_notif", false)) return
+        if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED) return
+        prefs.edit().putBoolean("asked_notif", true).apply()
+        requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 41)
     }
 
     override fun onNewIntent(intent: Intent) {

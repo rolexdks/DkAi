@@ -72,6 +72,8 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         renderer.onReady = { viewModelScope.launch(Dispatchers.Main) { tick++ } }
+        // a font finished downloading -> redraw with the real font
+        viewModelScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) tick++ } }
         refresh()
     }
 

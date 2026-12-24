@@ -552,7 +552,7 @@ private fun BusyOverlay(b: com.dk.videoeditor.editor.Busy, vm: EditorViewModel) 
             Text(b.label, color = DkColors.TextDim, fontSize = 13.sp)
             if (b.cancellable) {
                 Spacer(Modifier.height(12.dp))
-                TextButton(onClick = { vm.cancelBusy() }) { Text("Cancel", color = DkColors.Danger) }
+                TextButton(onClick = { vm.cancelBusy() }) { Text("रोकें (Cancel)", color = DkColors.Danger) }
             }
         }
     }
