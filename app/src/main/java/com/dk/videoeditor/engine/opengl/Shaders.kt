@@ -48,6 +48,8 @@ uniform vec4 uMask;       // shape, cx, cy (y-up), size
 uniform vec4 uMask2;      // feather, rotation(rad), invert, aspect
 uniform vec4 uKey;        // key r,g,b, enabled
 uniform vec2 uKey2;       // strength, smoothness
+uniform vec4 uEa0; uniform vec4 uEb0; uniform vec4 uEc0;   // eye contact, eye 1 (see eyeShift)
+uniform vec4 uEa1; uniform vec4 uEb1; uniform vec4 uEc1;   // eye 2
 
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -99,6 +101,23 @@ vec3 applyHsl(vec3 c) {
     hsv.y = clamp(hsv.y * (1.0 + acc.y), 0.0, 1.0);
     hsv.z = clamp(hsv.z * (1.0 + acc.z * 0.6), 0.0, 1.0);
     return hsv2rgb(hsv);
+}
+
+// Eye contact: moves the iris to the middle of the eye opening (lids and skin stay).
+// a = centre xy, cos, sin; b = half width, half height, iris radius, on; c = moved iris xy, shift xy (px, y down)
+vec2 eyeShift(vec2 p, vec4 a, vec4 b, vec4 c) {
+    if (b.w < 0.5) return vec2(0.0);
+    vec2 d = p - a.xy;
+    float u = (d.x * a.z + d.y * a.w) / (b.x * 1.05);
+    float v = (-d.x * a.w + d.y * a.z) / (b.y * 1.35);
+    float e = clamp((1.0 - sqrt(u * u + v * v)) / 0.35, 0.0, 1.0);
+    e = e * e * (3.0 - 2.0 * e);
+    float r = length(p - c.xy);
+    float R = b.z * 1.15;
+    float R2 = R + b.x * 0.8;
+    float w = clamp((R2 - r) / (R2 - R), 0.0, 1.0);
+    w = w * w * (3.0 - 2.0 * w);
+    return c.zw * (w * e);
 }
 
 float maskAlpha(vec2 uv) {
@@ -167,6 +186,12 @@ void main() {
         return;
     }
     vec2 tc = uCropTex.xy + uv * uCropTex.zw;
+    if (uEb0.w > 0.5 || uEb1.w > 0.5) {
+        vec2 pp = vec2(tc.x, 1.0 - tc.y) * uIn;
+        vec2 sh = eyeShift(pp, uEa0, uEb0, uEc0) + eyeShift(pp, uEa1, uEb1, uEc1);
+        pp -= sh;
+        tc = vec2(pp.x / uIn.x, 1.0 - pp.y / uIn.y);
+    }
     vec2 texel = 1.0 / uIn;
     vec3 c = src(tc);
 

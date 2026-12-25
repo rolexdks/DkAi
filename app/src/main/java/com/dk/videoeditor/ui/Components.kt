@@ -54,6 +54,9 @@ fun ToolRow(content: @Composable RowScope.() -> Unit) {
 }
 
 /** Panel that replaces the timeline area while a tool is open (preview stays visible). */
+/** (expanded, toggle) for the editor's bottom tool panel: big lists can open over the whole lower screen. */
+val LocalPanelExpand = androidx.compose.runtime.staticCompositionLocalOf<Pair<Boolean, () -> Unit>?> { null }
+
 @Composable
 fun ToolPanel(
     title: String,
@@ -64,16 +67,22 @@ fun ToolPanel(
     scroll: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
+    // fills the whole area below the video (no half-empty black part)
+    Column(modifier.fillMaxWidth().fillMaxHeight().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onClose != null) IconButton(onClick = onClose) { Icon(Icons.Default.Close, "Close", tint = DkColors.Text) }
             leading?.invoke()
             Text(title, color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(start = 6.dp))
+            LocalPanelExpand.current?.let { (expanded, toggle) ->
+                IconButton(onClick = toggle) {
+                    Icon(if (expanded) Icons.Default.UnfoldLess else Icons.Default.UnfoldMore, if (expanded) "छोटा करें" else "पूरा खोलें", tint = DkColors.Text)
+                }
+            }
             IconButton(onClick = onDone) { Icon(Icons.Default.Check, "Done", tint = DkColors.Yellow) }
         }
         // The panel area has a bounded height (it replaces the timeline), extra content scrolls.
         Column(
-            Modifier.weight(1f, fill = false).fillMaxWidth()
+            Modifier.weight(1f).fillMaxWidth()
                 .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                 .padding(horizontal = 14.dp).padding(bottom = 10.dp),
             content = content,

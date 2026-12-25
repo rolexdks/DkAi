@@ -398,6 +398,18 @@ class DkGlRenderer {
         }
         GLES20.glUniform1f(loc("uHslOn"), if (hslOn) 1f else 0f)
 
+        // Eye contact (source pixels, y down)
+        val ey = fp.eyes
+        for (e in 0..1) {
+            val o = e * 12
+            if (ey.size >= o + 12 && ey[o + 11] > 0.5f) {
+                val W = inW.toFloat()
+                GLES20.glUniform4f(loc("uEa$e"), ey[o] * W, ey[o + 1] * W, ey[o + 2], ey[o + 3])
+                GLES20.glUniform4f(loc("uEb$e"), ey[o + 4] * W, ey[o + 5] * W, ey[o + 6] * W, 1f)
+                GLES20.glUniform4f(loc("uEc$e"), ey[o + 7] * W, ey[o + 8] * W, ey[o + 9] * W, ey[o + 10] * W)
+            } else GLES20.glUniform4f(loc("uEb$e"), 1f, 1f, 1f, 0f)
+        }
+
         // Effects
         GLES20.glUniform4f(loc("uFx"), fp.fx.id.toFloat(), fp.fxIntensity, fp.timeSec, 0f)
 

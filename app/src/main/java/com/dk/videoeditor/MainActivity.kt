@@ -21,6 +21,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) handleShare(intent)
         com.dk.videoeditor.update.AppUpdater.checkOnStart(this)
         com.dk.videoeditor.engine.cutout.HdSegmenter.init(this)
+        com.dk.videoeditor.engine.face.FaceLandmarker.init(this)
         com.dk.videoeditor.engine.render.FontLibrary.init(this)
         askNotifications()
     }

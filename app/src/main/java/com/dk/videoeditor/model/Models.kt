@@ -89,7 +89,7 @@ data class Transform(
 
 /** Keyframe time is relative to the item start on the timeline. */
 @Serializable
-data class Keyframe(val timeMs: Long, val transform: Transform, val opacity: Float)
+data class Keyframe(val timeMs: Long, val transform: Transform, val opacity: Float, /** straight motion to this key (face tracking: no stop at every key) */ val linear: Boolean = false)
 
 @Serializable
 data class CropRect(val left: Float = 0f, val top: Float = 0f, val right: Float = 1f, val bottom: Float = 1f) {
@@ -179,6 +179,10 @@ data class VideoClip(
     val transition: TransitionType = TransitionType.NONE,
     val transitionMs: Long = 600,
     val transitionEasing: TransitionEasing = TransitionEasing.SMOOTH,
+    /** Eye contact: 0 = off, 1 = full (the eyes are turned to the camera). */
+    val eyeContact: Float = 0f,
+    /** Saved face/eye track of this clip (see FaceTracker), null = not tracked yet. */
+    val faceTrackPath: String? = null,
 ) {
     val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
     /** What the live preview plays: the light editing copy when optimized (same timing). */
@@ -514,7 +518,7 @@ fun interpolate(keys: List<Keyframe>, base: Transform, baseOpacity: Float, relMs
         if (relMs in a.timeMs..b.timeMs) {
             val span = (b.timeMs - a.timeMs).coerceAtLeast(1)
             var t = (relMs - a.timeMs).toFloat() / span
-            t = t * t * (3 - 2 * t) // ease in-out
+            if (!b.linear) t = t * t * (3 - 2 * t) // ease in-out
             fun lerp(x: Float, y: Float) = x + (y - x) * t
             val tr = Transform(
                 lerp(a.transform.x, b.transform.x),

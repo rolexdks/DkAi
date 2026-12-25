@@ -30,6 +30,8 @@ data class FrameParams(
     val transition: TransitionInfo? = null,
     /** Downloadable effects active at this frame, applied in order after the clip/transition. */
     val effects: List<ActiveFx> = emptyList(),
+    /** Eye-contact warp (see FaceTracks.eyeWarp): 2 eyes x 12 floats in frame-width units, empty = off. */
+    val eyes: List<Float> = emptyList(),
 ) {
     companion object {
         val BLACK = FrameParams(visible = false)
@@ -144,6 +146,9 @@ data class FrameParams(
                 mask = clip.mask,
                 chroma = clip.chroma,
                 effects = fxs ?: emptyList(),
+                eyes = if (clip.eyeContact > 0.001f && clip.faceTrackPath != null)
+                    com.dk.videoeditor.engine.face.FaceTracks.eyeWarp(com.dk.videoeditor.engine.face.FaceTracks.get(clip.faceTrackPath), clip.sourceTimeAt(relMs), clip.eyeContact)
+                else emptyList(),
             )
         }
     }

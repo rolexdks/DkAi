@@ -100,6 +100,8 @@ dependencies {
     // On-device ML (free, offline): Subject segmentation + bundled selfie segmentation fallback
     implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
     implementation("com.google.mlkit:segmentation-selfie:16.0.0-beta6")
+    // face box for eye contact / face tracking (model comes from Google Play services: no APK size)
+    implementation("com.google.android.gms:play-services-mlkit-face-detection:17.1.0")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1")

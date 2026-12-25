@@ -378,6 +378,126 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         project.adjustments.filter { it.isEffect && it.needsMask && !it.masksValid && it.id !in fxTracking && it.id !in trackFailed }.forEach { retrackEffect(it.id) }
     }
 
+    // ------------------------------------------------------------------ Eye contact / face tracking
+    private val faceTracker by lazy { com.dk.videoeditor.engine.face.FaceTracker(ctx) }
+
+    /**
+     * Eye contact for [clipId]: downloads the 5 MB face model once, finds the eyes in every frame
+     * and turns them to the camera. [strength] 0..1.
+     */
+    fun startEyeContact(clipId: String, strength: Float = 1f, retrack: Boolean = false) {
+        withFaceTrack(clipId, retrack) { _ ->
+            updateClip(clipId) { it.copy(eyeContact = strength) }
+            toast("आई कॉन्टैक्ट लग गया: आँखें अब कैमरे की तरफ़ हैं")
+        }
+    }
+
+    /** Makes sure [clipId] has a face track (downloads the model once, tracks every frame), then runs [then]. */
+    fun withFaceTrack(clipId: String, retrack: Boolean = false, then: (String) -> Unit) {
+        val clip = project.clips.firstOrNull { it.id == clipId } ?: return
+        val fm = com.dk.videoeditor.engine.face.FaceLandmarker
+        fm.init(ctx)
+        if (!fm.isReady) {
+            toast("फेस मॉडल (5 MB) एक बार डाउनलोड हो रहा है…")
+            fm.download(ctx) { withFaceTrack(clipId, retrack, then) }
+            return
+        }
+        val old = clip.faceTrackPath
+        if (!retrack && old != null && java.io.File(old).exists()) { then(old); return }
+        runBusy("चेहरा और आँखें ढूँढ रहे हैं (हर फ्रेम)…", cancellable = true, block = { pr -> faceTracker.track(clip, pr) }) { path ->
+            val t = com.dk.videoeditor.engine.face.FaceTracks.get(path)
+            val found = t?.data?.count { it[0] > 0.5f } ?: 0
+            if (found == 0) { toast("इस क्लिप में चेहरा नहीं मिला"); return@runBusy }
+            // the track is a cache, not an edit: patch the project and the undo history
+            fun patch(p: Project) = p.copy(clips = p.clips.map { if (it.id == clipId) it.copy(faceTrackPath = path) else it })
+            for (i in undoStack.indices) undoStack[i] = patch(undoStack[i])
+            for (i in redoStack.indices) redoStack[i] = patch(redoStack[i])
+            liveBase = liveBase?.let { patch(it) }
+            setProjectInternal(patch(project))
+            then(path)
+        }
+    }
+
+    /** Clips (main track) under [start, end) that need a face track. */
+    private fun clipsIn(start: Long, end: Long): List<VideoClip> {
+        val out = ArrayList<VideoClip>(); var acc = 0L
+        project.clips.forEach { c -> if (acc < end && acc + c.durationMs > start) out += c; acc += c.durationMs }
+        return out
+    }
+
+    private fun trackAll(clips: List<VideoClip>, then: () -> Unit) {
+        val next = clips.firstOrNull { c -> c.faceTrackPath == null || !java.io.File(c.faceTrackPath).exists() }
+        if (next == null) { then(); return }
+        withFaceTrack(next.id) { trackAll(clips.drop(clips.indexOf(next) + 1), then) }
+    }
+
+    /**
+     * Face tracking: the selected text / sticker / photo follows the face (position, and size when [withSize]).
+     * Bakes smooth keyframes, so preview and export match and the user can still edit them.
+     */
+    fun followFace(withSize: Boolean) {
+        val text = selectedText(); val ov = selectedOverlay()
+        val start = text?.startMs ?: ov?.startMs ?: run { toast("पहले कोई टेक्स्ट, स्टिकर या फ़ोटो चुनें"); return }
+        val dur = text?.durationMs ?: ov!!.durationMs
+        val base = text?.transform ?: ov!!.transform
+        trackAll(clipsIn(start, start + dur)) {
+            val ff = com.dk.videoeditor.engine.face.FaceFollow
+            val first = (0..dur step 100).firstNotNullOfOrNull { ff.at(project, start + it) }
+            if (first == null) { toast("इस हिस्से में चेहरा नहीं मिला"); return@trackAll }
+            val dx = base.x - first.x; val dy = base.y - first.y
+            val keys = ArrayList<Keyframe>()
+            var last = first
+            var t = 0L
+            while (t <= dur) {
+                val f = ff.at(project, start + t) ?: last
+                last = f
+                val k = if (withSize) f.size / first.size.coerceAtLeast(1e-4f) else 1f
+                keys += Keyframe(t, base.copy(x = f.x + dx * k, y = f.y + dy * k, scale = base.scale * k), text?.opacity ?: ov!!.opacity, linear = true)
+                t += 80
+            }
+            if (text != null) updateText(text.id) { it.copy(keyframes = keys) } else updateOverlay(ov!!.id) { it.copy(keyframes = keys) }
+            toast("फेस ट्रैकिंग लग गई: अब यह चेहरे के साथ चलेगा")
+        }
+    }
+
+    fun stopFollowFace() {
+        selectedText()?.let { t -> updateText(t.id) { it.copy(keyframes = emptyList()) } }
+        selectedOverlay()?.let { o -> updateOverlay(o.id) { it.copy(keyframes = emptyList()) } }
+    }
+
+    /** Auto reframe: the clip zooms in [zoom]x and keeps the face at the same spot (smooth like a camera operator). */
+    fun keepFaceInFrame(clipId: String, zoom: Float) {
+        withFaceTrack(clipId) { _ ->
+            val idx = project.clips.indexOfFirst { it.id == clipId }.takeIf { it >= 0 } ?: return@withFaceTrack
+            val c = project.clips[idx]
+            val t0 = project.clipStartMs(idx)
+            val ff = com.dk.videoeditor.engine.face.FaceFollow
+            val probe = Transform(0.5f, 0.5f, zoom, 0f)
+            val raw = ArrayList<Pair<Long, com.dk.videoeditor.engine.face.FaceOnCanvas?>>()
+            var t = 0L
+            while (t <= c.durationMs) { raw += t to ff.at(project, t0 + t, probe); t += 100 }
+            if (raw.none { it.second != null }) { toast("इस क्लिप में चेहरा नहीं मिला"); return@withFaceTrack }
+            // fill gaps, then a wide average so the frame glides instead of shaking
+            var lastF = raw.first { it.second != null }.second!!
+            val pts = raw.map { (tm, f) -> (f ?: lastF).also { lastF = it }.let { tm to it } }
+            val keys = pts.indices.map { i ->
+                var sx = 0f; var sy = 0f; var n = 0
+                for (j in (i - 6)..(i + 6)) pts.getOrNull(j)?.let { sx += it.second.x; sy += it.second.y; n++ }
+                val fx = sx / n; val fy = sy / n
+                Keyframe(pts[i].first, Transform(0.5f + (0.5f - fx), 0.5f + (0.42f - fy), zoom, 0f), c.opacity, linear = true)
+            }
+            updateClip(clipId) { it.copy(keyframes = keys) }
+            toast("चेहरा फ्रेम में रहेगा (${String.format("%.1f", zoom)}x ज़ूम)")
+        }
+    }
+
+    fun stopKeepFace(clipId: String) = updateClip(clipId) { it.copy(keyframes = emptyList(), transform = Transform()) }
+
+    fun setEyeContactStrength(clipId: String, v: Float, live: Boolean) =
+        updateClip(clipId, liveOnly = live) { it.copy(eyeContact = v.coerceIn(0f, 1.5f)) }
+
+    fun removeEyeContact(clipId: String) = updateClip(clipId) { it.copy(eyeContact = 0f) }
+
     /** First lane where [start,end) does not overlap anything (unlimited lanes). */
     private fun freeLane(ranges: List<Triple<Int, Long, Long>>, start: Long, end: Long, excludeLane: Int? = null): Int {
         var lane = 0
