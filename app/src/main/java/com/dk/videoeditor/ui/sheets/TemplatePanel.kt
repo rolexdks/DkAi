@@ -50,6 +50,9 @@ import com.dk.videoeditor.ui.ToolPanel
 import com.dk.videoeditor.ui.filterPreviewColorFilter
 import com.dk.videoeditor.ui.theme.DkColors
 
+/** Category the panel opens on (screenshot tests). */
+val LocalTemplateCategory = androidx.compose.runtime.staticCompositionLocalOf<String?> { null }
+
 /** One-tap edit templates: the whole video edited in one tap (Hindi). */
 @Composable
 fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
@@ -57,7 +60,8 @@ fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
     val renderer = remember { TextRenderer(ctx.applicationContext) }
     LaunchedEffect(Unit) { FontLibrary.init(ctx) }
     DisposableEffect(Unit) { onDispose { vm.endTemplateSession() } }
-    var cat by remember { mutableStateOf(TEMPLATE_CATEGORIES.first()) }
+    val startCat = LocalTemplateCategory.current
+    var cat by remember { mutableStateOf(startCat ?: TEMPLATE_CATEGORIES.first()) }
     val first = vm.project.clips.getOrNull(vm.project.clipAt(vm.playhead)?.first ?: 0)
     val frame by produceState<ImageBitmap?>(null, first?.id) {
         value = first?.let { c -> runCatching { vm.thumbs.get(c.uri, c.trimStartMs + minOf(800L, c.durationMs / 3), 220)?.asImageBitmap() }.getOrNull() }

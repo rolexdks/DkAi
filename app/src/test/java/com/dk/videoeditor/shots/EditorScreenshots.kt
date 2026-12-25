@@ -62,7 +62,7 @@ class EditorScreenshots {
         vm.transitionCut = 0
     }
 
-    private fun shot(name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, setup: (EditorViewModel) -> Unit = {}) {
+    private fun shot(name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, cat: String? = null, setup: (EditorViewModel) -> Unit = {}) {
         val vm = vm()
         setup(vm)
         val frame = javaClass.classLoader!!.getResourceAsStream("sample_frame.png")?.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
@@ -72,6 +72,7 @@ class EditorScreenshots {
                     androidx.compose.runtime.CompositionLocalProvider(
                         com.dk.videoeditor.ui.sheets.LocalTextPanelTab provides textTab,
                         com.dk.videoeditor.ui.sheets.LocalTextAnimClock provides 0.3f,
+                        com.dk.videoeditor.ui.sheets.LocalTemplateCategory provides cat,
                     ) { DkTheme { EditorScreen(vm, panel) } }
                 }
             }
@@ -161,6 +162,6 @@ class EditorScreenshots {
     }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates() = shot("new_templates", Panel.TEMPLATES) { templated(it, "c_blockbuster") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplatesWedding() = shot("new_templates_wedding", Panel.TEMPLATES, tap = "शादी / प्यार") { templated(it, "w_royal") }
-    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates3d() = shot("new_templates_3d", Panel.TEMPLATES, tap = "3D") { templated(it, "d_cube") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates3d() = shot("new_templates_3d", Panel.TEMPLATES, cat = "3D") { templated(it, "d_cube") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplateTimeline() = shot("new_template_timeline") { templated(it, "t_reel_beat") }
 }
