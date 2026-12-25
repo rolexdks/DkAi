@@ -23,9 +23,12 @@ class OrtNativeDeviceTest {
             SelfieSeg.bases.add(0, "${base}models/")
         }
         val vendor = System.getProperty("java.vendor")
-        assertTrue("engine: ${OrtNative.lastError}", OrtNative.ensure(ctx))
+        val engineOk = OrtNative.ensure(ctx)
+        android.util.Log.i("DKTEST", "engine=$engineOk err=${OrtNative.lastError}")
+        assertTrue("engine: ${OrtNative.lastError}", engineOk)
         assertEquals("properties restored", vendor, System.getProperty("java.vendor"))
-        assertTrue("model: ${SelfieSeg.lastError}", SelfieSeg.ensure(ctx))
+        val modelOk = SelfieSeg.ensure(ctx)
+        assertTrue("model: ${SelfieSeg.lastError}", modelOk)
         val bmp = inst.context.assets.open("person.jpg").use { BitmapFactory.decodeStream(it) }
         val m = SelfieSeg.predict(bmp)
         assertEquals(SelfieSeg.S * SelfieSeg.S, m.size)
