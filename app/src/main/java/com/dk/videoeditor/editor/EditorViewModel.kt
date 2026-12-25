@@ -363,7 +363,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 throw c
             } catch (t: Throwable) {
                 trackFailed += id
-                toast("Body tracking failed: ${t.message ?: t.javaClass.simpleName}")
+                toast("बॉडी ट्रैकिंग नहीं हुई: ${t.message ?: t.javaClass.simpleName}")
             } finally {
                 val me = coroutineContext[Job]
                 if (trackJobs[id] === me) {

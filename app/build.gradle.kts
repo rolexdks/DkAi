@@ -9,7 +9,9 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") } // real phones only (keeps APK small)
+        // No native code inside the APK any more: the ONNX engine (.so) is downloaded on first use
+        // (engine/ml/OrtNative.kt), so one small APK works on every phone.
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         applicationId = "com.dk.videoeditor"
         minSdk = 26
         targetSdk = 34
@@ -62,7 +64,11 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
-    packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
+    packaging {
+        resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        // ONNX Runtime native files are downloaded when needed (keeps ~31 MB out of the APK)
+        jniLibs { excludes += listOf("**/libonnxruntime.so", "**/libonnxruntime4j_jni.so") }
+    }
     testOptions {
         unitTests.isReturnDefaultValues = true
         unitTests.isIncludeAndroidResources = true
@@ -97,9 +103,9 @@ dependencies {
     implementation("androidx.media3:media3-transformer:$media3")
     implementation("androidx.media3:media3-common:$media3")
 
-    // On-device ML (free, offline): Subject segmentation + bundled selfie segmentation fallback
+    // On-device ML (free, offline): Subject segmentation from Google Play services (no APK size).
+    // The person/selfie model is MediaPipe selfie_segmenter as ONNX, downloaded on first use.
     implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
-    implementation("com.google.mlkit:segmentation-selfie:16.0.0-beta6")
     // face box for eye contact / face tracking (model comes from Google Play services: no APK size)
     implementation("com.google.android.gms:play-services-mlkit-face-detection:17.1.0")
 
@@ -109,7 +115,7 @@ dependencies {
 
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 
-    // HD background remover: runs the downloaded RMBG-1.4 ONNX model on the phone
+    // HD background remover + body tracking: ONNX Runtime (Java API only, native part downloaded)
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.22.0")
 
     testImplementation("junit:junit:4.13.2")
@@ -118,4 +124,6 @@ dependencies {
     testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.20.0")
     testImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation("androidx.test:runner:1.6.1")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }
