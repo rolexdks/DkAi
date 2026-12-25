@@ -5,6 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateRotation
 import androidx.compose.foundation.gestures.calculateZoom
@@ -360,7 +361,7 @@ private fun LookBadge(vm: EditorViewModel, modifier: Modifier) {
         Row(
             Modifier.clip(RoundedCornerShape(14.dp)).background(if (holding) Color(0xFFFFFFFF) else DkColors.Yellow)
                 .pointerInput(Unit) {
-                    androidx.compose.foundation.gestures.detectTapGestures(onPress = {
+                    detectTapGestures(onPress = {
                         holding = true; vm.preview.compareOriginal = true
                         try { tryAwaitRelease() } finally { holding = false; vm.preview.compareOriginal = false }
                     })
