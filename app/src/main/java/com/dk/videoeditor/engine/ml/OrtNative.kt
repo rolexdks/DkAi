@@ -152,33 +152,39 @@ object OrtNative {
 
     /**
      * ONNX Runtime's Java code on Android only calls System.loadLibrary (the .so must be inside the
-     * APK). Its desktop path loads from the folder in "onnxruntime.native.path" instead, so for the
-     * moment of the first init we let it take that path, then restore the real properties.
+     * APK). We load both files ourselves from private storage (same class loader, so the JNI methods
+     * bind), then do the rest of OnnxRuntime.init() through reflection and mark it as loaded.
      */
     private fun load(d: File) {
-        synchronized(System::class.java) {
-            val keys = listOf("java.vendor", "os.arch", "os.name", OrtJava.PATH_PROP)
-            val old = keys.associateWith { System.getProperty(it) }
-            try {
-                System.setProperty("java.vendor", "DK")
-                System.setProperty("os.name", "Linux")
-                System.setProperty("os.arch", "aarch64") // only used for an (absent) resource path
-                System.setProperty(OrtJava.PATH_PROP, d.absolutePath)
-                OrtJava.init()
-            } finally {
-                old.forEach { (k, v) -> if (v == null) System.clearProperty(k) else System.setProperty(k, v) }
-            }
+        synchronized(OrtJava) {
+            System.load(File(d, "libonnxruntime.so").absolutePath)
+            System.load(File(d, "libonnxruntime4j_jni.so").absolutePath)
+            OrtJava.init()
         }
     }
 }
 
-/** Reflection bridge to the package-private ai.onnxruntime.OnnxRuntime.init(). */
+/** Reflection bridge: the steps of the package-private ai.onnxruntime.OnnxRuntime.init() after loadLibrary. */
 internal object OrtJava {
-    const val PATH_PROP = "onnxruntime.native.path"
+    private const val API_VERSION = 14 // OnnxRuntime.ORT_API_VERSION_14 (ORT 1.22 Java API)
 
     fun init() {
         val cls = Class.forName("ai.onnxruntime.OnnxRuntime")
-        val m = cls.getDeclaredMethod("init").apply { isAccessible = true }
-        try { m.invoke(null) } catch (e: java.lang.reflect.InvocationTargetException) { throw e.targetException ?: e }
+        fun field(n: String) = cls.getDeclaredField(n).apply { isAccessible = true }
+        fun method(n: String, vararg t: Class<*>) = cls.getDeclaredMethod(n, *t).apply { isAccessible = true }
+        if (field("loaded").getBoolean(null)) return
+        try {
+            val api = method("initialiseAPIBase", Int::class.javaPrimitiveType!!).invoke(null, API_VERSION) as Long
+            check(api != 0L) { "ONNX engine version mismatch" }
+            val training = method("initialiseTrainingAPIBase", Long::class.javaPrimitiveType!!, Int::class.javaPrimitiveType!!).invoke(null, api, API_VERSION) as Long
+            val providers = method("initialiseProviders", Long::class.javaPrimitiveType!!).invoke(null, api)
+            val version = method("initialiseVersion").invoke(null)
+            field("ortApiHandle").setLong(null, api)
+            field("ortTrainingApiHandle").setLong(null, training)
+            field("trainingEnabled").setBoolean(null, training != 0L)
+            field("providers").set(null, providers)
+            field("version").set(null, version)
+            field("loaded").setBoolean(null, true)
+        } catch (e: java.lang.reflect.InvocationTargetException) { throw e.targetException ?: e }
     }
 }
