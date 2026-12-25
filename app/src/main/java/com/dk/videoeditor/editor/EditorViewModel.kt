@@ -498,6 +498,66 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun removeEyeContact(clipId: String) = updateClip(clipId) { it.copy(eyeContact = 0f) }
 
+    // ------------------------------------------------------------------ one-tap templates
+    /** Project as it was before the first template of this session (switching = re-apply on it). */
+    private var templateBase: Project? = null
+    var templateId by mutableStateOf<String?>(null)
+        internal set
+    var templateOptions by mutableStateOf(TemplateOptions())
+
+    /** Applies a whole-video template in one tap (one undo step). */
+    fun applyTemplate(t: EditTemplate, opts: TemplateOptions = templateOptions) {
+        if (project.clips.isEmpty()) { toast("पहले वीडियो या फ़ोटो जोड़ें"); return }
+        templateOptions = opts
+        val base0 = templateBase ?: project.also { templateBase = it }
+        runBusy("\"${t.name}\" टेम्पलेट लग रहा है…", cancellable = true, block = { pr ->
+            var base = base0
+            // 1) music beats (once, kept on the music clip)
+            val m = TemplateEngine.music(base)
+            if (opts.autoCut && t.beatSync && m != null && m.beats.isEmpty()) {
+                val b = withContext(Dispatchers.Default) { AudioAnalysis.beats(ctx, m.uri, m.trimStartMs, m.trimEndMs) }
+                if (b.isNotEmpty()) { base = base.copy(audio = base.audio.map { if (it.id == m.id) it.copy(beats = b) else it }); templateBase = base }
+            }
+            pr(0.25f)
+            // 2) effects + title fonts (download on first use; nothing bundled)
+            val fxLib = com.dk.videoeditor.engine.effects.EffectLibrary
+            val ok = HashSet<String>()
+            t.effectIds.forEachIndexed { i, id -> if (fxLib.download(id)) ok += id; pr(0.25f + 0.5f * (i + 1) / t.effectIds.size.coerceAtLeast(1)) }
+            val fonts = listOfNotNull(TemplateEngine.titleStyle(t.title)?.fontId, TemplateEngine.titleStyle(t.end)?.fontId)
+            runCatching { com.dk.videoeditor.engine.render.FontLibrary.downloadAll(fonts) }
+            pr(0.85f)
+            // 3) sound effects (made on the phone)
+            val sfx = if (opts.sound) withContext(Dispatchers.IO) { t.sfxIds.associateWith { SfxLibrary.file(ctx, it).absolutePath } } else emptyMap()
+            val missing = t.effectIds.size - ok.size
+            withContext(Dispatchers.Default) { TemplateEngine.build(base, t, opts, ok, sfx) } to missing
+        }, done = { (p, missing) ->
+            commit(p)
+            templateId = t.id
+            selection = Selection.None
+            preview.seekTo(0)
+            preview.play()
+            toast(if (missing > 0) "\"${t.name}\" लग गया ($missing इफ़ेक्ट इंटरनेट न होने से नहीं लगे)" else "\"${t.name}\" लग गया - अब चलाकर देखें")
+        })
+    }
+
+    /** Re-applies the current template with new options (title text, auto cut, sounds). */
+    fun retuneTemplate(opts: TemplateOptions) {
+        templateOptions = opts
+        val t = templateId?.let { TemplateEngine.byId(it) } ?: return
+        applyTemplate(t, opts)
+    }
+
+    /** Back to the video as it was before any template. */
+    fun removeTemplate() {
+        val b = templateBase ?: return
+        commit(b)
+        templateId = null
+        toast("टेम्पलेट हटा दिया")
+    }
+
+    /** Template panel closed: keep the result, the next template starts from the current edit. */
+    fun endTemplateSession() { templateBase = null; templateId = null }
+
     /** First lane where [start,end) does not overlap anything (unlimited lanes). */
     private fun freeLane(ranges: List<Triple<Int, Long, Long>>, start: Long, end: Long, excludeLane: Int? = null): Int {
         var lane = 0

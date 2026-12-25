@@ -145,4 +145,21 @@ class EditorScreenshots {
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTextLight() = shot("new_text_light_tab", Panel.TEXT, 34) { cine(it, "c8_3") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTransitionsNew() = shot("new_transitions", Panel.TRANSITION, tap = "सिनेमैटिक") { twoClips(it); it.setTransition(0, TransitionType.LENS_FLARE, preview = false) }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTransitions3d() = shot("new_transitions_3d", Panel.TRANSITION, tap = "3D") { twoClips(it); it.setTransition(0, TransitionType.CUBE, preview = false) }
+
+    // ---- one-tap templates
+    private fun templated(vm: EditorViewModel, id: String) {
+        twoClips(vm)
+        val photo = VideoClip(uri = "/sdcard/p.jpg", name = "Photo", isPhoto = true, hasAudio = false, sourceDurationMs = 3000, width = 1080, height = 1350)
+        val music = vm.project.audio[0].copy(beats = (1..90).map { it * 520L })
+        val base = vm.project.copy(clips = vm.project.clips + photo, audio = listOf(music), texts = emptyList())
+        val t = com.dk.videoeditor.editor.TemplateEngine.byId(id)!!
+        val sfx = t.sfxIds.associateWith { "/sdcard/$it.wav" }
+        vm.openForScreenshot(com.dk.videoeditor.editor.TemplateEngine.build(base, t, com.dk.videoeditor.editor.TemplateOptions(), t.effectIds.toSet(), sfx))
+        vm.templateId = id
+        vm.preview.seekTo(1_200)
+    }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates() = shot("new_templates", Panel.TEMPLATES) { templated(it, "c_blockbuster") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplatesWedding() = shot("new_templates_wedding", Panel.TEMPLATES, tap = "शादी / प्यार") { templated(it, "w_royal") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates3d() = shot("new_templates_3d", Panel.TEMPLATES, tap = "3D") { templated(it, "d_cube") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplateTimeline() = shot("new_template_timeline") { templated(it, "t_reel_beat") }
 }

@@ -42,7 +42,7 @@ private const val TILE_LOOP_MS = 3600f
 
 /** Shared animation clock for the live tiles (fixed in screenshot tests). */
 @Composable
-private fun tileClock(): State<Float> {
+internal fun tileClock(): State<Float> {
     val fixed = LocalTextAnimClock.current
     return if (fixed != null) remember { mutableFloatStateOf(1500f) }
     else rememberInfiniteTransition(label = "cine").animateFloat(0f, TILE_LOOP_MS, infiniteRepeatable(tween(TILE_LOOP_MS.toInt(), easing = LinearEasing)), label = "t")
