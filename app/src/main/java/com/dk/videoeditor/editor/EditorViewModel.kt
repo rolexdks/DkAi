@@ -1356,7 +1356,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             is Selection.Adjustment -> updateAdjustment(sel.id) { x -> val (s, d) = range(x.startMs); x.copy(startMs = s, durationMs = d) }
             is Selection.Overlay -> updateOverlay(sel.id) { x ->
                 val (s, d) = range(x.startMs)
-                val limited = x.kind == OverlayKind.VIDEO || x.kind == OverlayKind.CUTOUT_SEQUENCE
+                val limited = (x.kind == OverlayKind.VIDEO && !x.loop) || x.kind == OverlayKind.CUTOUT_SEQUENCE
                 x.copy(startMs = s, durationMs = if (limited) d.coerceAtMost(x.sourceDurationMs - x.trimStartMs) else d)
             }
             is Selection.Audio -> updateAudio(sel.id) { a ->
@@ -1386,7 +1386,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
                 else x.copy(durationMs = (x.durationMs + deltaMs).coerceAtLeast(100))
             }
             is Selection.Overlay -> updateOverlay(sel.id, liveOnly) { x ->
-                val limited = x.kind == OverlayKind.VIDEO || x.kind == OverlayKind.CUTOUT_SEQUENCE
+                val limited = (x.kind == OverlayKind.VIDEO && !x.loop) || x.kind == OverlayKind.CUTOUT_SEQUENCE
                 if (left) {
                     val minD = if (limited) -x.trimStartMs else -x.startMs
                     val d = deltaMs.coerceIn(maxOf(minD, -x.startMs), x.durationMs - 100)
@@ -1580,15 +1580,22 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
      * Puts a picture behind the cut-out (person / object) for the same time, filling the whole frame.
      * Picking again replaces it. Without a cut-out it explains what to do.
      */
-    fun setCutoutBackground(uri: String, w: Int, h: Int) {
+    fun setCutoutBackground(uri: String, w: Int, h: Int, videoDurationMs: Long = 0) {
         val cut = cutoutForBackground()
-        if (cut == null) { toast("पहले Cutout करें: वीडियो चुनें → Cutout → Auto. फिर बैकग्राउंड लगेगा"); return }
+        if (cut == null) {
+            // no person cut out yet: use it as a clip (logo intro / title card)
+            addMainMedia(listOf(Uri.parse(uri)), atPlayhead = project.clips.isNotEmpty())
+            toast(if (videoDurationMs > 0) "एनिमेटेड बैकग्राउंड वीडियो में जुड़ गया। अब ऊपर लोगो / टेक्स्ट लगाएँ" else "बैकग्राउंड वीडियो में जुड़ गया। व्यक्ति के पीछे लगाने के लिए पहले Cutout करें")
+            return
+        }
+        val isVideo = videoDurationMs > 0
         val (W, H) = project.settings.outputSize()
         val a = if (w > 0 && h > 0) h.toFloat() / w else 16f / 9f
         val scale = maxOf(1f, H / (W * a)) * 1.002f // cover the whole frame
         val old = project.overlays.firstOrNull { it.bgFor == cut.id }
         val bg = OverlayItem(
-            id = old?.id ?: newId(), kind = OverlayKind.PHOTO, startMs = cut.startMs, durationMs = cut.durationMs,
+            id = old?.id ?: newId(), kind = if (isVideo) OverlayKind.VIDEO else OverlayKind.PHOTO, startMs = cut.startMs, durationMs = cut.durationMs,
+            sourceDurationMs = if (isVideo) videoDurationMs else cut.durationMs, loop = isVideo,
             uri = uri, width = w, height = h, transform = Transform(scale = scale), name = "Background", bgFor = cut.id,
             lane = old?.lane ?: overlayLane(cut.startMs, cut.endMs),
         )
@@ -1601,14 +1608,41 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Gallery picture as background. */
     fun setCutoutBackgroundFromGallery(uri: Uri) {
-        persist(uri)
         viewModelScope.launch {
+            // keep a copy in "मेरे बैकग्राउंड" so it can be used again
+            com.dk.videoeditor.engine.backgrounds.BackgroundLibrary.importUpload(ctx, uri)?.let { f ->
+                setCutoutBackground(f.uri.toString(), f.width, f.height); return@launch
+            }
+            persist(uri)
             val o = withContext(Dispatchers.IO) {
                 android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }.also { opt ->
                     runCatching { ctx.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, opt) } }
                 }
             }
             setCutoutBackground(uri.toString(), o.outWidth, o.outHeight)
+        }
+    }
+
+    /** Gallery video as an (animated) background; loops behind the cut-out. */
+    fun setCutoutBackgroundVideoFromGallery(uri: Uri) {
+        persist(uri)
+        viewModelScope.launch {
+            val info = withContext(Dispatchers.IO) {
+                runCatching {
+                    val r = android.media.MediaMetadataRetriever()
+                    try {
+                        r.setDataSource(ctx, uri)
+                        val d = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+                        var w = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)?.toIntOrNull() ?: 0
+                        var h = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)?.toIntOrNull() ?: 0
+                        val rot = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)?.toIntOrNull() ?: 0
+                        if (rot == 90 || rot == 270) { val t = w; w = h; h = t }
+                        Triple(d, w, h)
+                    } finally { r.release() }
+                }.getOrNull()
+            }
+            if (info == null || info.first <= 0) { toast("यह वीडियो नहीं खुल सका"); return@launch }
+            setCutoutBackground(uri.toString(), info.second, info.third, info.first)
         }
     }
 

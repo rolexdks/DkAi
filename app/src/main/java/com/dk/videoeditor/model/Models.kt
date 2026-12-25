@@ -408,6 +408,8 @@ data class OverlayItem(
     val name: String = "Overlay",
     val lane: Int = 0,
     /** Set on a background picture: id of the cut-out it sits behind. */
+    /** Video overlay repeats when shorter than its time on the timeline (animated backgrounds). */
+    val loop: Boolean = false,
     val bgFor: String? = null,
 ) {
     val endMs get() = startMs + durationMs

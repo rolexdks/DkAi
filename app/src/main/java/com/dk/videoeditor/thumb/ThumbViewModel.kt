@@ -33,7 +33,7 @@ import java.io.FileOutputStream
 
 /** Tool tabs of the thumbnail designer. */
 enum class ThumbTool { NONE, TEMPLATES, BACKGROUND, SIZE, LAYERS, ADD, SHAPES, DRAW, TEXT_EDIT, TEXT_FONT, TEXT_STYLE, TEXT_COLOR, TEXT_PRESET,
-    PHOTO_ART, PHOTO_ADJUST, PHOTO_GRADE, TEXT_EFFECTS, PHOTO_CUT, PHOTO_OUTLINE, PHOTO_CROP, ARRANGE, SHAPE_STYLE, EXPORT }
+    PHOTO_ART, PHOTO_FILTER, PHOTO_ADJUST, PHOTO_GRADE, TEXT_EFFECTS, PHOTO_CUT, PHOTO_OUTLINE, PHOTO_CROP, ARRANGE, SHAPE_STYLE, EXPORT }
 
 enum class ExportFormat(val label: String, val mime: String, val ext: String) { PNG("PNG (best, keeps transparency)", "image/png", "png"), JPG("JPG (smaller file)", "image/jpeg", "jpg") }
 
@@ -264,6 +264,14 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         val l = ThumbLayer(type = LayerType.PHOTO, name = "Background", uri = uri, aspect = a, w = w)
         commit(project.copy(layers = listOf(l) + project.layers.filter { it.id !in old }))
         toast(if (old.isEmpty()) "बैकग्राउंड लग गया" else "बैकग्राउंड बदल गया")
+    }
+
+    /** Gallery picture: a copy is kept in "मेरे बैकग्राउंड" for next time. */
+    fun setBackgroundFromGallery(uri: android.net.Uri) {
+        viewModelScope.launch {
+            val f = com.dk.videoeditor.engine.backgrounds.BackgroundLibrary.importUpload(getApplication(), uri)
+            setBackgroundPhoto(f?.uri?.toString() ?: uri.toString())
+        }
     }
 
     fun removeBackgroundPhoto() = commit(project.copy(layers = project.layers.filter { !(it.type == LayerType.PHOTO && it.name == "Background") }))

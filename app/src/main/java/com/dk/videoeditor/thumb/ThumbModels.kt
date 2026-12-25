@@ -133,6 +133,9 @@ data class ThumbLayer(
     val adjust: PhotoAdjust = PhotoAdjust(),
     /** Pro colour grade (filters, adjust, white balance, HSL, wheels, curves). */
     val grade: com.dk.videoeditor.model.ColorGrade = com.dk.videoeditor.model.ColorGrade(),
+    /** Last filter picked in the filter gallery (UI highlight + intensity). */
+    val filterId: String = "none",
+    val filterAmount: Float = 1f,
     val mask: List<MaskStroke> = emptyList(),
     /** Keep-mask PNG from "Select & remove" (whole uncropped photo, alpha = keep). Replaces the auto cut. */
     val maskFile: String? = null,
