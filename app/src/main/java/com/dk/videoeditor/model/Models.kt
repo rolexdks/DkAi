@@ -279,6 +279,18 @@ enum class TextMotion(val label: String) {
     CINEMATIC("Cinematic"), STRETCH("Stretch"), FLICKER("Flicker"), GLITCH("Glitch"),
     ELASTIC("Elastic"), ROLL("Roll in"), UNFOLD("Unfold"), SKEW("Skew"), SQUEEZE("Squeeze"), FALL("Fall & land"),
     ZOOM_BLUR("Zoom blur"), WAVE_IN("Wave in"), SHUTTER("Shutter"),
+    LIGHT_WIPE("Light wipe"), FLASH_IN("Flash"), FOCUS_PULL("Focus pull"), TRACK_IN("Tracking"), EPIC_RISE("Epic rise"),
+    SLAM("Slam"), CHROMA("Chroma split"), CURTAIN("Curtain"), BLOOM("Bloom"),
+}
+
+/** Light that plays on / around the text (cinematic lighting). [hi] = Hindi name for the UI. */
+@Serializable
+enum class TextLight(val label: String, val hi: String) {
+    NONE("None", "कोई नहीं"), SWEEP("Light sweep", "लाइट स्वीप"), GLINT("Glint", "चमक"), GOLD_SHINE("Gold shine", "गोल्डन शाइन"),
+    SCAN("Scan line", "स्कैन लाइन"), LEAK("Light leak", "लाइट लीक"), SPOT("Spotlight", "स्पॉटलाइट"), GLOW_PULSE("Glow pulse", "ग्लो पल्स"),
+    NEON_ON("Neon on", "नियॉन ऑन"), BACKLIGHT("Backlight", "बैकलाइट"), RAYS("God rays", "रोशनी की किरणें"), FLARE("Lens flare", "लेंस फ्लेयर"),
+    HALO("Halo ring", "हेलो रिंग"), SPARKLE("Sparkle", "तारे/स्पार्कल"), STROBE("Strobe", "स्ट्रोब फ्लैश"), FIRE("Fire glow", "आग की लौ"),
+    ELECTRIC("Electric", "बिजली"), RIM("Rim light", "रिम लाइट"),
 }
 
 /** Motion that repeats while the text is on screen. */
@@ -333,6 +345,10 @@ data class TextStyle(
     val depthColor: Int = 0,
     /** Shade the 3D side from light (front) to dark (back) for a lit, solid look. */
     val depthShade: Boolean = true,
+    /** Cinematic light animation, its colour and speed (1 = normal). */
+    val light: TextLight = TextLight.NONE,
+    val lightColor: Int = 0xFFFFFFFF.toInt(),
+    val lightSpeed: Float = 1f,
 ) {
     /** Entrance motion, including projects saved before In/Out existed. */
     val inMotion: TextMotion get() = if (animIn != TextMotion.NONE || anim == TextAnim.NONE) animIn else when (anim) {
@@ -344,7 +360,7 @@ data class TextStyle(
         TextAnim.FADE, TextAnim.POP, TextAnim.SLIDE_UP, TextAnim.ZOOM -> TextMotion.FADE
         else -> TextMotion.NONE
     }
-    val isAnimated: Boolean get() = inMotion != TextMotion.NONE || outMotion != TextMotion.NONE || loop != TextLoop.NONE
+    val isAnimated: Boolean get() = inMotion != TextMotion.NONE || outMotion != TextMotion.NONE || loop != TextLoop.NONE || light != TextLight.NONE
 }
 
 @Serializable

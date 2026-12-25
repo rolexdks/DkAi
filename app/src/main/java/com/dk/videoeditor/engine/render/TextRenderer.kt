@@ -4,7 +4,12 @@ import android.content.Context
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ComposeShader
 import android.graphics.LinearGradient
+import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.RadialGradient
+import android.graphics.SweepGradient
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
@@ -19,6 +24,7 @@ import android.text.style.UpdateAppearance
 import com.dk.videoeditor.model.TextAlign
 import com.dk.videoeditor.model.TextBg
 import com.dk.videoeditor.model.TextItem
+import com.dk.videoeditor.model.TextLight
 import com.dk.videoeditor.model.TextLoop
 import com.dk.videoeditor.model.TextMotion
 import com.dk.videoeditor.model.TextStyle
@@ -48,6 +54,8 @@ class TextRenderer(private val context: Context) {
         var revealFrom = 0f; var revealTo = 1f
         var chars = -1f; var letters = -1f; var spacing = 0f; var glitch = 0f
         var wave = 0f; var shimmer = -1f; var lettersOut = false
+        /** Bright edge of a light wipe (0..1 across the text, -1 = off), white flash 0..1, bloom glow 0..1. */
+        var edge = -1f; var flash = 0f; var bloom = 0f
     }
 
     private data class Key(val text: String, val font: String, val bold: Boolean, val size: Float, val spacing: Float,
@@ -116,6 +124,7 @@ class TextRenderer(private val context: Context) {
                 else -> { x -= 2.625f / d1; n1 * x * x + 0.984375f }
             }
         }
+        const val TAU = 6.2831855f
         fun noise(x: Float): Float { val s = sin(floor(x) * 12.9898f) * 43758.547f; return s - floor(s) }
 
         /** Visibility progress of the In (or Out) phase at [rel] ms, or null when that phase is not running. */
@@ -176,6 +185,22 @@ class TextRenderer(private val context: Context) {
                 }
                 TextMotion.ZOOM_BLUR -> { m.scale *= 1f + 2.5f * q * q; m.blur += q * 1.2f; m.alpha *= e }
                 TextMotion.WAVE_IN -> { m.letters = k; m.lettersOut = out; m.wave = max(m.wave, (1f - k) * 0.6f + 0.001f) }
+                TextMotion.LIGHT_WIPE -> {
+                    if (!out) { m.revealTo = min(m.revealTo, e); m.edge = e } else { m.revealFrom = max(m.revealFrom, 1f - e); m.edge = 1f - e }
+                    if (k >= 1f) m.edge = -1f
+                }
+                TextMotion.FLASH_IN -> { m.alpha *= min(1f, k * 5f); m.flash = max(m.flash, if (k < 0.2f) k * 5f else (1f - (k - 0.2f) / 0.8f)); m.scale *= 1f + 0.08f * q }
+                TextMotion.FOCUS_PULL -> { m.blur += q * 1.6f; m.scale *= 1f + 0.05f * q; m.alpha *= min(1f, k * 2.5f) }
+                TextMotion.TRACK_IN -> { m.spacing += q * 1.1f; m.alpha *= e; m.blur += q * 0.2f }
+                TextMotion.EPIC_RISE -> { m.dy += q * h * 0.06f * dir; m.scale *= 1f + 0.18f * q; m.blur += q * 0.8f; m.alpha *= e }
+                TextMotion.SLAM -> {
+                    val inK = (k / 0.6f).coerceIn(0f, 1f)
+                    m.scale *= 1f + 2.2f * (1f - inK) * (1f - inK); m.alpha *= min(1f, k * 4f)
+                    if (k in 0.6f..0.95f) { val sh = (0.95f - k) / 0.35f; m.dx += (noise(rel / 30f) - 0.5f) * w * 0.03f * sh; m.dy += (noise(rel / 30f + 3f) - 0.5f) * h * 0.02f * sh }
+                }
+                TextMotion.CHROMA -> { m.glitch = max(m.glitch, q * 3f); m.alpha *= e; m.sx *= 1f + 0.15f * q }
+                TextMotion.CURTAIN -> { m.revealFrom = max(m.revealFrom, 0.5f - 0.5f * e); m.revealTo = min(m.revealTo, 0.5f + 0.5f * e) }
+                TextMotion.BLOOM -> { m.bloom = max(m.bloom, q); m.alpha *= min(1f, k * 2f); m.blur += q * 0.5f }
                 TextMotion.SHUTTER -> { m.sy *= (if (k < 0.5f) 0.04f + k * 0.6f else 0.34f + 0.66f * backOut((k - 0.5f) * 2f)).coerceAtLeast(0.01f); m.sx *= 1f + 0.3f * q; m.alpha *= min(1f, k * 4f) }
             }
         }
@@ -235,7 +260,9 @@ class TextRenderer(private val context: Context) {
         val (tr, op) = interpolate(tx.keyframes, tx.transform, tx.opacity, rel)
         val st = tx.style
         val m = motionAt(tx, rel, w, h)
-        val a255 = ((op * m.alpha).coerceIn(0f, 1f) * 255).toInt()
+        val lt = rel / 1000f * st.lightSpeed.coerceIn(0.2f, 4f)
+        val neon = if (st.light == TextLight.NEON_ON) neonLevel(lt, rel) else 1f
+        val a255 = ((op * m.alpha * (if (st.light == TextLight.NEON_ON) 0.3f + 0.7f * neon else 1f)).coerceIn(0f, 1f) * 255).toInt()
         if (a255 <= 0) return
         val text = displayText(st, tx.text)
         val full = layoutFor(st, text, w, m.spacing)
@@ -265,7 +292,9 @@ class TextRenderer(private val context: Context) {
         c.rotate(tr.rotation + m.rot)
         c.scale(tr.scale * m.scale * m.sx, tr.scale * m.scale * m.sy)
         c.translate(-full.width / 2f, -full.height / 2f)
-        if (m.revealFrom > 0f || m.revealTo < 1f) {
+        val clipped = m.revealFrom > 0f || m.revealTo < 1f
+        if (clipped) {
+            c.save()
             val span = full.width + pad * 2
             c.clipRect(-pad + span * m.revealFrom, -size * 2, -pad + span * m.revealTo, full.height + size * 2)
         }
@@ -376,6 +405,61 @@ class TextRenderer(private val context: Context) {
                     intArrayOf(0xFFFFFFFF.toInt(), 0xFFB8C2CC.toInt(), 0xFF4A5560.toInt(), 0xFFE6EEF5.toInt()), floatArrayOf(0f, 0.48f, 0.52f, 1f), Shader.TileMode.CLAMP)
             }
         }
+        // lights that glow behind the letters
+        val lc = st.lightColor or 0xFF000000.toInt()
+        val W = full.width.toFloat(); val H = full.height.toFloat()
+        fun blurM(f: Float) = BlurMaskFilter(max(0.5f, size * f), BlurMaskFilter.Blur.NORMAL)
+        fun al(f: Float) = (a255 * f.coerceIn(0f, 1f)).toInt()
+        if (m.bloom > 0.01f) {
+            layer(lc, al(m.bloom), mask = blurM(0.3f + m.bloom * 0.8f))
+            layer(Color.WHITE, al(m.bloom * 0.8f), mask = blurM(0.12f))
+        }
+        when (st.light) {
+            TextLight.GLOW_PULSE -> {
+                val a = 0.45f + 0.55f * (0.5f + 0.5f * sin(TAU * lt * 0.8f))
+                layer(lc, al(a * 0.9f), mask = blurM(0.45f)); layer(lc, al(a * 0.7f), mask = blurM(0.14f))
+            }
+            TextLight.NEON_ON -> {
+                layer(lc, al(neon), mask = blurM(0.6f)); layer(lc, al(neon), mask = blurM(0.2f))
+                layer(lc, al(neon), Paint.Style.STROKE, size * 0.05f, mask = blurM(0.03f))
+            }
+            TextLight.BACKLIGHT -> {
+                val pulse = 0.8f + 0.2f * sin(TAU * lt * 0.5f)
+                fx.reset(); fx.isAntiAlias = true
+                fx.shader = RadialGradient(W / 2, H / 2, max(W, H) * 0.75f + size, intArrayOf(withA(lc, 0.55f * pulse), withA(lc, 0.12f), 0), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
+                fx.alpha = a255; c.drawCircle(W / 2, H / 2, max(W, H) * 0.75f + size, fx)
+                c.save(); c.scale(1.06f, 1.12f, W / 2, H / 2); layer(lc, al(0.9f * pulse), mask = blurM(0.55f)); c.restore()
+            }
+            TextLight.RAYS -> {
+                val r = max(W, H) * 0.85f + size * 1.5f
+                val n = 36
+                val cols = IntArray(n + 1) { if (it % 3 == 0) withA(lc, 0.55f) else 0 }
+                val sweep = SweepGradient(W / 2, H / 2, cols, null)
+                val mtx = android.graphics.Matrix(); mtx.setRotate(lt * 14f, W / 2, H / 2); sweep.setLocalMatrix(mtx)
+                val fade = RadialGradient(W / 2, H / 2, r, intArrayOf(Color.WHITE, 0x66FFFFFF, 0), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
+                fx.reset(); fx.isAntiAlias = true; fx.shader = ComposeShader(sweep, fade, PorterDuff.Mode.DST_IN)
+                fx.alpha = al(0.75f + 0.25f * sin(TAU * lt * 0.4f)); fx.maskFilter = blurM(0.08f)
+                c.drawCircle(W / 2, H / 2, r, fx)
+                layer(lc, al(0.7f), mask = blurM(0.4f))
+            }
+            TextLight.HALO -> for (i in 0..1) {
+                val p = (lt * 0.5f + i * 0.5f) % 1f
+                fx.reset(); fx.isAntiAlias = true; fx.style = Paint.Style.STROKE; fx.color = lc
+                fx.strokeWidth = size * 0.09f * (1f - p) + 1f; fx.alpha = al((1f - p) * 0.85f); fx.maskFilter = blurM(0.06f)
+                val rr = (0.25f + p) * (max(W, H) * 0.55f + size * 0.5f)
+                c.drawOval(W / 2 - rr, H / 2 - rr * 0.55f, W / 2 + rr, H / 2 + rr * 0.55f, fx)
+            }
+            TextLight.FIRE -> {
+                val f = 0.6f + 0.4f * noise(rel / 70f)
+                layer(0xFFFF4A00.toInt(), al(0.85f * f), mask = blurM(0.45f), dy = -size * 0.1f * f)
+                layer(0xFFFFC400.toInt(), al(0.65f * f), mask = blurM(0.15f), dy = -size * 0.03f)
+            }
+            TextLight.ELECTRIC -> {
+                layer(lc, al(0.55f), mask = blurM(0.3f))
+                if (noise(rel / 50f) > 0.68f) layer(lc, a255, mask = blurM(0.1f), dx = (noise(rel / 20f) - 0.5f) * size * 0.15f)
+            }
+            else -> {}
+        }
         // glitch: red / cyan split copies
         if (m.glitch > 0.01f) {
             val o = m.glitch * size * 0.08f
@@ -419,7 +503,121 @@ class TextRenderer(private val context: Context) {
                 intArrayOf(0x00FFFFFF, 0xCCFFFFFF.toInt(), 0x00FFFFFF), null, Shader.TileMode.CLAMP)
             layer(Color.WHITE, a255, shader = sh, mask = null)
         }
+        // lights on the letters (the text itself is the mask)
+        val period = { len: Float -> (lt / len) % 1f }
+        when (st.light) {
+            TextLight.SWEEP -> {
+                val x = -W * 0.3f - size + period(2.6f) * (W * 1.6f + size * 2)
+                val sh = LinearGradient(x - size * 1.2f, 0f, x + size * 1.2f, size * 0.7f, intArrayOf(0, withA(lc, 0.85f), 0), null, Shader.TileMode.CLAMP)
+                layer(Color.WHITE, a255, shader = sh, mask = null); layer(Color.WHITE, al(0.6f), shader = sh, mask = blurM(0.15f))
+            }
+            TextLight.GLINT -> {
+                val p = (lt % 3f) / 0.7f
+                if (p < 1f) {
+                    val x = -size + p * (W + size * 2)
+                    val sh = LinearGradient(x - size * 0.25f, 0f, x + size * 0.25f, size * 0.9f, intArrayOf(0, withA(lc, 1f), 0), null, Shader.TileMode.CLAMP)
+                    layer(Color.WHITE, a255, shader = sh, mask = null)
+                    star(c, x.coerceIn(0f, W), H * 0.25f, size * 0.55f, lc, al(sin(PI.toFloat() * p)))
+                }
+            }
+            TextLight.GOLD_SHINE -> {
+                val p = period(2.2f); val x = -size + p * (W + size * 2)
+                val sh = LinearGradient(x - size * 0.8f, 0f, x + size * 0.8f, size * 0.5f,
+                    intArrayOf(0, 0xCCFFE9A8.toInt(), 0xFFFFFFFF.toInt(), 0xCCFFE9A8.toInt(), 0), null, Shader.TileMode.CLAMP)
+                layer(Color.WHITE, a255, shader = sh, mask = null)
+                if (p in 0.2f..0.8f) star(c, x, H * 0.2f, size * 0.4f, 0xFFFFF4C2.toInt(), al(sin(PI.toFloat() * (p - 0.2f) / 0.6f)))
+            }
+            TextLight.SCAN -> {
+                val y = period(1.8f) * (H + size) - size * 0.5f
+                val sh = LinearGradient(0f, y - size * 0.22f, 0f, y + size * 0.22f, intArrayOf(0, withA(lc, 1f), 0), null, Shader.TileMode.CLAMP)
+                layer(Color.WHITE, a255, shader = sh, mask = null)
+                fx.reset(); fx.isAntiAlias = true; fx.color = lc; fx.alpha = al(0.5f); fx.strokeWidth = max(1.5f, size * 0.025f)
+                c.drawLine(-W * 0.12f, y, W * 1.12f, y, fx); fx.maskFilter = blurM(0.12f); fx.strokeWidth = size * 0.12f; fx.alpha = al(0.3f); c.drawLine(-W * 0.12f, y, W * 1.12f, y, fx)
+            }
+            TextLight.LEAK -> {
+                val x1 = W * (0.5f + 0.6f * sin(lt * 0.7f)); val x2 = W * (0.5f + 0.6f * sin(lt * 0.5f + 2f))
+                val r = max(W * 0.45f, size * 1.5f)
+                layer(Color.WHITE, al(0.8f), shader = RadialGradient(x1, H * 0.3f, r, intArrayOf(0xFFFF8A1E.toInt(), 0), null, Shader.TileMode.CLAMP), mask = null)
+                layer(Color.WHITE, al(0.7f), shader = RadialGradient(x2, H * 0.8f, r, intArrayOf(0xFFFF2D78.toInt(), 0), null, Shader.TileMode.CLAMP), mask = null)
+                fx.reset(); fx.isAntiAlias = true; fx.alpha = al(0.25f)
+                fx.shader = RadialGradient(x1, H * 0.4f, r * 2f, intArrayOf(0xFFFF9A3C.toInt(), 0), null, Shader.TileMode.CLAMP)
+                c.drawCircle(x1, H * 0.4f, r * 2f, fx)
+            }
+            TextLight.SPOT -> {
+                val x = W * (0.5f + 0.45f * sin(lt * 0.9f)); val y = H * 0.45f; val r = max(H * 1.3f, W * 0.38f)
+                layer(Color.BLACK, al(0.85f), shader = RadialGradient(x, y, r, intArrayOf(0, 0, 0xFF000000.toInt()), floatArrayOf(0f, 0.35f, 1f), Shader.TileMode.CLAMP), mask = null)
+                layer(Color.WHITE, al(0.6f), shader = RadialGradient(x, y, r * 0.6f, intArrayOf(withA(lc, 1f), 0), null, Shader.TileMode.CLAMP), mask = null)
+                fx.reset(); fx.isAntiAlias = true; fx.alpha = al(0.22f)
+                fx.shader = RadialGradient(x, y, r * 1.3f, intArrayOf(lc, 0), null, Shader.TileMode.CLAMP); c.drawCircle(x, y, r * 1.3f, fx)
+            }
+            TextLight.FLARE -> {
+                val p = period(3.2f); val x = -W * 0.2f + p * W * 1.4f; val y = H * 0.38f
+                fx.reset(); fx.isAntiAlias = true
+                fx.shader = LinearGradient(x - W * 0.9f - size, 0f, x + W * 0.9f + size, 0f, intArrayOf(0, withA(lc, 0.9f), 0), null, Shader.TileMode.CLAMP)
+                fx.alpha = a255; c.drawRect(x - W - size, y - size * 0.025f, x + W + size, y + size * 0.025f, fx)
+                fx.maskFilter = blurM(0.1f); fx.alpha = al(0.45f); c.drawRect(x - W - size, y - size * 0.12f, x + W + size, y + size * 0.12f, fx)
+                fx.maskFilter = null; fx.alpha = a255
+                fx.shader = RadialGradient(x, y, size * 0.8f, intArrayOf(0xFFFFFFFF.toInt(), withA(lc, 0.5f), 0), floatArrayOf(0f, 0.25f, 1f), Shader.TileMode.CLAMP)
+                c.drawCircle(x, y, size * 0.8f, fx)
+                val ghosts = intArrayOf(0xFF7FDBFF.toInt(), 0xFFB388FF.toInt(), 0xFFFFD27F.toInt())
+                for ((i, k) in floatArrayOf(0.5f, 0.9f, 1.4f).withIndex()) {
+                    val gx = W / 2 + (W / 2 - x) * k; val gy = H / 2 + (H / 2 - y) * k; val gr = size * (0.18f + 0.14f * i)
+                    fx.shader = RadialGradient(gx, gy, gr, intArrayOf(withA(ghosts[i], 0.35f), withA(ghosts[i], 0.12f), 0), floatArrayOf(0f, 0.7f, 1f), Shader.TileMode.CLAMP)
+                    c.drawCircle(gx, gy, gr, fx)
+                }
+                layer(Color.WHITE, al(0.7f), shader = RadialGradient(x, y, size * 1.6f, intArrayOf(withA(lc, 1f), 0), null, Shader.TileMode.CLAMP), mask = null)
+            }
+            TextLight.SPARKLE -> for (i in 0 until 8) {
+                val ph = (lt * 0.9f + noise(i * 1.37f + 0.5f)) % 1f
+                val tw = sin(PI.toFloat() * ph).pow(3)
+                if (tw > 0.02f) star(c, noise(i * 3.1f + 0.2f) * W, noise(i * 7.7f + 0.9f) * H, size * (0.18f + 0.25f * noise(i * 5.3f)), lc, al(tw))
+            }
+            TextLight.STROBE -> {
+                val p = period(1.6f)
+                val f = when { p < 0.06f -> 1f; p < 0.12f -> 0f; p < 0.18f -> 0.7f; else -> 0f }
+                if (f > 0f) { layer(lc, al(f), mask = null); layer(lc, al(f * 0.8f), mask = blurM(0.35f)) }
+            }
+            TextLight.RIM -> {
+                val mtx = android.graphics.Matrix(); mtx.setRotate(sin(lt * 0.8f) * 70f, W / 2, H / 2)
+                val sh = LinearGradient(0f, -size * 0.1f, 0f, H, intArrayOf(withA(lc, 1f), withA(lc, 0.25f), 0, 0), floatArrayOf(0f, 0.18f, 0.4f, 1f), Shader.TileMode.CLAMP)
+                sh.setLocalMatrix(mtx)
+                layer(Color.WHITE, a255, shader = sh, mask = null)
+                layer(Color.WHITE, a255, Paint.Style.STROKE, size * 0.035f, shader = sh, mask = null)
+            }
+            TextLight.ELECTRIC -> if (noise(rel / 50f) > 0.8f) layer(Color.WHITE, al(0.6f), mask = null)
+            else -> {}
+        }
+        if (m.flash > 0.01f) { layer(Color.WHITE, al(m.flash), mask = null); layer(Color.WHITE, al(m.flash * 0.8f), mask = blurM(0.4f)) }
+        if (clipped) c.restore()
+        if (m.edge in 0f..1f) {
+            val span = full.width + pad * 2; val x = -pad + span * m.edge
+            fx.reset(); fx.isAntiAlias = true; fx.color = lc; fx.alpha = a255
+            c.drawRect(x - size * 0.03f, -size * 0.35f, x + size * 0.03f, H + size * 0.35f, fx)
+            fx.maskFilter = blurM(0.25f); fx.alpha = al(0.8f); c.drawRect(x - size * 0.2f, -size * 0.5f, x + size * 0.2f, H + size * 0.5f, fx)
+        }
         c.restore()
+    }
+
+    private val fx = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** Four-point star / sparkle of light. */
+    private fun star(c: Canvas, x: Float, y: Float, r: Float, color: Int, alpha: Int) {
+        if (alpha <= 0) return
+        fx.reset(); fx.isAntiAlias = true; fx.color = color or 0xFF000000.toInt(); fx.alpha = alpha
+        val p = Path()
+        p.moveTo(x - r, y); p.lineTo(x, y - r * 0.07f); p.lineTo(x + r, y); p.lineTo(x, y + r * 0.07f); p.close()
+        p.moveTo(x, y - r); p.lineTo(x + r * 0.07f, y); p.lineTo(x, y + r); p.lineTo(x - r * 0.07f, y); p.close()
+        c.drawPath(p, fx)
+        fx.shader = RadialGradient(x, y, r * 0.45f, intArrayOf(0xFFFFFFFF.toInt(), withA(color, 0.5f), 0), floatArrayOf(0f, 0.3f, 1f), Shader.TileMode.CLAMP)
+        c.drawCircle(x, y, r * 0.45f, fx)
+    }
+
+    private fun withA(c: Int, a: Float): Int = (c and 0x00FFFFFF) or ((a.coerceIn(0f, 1f) * 255).toInt() shl 24)
+
+    /** Neon tube turning on: random flicker for the first 1.4 s, then a steady hum. */
+    private fun neonLevel(lt: Float, rel: Long): Float = when {
+        lt < 1.4f -> if (noise(rel / 55f) < 0.25f + lt * 0.5f) (0.5f + lt * 0.35f).coerceAtMost(1f) else 0.05f
+        else -> 0.9f + 0.1f * noise(rel / 90f)
     }
 
     private fun darker(c: Int, f: Float): Int =
