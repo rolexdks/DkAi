@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,8 +48,12 @@ fun FilterGallery(frame: ImageBitmap?, chosen: String, onPick: (String) -> Unit)
             val sel = f.id == chosen
             Column(Modifier.padding(end = 8.dp).width(70.dp).clickable { onPick(f.id) }, horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.size(68.dp, 86.dp).clip(RoundedCornerShape(10.dp)).border(2.dp, if (sel) DkColors.Yellow else Color.Transparent, RoundedCornerShape(10.dp))) {
-                    frame?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = filterPreviewColorFilter(f.grade)) }
-                        ?: Box(Modifier.fillMaxSize().background(DkColors.Panel3))
+                    val graded = rememberGraded(frame, f.grade)
+                    when {
+                        graded != null -> Image(graded, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        frame != null -> Image(frame, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = filterPreviewColorFilter(f.grade))
+                        else -> Box(Modifier.fillMaxSize().background(DkColors.Panel3))
+                    }
                 }
                 Text(f.name, color = if (sel) DkColors.Yellow else DkColors.Text, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -84,9 +89,47 @@ fun rememberSmallBitmap(uri: String?, videoMs: Long = -1): ImageBitmap? {
     return bmp
 }
 
-/** Fast CPU approximation of a grade for the small filter cards (the real preview uses the GPU shader). */
-fun filterPreviewColorFilter(g: ColorGrade): ColorFilter? {
-    if (g.isIdentity) return null
+/**
+ * The card frame graded with the exact video maths (same boosted look as the preview / export),
+ * so what you see on the card is what the video gets. Computed off the main thread and cached.
+ */
+@Composable
+fun rememberGraded(frame: ImageBitmap?, look: ColorGrade, k: Float = 1f): ImageBitmap? {
+    val st by produceState<ImageBitmap?>(null, frame, look, k) {
+        value = frame?.let { f -> withContext(Dispatchers.Default) { runCatching { GradedCards.get(f, look, k) }.getOrNull() } }
+    }
+    return st
+}
+
+object GradedCards {
+    private val small = java.util.WeakHashMap<ImageBitmap, android.graphics.Bitmap>()
+    private val cache = android.util.LruCache<String, ImageBitmap>(160)
+
+    fun get(frame: ImageBitmap, look: ColorGrade, k: Float): ImageBitmap {
+        if (look.isIdentity) return frame
+        val key = "${System.identityHashCode(frame)}_${look.hashCode()}_$k"
+        cache.get(key)?.let { return it }
+        val b = synchronized(small) {
+            small.getOrPut(frame) {
+                val src = frame.asAndroidBitmap().let { if (it.config == android.graphics.Bitmap.Config.HARDWARE) it.copy(android.graphics.Bitmap.Config.ARGB_8888, false) else it }
+                val s = minOf(1f, 140f / maxOf(src.width, src.height))
+                android.graphics.Bitmap.createScaledBitmap(src, (src.width * s).toInt().coerceAtLeast(2), (src.height * s).toInt().coerceAtLeast(2), true)
+            }
+        }
+        val w = b.width; val h = b.height
+        val px = IntArray(w * h); b.getPixels(px, 0, w, 0, 0, w, h)
+        val g = com.dk.videoeditor.engine.opengl.LookGain.look(look, k)
+        val out = com.dk.videoeditor.engine.opengl.CpuGrade.apply(px, w, h, g)
+        val img = android.graphics.Bitmap.createBitmap(out, w, h, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
+        cache.put(key, img)
+        return img
+    }
+}
+
+/** Instant approximation of a grade (shown for a moment until the exact card is ready). */
+fun filterPreviewColorFilter(look: ColorGrade): ColorFilter? {
+    if (look.isIdentity) return null
+    val g = com.dk.videoeditor.engine.opengl.LookGain.look(look, 1f)
     val m = android.graphics.ColorMatrix()
     m.postConcat(android.graphics.ColorMatrix().apply { setSaturation((1f + g.saturation / 100f).coerceAtLeast(0f)) })
     val c = 1f + g.contrast / 100f - g.fade / 300f

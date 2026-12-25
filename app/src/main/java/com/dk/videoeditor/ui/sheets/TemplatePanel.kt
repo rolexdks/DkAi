@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -144,7 +145,17 @@ private fun TemplateCard(t: EditTemplate, frame: ImageBitmap?, selected: Boolean
             .background(DkColors.Panel2).clickable(onClick = onClick),
     ) {
         Box(Modifier.fillMaxWidth().height(96.dp)) {
-            if (frame != null) Image(frame, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = cf)
+            // the card shows the real colour the video gets: the film LUT if this template has one, else the boosted filter
+            val byFilter = com.dk.videoeditor.ui.rememberGraded(frame, FilterPresets.byId(t.filter).grade)
+            val byLut by produceState<ImageBitmap?>(null, t.lut, frame) {
+                value = t.lut?.let { id -> frame?.let { f -> com.dk.videoeditor.engine.lut.LutLibrary.preview(id)?.let { lut ->
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                        runCatching { lut.applyTo(f.asAndroidBitmap()).asImageBitmap() }.getOrNull()
+                    } } } }
+            }
+            val shown = byLut ?: byFilter
+            if (shown != null) Image(shown, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            else if (frame != null) Image(frame, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = cf)
             else Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.45f), Color(0xFF0B0B0D)))))
             // cinematic bars for the letterbox templates
             if (t.wholeFx == "cinematic_bars") {

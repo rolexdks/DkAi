@@ -93,7 +93,12 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private var userQuality = false
 
     /** Paused-preview frame size follows the preview quality (so Low / Ultra really look different). */
-    private fun stillEdge(edge: Int) = (edge * 16 / 9).coerceIn(480, 1920)
+    // Paused frame is always full HD (sharp, like the cards), whatever the live quality is.
+    private fun stillEdge(@Suppress("UNUSED_PARAMETER") edge: Int) = 1920
+
+    /** Held "before" button: shows the video without filter / grade / LUT / effects (live and paused). */
+    var compareOriginal = false
+        set(v) { if (field == v) return; field = v; updateParams(); _paramsFlow.value = params }
 
     /** Current live preview size (short edge in px). */
     val previewEdge: Int get() = shortEdge
@@ -255,7 +260,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val p = project
         val t = _position.value
         val (idx, rel) = p.clipAt(t) ?: run { params = FrameParams.BLACK; return }
-        params = FrameParams.buildAt(p, idx, rel)
+        params = FrameParams.buildAt(p, idx, rel).let { if (compareOriginal) it.original() else it }
         // the paused GL still is the only consumer; skip the flow while playing (less UI work)
         if (!_playing.value) _paramsFlow.value = params
     }
@@ -279,6 +284,12 @@ class PreviewController(private val context: Context, private val scope: Corouti
             delay(delayMs)
             val f = withContext(stillDispatcher) { runCatching { stillSource.grab(uri, srcMs, t, c.width, c.height) }.getOrNull() }
             if (isActive && f != null && !_playing.value && _position.value == t) _still.value = f
+            // the light editing copy (proxy) is 540/720p: replace the paused frame with the sharp original
+            if (isActive && uri != c.uri && !c.reversed && !c.isPhoto) {
+                val hd = withContext(stillDispatcher) { runCatching { stillSource.grab(c.uri, srcMs, t, c.width, c.height) }.getOrNull() }
+                if (isActive && hd != null && !_playing.value && _position.value == t) _still.value = StillFrame(hd.bitmap, uri, srcMs, t)
+                else hd?.bitmap?.recycle()
+            }
         }
     }
 

@@ -109,7 +109,7 @@ private fun LayerPanel(vm: ThumbViewModel, l: ThumbLayer, done: () -> Unit, mod:
             val frame = com.dk.videoeditor.ui.rememberSmallBitmap(l.uri, l.videoMs)
             fun applyF(id: String, k: Float) {
                 val g = com.dk.videoeditor.engine.opengl.FilterPresets.byId(id).grade
-                vm.updateSelected { it.copy(filterId = id, filterAmount = k, grade = if (k >= 0.999f) g else com.dk.videoeditor.model.ColorGrade().combine(g, k)) }
+                vm.updateSelected { it.copy(filterId = id, filterAmount = k, grade = com.dk.videoeditor.engine.opengl.LookGain.look(g, k)) }
             }
             com.dk.videoeditor.ui.FilterGallery(frame, l.filterId) { id -> applyF(id, l.filterAmount) }
             if (l.filterId != "none") {
