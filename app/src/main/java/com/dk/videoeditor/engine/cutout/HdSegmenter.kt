@@ -12,6 +12,7 @@ import android.graphics.PorterDuffXfermode
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.dk.videoeditor.engine.ml.OrtNative
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -29,7 +30,8 @@ import java.security.MessageDigest
  * The old int8 (quantised) file left noisy patches in the background, the fp16 file is as clean
  * as the full model at half its size (tested against BiRefNet, BEN2, ISNet and MODNet).
  * The model is NOT inside the APK: it is downloaded once from Hugging Face into the app's
- * private storage and then runs fully offline on the phone (ONNX Runtime, CPU).
+ * private storage and then runs fully offline on the phone (ONNX Runtime, CPU). The ONNX engine
+ * itself is downloaded too (first use, see [OrtNative]), it is not inside the APK.
  */
 object HdSegmenter {
     const val MODEL_NAME = "RMBG-1.4 HD"
@@ -65,8 +67,13 @@ object HdSegmenter {
         if (state is State.Downloading) return
         // remove the old low-quality model (the new one has to be downloaded once)
         OLD_FILES.forEach { File(File(ctx.applicationContext.filesDir, "models"), it).delete() }
-        state = if (file(ctx).let { it.exists() && it.length() == SIZE_BYTES }) State.Ready else State.NotDownloaded
+        state = if (modelOk(ctx) && OrtNative.isInstalled(ctx)) State.Ready else State.NotDownloaded
     }
+
+    private fun modelOk(ctx: Context) = file(ctx).let { it.exists() && it.length() == SIZE_BYTES }
+
+    /** Total one-time download in MB (model + ONNX engine when it is not installed yet). */
+    fun downloadMb(ctx: Context): Long = (if (modelOk(ctx)) 0 else SIZE_BYTES / 1_048_576) + (if (OrtNative.isInstalled(ctx)) 0 else OrtNative.DOWNLOAD_MB.toLong())
 
     val isReady: Boolean get() = state == State.Ready
 
@@ -76,6 +83,10 @@ object HdSegmenter {
         state = State.Downloading(0f)
         job = scope.launch {
             val r = runCatching {
+                // 1) ONNX engine (~7 MB, shared with body tracking)
+                if (!OrtNative.ensure(app) { p -> scope.launch { if (state is State.Downloading) state = State.Downloading(p * 0.07f) } })
+                    error(OrtNative.lastError ?: "इंजन नहीं मिला")
+                if (modelOk(app)) return@runCatching
                 withContext(Dispatchers.IO) {
                     val dst = file(app); dst.parentFile?.mkdirs()
                     val tmp = File(dst.parentFile, "$FILE.part")
@@ -93,17 +104,17 @@ object HdSegmenter {
                                     val n = inp.read(buf); if (n < 0) break
                                     out.write(buf, 0, n); md.update(buf, 0, n); done += n
                                     val p = (done * 100 / SIZE_BYTES).toInt()
-                                    if (p != lastP) { lastP = p; scope.launch { if (state is State.Downloading) state = State.Downloading(p / 100f) } }
+                                    if (p != lastP) { lastP = p; scope.launch { if (state is State.Downloading) state = State.Downloading(0.07f + 0.93f * p / 100f) } }
                                 }
                             }
                         }
                     } finally { c.disconnect() }
                     val hex = md.digest().joinToString("") { "%02x".format(it) }
-                    if (hex != SHA256) { tmp.delete(); error("file check failed, please try again") }
+                    if (hex != SHA256) { tmp.delete(); error("फ़ाइल जाँच फ़ेल, फिर कोशिश करें") }
                     if (!tmp.renameTo(dst)) { tmp.copyTo(dst, true); tmp.delete() }
                 }
             }
-            state = r.fold({ State.Ready }, { State.Error("Download failed: ${it.message}") })
+            state = r.fold({ State.Ready }, { State.Error("डाउनलोड नहीं हुआ: ${it.message}") })
         }
     }
 
@@ -116,6 +127,7 @@ object HdSegmenter {
     }
 
     private fun session(ctx: Context): OrtSession = session ?: run {
+        if (!OrtNative.loadIfInstalled(ctx)) error(OrtNative.lastError ?: "ONNX इंजन नहीं मिला")
         val env = OrtEnvironment.getEnvironment()
         val opts = OrtSession.SessionOptions().apply {
             setIntraOpNumThreads(Runtime.getRuntime().availableProcessors().coerceIn(2, 6))

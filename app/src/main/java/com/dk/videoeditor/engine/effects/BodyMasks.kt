@@ -11,16 +11,16 @@ import android.util.LruCache
 import com.dk.videoeditor.engine.render.MediaFrameCache
 import com.dk.videoeditor.model.AdjustmentLayer
 import com.dk.videoeditor.model.Project
+import com.dk.videoeditor.engine.ml.SelfieSeg
 import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.Segmentation
-import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
+import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
-import java.nio.ByteOrder
 import kotlin.coroutines.coroutineContext
 
 /** Person masks for body effects, loaded on the GL thread (small grayscale PNGs, LRU cached). */
@@ -43,14 +43,16 @@ object BodyMasks {
 data class TrackResult(val dir: String, val fps: Float, val count: Int, val startMs: Long)
 
 /**
- * Body tracking: finds the person in every frame of the effect's time range (on-device ML Kit
- * selfie segmentation) and saves the masks, so body effects (outline, glow, clone, background...)
- * follow the person.
+ * Body tracking: finds the person in every frame of the effect's time range and saves the masks,
+ * so body effects (outline, glow, clone, background...) follow the person.
+ * Main: MediaPipe selfie model on the ONNX engine (downloaded once, ~7 MB, see [SelfieSeg]).
+ * Fallback without internet: ML Kit subject segmentation from Google Play services.
  */
 class BodyTracker(private val context: Context) {
-    private val segmenter by lazy {
-        Segmentation.getClient(SelfieSegmenterOptions.Builder().setDetectorMode(SelfieSegmenterOptions.STREAM_MODE).build())
+    private val subject by lazy {
+        SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundConfidenceMask().build())
     }
+    private var useSelfie = false
 
     suspend fun track(project: Project, layer: AdjustmentLayer, progress: (Float) -> Unit): TrackResult = withContext(Dispatchers.Default) {
         val fps = when {
@@ -61,6 +63,8 @@ class BodyTracker(private val context: Context) {
         val start = layer.startMs
         val count = ((layer.durationMs / 1000f) * fps).toInt() + 2
         val dir = File(context.filesDir, "bodymasks/${layer.id}_${System.currentTimeMillis()}").apply { mkdirs() }
+        // first time: engine + model download (shown as the first 10 % of the progress)
+        useSelfie = SelfieSeg.ensure(context) { progress(it * 0.1f) }
         val retrievers = HashMap<String, MediaMetadataRetriever>()
         val photoMasks = HashMap<String, Bitmap?>()
         try {
@@ -87,7 +91,7 @@ class BodyTracker(private val context: Context) {
                 }
                 val out = mask ?: Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.BLACK) }
                 FileOutputStream(File(dir, "$i.png")).use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                progress((i + 1f) / count)
+                progress(0.1f + 0.9f * (i + 1f) / count)
             }
         } catch (t: Throwable) {
             dir.deleteRecursively(); throw t
@@ -99,12 +103,15 @@ class BodyTracker(private val context: Context) {
 
     private suspend fun segment(frame: Bitmap): Bitmap {
         val bmp = if (frame.config == Bitmap.Config.ARGB_8888) frame else frame.copy(Bitmap.Config.ARGB_8888, false)
-        val m = segmenter.process(InputImage.fromBitmap(bmp, 0)).await()
-        val buf = m.buffer.order(ByteOrder.nativeOrder()); buf.rewind()
-        val fb = buf.asFloatBuffer()
-        val w = m.width; val h = m.height
+        if (useSelfie) return SelfieSeg.maskBitmap(bmp)
+        // fallback (no internet for the model): Google Play services subject segmentation
+        val small = MediaFrameCache.scaleDown(bmp, 256)
+        val res = subject.process(InputImage.fromBitmap(small, 0)).await()
+        val fb = res.foregroundConfidenceMask ?: error("व्यक्ति नहीं मिला")
+        fb.rewind()
+        val w = small.width; val h = small.height
         val px = IntArray(w * h)
-        for (i in 0 until w * h) {
+        for (i in 0 until minOf(w * h, fb.remaining())) {
             val v = (fb.get(i).coerceIn(0f, 1f) * 255).toInt()
             px[i] = (0xFF shl 24) or (v shl 16) or (v shl 8) or v
         }

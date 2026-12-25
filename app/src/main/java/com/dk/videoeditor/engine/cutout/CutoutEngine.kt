@@ -12,8 +12,7 @@ import android.os.Build
 import com.dk.videoeditor.engine.render.MediaFrameCache
 import com.dk.videoeditor.model.VideoClip
 import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.segmentation.Segmentation
-import com.google.mlkit.vision.segmentation.selfie.SelfieSegmenterOptions
+import com.dk.videoeditor.engine.ml.SelfieSeg
 import com.google.mlkit.vision.segmentation.subject.SubjectSegmentation
 import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions
 import kotlinx.coroutines.Dispatchers
@@ -22,7 +21,6 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
-import java.nio.ByteOrder
 import kotlin.coroutines.coroutineContext
 
 data class CutoutFrames(val dir: String, val fps: Float, val count: Int, val width: Int, val height: Int)
@@ -30,17 +28,14 @@ data class CutoutFrames(val dir: String, val fps: Float, val count: Int, val wid
 /**
  * On-device background removal.
  * Auto HD: RMBG-1.4 model downloaded once (see [HdSegmenter]), best quality.
- * Auto: ML Kit Subject Segmentation (Google Play services, free, on-device) with a fully bundled
- * Selfie Segmentation fallback when the subject model is not available yet.
+ * Auto: ML Kit Subject Segmentation (Google Play services, free, on-device) with the MediaPipe
+ * selfie model fallback (downloaded once with the ONNX engine, see [SelfieSeg]).
  * Custom: a user-painted brush mask.
  */
 class CutoutEngine(private val context: Context) {
 
     private val subject by lazy {
         SubjectSegmentation.getClient(SubjectSegmenterOptions.Builder().enableForegroundBitmap().build())
-    }
-    private val selfie by lazy {
-        Segmentation.getClient(SelfieSegmenterOptions.Builder().setDetectorMode(SelfieSegmenterOptions.SINGLE_IMAGE_MODE).build())
     }
     private var subjectFailed = false
 
@@ -52,7 +47,7 @@ class CutoutEngine(private val context: Context) {
             try {
                 return withContext(Dispatchers.Default) { HdSegmenter.cut(context, bmp) }.also { HdSegmenter.lastError = null }
             } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (t: Throwable) {
-                HdSegmenter.lastError = if (t is OutOfMemoryError) "HD needs more free memory, basic cut used" else "HD failed (${t.javaClass.simpleName}), basic cut used"
+                HdSegmenter.lastError = if (t is OutOfMemoryError) "HD के लिए फ़ोन में मेमोरी कम है, साधारण कट लगाया" else "HD नहीं चला (${t.javaClass.simpleName}), साधारण कट लगाया"
                 // out of memory / broken model file -> basic ML Kit cut below
             }
         }
@@ -64,20 +59,18 @@ class CutoutEngine(private val context: Context) {
                 subjectFailed = true // model still downloading or unsupported -> bundled fallback
             }
         }
-        val mask = selfie.process(InputImage.fromBitmap(bmp, 0)).await()
-        val buf = mask.buffer.order(ByteOrder.nativeOrder())
-        buf.rewind()
-        val mw = mask.width
-        val mh = mask.height
+        if (!SelfieSeg.ensure(context)) error(SelfieSeg.lastError ?: "बैकग्राउंड हटाने का मॉडल नहीं मिला")
+        val conf = withContext(Dispatchers.Default) { SelfieSeg.predict(bmp) }
+        val mw = SelfieSeg.S
+        val mh = SelfieSeg.S
         val px = IntArray(bmp.width * bmp.height)
         bmp.getPixels(px, 0, bmp.width, 0, 0, bmp.width, bmp.height)
-        val fb = buf.asFloatBuffer()
         for (y in 0 until bmp.height) {
             val my = (y * mh / bmp.height).coerceIn(0, mh - 1)
             for (x in 0 until bmp.width) {
                 val mx = (x * mw / bmp.width).coerceIn(0, mw - 1)
-                val conf = fb.get(my * mw + mx)
-                val a = (((conf - 0.35f) / 0.3f).coerceIn(0f, 1f) * 255).toInt()
+                val c = conf[my * mw + mx]
+                val a = (((c - 0.35f) / 0.3f).coerceIn(0f, 1f) * 255).toInt()
                 val i = y * bmp.width + x
                 px[i] = (px[i] and 0x00FFFFFF) or (a shl 24)
             }
