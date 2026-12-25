@@ -69,7 +69,7 @@ fun ThumbScreen(vm: ThumbViewModel) {
             when (pickFor) {
                 PickFor.PHOTO -> vm.addPhoto(uri.toString())
                 PickFor.PNG -> vm.addPhoto(uri.toString(), png = true)
-                PickFor.BACKGROUND -> vm.setBackgroundPhoto(uri.toString())
+                PickFor.BACKGROUND -> vm.setBackgroundFromGallery(uri)
             }
         }
     }
@@ -334,7 +334,8 @@ private fun MainTools(vm: ThumbViewModel, onPhoto: () -> Unit, onPng: () -> Unit
 @Composable
 private fun PhotoTools(vm: ThumbViewModel, l: ThumbLayer) {
     ToolRow {
-        ToolButton(Icons.Default.AutoAwesome, "Filters / Art", active = l.art != ArtStyle.NONE) { vm.tool = ThumbTool.PHOTO_ART }
+        ToolButton(Icons.Default.Photo, "फ़िल्टर", active = l.filterId != "none") { vm.tool = ThumbTool.PHOTO_FILTER }
+        ToolButton(Icons.Default.AutoAwesome, "Art / कार्टून", active = l.art != ArtStyle.NONE) { vm.tool = ThumbTool.PHOTO_ART }
         ToolButton(Icons.Default.Tune, "Adjust", active = !l.adjust.isIdentity) { vm.tool = ThumbTool.PHOTO_ADJUST }
         ToolButton(Icons.Default.Palette, "Color grade", active = !l.grade.isIdentity) { vm.tool = ThumbTool.PHOTO_GRADE }
         ToolButton(Icons.Default.ContentCut, "Remove BG", active = l.removeBg) { vm.updateSelected { it.copy(removeBg = !it.removeBg) }; if (!l.removeBg) vm.toast("Removing background on this phone…") }

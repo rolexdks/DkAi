@@ -51,12 +51,6 @@ import com.dk.videoeditor.ui.theme.DkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val GRADIENTS = listOf(
-    0xFF2A0845 to 0xFF6441A5, 0xFFFF9A3C to 0xFFFF3C78, 0xFF050B1F to 0xFF0B2A5B, 0xFF8B0000 to 0xFF140000,
-    0xFFFFD60A to 0xFFFF9F0A, 0xFF00C6FF to 0xFF0072FF, 0xFF11998E to 0xFF38EF7D, 0xFFFC466B to 0xFF3F5EFB,
-    0xFF000000 to 0xFF434343, 0xFFF7971E to 0xFFFFD200, 0xFFEE0979 to 0xFFFF6A00, 0xFF141E30 to 0xFF243B55,
-).map { (a, b) -> a.toInt() to b.toInt() }
-
 private val PATTERNS = listOf("none" to "None", "rays" to "Sun rays", "dots" to "Dots", "grid" to "Grid", "stripes" to "Stripes", "halftone" to "Halftone", "vignette" to "Vignette")
 
 @Composable
@@ -111,12 +105,27 @@ private fun LayerPanel(vm: ThumbViewModel, l: ThumbLayer, done: () -> Unit, mod:
             }
             if (l.art != ArtStyle.NONE) DkSlider("Strength", l.artAmount * 100, 0f..100f, onChange = { v -> vm.liveSelected { it.copy(artAmount = v / 100f) } }, onEnd = { vm.endLive() })
         }
+        ThumbTool.PHOTO_FILTER -> ToolPanel("फ़िल्टर", done, mod) {
+            val frame = com.dk.videoeditor.ui.rememberSmallBitmap(l.uri, l.videoMs)
+            fun applyF(id: String, k: Float) {
+                val g = com.dk.videoeditor.engine.opengl.FilterPresets.byId(id).grade
+                vm.updateSelected { it.copy(filterId = id, filterAmount = k, grade = if (k >= 0.999f) g else com.dk.videoeditor.model.ColorGrade().combine(g, k)) }
+            }
+            com.dk.videoeditor.ui.FilterGallery(frame, l.filterId) { id -> applyF(id, l.filterAmount) }
+            if (l.filterId != "none") {
+                var k by remember(l.id) { mutableFloatStateOf(l.filterAmount) }
+                DkSlider("तीव्रता (Intensity)", k * 100, 0f..100f, onChange = { k = it / 100f }, onEnd = { applyF(l.filterId, k) })
+            }
+            ChipRow {
+                Chip("सभी फ़ोटो पर लगाएँ", false) { vm.applyGradeToAllPhotos(l.grade) }
+                Chip("और बारीक कलर ग्रेडिंग", false) { vm.tool = ThumbTool.PHOTO_GRADE }
+            }
+        }
         ThumbTool.PHOTO_GRADE -> ToolPanel("Color grading", done, mod) {
             var tab by remember { mutableIntStateOf(0) }
             val g = l.grade
             Text("Same pro grading as the video editor: filters, white balance, HSL, colour wheels and curves.", color = DkColors.TextDim, fontSize = 11.sp)
-            Text("Filters", color = DkColors.Text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-            ChipRow { com.dk.videoeditor.engine.opengl.FilterPresets.all.forEach { f -> Chip(f.name, g == f.grade && (f.id != "none" || g.isIdentity)) { vm.updateSelected { it.copy(grade = f.grade) } } } }
+            ChipRow { Chip("170+ फ़िल्टर देखें", false) { vm.tool = ThumbTool.PHOTO_FILTER } }
             ChipRow { com.dk.videoeditor.ui.sheets.GRADE_TABS.forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
             com.dk.videoeditor.ui.sheets.GradeTabContent(tab, g, { ng -> vm.liveSelected { it.copy(grade = ng) } }, { vm.endLive() })
             ChipRow {
@@ -336,25 +345,16 @@ private fun BackgroundPanel(vm: ThumbViewModel, onPickBackground: () -> Unit) {
         onGallery = onPickBackground,
         onPick = { f -> vm.setBackgroundPhoto(f.uri.toString()) },
         onRemove = if (vm.hasBackgroundPhoto) ({ vm.removeBackgroundPhoto() }) else null,
-        gridHeight = 190,
+        gridHeight = 220,
+        outW = vm.project.w, outH = vm.project.h,
+        onSolid = { c -> if (vm.hasBackgroundPhoto) vm.removeBackgroundPhoto(); vm.setBackground(b.copy(color = c, color2 = 0)) },
+        onGradient = { cs, angle, radial ->
+            if (vm.hasBackgroundPhoto) vm.removeBackgroundPhoto()
+            vm.setBackground(b.copy(color = cs.first(), color2 = cs.getOrElse(1) { cs.first() }.let { if (it == 0) 1 else it }, angle = angle, radial = radial))
+        },
+        maxStops = 2,
     )
-    Text("Solid colour", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
-    ChipRow { PALETTE.forEach { c -> ColorDot(Color(c), b.color == c && b.color2 == 0, 26) { vm.setBackground(b.copy(color = c, color2 = 0)) } } }
-    Text("Gradient", color = DkColors.TextDim, fontSize = 12.sp)
-    Row(Modifier.horizontalScroll(rememberScrollState())) {
-        GRADIENTS.forEach { (c1, c2) ->
-            Box(
-                Modifier.padding(3.dp).size(34.dp).clip(RoundedCornerShape(8.dp)).background(Brush.linearGradient(listOf(Color(c1), Color(c2))))
-                    .border(2.dp, if (b.color == c1 && b.color2 == c2) DkColors.Yellow else Color.Transparent, RoundedCornerShape(8.dp))
-                    .clickable { vm.setBackground(b.copy(color = c1, color2 = c2)) },
-            )
-        }
-    }
-    if (b.color2 != 0) {
-        ToggleRow("Radial (from centre)", b.radial) { vm.setBackground(b.copy(radial = it)) }
-        if (!b.radial) DkSlider("Angle", b.angle, 0f..360f, format = { "${it.toInt()}°" }, onChange = { vm.liveBackground(b.copy(angle = it)) }, onEnd = { vm.endLive() })
-    }
-    Text("Pattern", color = DkColors.TextDim, fontSize = 12.sp)
+    Text("पैटर्न (ऊपर से)", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
     ChipRow { PATTERNS.forEach { (id, n) -> Chip(n, b.pattern == id) { vm.setBackground(b.copy(pattern = id)) } } }
     if (b.pattern != "none" && b.pattern != "vignette") ChipRow {
         listOf(0x22FFFFFF, 0x44FFFFFF, 0x22000000, 0x44000000, 0x55FFD60A, 0x5500E5FF, 0x55FF2D95).forEach { c ->

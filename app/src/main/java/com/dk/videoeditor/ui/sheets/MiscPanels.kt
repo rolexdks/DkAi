@@ -177,40 +177,11 @@ fun FiltersPanel(vm: EditorViewModel, onDone: () -> Unit) {
             vm.updateAdjustment(adj.id) { it.copy(grade = ColorGrade().combine(g, k)) }
         } else clip?.let { vm.applyFilter(it.id, id, k, toAll) }
     }
-    ToolPanel("Filters", onDone) {
-        if (adj == null) ToggleRow("Apply filter to all clips", toAll) { toAll = it; if (it) apply(chosen, intensity) }
-        Row(Modifier.horizontalScroll(rememberScrollState())) {
-            FilterPresets.all.forEach { f ->
-                val sel = f.id == chosen
-                Column(Modifier.padding(end = 8.dp).width(66.dp).clickable { apply(f.id, intensity) }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.size(64.dp, 80.dp).clip(RoundedCornerShape(10.dp)).border(2.dp, if (sel) DkColors.Yellow else Color.Transparent, RoundedCornerShape(10.dp))) {
-                        frame?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = previewFilter(f.grade)) }
-                            ?: Box(Modifier.fillMaxSize().background(DkColors.Panel3))
-                    }
-                    Text(f.name, color = if (sel) DkColors.Yellow else DkColors.Text, fontSize = 11.sp, maxLines = 1)
-                }
-            }
-        }
-        if (chosen != "none") DkSlider("Intensity", intensity * 100, 0f..100f, onChange = { intensity = it / 100f }, onEnd = { apply(chosen, intensity) })
+    ToolPanel("फ़िल्टर", onDone) {
+        if (adj == null) ToggleRow("सभी क्लिप पर लगाएँ", toAll) { toAll = it; if (it) apply(chosen, intensity) }
+        com.dk.videoeditor.ui.FilterGallery(frame, chosen) { id -> apply(id, intensity) }
+        if (chosen != "none") DkSlider("तीव्रता (Intensity)", intensity * 100, 0f..100f, onChange = { intensity = it / 100f }, onEnd = { apply(chosen, intensity) })
     }
-}
-
-/** Fast CPU approximation of a grade for the small filter cards (the real preview uses the GPU shader). */
-private fun previewFilter(g: ColorGrade): ColorFilter? {
-    if (g.isIdentity) return null
-    val m = android.graphics.ColorMatrix()
-    val sat = android.graphics.ColorMatrix().apply { setSaturation(1f + g.saturation / 100f) }
-    m.postConcat(sat)
-    val c = 1f + g.contrast / 100f
-    val b = (g.brightness + g.exposure * 0.6f) * 1.2f + (1 - c) * 128f
-    val t = g.temperature / 100f * 25f
-    m.postConcat(android.graphics.ColorMatrix(floatArrayOf(
-        c, 0f, 0f, 0f, b + t,
-        0f, c, 0f, 0f, b + g.tint / 100f * -10f,
-        0f, 0f, c, 0f, b - t,
-        0f, 0f, 0f, 1f, 0f,
-    )))
-    return ColorFilter.colorMatrix(ColorMatrix(m.array))
 }
 
 // ------------------------------------------------------------------ cutout
@@ -287,16 +258,22 @@ fun StickerPanel(vm: EditorViewModel, pickers: Pickers, onDone: () -> Unit) {
 // ------------------------------------------------------------------ background behind a cut-out
 @Composable
 fun CutoutBackgroundPanel(vm: EditorViewModel, pickers: Pickers, onDone: () -> Unit) {
-    ToolPanel("बैकग्राउंड (कटआउट के पीछे)", onDone) {
+    ToolPanel("बैकग्राउंड", onDone) {
         val cut = vm.cutoutForBackground()
-        if (cut == null) Text(
-            "अभी कोई कटआउट नहीं है। पहले वीडियो या फ़ोटो चुनें → Cutout → Auto दबाएँ। व्यक्ति/चीज़ अलग होते ही यहाँ से उसके पीछे बैकग्राउंड लगा सकते हैं।",
-            color = DkColors.Yellow, fontSize = 12.sp, modifier = Modifier.padding(bottom = 6.dp),
+        Text(
+            if (cut == null) "अभी कोई कटआउट नहीं है: चुना हुआ बैकग्राउंड / एनिमेटेड इंट्रो सीधे वीडियो में जुड़ जाएगा (लोगो इंट्रो के लिए)। व्यक्ति के पीछे लगाने के लिए पहले Cutout → Auto करें।"
+            else "कटआउट (व्यक्ति / चीज़) के पीछे लगेगा। एनिमेटेड वीडियो लूप में चलता रहेगा।",
+            color = if (cut == null) DkColors.Yellow else DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(bottom = 6.dp),
         )
+        val (w, h) = vm.project.settings.outputSize()
         com.dk.videoeditor.ui.BackgroundPicker(
             onGallery = pickers.background,
-            onPick = { f -> vm.setCutoutBackground(f.uri.toString(), f.width, f.height) },
+            onGalleryVideo = pickers.backgroundVideo,
+            allowVideo = true,
+            outW = w, outH = h,
+            onPick = { f -> vm.setCutoutBackground(f.uri.toString(), f.width, f.height, f.durationMs) },
             onRemove = if (vm.hasCutoutBackground()) ({ vm.removeCutoutBackground() }) else null,
+            gridHeight = 250,
         )
     }
 }

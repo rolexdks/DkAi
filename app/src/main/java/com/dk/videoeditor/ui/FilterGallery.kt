@@ -1,0 +1,107 @@
+package com.dk.videoeditor.ui
+
+import android.graphics.BitmapFactory
+import android.net.Uri
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.dk.videoeditor.engine.opengl.FilterPresets
+import com.dk.videoeditor.model.ColorGrade
+import com.dk.videoeditor.ui.theme.DkColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/**
+ * Shared filter chooser (video editor + thumbnail maker): Hindi category chips and
+ * a row of live preview cards. 170+ looks, all rendered by the GPU grading pass.
+ */
+@Composable
+fun FilterGallery(frame: ImageBitmap?, chosen: String, onPick: (String) -> Unit) {
+    var cat by rememberSaveable { mutableStateOf("trending") }
+    val list = remember(cat) { FilterPresets.inCategory(cat) }
+    Text("${FilterPresets.all.size - 1} फ़िल्टर - कैटेगरी चुनें, फिर फ़िल्टर पर टैप करें", color = DkColors.TextDim, fontSize = 11.sp)
+    ChipRow { FilterPresets.categories.forEach { (id, label) -> Chip(label, cat == id) { cat = id } } }
+    LazyRow(Modifier.fillMaxWidth()) {
+        items(list, key = { it.id }) { f ->
+            val sel = f.id == chosen
+            Column(Modifier.padding(end = 8.dp).width(70.dp).clickable { onPick(f.id) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.size(68.dp, 86.dp).clip(RoundedCornerShape(10.dp)).border(2.dp, if (sel) DkColors.Yellow else Color.Transparent, RoundedCornerShape(10.dp))) {
+                    frame?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = filterPreviewColorFilter(f.grade)) }
+                        ?: Box(Modifier.fillMaxSize().background(DkColors.Panel3))
+                }
+                Text(f.name, color = if (sel) DkColors.Yellow else DkColors.Text, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+/** Small preview bitmap for a gallery photo (thumbnail filter cards). */
+@Composable
+fun rememberSmallBitmap(uri: String?, videoMs: Long = -1): ImageBitmap? {
+    val ctx = LocalContext.current
+    val bmp by produceState<ImageBitmap?>(null, uri, videoMs) {
+        value = uri?.let { u ->
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    val parsed = Uri.parse(u)
+                    if (videoMs >= 0) {
+                        val r = android.media.MediaMetadataRetriever()
+                        try {
+                            r.setDataSource(ctx, parsed)
+                            return@runCatching r.getScaledFrameAtTime(videoMs * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 220, 220)?.asImageBitmap()
+                        } finally { r.release() }
+                    }
+                    val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    ctx.contentResolver.openInputStream(parsed)?.use { BitmapFactory.decodeStream(it, null, o) }
+                    var s = 1
+                    while (maxOf(o.outWidth, o.outHeight) / (s * 2) >= 220) s *= 2
+                    ctx.contentResolver.openInputStream(parsed)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = s }) }?.asImageBitmap()
+                }.getOrNull()
+            }
+        }
+    }
+    return bmp
+}
+
+/** Fast CPU approximation of a grade for the small filter cards (the real preview uses the GPU shader). */
+fun filterPreviewColorFilter(g: ColorGrade): ColorFilter? {
+    if (g.isIdentity) return null
+    val m = android.graphics.ColorMatrix()
+    m.postConcat(android.graphics.ColorMatrix().apply { setSaturation((1f + g.saturation / 100f).coerceAtLeast(0f)) })
+    val c = 1f + g.contrast / 100f - g.fade / 300f
+    val b = (g.brightness + g.exposure * 0.6f) * 1.2f + (1 - c) * 128f + g.fade * 0.25f
+    val t = g.temperature / 100f * 25f
+    // colour wheels -> small RGB offsets
+    val w = floatArrayOf(0f, 0f, 0f)
+    listOf(g.wheelGlobal, g.wheelMidtones, g.wheelShadows.times(0.6f), g.wheelHighlights.times(0.6f)).forEach { wh ->
+        val o = wh.toRgb(); for (i in 0..2) w[i] += o[i] * 255f * 0.5f
+    }
+    m.postConcat(android.graphics.ColorMatrix(floatArrayOf(
+        c, 0f, 0f, 0f, b + t + w[0],
+        0f, c, 0f, 0f, b + g.tint / 100f * -10f + w[1],
+        0f, 0f, c, 0f, b - t + w[2],
+        0f, 0f, 0f, 1f, 0f,
+    )))
+    return ColorFilter.colorMatrix(ColorMatrix(m.array))
+}

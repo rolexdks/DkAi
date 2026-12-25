@@ -66,6 +66,8 @@ class Pickers(
     val replaceAudio: () -> Unit,
     /** gallery picture as the background behind a cut-out */
     val background: () -> Unit = {},
+    /** gallery video (animated background) */
+    val backgroundVideo: () -> Unit = {},
 )
 
 fun persist(ctx: android.content.Context, uri: Uri) {
@@ -97,6 +99,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
         if (list.isNotEmpty()) { list.forEach { persist(ctx, it) }; vm.addMainMedia(list) }
     }
     val pickBackground = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> u?.let { vm.setCutoutBackgroundFromGallery(it) } }
+    val pickBackgroundVideo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> u?.let { vm.setCutoutBackgroundVideoFromGallery(it) } }
     val pickOverlay = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> u?.let { persist(ctx, it); vm.addOverlay(it) } }
     val pickAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addAudioFile(it) } }
     val pickVideoAudio = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u -> u?.let { persist(ctx, it); vm.addAudioFile(it, extractedFromVideo = true) } }
@@ -115,6 +118,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
             replaceClip = { pickReplace.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
             replaceAudio = { pickReplaceAudio.launch(arrayOf("audio/*", "video/*")) },
             background = { pickBackground.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            backgroundVideo = { pickBackgroundVideo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)) },
         )
     }
 

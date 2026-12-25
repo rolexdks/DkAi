@@ -112,7 +112,11 @@ class OverlayRenderer(private val context: Context, val frames: MediaFrameCache)
                 val maxSize = max(w, h).coerceAtMost(1280)
                 val bmp: Bitmap? = when (o.kind) {
                     OverlayKind.PHOTO, OverlayKind.STICKER_IMAGE -> o.uri?.let { frames.photo(it, maxSize, o.chroma, sync) }
-                    OverlayKind.VIDEO -> o.uri?.let { frames.videoFrame(it, o.trimStartMs + rel, maxSize.coerceAtMost(960), o.chroma, sync) }
+                    OverlayKind.VIDEO -> o.uri?.let {
+                        val span = (o.sourceDurationMs - o.trimStartMs).coerceAtLeast(1)
+                        val t = if (o.loop && rel >= span) o.trimStartMs + rel % span else o.trimStartMs + rel
+                        frames.videoFrame(it, t, maxSize.coerceAtMost(960), o.chroma, sync)
+                    }
                     OverlayKind.CUTOUT_SEQUENCE -> o.frameDir?.let { dir ->
                         if (o.frameCount <= 0) null else {
                             val idx = ((rel / 1000f) * o.frameFps).toInt().coerceIn(0, o.frameCount - 1)
