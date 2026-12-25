@@ -69,10 +69,8 @@ fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
 
     ToolPanel("एक टैप टेम्पलेट", onDone, scroll = false) {
         HindiInfo(
-            "एक टैप में पूरा वीडियो एडिट: रंग (फ़िल्टर), हर कट पर ट्रांज़िशन, म्यूज़िक की बीट पर कट, फ़िल्मी टाइटल, इफ़ेक्ट और साउंड - सब अपने-आप। " +
-                "बस टेम्पलेट पर टैप करें, फिर चलाकर देखें। पसंद न आए तो दूसरा टैप करें, पहला अपने-आप हट जाएगा। " +
-                (if (hasMusic) "म्यूज़िक मिल गया: कट बीट पर लगेंगे।" else "टिप: पहले Audio से गाना जोड़ेंगे तो कट गाने की बीट पर लगेंगे।") +
-                " इफ़ेक्ट और फ़ॉन्ट पहली बार इंटरनेट से आते हैं, ऐप का साइज़ नहीं बढ़ता।",
+            "एक टैप में पूरा एडिट: रंग, हर कट पर ट्रांज़िशन, बीट पर कट, टाइटल, इफ़ेक्ट और साउंड। दूसरा टैप करें तो पहला हट जाता है। " +
+                (if (hasMusic) "गाना मिल गया: कट बीट पर लगेंगे।" else "पहले Audio से गाना जोड़ें, तो कट बीट पर लगेंगे।"),
         )
         if (current != null) TitleRow(current, opts.titleText ?: current.titleText) { vm.retuneTemplate(opts.copy(titleText = it)) }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

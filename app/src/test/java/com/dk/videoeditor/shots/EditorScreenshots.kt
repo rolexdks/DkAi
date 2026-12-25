@@ -3,6 +3,7 @@ package com.dk.videoeditor.shots
 import android.app.Application
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.dk.videoeditor.editor.EditorViewModel
@@ -77,7 +78,7 @@ class EditorScreenshots {
         }
         compose.waitForIdle()
         if (tap != null) {
-            compose.onNode(androidx.compose.ui.test.hasText(tap) and androidx.compose.ui.test.hasClickAction()).performClick()
+            compose.onAllNodes(androidx.compose.ui.test.hasText(tap) and androidx.compose.ui.test.hasClickAction()).onFirst().performClick()
             compose.waitForIdle()
         }
         compose.onRoot().captureRoboImage("build/shots/$name.png")
