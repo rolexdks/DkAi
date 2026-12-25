@@ -69,7 +69,8 @@ fun LutPanel(vm: EditorViewModel, onDone: () -> Unit) {
     if (clip == null) { ToolPanel("कलर ग्रेड (LUT)", onDone) { Text("पहले वीडियो या फ़ोटो जोड़ें", color = DkColors.TextDim) }; return }
     var toAll by remember { mutableStateOf(false) }
     var k by remember(clip.id) { mutableFloatStateOf(clip.lutIntensity) }
-    var cat by remember { mutableStateOf(LocalLutCategory.current ?: ALL) }
+    val startCat = LocalLutCategory.current
+    var cat by remember { mutableStateOf(startCat ?: ALL) }
     val current = clip.lutId?.let { LutLibrary.info(it) }
 
     val frame by produceState<Bitmap?>(null, clip.id) {
