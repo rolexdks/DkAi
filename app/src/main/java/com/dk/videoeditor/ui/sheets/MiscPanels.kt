@@ -80,6 +80,7 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.OPACITY -> OpacityPanel(vm, close)
         Panel.AUTO_MOTION -> AutoMotionPanel(vm, close)
         Panel.TEMPLATES -> TemplatePanel(vm, close)
+        Panel.LUT -> LutPanel(vm, close)
         Panel.SLIP -> SlipPanel(vm, close)
         Panel.AUDIO_FX -> AudioFxPanel(vm, close)
         Panel.FADE_CLIP -> FadeClipPanel(vm, close)

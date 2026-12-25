@@ -167,6 +167,10 @@ data class VideoClip(
     val grade: ColorGrade = ColorGrade(),
     val filterId: String = "none",
     val filterIntensity: Float = 1f,
+    /** Cinematic colour grade (3D LUT, see LutLibrary): id, ready file on the phone, strength 0..1. */
+    val lutId: String? = null,
+    val lutPath: String? = null,
+    val lutIntensity: Float = 1f,
     val fx: VideoFx = VideoFx.NONE,
     val fxIntensity: Float = 0.7f,
     val mask: Mask = Mask(),

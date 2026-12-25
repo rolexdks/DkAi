@@ -51,7 +51,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND, EYE_CONTACT, FACE_TRACK, TEMPLATES,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND, EYE_CONTACT, FACE_TRACK, TEMPLATES, LUT,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -196,7 +196,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
                 preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 2.dp))
                 if (!landscape) chevron()
                 PlaybackRow(vm, onFullscreen = if (landscape) ({ fullscreen = true }) else null)
-                val big = panel == Panel.TRANSITION || panel == Panel.FX_LIBRARY || panel == Panel.TEXT || panel == Panel.FILTERS || panel == Panel.BACKGROUND || panel == Panel.EYE_CONTACT || panel == Panel.FACE_TRACK || panel == Panel.TEMPLATES
+                val big = panel == Panel.TRANSITION || panel == Panel.FX_LIBRARY || panel == Panel.TEXT || panel == Panel.FILTERS || panel == Panel.BACKGROUND || panel == Panel.EYE_CONTACT || panel == Panel.FACE_TRACK || panel == Panel.TEMPLATES || panel == Panel.LUT
                 val bottomH = if (panelOpen) h * (if (panelExpanded) 0.86f else if (landscape) 0.5f else if (big) 0.66f else if (panel == Panel.ADJUST || panel == Panel.CROP) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
                 Column(Modifier.fillMaxWidth().height(bottomH)) {
                     if (panelOpen) {
@@ -304,6 +304,9 @@ private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> 
         ToolButton(Icons.Default.AutoFixHigh, "टेम्पलेट") {
             if (vm.project.clips.isEmpty()) vm.toast("पहले वीडियो या फ़ोटो जोड़ें") else open(Panel.TEMPLATES)
         }
+        ToolButton(Icons.Default.Palette, "कलर ग्रेड") {
+            if (vm.project.clips.isEmpty()) vm.toast("पहले वीडियो या फ़ोटो जोड़ें") else open(Panel.LUT)
+        }
         ToolButton(Icons.Default.SyncAlt, "Move") { moveMode = true }
         ToolButton(Icons.Default.MusicNote, "Audio") { open(Panel.AUDIO_ADD) }
         ToolButton(Icons.Default.TextFields, "Text") { vm.addText(); open(Panel.TEXT) }
@@ -357,6 +360,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
                 ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
                 ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
+                ToolButton(Icons.Default.Palette, "कलर ग्रेड") { open(Panel.LUT) }
                 ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
                 ToolButton(Icons.Default.RemoveRedEye, "Eye contact") { open(Panel.EYE_CONTACT) }
                 ToolButton(Icons.Default.Face, "Face track") { open(Panel.FACE_TRACK) }

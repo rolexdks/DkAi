@@ -59,6 +59,8 @@ class DkGlRenderer {
     private var program = 0
     private var lutTex = 0
     private var lutKey: Any? = null
+    /** Cinematic 3D LUT textures by file path (a transition can show two looks in one frame). */
+    private val lut3Tex = LinkedHashMap<String, IntArray>()
     private val locs = HashMap<String, Int>()
     private val quad: FloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 4).order(ByteOrder.nativeOrder()).asFloatBuffer().apply {
         put(floatArrayOf(-1f, -1f, 0f, 1f, 1f, -1f, 0f, 1f, -1f, 1f, 0f, 1f, 1f, 1f, 0f, 1f)); position(0)
@@ -68,7 +70,7 @@ class DkGlRenderer {
 
     /** Forget GL handles after the EGL context was lost (GLSurfaceView recreation). */
     fun resetContext() {
-        program = 0; lutTex = 0; lutKey = null; locs.clear()
+        program = 0; lutTex = 0; lutKey = null; locs.clear(); lut3Tex.clear()
         trProgram = 0; trLocs.clear(); fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
         otherTex = 0; otherKey = null; otherBmp = null
         fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
@@ -125,6 +127,30 @@ class DkGlRenderer {
         GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
         GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
         lutKey = key
+    }
+
+    /** GL texture + size of a 3D LUT strip, uploaded once per file. 0 = could not load. */
+    private fun ensureLut3(path: String): IntArray? {
+        lut3Tex[path]?.let { return it }
+        val l = com.dk.videoeditor.engine.lut.LutLibrary.load(path) ?: return null
+        while (lut3Tex.size >= 3) {
+            val k = lut3Tex.keys.first()
+            lut3Tex.remove(k)?.let { GLES20.glDeleteTextures(1, intArrayOf(it[0]), 0) }
+        }
+        val t = IntArray(1)
+        GLES20.glGenTextures(1, t, 0)
+        val buf = ByteBuffer.allocateDirect(l.data.size).order(ByteOrder.nativeOrder())
+        buf.put(l.data).position(0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, t[0])
+        GLES20.glPixelStorei(GLES20.GL_UNPACK_ALIGNMENT, 1)
+        GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGB, l.n * l.n, l.n, 0, GLES20.GL_RGB, GLES20.GL_UNSIGNED_BYTE, buf)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MAG_FILTER, GLES20.GL_LINEAR)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_S, GLES20.GL_CLAMP_TO_EDGE)
+        GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_WRAP_T, GLES20.GL_CLAMP_TO_EDGE)
+        val e = intArrayOf(t[0], l.n)
+        lut3Tex[path] = e
+        return e
     }
 
     /** Draws [inputTexId] (GL y-up texture of size inW x inH) into the bound framebuffer of size outW x outH. */
@@ -353,6 +379,7 @@ class DkGlRenderer {
 
         val hasLut = fp.curves.isNotEmpty()
         if (hasLut) ensureLut(fp)
+        val l3 = fp.lutPath?.let { ensureLut3(it) }   // upload before the units are bound below
 
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
         GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, inputTexId)
@@ -362,6 +389,11 @@ class DkGlRenderer {
         GLES20.glActiveTexture(GLES20.GL_TEXTURE1)
         GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, if (hasLut) lutTex else inputTexId)
         GLES20.glUniform1i(loc("uLut"), 1)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE2)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, l3?.get(0) ?: inputTexId)
+        GLES20.glUniform1i(loc("uLut3"), 2)
+        GLES20.glUniform4f(loc("uL3"), (l3?.get(1) ?: 2).toFloat(), fp.lutK.coerceIn(0f, 1f), if (l3 != null) 1f else 0f, 0f)
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
 
         // Geometry
         val c = fp.crop
@@ -443,6 +475,8 @@ class DkGlRenderer {
         if (maskTex != 0) GLES20.glDeleteTextures(1, intArrayOf(maskTex), 0)
         fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
         if (lutTex != 0) GLES20.glDeleteTextures(1, intArrayOf(lutTex), 0)
+        lut3Tex.values.forEach { GLES20.glDeleteTextures(1, intArrayOf(it[0]), 0) }
+        lut3Tex.clear()
         if (program != 0) GLES20.glDeleteProgram(program)
         lutTex = 0
         program = 0

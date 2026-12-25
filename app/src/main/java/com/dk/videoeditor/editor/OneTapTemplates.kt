@@ -56,9 +56,13 @@ class EditTemplate(
     val tags: List<String> get() = buildList {
         if (beatSync) add("बीट-सिंक")
         if (transitions.any { it in THREE_D }) add("3D")
+        if (lut != null) add("फ़िल्म रंग")
         if (title != null) add("टाइटल")
         if (cutSfx != null || introSfx != null) add("साउंड")
     }
+
+    /** Cinematic 3D LUT used instead of [filter] when it is on the phone (see LutLibrary), null = filter only. */
+    val lut: String? get() = TEMPLATE_LUTS[id]
 
     val effectIds: List<String> get() = listOfNotNull(introFx, outroFx, wholeFx, cutFx).distinct()
     val sfxIds: List<String> get() = listOfNotNull(cutSfx, introSfx).distinct()
@@ -67,6 +71,16 @@ class EditTemplate(
         val THREE_D = setOf(CUBE, FLIP_3D, DOOR_3D, SWING_3D, TILT_ZOOM, FLIP)
     }
 }
+
+/** Templates that use a real film / cinema colour grade (3D LUT id from luts/catalog.json). */
+val TEMPLATE_LUTS = mapOf(
+    "c_blockbuster" to "cine_blockbuster", "c_hollywood" to "cine_golden", "c_nolan" to "cine_nolan", "c_dune" to "cine_dune",
+    "c_scifi" to "cine_bladerunner", "c_romance_film" to "desi_romance", "c_thriller" to "cine_fincher",
+    "t_neon_night" to "ni_neon", "v_travel" to "tr_vivid", "v_roadtrip" to "cine_mexico", "v_mountains" to "tr_mountain",
+    "v_beach" to "tr_ocean", "w_royal" to "wed_royal", "w_sangeet" to "wed_sangeet", "w_prewed" to "wed_ivory", "w_love" to "wed_pastel",
+    "f_bhakti" to "desi_bhakti", "r_oldfilm" to "film_polaroid", "r_bolly_retro" to "desi_retro", "m_sad" to "mo_sad",
+    "m_dark" to "mo_teal", "m_bw" to "bw_classic", "n_green" to "film_velvia", "n_sunset" to "tr_sunset", "n_rain" to "mo_rain",
+)
 
 /** What the user can change before / after tapping a template. */
 data class TemplateOptions(
@@ -307,13 +321,16 @@ object TemplateEngine {
     fun build(
         base: Project, t: EditTemplate, o: TemplateOptions,
         okEffects: Set<String>, sfxFiles: Map<String, String>,
+        /** Ready file of [EditTemplate.lut] (null = not downloaded -> the filter is used instead). */
+        lutPath: String? = null,
     ): Project {
         if (base.clips.isEmpty()) return base
         val beats = music(base)?.let { beatTimes(it) }.orEmpty()
         // ---- shots (cut pace / beat sync)
         var cursor = 0L
         val clips = base.clips.mapIndexed { i, c0 ->
-            var c = c0.copy(filterId = t.filter, filterIntensity = t.filterK)
+            var c = if (t.lut != null && lutPath != null) c0.copy(filterId = "none", lutId = t.lut, lutPath = lutPath, lutIntensity = 0.85f)
+            else c0.copy(filterId = t.filter, filterIntensity = t.filterK, lutId = null, lutPath = null)
             var want: Long? = null
             if (o.autoCut && t.paceMs > 0) want = t.paceMs
             if (c.isPhoto && want == null) want = if (t.paceMs > 0) t.paceMs else c.durationMs
