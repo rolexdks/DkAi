@@ -11,6 +11,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -75,7 +77,7 @@ fun ToolPanel(
             Text(title, color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(start = 6.dp))
             LocalPanelExpand.current?.let { (expanded, toggle) ->
                 IconButton(onClick = toggle) {
-                    Icon(if (expanded) Icons.Default.UnfoldLess else Icons.Default.UnfoldMore, if (expanded) "छोटा करें" else "पूरा खोलें", tint = DkColors.Text)
+                    Icon(if (expanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp, if (expanded) "छोटा करें" else "पूरा खोलें", tint = DkColors.Text)
                 }
             }
             IconButton(onClick = onDone) { Icon(Icons.Default.Check, "Done", tint = DkColors.Yellow) }

@@ -129,10 +129,14 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
         } else {
             Text("Pick an animation to play at this cut.", color = DkColors.TextDim, fontSize = 11.sp)
         }
+        var group by remember { mutableStateOf("सभी") }
+        HindiInfo("दो क्लिप के बीच का एनिमेशन चुनें। 'सिनेमैटिक' में लाइट लीक, फिल्म बर्न, लेंस फ्लेयर, व्हिप पैन हैं; '3D' में क्यूब, दरवाज़े, फ्लिप। ऊपर ↕ बटन से पूरी स्क्रीन पर खोलें।")
+        ChipRow { listOf("सभी", "सिनेमैटिक", "3D", "बेसिक", "कार्टून / 2D").forEach { g -> Chip(g, group == g) { group = g } } }
+        val shown = TransitionType.entries.filter { group == "सभी" || it == TransitionType.NONE || it.group == group }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val cols = (maxWidth / 84.dp).toInt().coerceIn(3, 10)
             Column {
-                TransitionType.entries.chunked(cols).forEach { row ->
+                shown.chunked(cols).forEach { row ->
                     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
                         row.forEach { type ->
                             val sel = c.transition == type
@@ -374,8 +378,113 @@ internal fun DrawScope.drawTransitionThumb(type: TransitionType, p: Float) {
                 if (x > 0f) clipRect(0f, h * k / rows, x, h * (k + 1) / rows) { frame(true) }
             }
         }
+        TransitionType.LIGHT_LEAK -> {
+            mixFrames(smooth(0.35f, 0.65f, p))
+            drawRect(Brush.radialGradient(listOf(Color(0xFFFF8A1E).copy(alpha = 0.9f * r), Color(0xFFFF2D78).copy(alpha = 0.4f * r), Color.Transparent),
+                Offset((-0.2f + 1.4f * p) * w, h * 0.4f), w * 0.8f))
+        }
+        TransitionType.FILM_BURN -> {
+            mixFrames(smooth(0.45f, 0.55f, p))
+            val rad = (r * 1.2f).coerceAtLeast(0.001f) * w * 0.7f
+            drawCircle(Brush.radialGradient(listOf(Color(0xFFFFF3D0), Color(0xFFFF8A1E), Color(0xFFB83A05).copy(alpha = 0.6f), Color.Transparent), Offset(w * 0.55f, h * 0.5f), rad), rad, Offset(w * 0.55f, h * 0.5f))
+        }
+        TransitionType.LENS_FLARE -> {
+            mixFrames(smooth(0.4f, 0.6f, p))
+            val fx = (-0.3f + 1.6f * p) * w; val fy = h * 0.45f
+            val a = 0.4f + 0.6f * r
+            drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color(0xFFCFE8FF).copy(alpha = a), Color.Transparent), fx - w, fx + w), Offset(0f, fy - 1.5f), Size(w, 3f))
+            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = a), Color(0xFFBFE6FF).copy(alpha = a * 0.4f), Color.Transparent), Offset(fx, fy), h * 0.3f), h * 0.3f, Offset(fx, fy))
+            drawCircle(Color(0xFF8AB8FF).copy(alpha = 0.35f * a), h * 0.08f, Offset(w - fx, h - fy))
+            drawCircle(Color(0xFFFFC46B).copy(alpha = 0.3f * a), h * 0.05f, Offset(w * 0.5f + (w * 0.5f - fx) * 1.3f, h * 0.5f))
+        }
+        TransitionType.GOD_RAYS -> {
+            mixFrames(smooth(0.4f, 0.6f, p))
+            val c = Offset(w * 0.5f, h * 0.4f)
+            for (k in 0 until 14) {
+                val an = k / 14f * 6.283f + p * 0.6f
+                drawLine(Color(0xFFFFEFC4).copy(alpha = 0.55f * r), c, Offset(c.x + kotlin.math.cos(an) * w, c.y + kotlin.math.sin(an) * w), strokeWidth = w * 0.03f)
+            }
+            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = r), Color.Transparent), c, h * 0.5f), h * 0.5f, c)
+        }
+        TransitionType.CROSS_ZOOM, TransitionType.SPIN_BLUR -> {
+            val k = smooth(0.38f, 0.62f, p)
+            for (g in 0 until 4) {
+                val f = g / 3f
+                val sc = 1f + r * 0.5f * f
+                val rt = if (type == TransitionType.SPIN_BLUR) (f - 0.5f) * r * 50f else 0f
+                rotate(rt) { scale(sc) { frame(false, (1f - k) * (if (g == 0) 1f else 0.3f)); frame(true, k * (if (g == 0) 1f else 0.3f)) } }
+            }
+            drawRect(Color.White.copy(alpha = r * r * 0.3f))
+        }
+        TransitionType.WHIP_LEFT, TransitionType.WHIP_RIGHT, TransitionType.WHIP_UP, TransitionType.FILM_ROLL -> {
+            val vertical = type == TransitionType.WHIP_UP || type == TransitionType.FILM_ROLL
+            val sgn = if (type == TransitionType.WHIP_RIGHT) 1f else -1f
+            val ghosts = if (type == TransitionType.FILM_ROLL) 1 else 4
+            for (g in 0 until ghosts) {
+                val off = q + (g - (ghosts - 1) / 2f) * r * 0.08f
+                val a = if (ghosts == 1) 1f else 0.4f
+                if (vertical) {
+                    translate(top = -off * h) { frame(false, a) }; translate(top = (1f - off) * h) { frame(true, a) }
+                    if (type == TransitionType.FILM_ROLL) drawRect(Color.Black, Offset(0f, (1f - off) * h - 2f), Size(w, 4f))
+                } else {
+                    translate(left = sgn * off * w) { frame(false, a) }; translate(left = sgn * (off - 1f) * w) { frame(true, a) }
+                }
+            }
+        }
+        TransitionType.CUBE -> {
+            val a = q * 1.5708f; val ca = kotlin.math.cos(a); val sa = kotlin.math.sin(a); val tot = ca + sa
+            drawRect(Color(0xFF08080A))
+            val fw = w * ca / tot
+            clipRect(right = fw) { scale(ca / tot, 1f - 0.25f * sa, pivot = Offset.Zero) { frame(false) }; drawRect(Color.Black.copy(alpha = 0.5f * sa)) }
+            clipRect(left = fw) { translate(left = fw) { scale(sa / tot, 1f - 0.25f * ca, pivot = Offset.Zero) { frame(true) } }; drawRect(Color.Black.copy(alpha = 0.5f * ca), Offset(fw, 0f)) }
+        }
+        TransitionType.FLIP_3D -> {
+            drawRect(Color(0xFF08080A))
+            val ca = kotlin.math.cos(q * 3.14159f)
+            scale(abs(ca).coerceAtLeast(0.01f), 1f - 0.15f * kotlin.math.sin(q * 3.14159f)) { frame(q >= 0.5f) }
+        }
+        TransitionType.DOOR_3D -> {
+            scale(0.82f + 0.18f * q) { frame(true, 0.5f + 0.5f * q) }
+            val hw = w * 0.5f * kotlin.math.cos(q * 1.5708f)
+            clipRect(right = hw) { scale(hw / (w * 0.5f), 1f, pivot = Offset.Zero) { frame(false) } }
+            clipRect(left = w - hw) { scale(hw / (w * 0.5f), 1f, pivot = Offset(w, 0f)) { frame(false) } }
+        }
+        TransitionType.SWING_3D -> {
+            frame(false, 1f); drawRect(Color.Black.copy(alpha = 0.6f * q))
+            val sx = kotlin.math.sin(q * 1.5708f).coerceAtLeast(0.01f)
+            scale(sx, 1f + 0.2f * (1f - sx), pivot = Offset(0f, h / 2)) { frame(true) }
+        }
+        TransitionType.TILT_ZOOM -> {
+            val k = smooth(0.4f, 0.6f, p)
+            rotate(-20f * q) { scale(1f + q * 0.7f) { frame(false, 1f - k) } }
+            rotate(20f * (1f - q)) { scale(1f + (1f - q) * 0.7f) { frame(true, k) } }
+        }
+        TransitionType.CHROMA -> {
+            val k = smooth(0.4f, 0.6f, p); val o = r * w * 0.06f
+            translate(left = o) { frame(k >= 0.5f) }
+            drawRect(Color(0xFFFF2D55).copy(alpha = 0.25f * r))
+            translate(left = -o) { frame(k >= 0.5f, 0.6f) }
+            drawRect(Color(0xFF00E5FF).copy(alpha = 0.2f * r))
+        }
+        TransitionType.LUMA -> { frame(false); frame(true, smooth(0.1f, 0.9f, q)) ; drawCircle(Color.White.copy(alpha = 0.4f * r), size.minDimension * 0.25f * (0.5f + q), Offset(w * 0.3f, h * 0.55f)) }
+        TransitionType.BOKEH -> {
+            mixFrames(smooth(0.35f, 0.65f, p))
+            for (k in 0 until 9) drawCircle(Color(0xFFFFE0A0).copy(alpha = 0.5f * r), h * (0.06f + 0.08f * hash01(k, 2)), Offset(hash01(k, 5) * w, hash01(k, 9) * h))
+        }
+        TransitionType.OVEREXPOSE -> { mixFrames(smooth(0.45f, 0.55f, p)); drawRect(Color.White.copy(alpha = (r * r * 1.1f).coerceAtMost(1f))) }
+        TransitionType.PRISM -> {
+            mixFrames(smooth(0.4f, 0.6f, p))
+            for (k in -4..8) drawLine(Color.White.copy(alpha = 0.5f * r), Offset(k * w * 0.15f, 0f), Offset(k * w * 0.15f + h * 0.8f, h), strokeWidth = 2f)
+        }
+        TransitionType.STRETCH -> {
+            val k = smooth(0.4f, 0.6f, p)
+            scale(1f + q * 4f, 1f) { frame(false, 1f - k) }
+            scale(1f + (1f - q) * 4f, 1f) { frame(true, k) }
+        }
     }
 }
+
+private fun DrawScope.mixFrames(k: Float) { frame(false, 1f); frame(true, k) }
 
 private fun hash01(a: Int, b: Int): Float {
     val n = sin(a * 12.9898f + b * 78.233f) * 43758.547f

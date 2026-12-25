@@ -28,6 +28,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.asImageBitmap
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -70,7 +72,7 @@ fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
             Text("  Apply to track", color = DkColors.Text, fontSize = 13.sp, modifier = Modifier.weight(1f))
             LocalPanelExpand.current?.let { (expanded, toggle) ->
                 IconButton(onClick = toggle) {
-                    Icon(if (expanded) androidx.compose.material.icons.Icons.Default.UnfoldLess else androidx.compose.material.icons.Icons.Default.UnfoldMore,
+                    Icon(if (expanded) androidx.compose.material.icons.Icons.Default.KeyboardArrowDown else androidx.compose.material.icons.Icons.Default.KeyboardArrowUp,
                         if (expanded) "छोटा करें" else "पूरा खोलें", tint = DkColors.Text)
                 }
             }

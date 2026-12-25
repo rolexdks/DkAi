@@ -446,7 +446,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             if (first == null) { toast("इस हिस्से में चेहरा नहीं मिला"); return@trackAll }
             val dx = base.x - first.x; val dy = base.y - first.y
             val keys = ArrayList<Keyframe>()
-            var last = first
+            var last = first!!
             var t = 0L
             while (t <= dur) {
                 val f = ff.at(project, start + t) ?: last

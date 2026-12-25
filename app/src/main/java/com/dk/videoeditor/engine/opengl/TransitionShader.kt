@@ -227,6 +227,183 @@ void main() {
     } else if (t == 37) {                      // wind streaks
         float v = uv.x + hash(vec2(floor(uv.y * 70.0), 1.3)) * 0.4;
         col = mix(fromC(uv), toC(uv), 1.0 - smoothstep(q * 1.6 - 0.2, q * 1.6, v));
+    } else if (t == 38) {                      // light leak (screen blend of a warm moving glow)
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.35, 0.65, p));
+        float g = 1.0 - smoothstep(0.0, 0.9, length((uv - vec2(-0.2 + 1.4 * p, 0.6)) * asp));
+        vec3 lk = mix(vec3(1.0, 0.5, 0.12), vec3(1.0, 0.22, 0.45), uv.y) * g * r * 1.3;
+        col = vec4(1.0 - (1.0 - base.rgb) * (1.0 - clamp(lk, 0.0, 1.0)), 1.0);
+    } else if (t == 39) {                      // film burn
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.45, 0.55, p));
+        float v = fbm(uv * asp * 3.0 + vec2(p * 2.0, 0.0)) + (0.7 - length((uv - c) * asp)) * 0.5;
+        float a = r * 1.45;
+        float burn = smoothstep(1.05 - a, 1.3 - a, v);
+        vec3 fire = mix(vec3(0.85, 0.25, 0.03), vec3(1.0, 0.95, 0.82), smoothstep(0.3, 1.0, burn));
+        col = vec4(mix(base.rgb, fire, clamp(burn * 1.3, 0.0, 1.0)), 1.0);
+    } else if (t == 40) {                      // lens flare sweep
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.4, 0.6, p));
+        vec2 f = vec2(-0.3 + 1.6 * p, 0.55);
+        vec2 d = (uv - f) * asp;
+        float core = exp(-dot(d, d) * 40.0) * 1.4;
+        float streak = exp(-abs(d.y) * 70.0) * exp(-abs(d.x) * 1.4) * 0.9;
+        vec2 g2 = c + (c - f) * 0.7;
+        float ghost = exp(-length((uv - g2) * asp) * 11.0) * 0.45;
+        vec2 g3 = c + (c - f) * 1.3;
+        float ghost2 = exp(-length((uv - g3) * asp) * 16.0) * 0.35;
+        vec3 fl = vec3(0.85, 0.92, 1.0) * (core + streak) + vec3(0.5, 0.7, 1.0) * ghost + vec3(1.0, 0.75, 0.4) * ghost2;
+        col = vec4(base.rgb + fl * (0.4 + 0.6 * r) + r * 0.25, 1.0);
+    } else if (t == 41) {                      // god rays from the centre
+        vec2 c2 = vec2(0.5, 0.6);
+        vec4 base = vec4(0.0);
+        for (int i = 0; i < 8; i++) {
+            float k = float(i) / 7.0;
+            vec2 s = uv + (c2 - uv) * k * r * 0.25;
+            base += mix(fromC(s), toC(s), smoothstep(0.4, 0.6, p));
+        }
+        base /= 8.0;
+        vec2 d = (uv - c2) * asp;
+        float a = atan(d.y, d.x);
+        float rays = pow(0.5 + 0.5 * sin(a * 22.0 + p * 4.0), 6.0) * (1.0 - smoothstep(0.0, 1.1, length(d)));
+        col = vec4(base.rgb + (rays * 0.8 + 0.7 * exp(-length(d) * 3.0)) * r * vec3(1.0, 0.92, 0.75), 1.0);
+    } else if (t == 42) {                      // cross zoom
+        vec4 acc = vec4(0.0);
+        float st = r * 0.45;
+        float k2 = smoothstep(0.38, 0.62, p);
+        for (int i = 0; i < 10; i++) {
+            float k = float(i) / 9.0;
+            vec2 s = uv + (c - uv) * k * st;
+            acc += mix(fromC(s), toC(s), k2);
+        }
+        col = acc / 10.0;
+        col.rgb += r * r * 0.35;
+    } else if (t == 43 || t == 44 || t == 45 || t == 56) {   // whip pans + film roll (push with motion blur)
+        vec2 dir = t == 43 ? vec2(1.0, 0.0) : (t == 44 ? vec2(-1.0, 0.0) : vec2(0.0, 1.0));
+        float span = t == 56 ? r * 0.08 : r * 0.3;
+        vec4 acc = vec4(0.0);
+        for (int i = 0; i < 12; i++) {
+            float k = float(i) / 11.0 - 0.5;
+            vec2 s = uv + dir * (q + k * span);
+            vec4 v = outside(s) ? toC(s - dir) : fromC(s);
+            if (t == 56) { float e = dot(s, dir); if (abs(e - 1.0) < 0.025) v = vec4(0.02, 0.02, 0.02, 1.0); }
+            acc += v;
+        }
+        col = acc / 12.0;
+    } else if (t == 46) {                      // 3D cube rotation
+        float a = q * 1.5708;
+        float ca = cos(a); float sa = sin(a);
+        float tot = ca + sa;
+        float X = uv.x * tot;
+        float y0 = (uv.y - 0.5) * (1.0 + 0.3 * r);
+        col = vec4(0.03, 0.03, 0.04, 1.0);
+        if (X < ca) {
+            float fx = X / max(ca, 0.001);
+            float hs = mix(1.0 - 0.3 * sa, 1.0, fx);
+            vec2 s = vec2(fx, y0 / hs + 0.5);
+            if (!outside(s)) col = vec4(fromC(s).rgb * (1.0 - 0.55 * sa), 1.0);
+        } else {
+            float tx = (X - ca) / max(sa, 0.001);
+            float hs = mix(1.0, 1.0 - 0.3 * ca, tx);
+            vec2 s = vec2(tx, y0 / hs + 0.5);
+            if (!outside(s)) col = vec4(toC(s).rgb * (1.0 - 0.55 * ca), 1.0);
+        }
+    } else if (t == 47) {                      // 3D flip with perspective
+        float a = q * 3.14159;
+        float ca = cos(a);
+        float x = (uv.x - 0.5) / max(abs(ca), 0.001);
+        float sh = 1.0 - 0.15 * sin(a);
+        float persp = 1.0 + 0.45 * sin(a) * x * sign(ca);
+        vec2 s = vec2(x / sh + 0.5, (uv.y - 0.5) / (sh * persp) + 0.5);
+        col = vec4(0.03, 0.03, 0.04, 1.0);
+        if (!outside(s)) col = q < 0.5 ? fromC(s) : toC(vec2(1.0 - s.x, s.y));
+        if (!outside(s)) col.rgb *= 0.55 + 0.45 * abs(ca);
+    } else if (t == 48) {                      // 3D doors open on the new clip
+        float a = q * 1.5708;
+        float ca = cos(a); float sa = sin(a);
+        float z = 0.82 + 0.18 * q;
+        col = toC((uv - c) / z + c);
+        col.rgb *= 0.5 + 0.5 * q;
+        float hw = 0.5 * ca;
+        if (uv.x < hw) {
+            float lx = uv.x / max(hw, 0.001) * 0.5;
+            float hs = mix(1.0, 1.0 + 0.35 * sa, lx * 2.0);
+            vec2 s = vec2(lx, (uv.y - 0.5) / hs + 0.5);
+            if (!outside(s)) col = vec4(fromC(s).rgb * (1.0 - 0.45 * sa), 1.0);
+        } else if (uv.x > 1.0 - hw) {
+            float lx = 1.0 - (1.0 - uv.x) / max(hw, 0.001) * 0.5;
+            float hs = mix(1.0 + 0.35 * sa, 1.0, (lx - 0.5) * 2.0);
+            vec2 s = vec2(lx, (uv.y - 0.5) / hs + 0.5);
+            if (!outside(s)) col = vec4(fromC(s).rgb * (1.0 - 0.45 * sa), 1.0);
+        }
+    } else if (t == 49) {                      // 3D swing in (hinged on the left edge)
+        float a = (1.0 - q) * 1.5708;
+        float ca = cos(a); float sa = sin(a);
+        float x = uv.x / max(ca, 0.001);
+        col = vec4(fromC(uv).rgb * (1.0 - 0.6 * q), 1.0);
+        if (x <= 1.0) {
+            float hs = 1.0 + 0.5 * sa * x;
+            vec2 s = vec2(x, (uv.y - 0.5) / hs + 0.5);
+            if (!outside(s)) col = vec4(toC(s).rgb * (1.0 - 0.4 * sa), 1.0);
+        }
+    } else if (t == 50) {                      // 3D tilt zoom
+        vec2 d = (uv - c) * asp;
+        vec2 s1 = rot(d, -0.35 * q) / asp / (1.0 + q * 0.7) + c;
+        vec2 s2 = rot(d, 0.35 * (1.0 - q)) / asp / (1.0 + (1.0 - q) * 0.7) + c;
+        col = mix(fromC(s1), toC(s2), smoothstep(0.4, 0.6, p));
+        col.rgb += r * 0.18;
+    } else if (t == 51) {                      // chroma split
+        float o = r * 0.06;
+        float k2 = smoothstep(0.4, 0.6, p);
+        vec2 z = (uv - c) / (1.0 + r * 0.08) + c;
+        float rr = mix(fromC(z + vec2(o, 0.0)), toC(z + vec2(o, 0.0)), k2).r;
+        float gg = mix(fromC(z), toC(z), k2).g;
+        float bb = mix(fromC(z - vec2(o, 0.0)), toC(z - vec2(o, 0.0)), k2).b;
+        col = vec4(rr, gg, bb, 1.0);
+    } else if (t == 52) {                      // luma fade: bright parts of the new clip appear first
+        vec4 b = toC(uv);
+        float l = dot(b.rgb, vec3(0.299, 0.587, 0.114));
+        col = mix(fromC(uv), b, smoothstep(0.0, 0.18, q * 1.35 - (1.0 - l) * 1.0));
+    } else if (t == 53) {                      // bokeh dissolve
+        float k2 = smoothstep(0.35, 0.65, p);
+        vec4 acc = vec4(0.0);
+        for (int i = 0; i < 8; i++) {
+            float an = float(i) * 0.785398;
+            vec2 s = uv + vec2(cos(an), sin(an)) * r * 0.03 / asp;
+            acc += mix(fromC(s), toC(s), k2);
+        }
+        col = acc / 8.0;
+        vec2 g = uv * asp * 6.0;
+        vec2 cell = floor(g);
+        vec2 ctr = vec2(hash(cell), hash(cell + 7.3));
+        float rad = 0.15 + 0.3 * hash(cell + 3.1);
+        float bk = 1.0 - smoothstep(rad - 0.04, rad, length(fract(g) - ctr));
+        col.rgb += bk * r * 0.45 * mix(vec3(1.0, 0.8, 0.5), vec3(0.6, 0.8, 1.0), hash(cell + 1.7));
+    } else if (t == 54) {                      // spin blur
+        float k2 = smoothstep(0.4, 0.6, p);
+        vec4 acc = vec4(0.0);
+        vec2 d = (uv - c) * asp;
+        for (int i = 0; i < 10; i++) {
+            float k = float(i) / 9.0 - 0.5;
+            vec2 s = rot(d, k * r * 0.7 + (p - 0.5) * 0.6 * r) / asp + c;
+            acc += mix(fromC(s), toC(s), k2);
+        }
+        col = acc / 10.0;
+    } else if (t == 55) {                      // overexpose
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.45, 0.55, p));
+        float ex = 1.0 + r * r * 8.0;
+        col = vec4(mix(clamp(base.rgb * ex, 0.0, 1.0), vec3(1.0), pow(r, 3.0) * 0.8), 1.0);
+    } else if (t == 57) {                      // prism shards
+        vec2 g = rot((uv - c) * asp, 0.6) * 5.0;
+        vec2 cell = floor(g);
+        vec2 o = (vec2(hash(cell), hash(cell + 2.7)) - 0.5) * 0.16 * r;
+        vec2 s = uv + o;
+        col = mix(fromC(s), toC(s), smoothstep(0.4, 0.6, p));
+        vec2 fg = fract(g);
+        float edge = 1.0 - smoothstep(0.0, 0.05, min(min(fg.x, 1.0 - fg.x), min(fg.y, 1.0 - fg.y)));
+        col.rgb += edge * r * 0.5;
+    } else if (t == 58) {                      // stretch
+        vec2 s1 = vec2((uv.x - 0.5) / (1.0 + q * 4.0) + 0.5, uv.y);
+        vec2 s2 = vec2((uv.x - 0.5) / (1.0 + (1.0 - q) * 4.0) + 0.5, uv.y);
+        col = mix(fromC(s1), toC(s2), smoothstep(0.4, 0.6, p));
+        col.rgb += r * 0.2;
     } else {
         col = p < 0.5 ? fromC(uv) : toC(uv);
     }

@@ -344,7 +344,8 @@ class FaceTracker(private val context: Context) {
     private fun pack(lm: FloatArray, w: Float, h: Float, p: Pose): FloatArray {
         val o = FloatArray(FaceTrack.N)
         o[0] = 1f; o[1] = p.cx / w; o[2] = p.cy / h; o[3] = p.size / w; o[4] = p.roll
-        fun x(i: Int) = lm[i * 2]; fun y(i: Int) = lm[i * 2 + 1]
+        fun x(i: Int): Float = lm[i * 2]
+        fun y(i: Int): Float = lm[i * 2 + 1]
         // head yaw from the nose tip against the eye corners: looking far sideways -> less correction
         val midX = (x(33) + x(263)) / 2; val eyeDist = hypot(x(263) - x(33), y(263) - y(33)).coerceAtLeast(1f)
         val yaw = abs(x(1) - midX) / eyeDist

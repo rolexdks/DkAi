@@ -607,6 +607,35 @@ enum class TransitionType(val id: Int, val label: String) {
     COMIC_BURST(35, "Comic burst"),
     SQUEEZE(36, "Squeeze"),
     WIND(37, "Wind"),
+    // ---- cinematic light / camera
+    LIGHT_LEAK(38, "Light leak"),
+    FILM_BURN(39, "Film burn"),
+    LENS_FLARE(40, "Lens flare"),
+    GOD_RAYS(41, "Light rays"),
+    CROSS_ZOOM(42, "Cross zoom"),
+    WHIP_LEFT(43, "Whip pan ←"),
+    WHIP_RIGHT(44, "Whip pan →"),
+    WHIP_UP(45, "Whip pan ↑"),
+    // ---- 3D
+    CUBE(46, "3D cube"),
+    FLIP_3D(47, "3D flip"),
+    DOOR_3D(48, "3D doors"),
+    SWING_3D(49, "3D swing"),
+    TILT_ZOOM(50, "3D tilt zoom"),
+    // ---- cinematic look
+    CHROMA(51, "Chroma split"),
+    LUMA(52, "Luma fade"),
+    BOKEH(53, "Bokeh"),
+    SPIN_BLUR(54, "Spin blur"),
+    OVEREXPOSE(55, "Overexpose"),
+    FILM_ROLL(56, "Film roll"),
+    PRISM(57, "Prism"),
+    STRETCH(58, "Stretch"),
+    ;
+    /** Hindi group for the picker chips. */
+    val group: String get() = when (id) {
+        0 -> "सभी"; in 1..17 -> "बेसिक"; in 18..37 -> "कार्टून / 2D"; in 46..50 -> "3D"; else -> "सिनेमैटिक"
+    }
 }
 
 /** Speed curve of a cut transition (maps linear time 0..1 to animation progress 0..1). */
