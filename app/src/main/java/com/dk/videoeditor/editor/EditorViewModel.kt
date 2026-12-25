@@ -90,6 +90,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         frames.onAsyncLoaded = { viewModelScope.launch(Dispatchers.Main) { overlayTick++ } }
         com.dk.videoeditor.engine.effects.EffectLibrary.init(ctx)
         com.dk.videoeditor.engine.render.FontLibrary.init(ctx)
+        com.dk.videoeditor.engine.lut.LutLibrary.init(ctx)
         // a font finished downloading -> preview redraws the texts with the real font
         viewModelScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) overlayTick++ } }
         refreshProjects()
@@ -525,11 +526,13 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             t.effectIds.forEachIndexed { i, id -> if (fxLib.download(id)) ok += id; pr(0.25f + 0.5f * (i + 1) / t.effectIds.size.coerceAtLeast(1)) }
             val fonts = listOfNotNull(TemplateEngine.titleStyle(t.title)?.fontId, TemplateEngine.titleStyle(t.end)?.fontId)
             runCatching { com.dk.videoeditor.engine.render.FontLibrary.downloadAll(fonts) }
+            // film colour grade (3D LUT, ~20 KB)
+            val lutPath = t.lut?.let { runCatching { com.dk.videoeditor.engine.lut.LutLibrary.file(it) }.getOrNull() }
             pr(0.85f)
             // 3) sound effects (made on the phone)
             val sfx = if (opts.sound) withContext(Dispatchers.IO) { t.sfxIds.associateWith { SfxLibrary.file(ctx, it).absolutePath } } else emptyMap()
             val missing = t.effectIds.size - ok.size
-            withContext(Dispatchers.Default) { TemplateEngine.build(base, t, opts, ok, sfx) } to missing
+            withContext(Dispatchers.Default) { TemplateEngine.build(base, t, opts, ok, sfx, lutPath) } to missing
         }, done = { (p, missing) ->
             commit(p)
             templateId = t.id
@@ -1075,6 +1078,50 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun applyFilter(id: String, filterId: String, intensity: Float, toAll: Boolean) {
         val p = project.copy(clips = project.clips.map { if (toAll || it.id == id) it.copy(filterId = filterId, filterIntensity = intensity) else it })
         commit(p)
+    }
+
+    // ------------------------------------------------------------------ cinematic colour grade (3D LUT)
+    /** Which LUT is being downloaded right now (for the card spinner). */
+    var lutBusy by mutableStateOf<String?>(null)
+        private set
+
+    /**
+     * Puts LUT [lutId] on clip [clipId] (or every clip) with strength [k]. The LUT comes from the internet the
+     * first time (~18 KB); [lutId] = null removes the grade.
+     */
+    fun applyLut(clipId: String, lutId: String?, k: Float, toAll: Boolean) {
+        fun put(path: String?) {
+            val p = project.copy(clips = project.clips.map {
+                if (toAll || it.id == clipId) it.copy(lutId = lutId?.takeIf { path != null }, lutPath = path, lutIntensity = k) else it
+            })
+            commit(p)
+        }
+        if (lutId == null) { put(null); return }
+        val lib = com.dk.videoeditor.engine.lut.LutLibrary
+        lib.localPath(lutId)?.let { put(it); return }
+        viewModelScope.launch {
+            lutBusy = lutId
+            val path = try { lib.file(lutId) } finally { lutBusy = null }
+            if (path == null) toast("LUT डाउनलोड नहीं हुआ - इंटरनेट चालू करके फिर टैप करें") else put(path)
+        }
+    }
+
+    /** Only changes the strength of the LUT already on the clip(s). */
+    fun setLutStrength(clipId: String, k: Float, toAll: Boolean) {
+        commit(project.copy(clips = project.clips.map { if ((toAll || it.id == clipId) && it.lutId != null) it.copy(lutIntensity = k) else it }))
+    }
+
+    /** Adds the user's own .cube file and puts it on [clipId]. */
+    fun importLut(uri: android.net.Uri, clipId: String?, k: Float, toAll: Boolean) {
+        viewModelScope.launch {
+            val name = runCatching {
+                ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+            }.getOrNull()
+            val info = com.dk.videoeditor.engine.lut.LutLibrary.importCube(ctx, uri, name)
+            if (info == null) { toast("यह फ़ाइल 3D LUT (.cube) नहीं है"); return@launch }
+            toast("\"${info.name}\" जुड़ गया - \"मेरे LUT\" में मिलेगा")
+            if (clipId != null) applyLut(clipId, info.id, k, toAll)
+        }
     }
 
     // ------------------------------------------------------------------ keyframes

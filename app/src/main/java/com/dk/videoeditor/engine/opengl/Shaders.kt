@@ -23,6 +23,8 @@ precision highp float;
 varying vec2 vUv;
 uniform sampler2D uTex;
 uniform sampler2D uLut;
+uniform sampler2D uLut3;  // cinematic 3D LUT as a strip: width n*n, height n, x = b*n + r, y = g
+uniform vec4 uL3;         // n, strength, on, 0
 uniform vec2 uOut;        // output size (px)
 uniform vec2 uIn;         // input size (px)
 uniform vec2 uT;          // translation (px, GL y-up)
@@ -50,6 +52,19 @@ uniform vec4 uKey;        // key r,g,b, enabled
 uniform vec2 uKey2;       // strength, smoothness
 uniform vec4 uEa0; uniform vec4 uEb0; uniform vec4 uEc0;   // eye contact, eye 1 (see eyeShift)
 uniform vec4 uEa1; uniform vec4 uEb1; uniform vec4 uEc1;   // eye 2
+
+vec3 lut3(vec3 c) {
+    float n = uL3.x;
+    c = clamp(c, 0.0, 1.0);
+    float b = c.b * (n - 1.0);
+    float b0 = floor(b);
+    float b1 = min(b0 + 1.0, n - 1.0);
+    float x = c.r * (n - 1.0) + 0.5;
+    float y = (c.g * (n - 1.0) + 0.5) / n;
+    vec3 s0 = texture2D(uLut3, vec2((b0 * n + x) / (n * n), y)).rgb;
+    vec3 s1 = texture2D(uLut3, vec2((b1 * n + x) / (n * n), y)).rgb;
+    return mix(s0, s1, b - b0);
+}
 
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -262,6 +277,9 @@ void main() {
                  texture2D(uLut, vec2(c.g * s + h, 0.5)).g,
                  texture2D(uLut, vec2(c.b * s + h, 0.5)).b);
     }
+
+    // ---- Cinematic colour grade (3D LUT)
+    if (uL3.z > 0.5) c = mix(c, lut3(c), uL3.y);
 
     // ---- Fade
     float fade = uAdj3.w;

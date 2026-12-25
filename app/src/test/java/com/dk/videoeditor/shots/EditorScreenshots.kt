@@ -62,10 +62,17 @@ class EditorScreenshots {
         vm.transitionCut = 0
     }
 
-    private fun shot(name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, cat: String? = null, setup: (EditorViewModel) -> Unit = {}) {
+    private fun shot(
+        name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, cat: String? = null,
+        lut: String? = null, lutCat: String? = null, waitAsync: Boolean = false, setup: (EditorViewModel) -> Unit = {},
+    ) {
+        com.dk.videoeditor.engine.lut.LutLibrary.localMirror = java.io.File("../luts").absoluteFile
         val vm = vm()
         setup(vm)
-        val frame = javaClass.classLoader!!.getResourceAsStream("sample_frame.png")?.use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap()
+        var raw = javaClass.classLoader!!.getResourceAsStream("sample_frame.png")?.use { android.graphics.BitmapFactory.decodeStream(it) }
+        // the GPU grade does not run in this JVM test: show the preview through the same LUT on the CPU
+        if (lut != null && raw != null) raw = com.dk.videoeditor.engine.lut.Lut.fromStrip(android.graphics.BitmapFactory.decodeFile(lutFile(lut)))!!.applyTo(raw)
+        val frame = raw?.asImageBitmap()
         compose.setContent {
             androidx.compose.runtime.CompositionLocalProvider(LocalPreviewPlaceholder provides frame) {
                 androidx.compose.runtime.CompositionLocalProvider(com.dk.videoeditor.ui.sheets.LocalTransitionThumbTime provides 0.42f) {
@@ -73,11 +80,13 @@ class EditorScreenshots {
                         com.dk.videoeditor.ui.sheets.LocalTextPanelTab provides textTab,
                         com.dk.videoeditor.ui.sheets.LocalTextAnimClock provides 0.3f,
                         com.dk.videoeditor.ui.sheets.LocalTemplateCategory provides cat,
+                        com.dk.videoeditor.ui.sheets.LocalLutCategory provides lutCat,
                     ) { DkTheme { EditorScreen(vm, panel) } }
                 }
             }
         }
         compose.waitForIdle()
+        if (waitAsync) repeat(25) { Thread.sleep(120); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
         if (tap != null) {
             compose.onAllNodes(androidx.compose.ui.test.hasText(tap) and androidx.compose.ui.test.hasClickAction()).onFirst().performClick()
             compose.waitForIdle()
@@ -163,5 +172,19 @@ class EditorScreenshots {
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates() = shot("new_templates", Panel.TEMPLATES) { templated(it, "c_blockbuster") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplatesWedding() = shot("new_templates_wedding", Panel.TEMPLATES, tap = "शादी / प्यार") { templated(it, "w_royal") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates3d() = shot("new_templates_3d", Panel.TEMPLATES, cat = "3D") { templated(it, "d_cube") }
+    // ---- cinematic colour grade (3D LUT)
+    private fun lutFile(id: String) = java.io.File("../luts/files/$id.png").absolutePath
+
+    private fun graded(vm: EditorViewModel, id: String) {
+        val c = vm.project.clips[0]
+        vm.openForScreenshot(vm.project.copy(clips = listOf(c.copy(lutId = id, lutPath = lutFile(id), lutIntensity = 1f))))
+        vm.selection = Selection.Clip(c.id)
+        vm.preview.seekTo(8_000)
+    }
+
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotLut() = shot("new_lut_panel", Panel.LUT, lut = "cine_teal_orange", lutCat = "cine", waitAsync = true) { graded(it, "cine_teal_orange") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotLutFilm() = shot("new_lut_film", Panel.LUT, lut = "film_2383", lutCat = "film", waitAsync = true) { graded(it, "film_2383") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotLutWedding() = shot("new_lut_wedding", Panel.LUT, lut = "wed_royal", lutCat = "wedding", waitAsync = true) { graded(it, "wed_royal") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotLutMine() = shot("new_lut_mine", Panel.LUT, lutCat = "mine", waitAsync = true)
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplateTimeline() = shot("new_template_timeline") { templated(it, "t_reel_beat") }
 }

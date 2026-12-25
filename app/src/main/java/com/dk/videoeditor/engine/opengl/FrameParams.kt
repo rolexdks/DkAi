@@ -32,6 +32,9 @@ data class FrameParams(
     val effects: List<ActiveFx> = emptyList(),
     /** Eye-contact warp (see FaceTracks.eyeWarp): 2 eyes x 12 floats in frame-width units, empty = off. */
     val eyes: List<Float> = emptyList(),
+    /** Cinematic 3D LUT file (strip PNG, see LutLibrary) and its strength, null = none. */
+    val lutPath: String? = null,
+    val lutK: Float = 0f,
 ) {
     companion object {
         val BLACK = FrameParams(visible = false)
@@ -149,6 +152,8 @@ data class FrameParams(
                 eyes = if (clip.eyeContact > 0.001f && clip.faceTrackPath != null)
                     com.dk.videoeditor.engine.face.FaceTracks.eyeWarp(com.dk.videoeditor.engine.face.FaceTracks.get(clip.faceTrackPath), clip.sourceTimeAt(relMs), clip.eyeContact)
                 else emptyList(),
+                lutPath = clip.lutPath?.takeIf { clip.lutId != null && clip.lutIntensity > 0.001f },
+                lutK = clip.lutIntensity.coerceIn(0f, 1f),
             )
         }
     }
