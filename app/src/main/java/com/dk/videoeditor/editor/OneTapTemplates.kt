@@ -317,9 +317,11 @@ object TemplateEngine {
             var want: Long? = null
             if (o.autoCut && t.paceMs > 0) want = t.paceMs
             if (c.isPhoto && want == null) want = if (t.paceMs > 0) t.paceMs else c.durationMs
-            if (want != null && o.autoCut && t.beatSync && beats.size >= 2) {
-                val target = cursor + want
-                beats.filter { it > cursor + MIN_SHOT && it in (cursor + want * 6 / 10)..(cursor + want * 17 / 10) }
+            val w0 = want
+            if (w0 != null && o.autoCut && t.beatSync && beats.size >= 2) {
+                val from = cursor
+                val target = from + w0
+                beats.filter { it > from + MIN_SHOT && it in (from + w0 * 6 / 10)..(from + w0 * 17 / 10) }
                     .minByOrNull { kotlin.math.abs(it - target) }?.let { want = it - cursor }
             }
             if (want != null) {
