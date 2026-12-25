@@ -36,6 +36,9 @@ data class FrameParams(
     val lutPath: String? = null,
     val lutK: Float = 0f,
 ) {
+    /** The same frame without any look (filter, colour grade, LUT, effects) - for the before / after compare. */
+    fun original(): FrameParams = copy(grade = ColorGrade(), curves = emptyList(), fx = VideoFx.NONE, fxIntensity = 0f, effects = emptyList(), eyes = emptyList(), lutPath = null, lutK = 0f)
+
     companion object {
         val BLACK = FrameParams(visible = false)
 
@@ -112,7 +115,7 @@ data class FrameParams(
             curveSets += clip.grade.curves
             if (clip.filterId != "none") {
                 val f = FilterPresets.byId(clip.filterId).grade
-                grade = grade.combine(f, clip.filterIntensity)
+                grade = grade.combine(LookGain.look(f, clip.filterIntensity))
                 if (!f.curves.isIdentity) curveSets += f.curves
             }
             var fxs: ArrayList<ActiveFx>? = null

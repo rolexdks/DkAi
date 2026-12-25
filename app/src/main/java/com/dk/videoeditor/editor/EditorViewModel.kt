@@ -773,7 +773,11 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     var optimizeStatus by mutableStateOf<String?>(null)
     private var optimizeJob: Job? = null
     @Volatile private var optimizeCancelled = false
-    val proxyEdge: Int get() = if (profile.tier == com.dk.videoeditor.data.DeviceProfile.Tier.LOW) 540 else 720
+    val proxyEdge: Int get() = when (profile.tier) {
+        com.dk.videoeditor.data.DeviceProfile.Tier.LOW -> 540
+        com.dk.videoeditor.data.DeviceProfile.Tier.MID -> 720
+        com.dk.videoeditor.data.DeviceProfile.Tier.HIGH -> 1080 // strong phones: Full HD editing copy, sharp live preview
+    }
     val proxyFps = 30
     /** "ask", "always" or "never". */
     var optimizeMode: String
@@ -1325,9 +1329,10 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     var previewQuality by mutableStateOf(
         qPrefs.getString("preview_quality", null)?.let { n -> runCatching { com.dk.videoeditor.model.PreviewQuality.valueOf(n) }.getOrNull() }
             ?: when (profile.tier) {
-                com.dk.videoeditor.data.DeviceProfile.Tier.LOW -> com.dk.videoeditor.model.PreviewQuality.LOW
-                com.dk.videoeditor.data.DeviceProfile.Tier.MID -> com.dk.videoeditor.model.PreviewQuality.MEDIUM
-                com.dk.videoeditor.data.DeviceProfile.Tier.HIGH -> com.dk.videoeditor.model.PreviewQuality.HIGH
+                // one step sharper than before: 360p looked blurry next to the HD cards
+                com.dk.videoeditor.data.DeviceProfile.Tier.LOW -> com.dk.videoeditor.model.PreviewQuality.MEDIUM
+                com.dk.videoeditor.data.DeviceProfile.Tier.MID -> com.dk.videoeditor.model.PreviewQuality.HIGH
+                com.dk.videoeditor.data.DeviceProfile.Tier.HIGH -> com.dk.videoeditor.model.PreviewQuality.ULTRA
             }
     ); private set
 
@@ -1337,7 +1342,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         previewQuality = q
         qPrefs.edit().putString("preview_quality", q.name).apply()
         preview.setPreviewEdge(q.edge, byUser = true)
-        toast("Preview: ${q.label} (${q.edge}p). Export quality is not affected.")
+        toast("प्रीव्यू: ${q.label} (${q.edge}p)। रुका हुआ फ्रेम हमेशा HD दिखता है। एक्सपोर्ट क्वालिटी पर असर नहीं।")
     }
 
     /** Loads the whole filmstrip of these clips in the background (full video visible on the timeline). */

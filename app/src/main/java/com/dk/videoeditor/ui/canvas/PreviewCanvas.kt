@@ -50,6 +50,8 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /** Screenshot tests only: a sample frame drawn where the video surface is (null in the app). */
+/** Screenshot tests: the plain (ungraded) sample frame for the filter cards. */
+val LocalPreviewSource = staticCompositionLocalOf<androidx.compose.ui.graphics.ImageBitmap?> { null }
 val LocalPreviewPlaceholder = staticCompositionLocalOf<androidx.compose.ui.graphics.ImageBitmap?> { null }
 
 /** Live doodle drawing state shared between the canvas and the Doodle panel. */
@@ -78,6 +80,7 @@ fun PreviewCanvas(
             OverlayLayer(vm, editingTextId, doodle)
         }
         if (p.clips.isNotEmpty() && doodle == null) PreviewQualityChip(vm, Modifier.align(Alignment.BottomStart).padding(8.dp))
+        if (p.clips.isNotEmpty() && doodle == null) LookBadge(vm, Modifier.align(Alignment.TopStart).padding(8.dp))
         if (p.clips.isNotEmpty() && doodle == null) {
             val filled = vm.isClipFilled()
             Row(
@@ -311,7 +314,7 @@ private fun PreviewQualityChip(vm: EditorViewModel, modifier: Modifier) {
             Text(" ${q.label} ${q.edge}p", color = Color.White, fontSize = 12.sp)
         }
         androidx.compose.material3.DropdownMenu(open, { open = false }, Modifier.background(Color(0xFF1C1C1E))) {
-            Text("Preview quality", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
+            Text("प्रीव्यू क्वालिटी (रुकने पर फ्रेम हमेशा HD)", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
             com.dk.videoeditor.model.PreviewQuality.entries.forEach { o ->
                 androidx.compose.material3.DropdownMenuItem(
                     text = {
@@ -323,7 +326,55 @@ private fun PreviewQualityChip(vm: EditorViewModel, modifier: Modifier) {
                     onClick = { open = false; if (o != q) vm.choosePreviewQuality(o) },
                 )
             }
-            Text("Export quality is separate (Next → quality).", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
+            Text("एक्सपोर्ट क्वालिटी अलग है (Next → क्वालिटी: HD / 2K / 4K)।", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
         }
+    }
+}
+
+
+/** Everything that changes the look of the clip under the playhead, in Hindi (empty = plain video). */
+fun appliedLooks(p: Project, t: Long): List<String> {
+    val (idx, _) = p.clipAt(t) ?: return emptyList()
+    val c = p.clips[idx]
+    val out = ArrayList<String>()
+    if (c.filterId != "none") out += "फ़िल्टर: " + com.dk.videoeditor.engine.opengl.FilterPresets.byId(c.filterId).name + " ${(c.filterIntensity * 100).toInt()}%"
+    if (c.lutId != null && c.lutIntensity > 0.001f) out += "कलर ग्रेड: " + (com.dk.videoeditor.engine.lut.LutLibrary.info(c.lutId)?.name ?: "LUT")
+    if (!c.grade.isIdentity) out += "रंग एडिट"
+    if (c.fx != VideoFx.NONE) out += "इफ़ेक्ट: " + c.fx.label
+    p.adjustments.filter { t >= it.startMs && t < it.endMs }.forEach { a -> out += if (a.isEffect) "इफ़ेक्ट: " + a.name else "एडजस्ट: " + a.name }
+    return out
+}
+
+/**
+ * Top-left of the preview: what is applied here ("लगा है: …") and a press-and-hold "पहले" button that shows
+ * the original video, so the difference a filter / template / effect makes is always clear.
+ */
+@Composable
+private fun LookBadge(vm: EditorViewModel, modifier: Modifier) {
+    val t by vm.preview.position.collectAsState()
+    val looks = remember(vm.project, t / 200) { appliedLooks(vm.project, t) }
+    if (looks.isEmpty()) return
+    var holding by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { onDispose { vm.preview.compareOriginal = false } }
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.clip(RoundedCornerShape(14.dp)).background(if (holding) Color(0xFFFFFFFF) else DkColors.Yellow)
+                .pointerInput(Unit) {
+                    androidx.compose.foundation.gestures.detectTapGestures(onPress = {
+                        holding = true; vm.preview.compareOriginal = true
+                        try { tryAwaitRelease() } finally { holding = false; vm.preview.compareOriginal = false }
+                    })
+                }
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(if (holding) "असली वीडियो" else "दबाएँ: पहले / बाद", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        }
+        if (!holding) Text(
+            "लगा है: " + looks.joinToString(" · "),
+            color = Color.White, fontSize = 11.sp, maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 6.dp).widthIn(max = 220.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xCC1C1C1E)).padding(horizontal = 8.dp, vertical = 4.dp),
+        )
     }
 }

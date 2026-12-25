@@ -26,19 +26,40 @@ object FilterPresets {
 
     /** Category id -> Hindi label (in display order). */
     val categories: List<Pair<String, String>> = listOf(
-        "all" to "सभी", "trending" to "ट्रेंडिंग", "cinematic" to "सिनेमैटिक", "portrait" to "पोर्ट्रेट / चेहरा",
+        "all" to "सभी", "trending" to "ट्रेंडिंग", "hd" to "HDR / 4K / 8K", "cinematic" to "सिनेमैटिक", "portrait" to "पोर्ट्रेट / चेहरा",
         "nature" to "नेचर", "vintage" to "विंटेज / फ़िल्म", "bw" to "ब्लैक एंड व्हाइट", "moody" to "मूडी / डार्क",
         "warm" to "गर्म", "cool" to "ठंडा", "food" to "फ़ूड", "wedding" to "शादी", "bollywood" to "बॉलीवुड / देसी",
         "night" to "नाइट / नियॉन", "soft" to "सॉफ्ट / पेस्टल", "vivid" to "वाइवड / पॉप", "basic" to "बेसिक",
     )
 
     private val trendingIds = listOf(
+        "hd_hdr_natural", "hd_4k_ultra", "hd_8k_detail",
         "teal_orange", "cine_blockbuster", "viv_reel", "por_glow", "film_kodak", "bolly_south", "night_cyber", "mo_teal",
         "nat_sunset", "wed_royal", "film_portra", "viv_insta", "cine_hollywood", "por_selfie", "film_fuji", "cine_amber",
     )
 
     val all: List<FilterPreset> = listOf(
         p("none", "कोई नहीं", "basic", ColorGrade()),
+        // ---- HDR / 4K / 8K: more dynamic range (shadows up, highlights down), detail and clean colour.
+        // These make the picture look high-end; the real pixel size comes from the export quality (HD / 2K / 4K).
+        p("hd_hdr_natural", "HDR नैचुरल", "hd", ColorGrade(highlights = -35f, shadows = 35f, clarity = 25f, saturation = 8f, sharpen = 15f)),
+        p("hd_hdr_vivid", "HDR वाइवड", "hd", ColorGrade(highlights = -40f, shadows = 40f, clarity = 30f, saturation = 25f, contrast = 8f, sharpen = 20f)),
+        p("hd_hdr_drama", "HDR ड्रामा", "hd", ColorGrade(highlights = -50f, shadows = 30f, clarity = 45f, contrast = 15f, saturation = -5f, vignette = 20f, sharpen = 20f)),
+        p("hd_hdr10", "HDR10 लुक", "hd", ColorGrade(highlights = -30f, shadows = 25f, whites = 15f, blacks = -15f, saturation = 18f, clarity = 20f, sharpen = 15f)),
+        p("hd_hdr_sky", "HDR आसमान", "hd", ColorGrade(highlights = -45f, whites = -10f, shadows = 20f, clarity = 20f, hsl = hsl(4 to HslBand(0f, 15f, 0f), 5 to HslBand(0f, 25f, -10f)))),
+        p("hd_hdr_bright", "ब्राइट HDR", "hd", ColorGrade(exposure = 12f, shadows = 35f, highlights = -30f, saturation = 12f, clarity = 20f)),
+        p("hd_hdr_night", "नाइट HDR", "hd", ColorGrade(shadows = 45f, highlights = -35f, exposure = 8f, noiseReduction = 35f, clarity = 15f, temperature = -8f)),
+        p("hd_4k_crisp", "4K क्रिस्प", "hd", ColorGrade(sharpen = 45f, clarity = 25f, contrast = 10f, blacks = -8f, saturation = 6f)),
+        p("hd_4k_ultra", "4K अल्ट्रा क्लियर", "hd", ColorGrade(sharpen = 55f, clarity = 35f, noiseReduction = 15f, contrast = 12f, whites = 8f, saturation = 10f)),
+        p("hd_8k_detail", "8K डिटेल", "hd", ColorGrade(sharpen = 65f, clarity = 45f, noiseReduction = 20f, contrast = 14f, blacks = -10f, highlights = -15f, shadows = 15f, saturation = 8f)),
+        p("hd_uhd_colour", "UHD कलर", "hd", ColorGrade(saturation = 22f, contrast = 12f, clarity = 15f, sharpen = 20f, hsl = hsl(0 to HslBand(0f, 10f, 0f), 3 to HslBand(0f, 15f, 0f), 5 to HslBand(0f, 15f, 0f)))),
+        p("hd_cinema_4k", "सिनेमा 4K", "hd", ColorGrade(contrast = 12f, clarity = 20f, sharpen = 30f, wheelShadows = Wheel(195f, 0.45f), wheelHighlights = Wheel(32f, 0.4f), curves = Curves(master = sCurve(0.04f)))),
+        p("hd_nature_4k", "नेचर 4K", "hd", ColorGrade(highlights = -20f, shadows = 15f, clarity = 25f, sharpen = 25f, hsl = hsl(2 to HslBand(0f, 15f, 0f), 3 to HslBand(0f, 25f, 0f), 5 to HslBand(0f, 20f, -5f)))),
+        p("hd_skin", "HD स्किन", "hd", ColorGrade(noiseReduction = 35f, sharpen = 20f, shadows = 10f, temperature = 5f, hsl = hsl(1 to HslBand(0f, -5f, 8f)))),
+        p("hd_food", "फ़ूड HD", "hd", ColorGrade(saturation = 20f, temperature = 10f, clarity = 25f, sharpen = 25f, hsl = hsl(0 to HslBand(0f, 15f, 0f), 1 to HslBand(0f, 15f, 5f)))),
+        p("hd_mobile_fix", "मोबाइल वीडियो फ़िक्स", "hd", ColorGrade(noiseReduction = 30f, sharpen = 30f, shadows = 20f, highlights = -20f, saturation = 10f, contrast = 8f)),
+        p("hd_dehaze", "धुंध हटाएँ", "hd", ColorGrade(contrast = 20f, blacks = -20f, clarity = 35f, saturation = 15f, temperature = -5f, sharpen = 15f)),
+        p("hd_bw_hdr", "B&W HDR", "hd", ColorGrade(saturation = -100f, clarity = 45f, highlights = -35f, shadows = 30f, contrast = 15f, sharpen = 25f)),
         p("subtle", "हल्का", "basic", ColorGrade(contrast = 8f, saturation = 8f, clarity = 6f)),
         p("light", "लाइट", "basic", ColorGrade(exposure = 10f, shadows = 20f, highlights = -10f, fade = 10f)),
         p("fresh", "फ्रेश", "basic", ColorGrade(temperature = -12f, saturation = 15f, brightness = 5f, hsl = hsl(3 to HslBand(0f, 20f, 5f), 5 to HslBand(0f, 15f, 0f)))),

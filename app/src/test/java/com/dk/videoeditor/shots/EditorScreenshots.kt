@@ -64,7 +64,7 @@ class EditorScreenshots {
 
     private fun shot(
         name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, cat: String? = null,
-        lut: String? = null, lutCat: String? = null, waitAsync: Boolean = false, setup: (EditorViewModel) -> Unit = {},
+        lut: String? = null, lutCat: String? = null, waitAsync: Boolean = false, filter: String? = null, filterCat: String? = null, setup: (EditorViewModel) -> Unit = {},
     ) {
         com.dk.videoeditor.engine.lut.LutLibrary.localMirror = java.io.File("../luts").absoluteFile
         val vm = vm()
@@ -72,9 +72,15 @@ class EditorScreenshots {
         var raw = javaClass.classLoader!!.getResourceAsStream("sample_frame.png")?.use { android.graphics.BitmapFactory.decodeStream(it) }
         // the GPU grade does not run in this JVM test: show the preview through the same LUT on the CPU
         if (lut != null && raw != null) raw = com.dk.videoeditor.engine.lut.Lut.fromStrip(android.graphics.BitmapFactory.decodeFile(lutFile(lut)))!!.applyTo(raw)
+        val plain = raw?.asImageBitmap()
+        if (filter != null && raw != null) {
+            val w = raw.width; val h = raw.height; val px = IntArray(w * h); raw.getPixels(px, 0, w, 0, 0, w, h)
+            val g = com.dk.videoeditor.engine.opengl.LookGain.look(com.dk.videoeditor.engine.opengl.FilterPresets.byId(filter).grade, 1f)
+            raw = android.graphics.Bitmap.createBitmap(com.dk.videoeditor.engine.opengl.CpuGrade.apply(px, w, h, g), w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        }
         val frame = raw?.asImageBitmap()
         compose.setContent {
-            androidx.compose.runtime.CompositionLocalProvider(LocalPreviewPlaceholder provides frame) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalPreviewPlaceholder provides frame, com.dk.videoeditor.ui.canvas.LocalPreviewSource provides plain) {
                 androidx.compose.runtime.CompositionLocalProvider(com.dk.videoeditor.ui.sheets.LocalTransitionThumbTime provides 0.42f) {
                     androidx.compose.runtime.CompositionLocalProvider(
                         com.dk.videoeditor.ui.sheets.LocalTextPanelTab provides textTab,
@@ -87,6 +93,11 @@ class EditorScreenshots {
         }
         compose.waitForIdle()
         if (waitAsync) repeat(25) { Thread.sleep(120); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
+        if (filterCat != null) {
+            compose.onAllNodes(androidx.compose.ui.test.hasText(filterCat) and androidx.compose.ui.test.hasClickAction()).onFirst().performClick()
+            compose.waitForIdle()
+            repeat(25) { Thread.sleep(120); compose.mainClock.advanceTimeBy(100); compose.waitForIdle() }
+        }
         if (tap != null) {
             compose.onAllNodes(androidx.compose.ui.test.hasText(tap) and androidx.compose.ui.test.hasClickAction()).onFirst().performClick()
             compose.waitForIdle()
@@ -186,5 +197,16 @@ class EditorScreenshots {
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotLutFilm() = shot("new_lut_film", Panel.LUT, lut = "film_2383", lutCat = "film", waitAsync = true) { graded(it, "film_2383") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotLutWedding() = shot("new_lut_wedding", Panel.LUT, lut = "wed_royal", lutCat = "wedding", waitAsync = true) { graded(it, "wed_royal") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotLutMine() = shot("new_lut_mine", Panel.LUT, lutCat = "mine", waitAsync = true)
+    private fun filtered(vm: EditorViewModel, id: String) {
+        val c = vm.project.clips[0]
+        vm.openForScreenshot(vm.project.copy(clips = listOf(c.copy(filterId = id, filterIntensity = 1f))))
+        vm.selection = Selection.Clip(c.id)
+        vm.preview.seekTo(8_000)
+    }
+
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotFiltersHd() = shot("new_filters_hd", Panel.FILTERS, filter = "hd_hdr_vivid", filterCat = "HDR / 4K / 8K") { filtered(it, "hd_hdr_vivid") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotFilters8k() = shot("new_filters_8k", Panel.FILTERS, filter = "hd_8k_detail", filterCat = "HDR / 4K / 8K") { filtered(it, "hd_8k_detail") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotFiltersWarm() = shot("new_filters_warm", Panel.FILTERS, filter = "teal_orange", filterCat = "सिनेमैटिक") { filtered(it, "teal_orange") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotFiltersPlain() = shot("new_filters_plain", Panel.FILTERS, filterCat = "सिनेमैटिक") { filtered(it, "teal_orange") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplateTimeline() = shot("new_template_timeline") { templated(it, "t_reel_beat") }
 }

@@ -41,8 +41,15 @@ object CpuGrade {
         val l2 = luma(r, gg, b); val s = 1f + n(g.saturation)
         r = (l2 + (r - l2) * s).coerceIn(0f, 1f); gg = (l2 + (gg - l2) * s).coerceIn(0f, 1f); b = (l2 + (b - l2) * s).coerceIn(0f, 1f)
         if (g.hsl.any { !it.isZero }) {
-            val hsv = FloatArray(3); android.graphics.Color.RGBToHSV((r * 255).toInt(), (gg * 255).toInt(), (b * 255).toInt(), hsv)
-            var h = hsv[0] / 360f; var sa = hsv[1]; var v = max(r, max(gg, b))
+            // same rgb2hsv / hsv2rgb as the GL shader (pure Kotlin, so unit tests can run it too)
+            val mx = max(r, max(gg, b)); val mn = min(r, min(gg, b)); val dd = mx - mn
+            var h = when {
+                dd < 1e-6f -> 0f
+                mx == r -> fract(((gg - b) / dd) / 6f + 1f)
+                mx == gg -> ((b - r) / dd + 2f) / 6f
+                else -> ((r - gg) / dd + 4f) / 6f
+            }
+            var sa = if (mx > 1e-6f) dd / mx else 0f; var v = mx
             val w0 = smooth(0.02f, 0.2f, sa)
             var ah = 0f; var asat = 0f; var al = 0f
             val centers = floatArrayOf(0f, 30f, 60f, 120f, 180f, 230f, 275f, 315f)
@@ -55,8 +62,8 @@ object CpuGrade {
             h = fract(h + ah * (30f / 360f) + 1f)
             sa = (sa * (1f + asat)).coerceIn(0f, 1f)
             v = (v * (1f + al * 0.6f)).coerceIn(0f, 1f)
-            val c = android.graphics.Color.HSVToColor(floatArrayOf(h * 360f, sa, v))
-            r = ((c shr 16) and 255) / 255f; gg = ((c shr 8) and 255) / 255f; b = (c and 255) / 255f
+            fun ch(k: Float): Float { val p = abs(fract(h + k) * 6f - 3f); return v * (1f + ((p - 1f).coerceIn(0f, 1f) - 1f) * sa) }
+            r = ch(1f); gg = ch(2f / 3f); b = ch(1f / 3f)
         }
         if (curve != null) {
             r = (curve[(r * 255f + 0.5f).toInt().coerceIn(0, 255) * 3].toInt() and 255) / 255f

@@ -174,16 +174,17 @@ fun FiltersPanel(vm: EditorViewModel, onDone: () -> Unit) {
     val frame by produceState<ImageBitmap?>(null, clip?.id) {
         value = clip?.let { c -> vm.thumbs.get(c.uri, c.trimStartMs, 200)?.asImageBitmap() }
     }
+    val cardFrame = frame ?: com.dk.videoeditor.ui.canvas.LocalPreviewSource.current
     fun apply(id: String, k: Float) {
         chosen = id
         if (adj != null) {
             val g = FilterPresets.byId(id).grade
-            vm.updateAdjustment(adj.id) { it.copy(grade = ColorGrade().combine(g, k)) }
+            vm.updateAdjustment(adj.id) { it.copy(grade = com.dk.videoeditor.engine.opengl.LookGain.look(g, k)) }
         } else clip?.let { vm.applyFilter(it.id, id, k, toAll) }
     }
     ToolPanel("फ़िल्टर", onDone) {
         if (adj == null) ToggleRow("सभी क्लिप पर लगाएँ", toAll) { toAll = it; if (it) apply(chosen, intensity) }
-        com.dk.videoeditor.ui.FilterGallery(frame, chosen) { id -> apply(id, intensity) }
+        com.dk.videoeditor.ui.FilterGallery(cardFrame, chosen) { id -> apply(id, intensity) }
         if (chosen != "none") DkSlider("तीव्रता (Intensity)", intensity * 100, 0f..100f, onChange = { intensity = it / 100f }, onEnd = { apply(chosen, intensity) })
     }
 }

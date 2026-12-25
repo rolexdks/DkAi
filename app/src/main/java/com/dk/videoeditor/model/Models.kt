@@ -666,8 +666,8 @@ enum class TransitionEasing(val label: String) {
 
 /** Editing preview quality (only the preview; export always uses the original files). */
 enum class PreviewQuality(val label: String, val edge: Int, val hint: String) {
-    LOW("Low", 360, "360p · smoothest, for any phone"),
-    MEDIUM("Medium", 540, "540p · smooth and clear"),
-    HIGH("High", 720, "720p · sharp"),
-    ULTRA("Ultra", 1080, "1080p · sharpest, needs a strong phone"),
+    LOW("Low", 360, "360p · सबसे स्मूद, हर फ़ोन पर (चलते समय थोड़ा धुँधला)"),
+    MEDIUM("Medium", 540, "540p · स्मूद और साफ़"),
+    HIGH("High", 720, "720p · HD, शार्प"),
+    ULTRA("Ultra", 1080, "1080p · फ़ुल HD, सबसे शार्प (तेज़ फ़ोन चाहिए)"),
 }
