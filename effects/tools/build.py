@@ -1,6 +1,6 @@
 import json, os, subprocess, sys, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
-import fx_video1, fx_video2, fx_video3
+import fx_video1, fx_video2, fx_video3, fx_video4
 from fx_video1 import E
 from fx_body import B
 from fx_photo import P

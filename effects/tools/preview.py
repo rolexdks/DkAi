@@ -6,8 +6,11 @@ prelude = open(os.path.join(ROOT, "tools", "prelude.glsl")).read()
 cat = json.load(open(os.path.join(ROOT, "catalog.json")))
 only = set(sys.argv[1:])
 S = 160
-img = Image.open("/tmp/m/t5.jpg").convert("RGB"); mask = Image.open("/tmp/m/masks/rmbg_fp32_t5.png").convert("L")
-w, h = img.size; box = (0, 60, w, 60 + w)
+if os.path.exists("/tmp/m/t5.jpg"):
+    img = Image.open("/tmp/m/t5.jpg").convert("RGB"); mask = Image.open("/tmp/m/masks/rmbg_fp32_t5.png").convert("L")
+else:  # CI: sample frame from the unit test resources, no person mask
+    img = Image.open(os.path.join(ROOT, "..", "app/src/test/resources/sample_frame.png")).convert("RGB"); mask = Image.new("L", img.size, 0)
+w, h = img.size; box = (0, 60, w, 60 + w) if h > w else ((w - h) // 2, 0, (w + h) // 2, h)
 img = img.crop(box).resize((S, S), Image.LANCZOS); mask = mask.resize((w, h)).crop(box).resize((S, S), Image.LANCZOS)
 ctx = moderngl.create_standalone_context(backend="egl")
 tex = ctx.texture((S, S), 3, np.asarray(img.transpose(Image.FLIP_TOP_BOTTOM)).tobytes())

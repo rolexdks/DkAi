@@ -84,6 +84,8 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.FADE_CLIP -> FadeClipPanel(vm, close)
         Panel.GREEN_SCREEN -> GreenScreenPanel(vm, close)
         Panel.PHOTO_DURATION -> PhotoDurationPanel(vm, close)
+        Panel.EYE_CONTACT -> EyeContactPanel(vm, close)
+        Panel.FACE_TRACK -> FaceTrackPanel(vm, close)
     }
 }
 

@@ -51,7 +51,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND, EYE_CONTACT, FACE_TRACK,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -86,6 +86,9 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
         onDispose { hostView.keepScreenOn = false }
     }
     var panel by remember { mutableStateOf(initialPanel) }
+    // big lists (transitions, cinematic text, effects) can open over the whole lower screen
+    var panelExpanded by remember { mutableStateOf(false) }
+    LaunchedEffect(panel) { if (panel == Panel.NONE) panelExpanded = false }
     var fullscreen by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
     var editingTextId by remember { mutableStateOf<String?>(null) }
@@ -157,7 +160,11 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     }
     val panelOpen = panel != Panel.NONE
     val panelContent: @Composable (Modifier) -> Unit = { m ->
-        Box(m.background(DkColors.Panel)) { PanelHost(vm, panel, { panel = it }, pickers, doodle, onEditText = { editingTextId = it }) }
+        Box(m.background(DkColors.Panel)) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalPanelExpand provides (panelExpanded to { panelExpanded = !panelExpanded })) {
+                PanelHost(vm, panel, { panel = it }, pickers, doodle, onEditText = { editingTextId = it })
+            }
+        }
     }
     val toolbar: @Composable () -> Unit = {
         if (vm.selection == Selection.None) MainToolbar(vm, pickers, openPanel) else ContextToolbar(vm, pickers, openPanel)
@@ -189,7 +196,8 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
                 preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 2.dp))
                 if (!landscape) chevron()
                 PlaybackRow(vm, onFullscreen = if (landscape) ({ fullscreen = true }) else null)
-                val bottomH = if (panelOpen) h * (if (landscape) 0.5f else if (panel == Panel.ADJUST || panel == Panel.CROP || panel == Panel.TRANSITION || panel == Panel.FX_LIBRARY) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
+                val big = panel == Panel.TRANSITION || panel == Panel.FX_LIBRARY || panel == Panel.TEXT || panel == Panel.FILTERS || panel == Panel.BACKGROUND || panel == Panel.EYE_CONTACT || panel == Panel.FACE_TRACK
+                val bottomH = if (panelOpen) h * (if (panelExpanded) 0.86f else if (landscape) 0.5f else if (big) 0.66f else if (panel == Panel.ADJUST || panel == Panel.CROP) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
                 Column(Modifier.fillMaxWidth().height(bottomH)) {
                     if (panelOpen) {
                         // tool panel replaces the timeline (Slip keeps a small timeline to see the clip)
@@ -308,6 +316,10 @@ private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> 
             val c = vm.project.clipAt(vm.playhead)?.let { vm.project.clips[it.first] }
             if (c == null) vm.toast("Add a video first") else { vm.selection = Selection.Clip(c.id); open(Panel.CUTOUT_MENU) }
         }
+        ToolButton(Icons.Default.RemoveRedEye, "Eye contact") {
+            val c = vm.project.clipAt(vm.playhead)?.let { vm.project.clips[it.first] }
+            if (c == null) vm.toast("पहले एक वीडियो जोड़ें") else { vm.selection = Selection.Clip(c.id); open(Panel.EYE_CONTACT) }
+        }
         ToolButton(Icons.Default.EmojiEmotions, "Sticker") { open(Panel.STICKER) }
         ToolButton(Icons.Default.ContentPaste, "Paste", enabled = vm.clipboard != null) { vm.paste() }
         ToolButton(Icons.Default.AddPhotoAlternate, "Add clip") { pickers.media() }
@@ -343,6 +355,8 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
                 ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
                 ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
+                ToolButton(Icons.Default.RemoveRedEye, "Eye contact") { open(Panel.EYE_CONTACT) }
+                ToolButton(Icons.Default.Face, "Face track") { open(Panel.FACE_TRACK) }
                 ToolButton(Icons.Default.Landscape, "बैकग्राउंड") { open(Panel.BACKGROUND) }
                 ToolButton(Icons.Default.RecordVoiceOver, "Voice enhance", active = c.voiceEnhance, enabled = c.hasAudio) {
                     vm.updateClip(c.id) { it.copy(voiceEnhance = !it.voiceEnhance) }
@@ -422,6 +436,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
             back()
             moveBtn()
             ToolButton(Icons.Default.Edit, "Edit") { open(Panel.TEXT) }
+            ToolButton(Icons.Default.Face, "Face track") { open(Panel.FACE_TRACK) }
             ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
             ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
             ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
@@ -437,6 +452,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 moveBtn()
                 ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
                 ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
+                ToolButton(Icons.Default.Face, "Face track") { open(Panel.FACE_TRACK) }
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
                 if (o.kind == OverlayKind.CUTOUT_SEQUENCE || o.kind == OverlayKind.STICKER_IMAGE || o.bgFor != null) ToolButton(Icons.Default.Landscape, "बैकग्राउंड") { open(Panel.BACKGROUND) }
                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.STICKER_IMAGE) ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }

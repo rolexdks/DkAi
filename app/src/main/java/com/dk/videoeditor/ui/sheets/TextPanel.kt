@@ -28,6 +28,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.asImageBitmap
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -63,20 +65,26 @@ fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
         vm.endLive()
         if (applyToTrack) vm.selectedText()?.let { vm.applyTextStyleToAll(it.style) }
     }
-    Column(Modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).padding(horizontal = 14.dp, vertical = 8.dp)) {
+    Column(Modifier.fillMaxSize().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).padding(horizontal = 14.dp, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Switch(applyToTrack, { applyToTrack = it; if (it) vm.applyTextStyleToAll(st) },
                 colors = SwitchDefaults.colors(checkedTrackColor = DkColors.Yellow, checkedThumbColor = Color.Black))
             Text("  Apply to track", color = DkColors.Text, fontSize = 13.sp, modifier = Modifier.weight(1f))
+            LocalPanelExpand.current?.let { (expanded, toggle) ->
+                IconButton(onClick = toggle) {
+                    Icon(if (expanded) androidx.compose.material.icons.Icons.Default.KeyboardArrowDown else androidx.compose.material.icons.Icons.Default.KeyboardArrowUp,
+                        if (expanded) "छोटा करें" else "पूरा खोलें", tint = DkColors.Text)
+                }
+            }
             Button(onClick = onFinished, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color.Black), shape = RoundedCornerShape(18.dp)) {
                 Text("Finished", fontWeight = FontWeight.SemiBold)
             }
         }
         ChipRow { listOf(0 to "Aa Font", 1 to "Cinematic", 2 to "Color", 3 to "Style", 6 to "3D / Shadow", 4 to "Animation", 5 to "Alignment").forEach { (i, t) -> Chip(t, tab == i) { tab = i } } }
-        Box(Modifier.heightIn(max = 250.dp)) {
+        Box(Modifier.fillMaxWidth().weight(1f)) {
             when (tab) {
                 0 -> FontTab(st.fontId) { set(st.copy(fontId = it)) }
-                1 -> PresetTab(st) { p -> set(p.apply(st)); vm.previewText(item.id, true) }
+                1 -> CinematicTab(st, { p -> set(p.style(st)); vm.previewText(item.id, true) }) { p -> set(p.apply(st)); vm.previewText(item.id, true) }
                 2 -> ColorTab(st.color) { set(st.copy(color = it, gradientColor = if (st.gradientColor != 0) st.gradientColor else 0)) }
                 3 -> StyleTab(st, item.durationMs, ::set, ::live, end) { ms -> vm.updateText(item.id, true) { t -> t.copy(durationMs = ms) } }
                 4 -> AnimationTab(st, ::set, ::live, end) { inPhase -> vm.previewText(item.id, inPhase) }
@@ -129,7 +137,7 @@ private fun StyleTab(
 /** Ready-made cinematic looks (font + effect + spacing + animations). */
 class TextPreset(val name: String, private val look: (TextStyle) -> TextStyle, val previewFont: String) {
     /** Applies the look on a clean slate of the extra effects so earlier shadow / 3D settings do not leak in. */
-    val apply: (TextStyle) -> TextStyle = { look(it.copy(shadowAlpha = 0f, outline2Width = 0f, depth3d = 0f, depthColor = 0, strokeWidth = 0f)) }
+    val apply: (TextStyle) -> TextStyle = { look(it.copy(shadowAlpha = 0f, outline2Width = 0f, depth3d = 0f, depthColor = 0, strokeWidth = 0f, light = TextLight.NONE)) }
 }
 
 val TEXT_PRESETS: List<TextPreset> = listOf(
@@ -178,7 +186,7 @@ val TEXT_PRESETS: List<TextPreset> = listOf(
 
 @Composable
 internal fun PresetTab(st: TextStyle, onPick: (TextPreset) -> Unit) {
-    LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(230.dp)) {
+    LazyVerticalGrid(GridCells.Fixed(3), Modifier.fillMaxSize()) {
         items(TEXT_PRESETS, key = { it.name }) { p ->
             val fam = rememberDkFontFamily(p.previewFont)
             val look = remember(p.name) { p.apply(TextStyle()) }
@@ -219,17 +227,19 @@ private fun AnimationTab(
     val fixed = LocalTextAnimClock.current
     val clock: State<Float> = if (fixed != null) remember { mutableFloatStateOf(fixed) }
         else rememberInfiniteTransition(label = "txt").animateFloat(0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing)), label = "c")
-    Column {
+    Column(Modifier.fillMaxSize()) {
         ChipRow {
             Chip("In" + if (st.inMotion != TextMotion.NONE) " •" else "", sub == 0) { sub = 0 }
             Chip("Out" + if (st.outMotion != TextMotion.NONE) " •" else "", sub == 1) { sub = 1 }
             Chip("Loop" + if (st.loop != TextLoop.NONE) " •" else "", sub == 2) { sub = 2 }
+            Chip("रोशनी / Light" + if (st.light != TextLight.NONE) " •" else "", sub == 3) { sub = 3 }
         }
+        if (sub == 3) LightTab(st, set, live, end)
         when (sub) {
             0 -> DkSlider("In duration", st.inMs / 1000f, 0.1f..3f, format = { "%.1fs".format(it) }, onChange = { v -> live { it.copy(inMs = (v * 1000).toInt()) } }, onEnd = { end(); preview(true) })
             1 -> DkSlider("Out duration", st.outMs / 1000f, 0.1f..3f, format = { "%.1fs".format(it) }, onChange = { v -> live { it.copy(outMs = (v * 1000).toInt()) } }, onEnd = { end(); preview(false) })
         }
-        LazyVerticalGrid(GridCells.Adaptive(76.dp), Modifier.height(if (sub == 2) 200.dp else 160.dp)) {
+        if (sub != 3) LazyVerticalGrid(GridCells.Adaptive(76.dp), Modifier.fillMaxWidth().weight(1f)) {
             if (sub < 2) items(TextMotion.entries.toList(), key = { it.name }) { mo ->
                 val selected = if (sub == 0) st.inMotion == mo else st.outMotion == mo
                 MotionTile(mo.label, selected, clock, { ms, w, h ->

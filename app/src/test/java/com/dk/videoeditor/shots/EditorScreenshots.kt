@@ -128,4 +128,21 @@ class EditorScreenshots {
         it.selection = Selection.Text(tx.id)
         it.preview.seekTo(5_000)
     }
+    // ---- eye contact, face tracking, cinematic light text, new transitions
+    private fun cine(vm: EditorViewModel, id: String) {
+        val tx = vm.project.texts[0]
+        val p = com.dk.videoeditor.ui.sheets.CINEMATIC_PRESETS.first { it.id == id }
+        vm.updateText(tx.id) { it.copy(text = "DK FILMS", startMs = 3000, durationMs = 8000, style = p.style(it.style).copy(sizeSp = 46f), transform = it.transform.copy(y = 0.45f)) }
+        vm.selection = Selection.Text(tx.id)
+        vm.preview.seekTo(5_200)
+    }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotEyeContact() = shot("new_eye_contact", Panel.EYE_CONTACT) { it.selection = Selection.Clip(it.project.clips[0].id) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotFaceTrack() = shot("new_face_track", Panel.FACE_TRACK) { it.selection = Selection.Text(it.project.texts[0].id) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotCinematicAll() = shot("new_text_cinematic_160", Panel.TEXT, 1) { cine(it, "c0_0") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotCinematicFlare() = shot("new_text_flare", Panel.TEXT, 1) { cine(it, "c2_2") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotCinematicGold() = shot("new_text_rays", Panel.TEXT, 1) { cine(it, "c6_1") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotCinematicNeon() = shot("new_text_neon", Panel.TEXT, 1) { cine(it, "c4_4") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTextLight() = shot("new_text_light_tab", Panel.TEXT, 34) { cine(it, "c8_3") }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTransitionsNew() = shot("new_transitions", Panel.TRANSITION, tap = "सिनेमैटिक") { twoClips(it); it.setTransition(0, TransitionType.LENS_FLARE, preview = false) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTransitions3d() = shot("new_transitions_3d", Panel.TRANSITION, tap = "3D") { twoClips(it); it.setTransition(0, TransitionType.CUBE, preview = false) }
 }

@@ -1362,6 +1362,150 @@
    "sha": "71c40552e9"
   },
   {
+   "id": "d3_swing",
+   "name": "3D Swing",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c1baa4e75"
+  },
+  {
+   "id": "d3_tilt",
+   "name": "3D Tilt",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "66dc811cd1"
+  },
+  {
+   "id": "d3_float",
+   "name": "3D Float",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4501e310ae"
+  },
+  {
+   "id": "d3_spin",
+   "name": "3D Spin",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f1fd51e264"
+  },
+  {
+   "id": "d3_flip_card",
+   "name": "3D Card Flip",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d9ecc3c1ef"
+  },
+  {
+   "id": "d3_cube",
+   "name": "3D Cube",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dd0e908a29"
+  },
+  {
+   "id": "d3_parallax",
+   "name": "3D Parallax",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a193b96b63"
+  },
+  {
+   "id": "d3_dolly",
+   "name": "Dolly Zoom (Vertigo)",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "984fc80e83"
+  },
+  {
+   "id": "d3_anaglyph",
+   "name": "3D Glasses (Red/Cyan)",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "abe2c2a495"
+  },
+  {
+   "id": "d3_tunnel",
+   "name": "3D Tunnel",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "71de62dcb4"
+  },
+  {
+   "id": "d3_globe",
+   "name": "3D Globe",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bb7a9b4392"
+  },
+  {
+   "id": "d3_emboss_light",
+   "name": "3D Relief Light",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e62cd6480f"
+  },
+  {
+   "id": "d3_mirror_floor",
+   "name": "3D Mirror Floor",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cfd9c7b669"
+  },
+  {
+   "id": "d3_split_panels",
+   "name": "3D Panels",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "36a91dcbd8"
+  },
+  {
+   "id": "d3_camera_shake",
+   "name": "3D Camera Shake",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9602353195"
+  },
+  {
+   "id": "d3_zoom_through",
+   "name": "3D Zoom Through",
+   "category": "video",
+   "group": "3D",
+   "mask": false,
+   "ms": 3000,
+   "sha": "195641f29f"
+  },
+  {
    "id": "body_outline_white",
    "name": "White Outline",
    "category": "body",
