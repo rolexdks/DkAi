@@ -67,7 +67,12 @@ android {
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
         // ONNX Runtime native files are downloaded when needed (keeps ~31 MB out of the APK)
-        jniLibs { excludes += listOf("**/libonnxruntime.so", "**/libonnxruntime4j_jni.so") }
+        jniLibs {
+            excludes += listOf("**/libonnxruntime.so", "**/libonnxruntime4j_jni.so")
+            // Downloader: libpython.so (launcher) and libqjs.so are run as programs, so they must be
+            // real files in the app's native folder (extracted on install), not kept inside the APK.
+            useLegacyPackaging = true
+        }
     }
     testOptions {
         unitTests.isReturnDefaultValues = true

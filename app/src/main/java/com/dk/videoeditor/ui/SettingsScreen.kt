@@ -46,6 +46,8 @@ fun SettingsScreen(onBack: () -> Unit) {
             HdModelCard(compact = false)
             SectionTitle("Smooth playback")
             PlaybackSettings()
+            SectionTitle("बैकग्राउंड में चलने दें")
+            BackgroundCard()
             SectionTitle("App updates")
             Card {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -180,3 +182,28 @@ private fun SectionTitle(t: String) = Text(t, color = DkColors.TextDim, fontSize
 @Composable
 private fun Card(content: @Composable ColumnScope.() -> Unit) =
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(DkColors.Panel).padding(14.dp), content = content)
+
+/** Lets exports and downloads keep going when the app is closed or the phone is locked. */
+@Composable
+private fun BackgroundCard() {
+    val ctx = LocalContext.current
+    val act = ctx as? android.app.Activity
+    var ok by remember { mutableStateOf(com.dk.videoeditor.background.BackgroundHelper.isUnrestricted(ctx)) }
+    val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current
+    DisposableEffect(owner) {
+        val obs = androidx.lifecycle.LifecycleEventObserver { _, e ->
+            if (e == androidx.lifecycle.Lifecycle.Event.ON_RESUME) ok = com.dk.videoeditor.background.BackgroundHelper.isUnrestricted(ctx)
+        }
+        owner.lifecycle.addObserver(obs)
+        onDispose { owner.lifecycle.removeObserver(obs) }
+    }
+    Card {
+        Text(if (ok) "चालू है: वीडियो सेव और डाउनलोड बैकग्राउंड में और स्क्रीन बंद होने पर भी चलते रहेंगे" else "बैटरी पाबंदी लगी है: फ़ोन लॉक होने पर Android सेव / डाउनलोड रोक सकता है",
+            color = if (ok) DkColors.Text else DkColors.Yellow, fontSize = 13.sp)
+        Spacer(Modifier.height(10.dp))
+        if (!ok && act != null) PrimaryButton("बैटरी पाबंदी हटाएँ", Modifier.fillMaxWidth()) { com.dk.videoeditor.background.BackgroundHelper.request(act) }
+        val auto = remember { com.dk.videoeditor.background.BackgroundHelper.autostartIntent(ctx) }
+        if (auto != null) TextButton(onClick = { runCatching { ctx.startActivity(auto) } }) { Text("Autostart चालू करें (Xiaomi / Vivo / Oppo…)", color = DkColors.Yellow) }
+        TextButton(onClick = { runCatching { ctx.startActivity(com.dk.videoeditor.background.BackgroundHelper.appDetails(ctx)) } }) { Text("ऐप सेटिंग: बैटरी > Unrestricted चुनें", color = DkColors.TextDim) }
+    }
+}

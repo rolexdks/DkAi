@@ -1,0 +1,56 @@
+package com.dk.videoeditor
+
+import com.dk.videoeditor.downloader.MediaParser
+import org.junit.Assert.*
+import org.junit.Test
+
+class DownloaderTest {
+    private val yt = """
+    {"id":"abc","title":"Test video","uploader":"DK","extractor_key":"Youtube","duration":60,
+     "thumbnail":"https://i.ytimg.com/vi/abc/hq.jpg","webpage_url":"https://www.youtube.com/watch?v=abc",
+     "formats":[
+      {"format_id":"sb0","ext":"mhtml","protocol":"mhtml","vcodec":"none","acodec":"none","format_note":"storyboard"},
+      {"format_id":"140","ext":"m4a","vcodec":"none","acodec":"mp4a.40.2","abr":129.5,"filesize":970000},
+      {"format_id":"251","ext":"webm","vcodec":"none","acodec":"opus","abr":135.0,"filesize":1000000},
+      {"format_id":"18","ext":"mp4","vcodec":"avc1.42001E","acodec":"mp4a.40.2","width":640,"height":360,"tbr":500,"filesize":3700000},
+      {"format_id":"137","ext":"mp4","vcodec":"avc1.640028","acodec":"none","width":1920,"height":1080,"fps":30,"tbr":4000,"filesize":30000000},
+      {"format_id":"248","ext":"webm","vcodec":"vp9","acodec":"none","width":1920,"height":1080,"fps":30,"tbr":2600,"filesize":19500000},
+      {"format_id":"313","ext":"webm","vcodec":"vp9","acodec":"none","width":3840,"height":2160,"fps":30,"tbr":18000,"filesize":135000000}
+     ]}
+    """.trimIndent()
+
+    @Test fun parsesAndOffersEveryQuality() {
+        val info = MediaParser.parse("WARNING: something\n$yt", "https://youtu.be/abc")
+        assertEquals("Test video", info.title)
+        assertTrue(info.formats.isNotEmpty())
+        val c = MediaParser.choices(info, 34)
+        val labels = c.joinToString { it.label }
+        assertTrue(labels, c.any { it.label.contains("4K") && !it.audioOnly })
+        assertTrue(labels, c.any { it.label.contains("1080p") && !it.audioOnly })
+        assertTrue(labels, c.any { it.label.contains("360p") && !it.audioOnly })
+        assertTrue(labels, c.any { it.audioOnly })
+        // 1080p with H.264 is merged with AAC into an MP4 that every phone / editor can open
+        val hd = c.first { it.label.contains("1080p") && !it.audioOnly }
+        assertEquals("mp4", hd.ext)
+        assertEquals(listOf("137", "140"), hd.parts)
+        // 4K on YouTube is VP9 only -> WebM
+        assertEquals("webm", c.first { it.label.contains("4K") }.ext)
+        // no storyboard formats
+        assertFalse(c.any { it.parts.contains("sb0") })
+    }
+
+    @Test fun findsLinkInSharedText() {
+        assertEquals("https://www.instagram.com/reel/XYZ/?igsh=1", MediaParser.findUrl("Check this https://www.instagram.com/reel/XYZ/?igsh=1"))
+        assertEquals("https://youtu.be/abc", MediaParser.findUrl("Watch (https://youtu.be/abc)."))
+        assertNull(MediaParser.findUrl("no link here"))
+        assertTrue(MediaParser.isVideoSite("https://fb.watch/xyz/"))
+        assertTrue(MediaParser.isVideoSite("https://m.youtube.com/shorts/abc"))
+        assertFalse(MediaParser.isVideoSite("https://example.com/a"))
+    }
+
+    @Test fun qualityNames() {
+        assertEquals("4K", MediaParser.qualityName(2160))
+        assertEquals("1080p", MediaParser.qualityName(1080))
+        assertEquals("720p", MediaParser.qualityName(720))
+    }
+}
