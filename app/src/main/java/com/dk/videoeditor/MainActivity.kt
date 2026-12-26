@@ -93,6 +93,13 @@ class MainActivity : ComponentActivity() {
         }
         i.clipData?.let { cd -> for (k in 0 until cd.itemCount) cd.getItemAt(k).uri?.let { uris += it } }
         if (uris.isEmpty()) return
+        // one video shared from another app (DiskWala, WhatsApp, Telegram…): watch / save / edit
+        val one = uris.singleOrNull()
+        if (i.action == Intent.ACTION_SEND && one != null &&
+            ((i.type ?: "").startsWith("video/") || contentResolver.getType(one)?.startsWith("video/") == true)) {
+            com.dk.videoeditor.downloader.SharedVideo.pending = one
+            setIntent(Intent(Intent.ACTION_MAIN)); return
+        }
         vm.pendingShare = uris.toList()
         // consume, so rotating the screen does not import the same files again
         setIntent(Intent(Intent.ACTION_MAIN))

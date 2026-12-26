@@ -80,4 +80,28 @@ class DownloaderTest {
         assertEquals("dQw4w9WgXcQ", com.dk.videoeditor.downloader.youTubeId("https://www.youtube.com/shorts/dQw4w9WgXcQ"))
         assertTrue(com.dk.videoeditor.downloader.isYouTube("https://m.youtube.com/watch?v=dQw4w9WgXcQ"))
     }
+
+    @Test fun diskWalaOpensInItsApp() {
+        val A = com.dk.videoeditor.downloader.AppOnly
+        assertEquals("com.diskwalaapp", A.of("https://www.diskwala.com/app/6b2e8cded1b63d653e3c53a1")?.pkg)
+        assertNull(A.of("https://www.instagram.com/reel/abc/"))
+        assertNull(A.of("not a link"))
+    }
+
+    @Test fun adBlockerBlocksAdsNotVideos() {
+        val A = com.dk.videoeditor.downloader.AdBlock
+        val list = java.io.File("src/main/assets/adblock_hosts.txt").readLines().mapNotNull { A.parse(it) }.toSet()
+        assertTrue(list.size > 5000)
+        assertTrue(A.isAd("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", list))
+        assertTrue(A.isAd("https://securepubads.g.doubleclick.net/tag/js/gpt.js", list))
+        assertTrue(A.isAd("https://www.popads.net/pop.js", list))
+        assertTrue(A.isAd("https://cdn.example.com/ads/vast.xml", list))
+        assertFalse(A.isAd("https://rr3---sn-a5m7.googlevideo.com/videoplayback?mime=video%2Fmp4", list))
+        assertFalse(A.isAd("https://scontent.cdninstagram.com/v/t50/video.mp4", list))
+        assertFalse(A.isAd("https://www.terabox.com/sharing/link?surl=abc", list))
+        assertFalse(A.isAd("https://www.youtube.com/watch?v=dQw4w9WgXcQ", list))
+        assertFalse(A.isAd("https://www.google.com/search?q=dk", list))
+        assertEquals("example.com", A.site("www.m.example.com"))
+        assertEquals("127.0.0.1 ads.x.com".let { A.parse(it) }, "ads.x.com")
+    }
 }

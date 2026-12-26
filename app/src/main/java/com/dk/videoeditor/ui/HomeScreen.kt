@@ -106,7 +106,6 @@ fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel
             }
         }
         Spacer(Modifier.height(10.dp))
-        DownloaderCard()
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (section == 0) TextButton(onClick = { vm.newProject() }) { Text("Empty video project", color = DkColors.TextDim) }
             else TextButton(onClick = { tvm.newDesign() }) { Text("Blank thumbnail canvas", color = DkColors.TextDim) }

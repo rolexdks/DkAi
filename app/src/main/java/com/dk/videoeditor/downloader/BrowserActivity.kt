@@ -55,6 +55,44 @@ data class FoundMedia(val url: String, val headers: Map<String, String>, val kin
 class BrowserActivity : ComponentActivity() {
     private val found = mutableStateListOf<FoundMedia>()
     private var web: WebView? = null
+    private var blocked by mutableIntStateOf(0)
+    private var fullView: android.view.View? = null
+    private var fullCallback: WebChromeClient.CustomViewCallback? = null
+
+    /** A site video goes full screen (its own full-screen button). */
+    private fun enterFull(v: android.view.View, cb: WebChromeClient.CustomViewCallback) {
+        if (fullView != null) { cb.onCustomViewHidden(); return }
+        fullView = v; fullCallback = cb
+        (window.decorView as android.widget.FrameLayout).addView(v, android.widget.FrameLayout.LayoutParams(-1, -1))
+        v.setBackgroundColor(android.graphics.Color.BLACK)
+        requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+
+    private fun exitFull() {
+        val v = fullView ?: return
+        (window.decorView as android.widget.FrameLayout).removeView(v)
+        fullView = null
+        fullCallback?.onCustomViewHidden(); fullCallback = null
+        requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, true)
+        androidx.core.view.WindowInsetsControllerCompat(window, window.decorView).show(androidx.core.view.WindowInsetsCompat.Type.systemBars())
+    }
+
+    private fun countBlocked() = runOnUiThread { blocked++ }
+
+    /** Links that are not web pages: intent://… with a web fallback is opened here, other app links are skipped. */
+    private fun handleOtherScheme(view: WebView, url: String): Boolean {
+        if (url.startsWith("intent:")) {
+            runCatching { Intent.parseUri(url, Intent.URI_INTENT_SCHEME).getStringExtra("browser_fallback_url") }.getOrNull()
+                ?.takeIf { it.startsWith("http") && !AdBlock.isAd(it) }?.let { view.loadUrl(it) }
+        }
+        return true
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,13 +100,14 @@ class BrowserActivity : ComponentActivity() {
         val start = intent.getStringExtra("url") ?: "https://www.google.com"
         val loginSite = intent.getStringExtra("login")?.let { d -> SiteLogin.sites.firstOrNull { it.domain == d } }
         val wasLoggedIn = loginSite?.let { SiteLogin.isLoggedIn(it) } == true
+        AdBlock.init(this)
         setContent {
             DkTheme {
                 var address by remember { mutableStateOf(start) }
                 var pageTitle by remember { mutableStateOf("") }
                 var loading by remember { mutableFloatStateOf(0f) }
                 var showList by remember { mutableStateOf(false) }
-                BackHandler { if (showList) showList = false else if (web?.canGoBack() == true) web?.goBack() else finish() }
+                BackHandler { if (fullView != null) exitFull() else if (showList) showList = false else if (web?.canGoBack() == true) web?.goBack() else finish() }
                 Column(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding()) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { if (web?.canGoBack() == true) web?.goBack() else finish() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "पीछे", tint = DkColors.Text) }
@@ -99,21 +138,74 @@ class BrowserActivity : ComponentActivity() {
                                 settings.mediaPlaybackRequiresUserGesture = false
                                 settings.loadWithOverviewMode = true
                                 settings.useWideViewPort = true
-                                settings.setSupportMultipleWindows(false)
+                                settings.setSupportMultipleWindows(true)
+                                settings.javaScriptCanOpenWindowsAutomatically = false
+                                settings.builtInZoomControls = true
+                                settings.displayZoomControls = false
+                                settings.databaseEnabled = true
+                                settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
+                                settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+                                settings.setGeolocationEnabled(false)
+                                settings.offscreenPreRaster = true
+                                if (android.os.Build.VERSION.SDK_INT >= 26) setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)
+                                setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
+                                isVerticalScrollBarEnabled = true
+                                overScrollMode = android.view.View.OVER_SCROLL_IF_CONTENT_SCROLLS
+                                setDownloadListener { dUrl, dUa, _, mime, length ->
+                                    val ext = dUrl.substringBefore('?').substringAfterLast('.', "").lowercase()
+                                    if (mime?.startsWith("video/") == true || ext in setOf("mp4", "webm", "mkv", "mov", "m4v", "3gp")) {
+                                        val h = hashMapOf("User-Agent" to (dUa ?: settings.userAgentString), "Referer" to (url ?: dUrl))
+                                        CookieManager.getInstance().getCookie(dUrl)?.let { h["Cookie"] = it }
+                                        Downloads.enqueueDirect(this@BrowserActivity, (title ?: "video").ifBlank { "video" }, url ?: dUrl,
+                                            Src(dUrl, h, if (dUrl.startsWith("http:")) "http" else "https", ext.takeIf { it.length in 2..4 } ?: "mp4", length.coerceAtLeast(0)))
+                                        Toast.makeText(this@BrowserActivity, "डाउनलोड शुरू · नोटिफ़िकेशन में प्रोग्रेस दिखेगी", Toast.LENGTH_SHORT).show()
+                                    } else runCatching {
+                                        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(dUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                    }
+                                }
                                 CookieManager.getInstance().setAcceptCookie(true)
                                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                 val ua = settings.userAgentString
                                 webChromeClient = object : WebChromeClient() {
                                     override fun onProgressChanged(view: WebView, newProgress: Int) { loading = newProgress / 100f }
                                     override fun onReceivedTitle(view: WebView, title: String?) { pageTitle = title.orEmpty() }
+                                    override fun onShowCustomView(view: android.view.View, callback: CustomViewCallback) { enterFull(view, callback) }
+                                    override fun onHideCustomView() { exitFull() }
+                                    // new tab: only when the user tapped, only the same site, never ads
+                                    override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: android.os.Message): Boolean {
+                                        if (!isUserGesture) { countBlocked(); return false }
+                                        val main = view
+                                        val tmp = WebView(view.context)
+                                        tmp.webViewClient = object : WebViewClient() {
+                                            private fun take(u: String) {
+                                                val same = AdBlock.site(android.net.Uri.parse(u).host) == AdBlock.site(android.net.Uri.parse(main.url ?: "").host)
+                                                if (u.startsWith("http") && !AdBlock.isAd(u) && same) main.loadUrl(u) else countBlocked()
+                                                tmp.stopLoading(); tmp.destroy()
+                                            }
+                                            override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean { take(r.url.toString()); return true }
+                                            override fun onPageStarted(v: WebView, u: String, f: android.graphics.Bitmap?) { take(u) }
+                                        }
+                                        (resultMsg.obj as WebView.WebViewTransport).webView = tmp
+                                        resultMsg.sendToTarget()
+                                        return true
+                                    }
                                 }
                                 webViewClient = object : WebViewClient() {
                                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                                         val s = request.url.scheme
-                                        return s != "http" && s != "https" // block "open app" / ad intents
+                                        val u = request.url.toString()
+                                        if (s != "http" && s != "https") return handleOtherScheme(view, u) // "open app" / ad intents
+                                        // ad redirects (tap anywhere -> ad site)
+                                        if (request.isForMainFrame && AdBlock.isAdHost(request.url.host)) { countBlocked(); return true }
+                                        return false
                                     }
-                                    override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) { address = url }
+                                    override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                                        address = url
+                                        view.evaluateJavascript(AdBlock.PAGE_JS, null)
+                                    }
+                                    override fun onPageCommitVisible(view: WebView, url: String) { view.evaluateJavascript(AdBlock.PAGE_JS, null) }
                                     override fun onPageFinished(view: WebView, url: String) {
+                                        view.evaluateJavascript(AdBlock.PAGE_JS, null)
                                         scanVideoTags(view)
                                         if (loginSite != null && !wasLoggedIn && SiteLogin.isLoggedIn(loginSite)) {
                                             CookieManager.getInstance().flush()
@@ -123,6 +215,7 @@ class BrowserActivity : ComponentActivity() {
                                     }
                                     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                                         val u = request.url.toString()
+                                        if (!request.isForMainFrame && AdBlock.isAd(u)) { countBlocked(); return AdBlock.empty() }
                                         val kind = classify(u, request.requestHeaders)
                                         if (kind != null) {
                                             val h = HashMap<String, String>()
@@ -137,6 +230,10 @@ class BrowserActivity : ComponentActivity() {
                                 loadUrl(start)
                             }
                         })
+                        if (blocked > 0) Text(
+                            "$blocked विज्ञापन रोके", color = Color.White, fontSize = 10.sp,
+                            modifier = Modifier.align(Alignment.TopEnd).padding(6.dp).clip(RoundedCornerShape(8.dp)).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
                         // "videos found" button
                         if (found.isNotEmpty() && !showList) {
                             Button(
@@ -229,6 +326,9 @@ class BrowserActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onPause() { super.onPause(); web?.onPause() }
+    override fun onResume() { super.onResume(); web?.onResume() }
 
     override fun onDestroy() {
         web?.destroy(); web = null

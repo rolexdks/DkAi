@@ -64,5 +64,21 @@ class DownloaderDeviceTest {
         assertEquals(done.error, DlJob.State.DONE, done.state)
         val size = ctx.contentResolver.openInputStream(android.net.Uri.parse(done.outUri!!))!!.use { it.readBytes().size }
         assertTrue("size $size", size > 10_000)
+
+        // the player opens full screen and plays the downloaded file and the stream
+        for (src in listOf(done.outUri!!, url)) {
+            com.dk.videoeditor.downloader.PlayerActivity.lastState = 0
+            val ins = InstrumentationRegistry.getInstrumentation()
+            val i = android.content.Intent(ctx, com.dk.videoeditor.downloader.PlayerActivity::class.java)
+                .putExtra("item", kotlinx.serialization.json.Json.encodeToString(com.dk.videoeditor.downloader.PlayItem.serializer(),
+                    com.dk.videoeditor.downloader.PlayItem("test", src)))
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            val act = ins.startActivitySync(i)
+            var st = 0
+            for (k in 0 until 40) { st = com.dk.videoeditor.downloader.PlayerActivity.lastState; if (st == androidx.media3.common.Player.STATE_READY || st == androidx.media3.common.Player.STATE_ENDED) break; delay(500) }
+            android.util.Log.i("DKTEST", "player state=$st src=${src.take(60)} finishing=${act.isFinishing}")
+            act.finish()
+            assertTrue("player state $st", st == androidx.media3.common.Player.STATE_READY || st == androidx.media3.common.Player.STATE_ENDED)
+        }
     }
 }

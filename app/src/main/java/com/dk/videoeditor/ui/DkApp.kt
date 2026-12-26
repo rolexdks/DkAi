@@ -25,6 +25,7 @@ fun DkApp(vm: EditorViewModel, tvm: ThumbViewModel) {
         else -> HomeScreen(vm, tvm, onSettings = { settings = true })
     }
     DownloadPickerOverlay()
+    com.dk.videoeditor.downloader.SharedVideoDialog(onEdit = { vm.pendingShare = listOf(it) })
     if (vm.pendingShare.isNotEmpty()) ShareDialog(vm, tvm)
     if (!vm.inEditor && !tvm.open) UpdatePopup(onOpenSettings = { settings = true })
 }
