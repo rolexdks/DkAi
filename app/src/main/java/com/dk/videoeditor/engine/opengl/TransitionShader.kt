@@ -6,6 +6,42 @@ package com.dk.videoeditor.engine.opengl
  * Type ids match [com.dk.videoeditor.model.TransitionType.id].
  */
 object TransitionShader {
+    /** Shader specialised for one type id (constant branch, so the compiler drops every other transition). */
+    fun forType(id: Int): String = cache.getOrPut(id) { specialise(id) }
+
+    private val cache = HashMap<Int, String>()
+    private val header = Regex("""^    (\} else )?if \(((?:t == \d+)(?: \|\| t == \d+)*)\) \{.*$""")
+
+    /**
+     * Keeps only the branch of [id] from the long `if (t == 1) .. else if (t == 58) .. else` chain.
+     * The chain is 50+ nested else-ifs, which overflows the GLSL parser stack on some GPUs
+     * ("memory exhausted"), so one transition never compiled and the whole export failed.
+     */
+    private fun specialise(id: Int): String {
+        val lines = FRAGMENT.lines()
+        val first = lines.indexOfFirst { header.matches(it) && !it.trimStart().startsWith("}") }
+        val elseAt = lines.indexOfFirst { it == "    } else {" }
+        if (first < 0 || elseAt < 0) return "#define DK_TT $id\n" + FRAGMENT
+        val end = (elseAt + 1 until lines.size).first { lines[it] == "    }" }
+        // branch starts (index, ids)
+        val starts = (first until elseAt).mapNotNull { i ->
+            header.matchEntire(lines[i])?.let { m -> i to Regex("\\d+").findAll(m.groupValues[2]).map { it.value.toInt() }.toSet() }
+        }
+        val k = starts.indexOfFirst { id in it.second }
+        val body = if (k >= 0) {
+            val to = if (k + 1 < starts.size) starts[k + 1].first else elseAt
+            lines.subList(starts[k].first + 1, to)
+        } else lines.subList(elseAt + 1, end)
+        val out = ArrayList<String>()
+        out += "#define DK_TT $id"
+        out += lines.subList(0, first)
+        out += "    {"
+        out += body
+        out += "    }"
+        out += lines.subList(end + 1, lines.size)
+        return out.joinToString("\n")
+    }
+
     const val FRAGMENT = """
 precision highp float;
 varying vec2 vUv;
@@ -43,7 +79,7 @@ void main() {
     float r = 1.0 - abs(p * 2.0 - 1.0);      // 0 -> 1 (at the cut) -> 0
     vec2 c = vec2(0.5);
     vec2 asp = vec2(uRatio, 1.0);
-    int t = int(uType + 0.5);
+    int t = DK_TT;
     vec4 col;
     if (t == 1) {                              // dissolve
         col = mix(fromC(uv), toC(uv), q);

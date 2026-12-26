@@ -90,11 +90,58 @@ fun AdjustPanel(vm: EditorViewModel, onDone: () -> Unit) {
             saved.forEach { s -> Chip(s.name, false) { target.set(s.grade, false) } }
             Chip("Clear saved", false) { saved = emptyList(); GradePresets.save(ctx, saved) }
         }
+        val clip = if (vm.selectedAdjustment() == null) vm.selectedClip() else null
+        if (clip != null) AutoGradeBox(
+            on = clip.autoGrade != null, k = clip.autoK, busy = vm.autoGrading,
+            summary = clip.autoGrade?.let { com.dk.videoeditor.engine.opengl.AutoGrade.describe(it) },
+            onAuto = { vm.autoGradeClip(clip.id) },
+            onK = { k -> vm.updateClip(clip.id, liveOnly = true) { it.copy(autoK = k) } },
+            onEnd = end,
+            onOff = { vm.updateClip(clip.id) { it.copy(autoGrade = null) } },
+            onAll = if (vm.project.clips.size > 1) ({ vm.autoGradeAll() }) else null,
+        )
         ChipRow { tabs.forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
             GradeTabContent(tab, g, ::set, end)
         }
         TextButton(onClick = { target.set(ColorGrade(), false) }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Reset", color = DkColors.Text) }
+    }
+}
+
+/**
+ * "ऑटो" colour grading button + strength slider. Shared by the video editor and the Thumbnail Designer.
+ * The auto grade is kept apart from the manual sliders, so the strength slider only scales the auto part.
+ */
+@Composable
+fun AutoGradeBox(
+    on: Boolean, k: Float, busy: Boolean, summary: String?,
+    onAuto: () -> Unit, onK: (Float) -> Unit, onEnd: () -> Unit, onOff: () -> Unit,
+    onAll: (() -> Unit)? = null,
+) {
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2).padding(10.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier.clip(RoundedCornerShape(10.dp)).background(if (on) DkColors.Yellow else DkColors.Panel3)
+                    .clickable(enabled = !busy) { onAuto() }.padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                Text(if (busy) "देख रहा है…" else if (on) "ऑटो ✓" else "ऑटो", color = if (on) Color.Black else DkColors.Text, fontSize = 14.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+            }
+            Text(
+                if (on) (summary ?: "ऑटो कलर ग्रेडिंग लगी है") else "पूरा वीडियो देखकर अपने-आप कलर ग्रेडिंग",
+                color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.weight(1f).padding(start = 10.dp),
+            )
+            if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = DkColors.Yellow, strokeWidth = 2.dp)
+        }
+        if (on) {
+            DkSlider("ऑटो की ताकत", k * 100f, 0f..100f, format = { "${it.toInt()}%" }, onChange = { onK(it / 100f) }, onEnd = onEnd)
+            ChipRow {
+                Chip("फिर से ऑटो", false) { onAuto() }
+                if (onAll != null) Chip("सभी क्लिप पर ऑटो", false) { onAll() }
+                Chip("ऑटो हटाएँ", false) { onOff() }
+            }
+        } else if (onAll != null) ChipRow { Chip("सभी क्लिप पर ऑटो", false) { onAll() } }
     }
 }
 

@@ -119,8 +119,11 @@ object CpuGrade {
         val out = px.copyOf()
         val clarity = n(g.clarity); val sharpen = n(g.sharpen).coerceAtLeast(0f); val nr = n(g.noiseReduction).coerceAtLeast(0f)
         val scale = max(w, h) / 1280f
-        val b1 = if (sharpen > 0.001f || nr > 0.001f) boxBlur(px, w, h, max(1, (1.5f * scale).toInt())) else null
-        val b2 = if (abs(clarity) > 0.001f) boxBlur(px, w, h, max(2, (7f * scale).toInt())) else null
+        val step = max(1, (scale + 0.5f).toInt())
+        val b1 = if (sharpen > 0.001f || nr > 0.001f) boxBlur(px, w, h, step) else null
+        // clarity works on the mid-frequency band only (small blur minus large blur) so fine detail stays sharp
+        val bS = if (abs(clarity) > 0.001f) boxBlur(px, w, h, max(1, (1.5f * scale + 0.5f).toInt())) else null
+        val b2 = if (abs(clarity) > 0.001f) boxBlur(px, w, h, max(3, (6f * scale).toInt())) else null
         val lut = lut(g)
         val vg = n(g.vignette)
         val aspect = w.toFloat() / h
@@ -136,19 +139,32 @@ object CpuGrade {
                     var r = ((p shr 16) and 255) / 255f; var gg = ((p shr 8) and 255) / 255f; var b = (p and 255) / 255f
                     if (b1 != null) {
                         val q = b1[i]; val br = ((q shr 16) and 255) / 255f; val bg = ((q shr 8) and 255) / 255f; val bb = (q and 255) / 255f
+                        val r0c = r; val g0c = gg; val b0c = b
                         if (nr > 0.001f) {
-                            val d = kotlin.math.sqrt((r - br) * (r - br) + (gg - bg) * (gg - bg) + (b - bb) * (b - bb))
-                            val k = nr * (1f - smooth(0.03f, 0.2f, d))
-                            r += (br - r) * k; gg += (bg - gg) * k; b += (bb - b) * k
+                            // edge-preserving (same as the GL shader): only similar neighbours are averaged
+                            val sig = 0.02f + 0.045f * nr; val kk = 1f / (2f * sig * sig)
+                            var ar = r; var ag = gg; var ab = b; var ws = 1f
+                            for (oy in -1..1) for (ox in -1..1) {
+                                if (ox == 0 && oy == 0) continue
+                                val xx = (x + ox * step).coerceIn(0, w - 1); val yy = (y + oy * step).coerceIn(0, h - 1)
+                                val q = px[yy * w + xx]
+                                val sr = ((q shr 16) and 255) / 255f; val sg = ((q shr 8) and 255) / 255f; val sb = (q and 255) / 255f
+                                val dd = (sr - r0c) * (sr - r0c) + (sg - g0c) * (sg - g0c) + (sb - b0c) * (sb - b0c)
+                                val wt = kotlin.math.exp(-dd * kk)
+                                ar += sr * wt; ag += sg * wt; ab += sb * wt; ws += wt
+                            }
+                            val k = min(1f, nr * 1.2f)
+                            r += (ar / ws - r) * k; gg += (ag / ws - gg) * k; b += (ab / ws - b) * k
                         }
-                        if (sharpen > 0.001f) { r += (r - br) * sharpen * 2.5f; gg += (gg - bg) * sharpen * 2.5f; b += (b - bb) * sharpen * 2.5f }
+                        if (sharpen > 0.001f) { r += (r0c - br) * sharpen * 2f; gg += (g0c - bg) * sharpen * 2f; b += (b0c - bb) * sharpen * 2f }
                     }
-                    if (b2 != null) {
-                        val q = b2[i]
+                    if (b2 != null && bS != null) {
+                        val q = b2[i]; val qs = bS[i]
                         val l = luma(r, gg, b)
+                        val ls = luma(((qs shr 16) and 255) / 255f, ((qs shr 8) and 255) / 255f, (qs and 255) / 255f)
                         val lb = luma(((q shr 16) and 255) / 255f, ((q shr 8) and 255) / 255f, (q and 255) / 255f)
                         val mid = 1f - abs(l - 0.5f) * 2f
-                        val d = (l - lb) * clarity * 2f * mid
+                        val d = (ls - lb) * clarity * 2f * mid
                         r += d; gg += d; b += d
                     }
                     r = r.coerceIn(0f, 1f); gg = gg.coerceIn(0f, 1f); b = b.coerceIn(0f, 1f)

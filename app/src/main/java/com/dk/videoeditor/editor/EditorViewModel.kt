@@ -285,6 +285,42 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun selectedOverlay(): OverlayItem? = (selection as? Selection.Overlay)?.let { s -> project.overlays.firstOrNull { it.id == s.id } }
     fun selectedAdjustment(): AdjustmentLayer? = (selection as? Selection.Adjustment)?.let { s -> project.adjustments.firstOrNull { it.id == s.id } }
 
+    /** Auto colour grading is analysing frames. */
+    var autoGrading by mutableStateOf(false)
+        private set
+
+    private suspend fun computeAuto(c: VideoClip): com.dk.videoeditor.model.ColorGrade? = withContext(Dispatchers.Default) {
+        val px = if (c.isPhoto) com.dk.videoeditor.engine.opengl.AutoGrade.samplePhoto(ctx, c.uri)
+        else com.dk.videoeditor.engine.opengl.AutoGrade.sampleVideo(ctx, c.uri, c.trimStartMs, c.trimEndMs)
+        if (px.size < 300) null else com.dk.videoeditor.engine.opengl.AutoGrade.compute(px)
+    }
+
+    /** "Auto" in Adjust: looks at the whole clip and grades it (strength slider = [VideoClip.autoK]). */
+    fun autoGradeClip(id: String) {
+        val c = project.clips.firstOrNull { it.id == id } ?: return
+        if (autoGrading) return
+        autoGrading = true
+        viewModelScope.launch {
+            val g = try { computeAuto(c) } finally { autoGrading = false }
+            if (g == null) { toast("इस क्लिप के फ़्रेम नहीं पढ़ पाए"); return@launch }
+            updateClip(id) { it.copy(autoGrade = g, autoK = if (it.autoGrade != null) it.autoK else 1f) }
+            toast("ऑटो कलर ग्रेडिंग: " + com.dk.videoeditor.engine.opengl.AutoGrade.describe(g))
+        }
+    }
+
+    /** Auto grade for every clip (each clip is analysed on its own, so all shots match). */
+    fun autoGradeAll() {
+        if (autoGrading || project.clips.isEmpty()) return
+        autoGrading = true
+        viewModelScope.launch {
+            val res = HashMap<String, com.dk.videoeditor.model.ColorGrade>()
+            try { project.clips.forEach { c -> computeAuto(c)?.let { res[c.id] = it } } } finally { autoGrading = false }
+            if (res.isEmpty()) { toast("फ़्रेम नहीं पढ़ पाए"); return@launch }
+            commit(project.copy(clips = project.clips.map { c -> res[c.id]?.let { c.copy(autoGrade = it, autoK = if (c.autoGrade != null) c.autoK else 1f) } ?: c }))
+            toast("${res.size} क्लिप पर ऑटो कलर ग्रेडिंग लगाई")
+        }
+    }
+
     fun updateClip(id: String, liveOnly: Boolean = false, f: (VideoClip) -> VideoClip) {
         val p = project.copy(clips = project.clips.map { if (it.id == id) f(it) else it })
         if (liveOnly) live(p) else commit(p)

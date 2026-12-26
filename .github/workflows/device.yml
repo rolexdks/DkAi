@@ -7,7 +7,7 @@ on:
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -35,5 +35,17 @@ jobs:
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w -e dkBase https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/ com.dk.videoeditor.test/androidx.test.runner.AndroidJUnitRunner | tee inst.txt
-            adb logcat -d -s DKTEST:I | tail -5
+            adb logcat -d -s DKTEST:I > dktest_log.txt || true
+            tail -40 dktest_log.txt
+            adb logcat -d -v time > full_log.txt || true
+            mkdir -p dktest && adb exec-out run-as com.dk.videoeditor tar cf - -C files dktest > dktest.tar || true
+            tar xf dktest.tar || true
+            cp dktest_log.txt inst.txt full_log.txt dktest/ 2>/dev/null || true
             grep -q "OK (" inst.txt
+      - name: Upload effects audit + showcase videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dktest
+          path: dktest
+          if-no-files-found: ignore

@@ -93,6 +93,25 @@ vec3 blur9(vec2 tc, vec2 d) {
     return s / 16.0;
 }
 
+// Edge-preserving noise reduction: averages only neighbours that look like the centre pixel,
+// so grain / sensor noise goes away but edges, hair, text and fine detail stay sharp.
+vec3 denoise(vec2 tc, vec2 d, vec3 c0, float sigma) {
+    vec3 acc = c0;
+    float wsum = 1.0;
+    float k = 1.0 / (2.0 * sigma * sigma);
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            if (x == 0 && y == 0) continue;
+            vec3 s = src(tc + vec2(float(x), float(y)) * d);
+            vec3 df = s - c0;
+            float w = exp(-dot(df, df) * k);
+            acc += s * w;
+            wsum += w;
+        }
+    }
+    return acc / wsum;
+}
+
 float hueDist(float a, float b) { float d = abs(a - b); return min(d, 1.0 - d); }
 
 void band(float h, float w0, vec3 adj, float center, inout vec3 acc) {
@@ -229,20 +248,24 @@ void main() {
     float clarity = uAdj3.x;
     float sharpen = uAdj3.y;
     float nr = uAdj3.z;
+    // detail filters work on output pixels (a 4K clip in a 720p frame is sharpened at 720p scale)
+    vec2 dpx = texel * max(1.0, 1.0 / max(uScale, 1e-4));
+    vec3 c0 = c;
     if (nr > 0.001) {
-        vec3 b1 = blur9(tc, texel * 1.5);
-        float d = length(c - b1);
-        c = mix(c, b1, nr * (1.0 - smoothstep(0.03, 0.2, d)));
+        c = mix(c, denoise(tc, dpx, c, 0.02 + 0.045 * nr), min(1.0, nr * 1.2));
     }
     if (sharpen > 0.001) {
-        vec3 b1 = blur9(tc, texel);
-        c += (c - b1) * sharpen * 2.5;
+        vec3 b1 = blur9(tc, dpx);
+        c += (c0 - b1) * sharpen * 2.0;
     }
     if (abs(clarity) > 0.001) {
-        vec3 b2 = blur9(tc, texel * 7.0);
+        // mid-frequency (local contrast) band only: fine detail / edges are never smeared,
+        // negative clarity gives a soft dreamy look but the picture stays sharp
+        float bs = luma(blur9(tc, dpx * 1.5));
+        float bl = luma((blur9(tc, dpx * 4.0) + blur9(tc, dpx * 8.0)) * 0.5);
         float l = luma(c);
         float mid = 1.0 - abs(l - 0.5) * 2.0;
-        c += vec3((l - luma(b2)) * clarity * 2.0 * mid);
+        c += vec3((bs - bl) * clarity * 2.0 * mid);
     }
 
     // ---- Adjust
