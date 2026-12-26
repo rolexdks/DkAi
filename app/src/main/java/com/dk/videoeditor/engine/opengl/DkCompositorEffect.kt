@@ -48,6 +48,9 @@ class DkGlRenderer {
     // ---- transition pass state
     private var trProgram = 0
     private val trLocs = HashMap<String, Int>()
+    // one small program per transition type: the all-in-one shader ran out of compiler memory on weaker GPUs
+    private val trPrograms = HashMap<Int, Int>()
+    private var trType = -1
     private val fbo = IntArray(2)
     private val fboTex = IntArray(2)
     private var fboW = 0
@@ -71,7 +74,7 @@ class DkGlRenderer {
     /** Forget GL handles after the EGL context was lost (GLSurfaceView recreation). */
     fun resetContext() {
         program = 0; lutTex = 0; lutKey = null; locs.clear(); lut3Tex.clear()
-        trProgram = 0; trLocs.clear(); fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
+        trProgram = 0; trLocs.clear(); trPrograms.clear(); trType = -1; fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
         otherTex = 0; otherKey = null; otherBmp = null
         fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
     }
@@ -346,7 +349,11 @@ class DkGlRenderer {
     }
 
     private fun drawTransition(from: Int, to: Int, tr: TransitionInfo, outW: Int, outH: Int) {
-        if (trProgram == 0) trProgram = link(TransitionShader.FRAGMENT)
+        val id = tr.type.id
+        if (trType != id || trProgram == 0) {
+            trProgram = trPrograms.getOrPut(id) { link(TransitionShader.forType(id)) }
+            trType = id; trLocs.clear()
+        }
         fun l(n: String) = trLocs.getOrPut(n) { GLES20.glGetUniformLocation(trProgram, n) }
         GLES20.glUseProgram(trProgram)
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
@@ -465,10 +472,10 @@ class DkGlRenderer {
     }
 
     fun release() {
-        if (trProgram != 0) GLES20.glDeleteProgram(trProgram)
+        trPrograms.values.forEach { GLES20.glDeleteProgram(it) }; trPrograms.clear(); trType = -1
         if (fbo[0] != 0) { GLES20.glDeleteFramebuffers(2, fbo, 0); GLES20.glDeleteTextures(2, fboTex, 0) }
         if (otherTex != 0) GLES20.glDeleteTextures(1, intArrayOf(otherTex), 0)
-        trProgram = 0; trLocs.clear(); fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
+        trProgram = 0; trLocs.clear(); trPrograms.clear(); trType = -1; fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
         otherTex = 0; otherKey = null; otherBmp = null
         if (fxFbo[0] != 0) { GLES20.glDeleteFramebuffers(2, fxFbo, 0); GLES20.glDeleteTextures(2, fxTex, 0) }
         fxPrograms.values.filter { it != 0 }.forEach { GLES20.glDeleteProgram(it) }

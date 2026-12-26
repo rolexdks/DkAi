@@ -270,7 +270,18 @@ class EffectsAuditDeviceTest {
             "dead=$deadLooks\nblurry=$blurryLooks"
         File(out, "audit_summary.txt").writeText(summary)
         summary.lines().forEach { log(it) }
+        // every transition type gets its own small shader: all must compile on this GPU
+        val trFail = TransitionType.values().filter { it.id > 0 }.filterNot { tt ->
+            val sh = android.opengl.GLES20.glCreateShader(android.opengl.GLES20.GL_FRAGMENT_SHADER)
+            android.opengl.GLES20.glShaderSource(sh, com.dk.videoeditor.engine.opengl.TransitionShader.forType(tt.id))
+            android.opengl.GLES20.glCompileShader(sh)
+            val ok = IntArray(1); android.opengl.GLES20.glGetShaderiv(sh, android.opengl.GLES20.GL_COMPILE_STATUS, ok, 0)
+            if (ok[0] == 0) log("transition ${tt.name} compile: " + android.opengl.GLES20.glGetShaderInfoLog(sh))
+            android.opengl.GLES20.glDeleteShader(sh); ok[0] != 0
+        }
+        log("transitions=${TransitionType.values().size} compile_fail=${trFail.map { it.name }}")
         r.release()
+        assertTrue("transition shaders failed: $trFail", trFail.isEmpty())
         // colour looks must keep the detail, sliders must really change the picture
         val badFilters = blurryLooks.filter { it.startsWith("filter:") || it.startsWith("lut:") || it.startsWith("adjust:") || it.startsWith("auto:") }
         assertTrue("colour looks made the video blurry: $badFilters", badFilters.isEmpty())
@@ -345,16 +356,8 @@ class EffectsAuditDeviceTest {
         }
         File(out, "showcase_segments.json").writeText("[\n" + meta.joinToString(",\n") + "\n]")
         val showcase = Project(title = "DK effects showcase", settings = ExportSettings(Resolution.HD, 30, AspectRatio.R9_16), clips = clips, texts = texts, adjustments = adjs)
-        // stage 1: plain clip, stage 2: three looks + text (finds where an export would stop)
-        run {
-            val p1 = Project(title = "plain", settings = ExportSettings(Resolution.HD, 30, AspectRatio.R9_16), clips = listOf(clips[0]))
-            val a = System.currentTimeMillis(); val u = ExportEngine(ctx).export(p1) { _, _ -> }
-            log("stage1 plain export ${System.currentTimeMillis() - a} ms"); copyOut(u, "stage1_plain.mp4")
-            val p2 = Project(title = "three", settings = ExportSettings(Resolution.HD, 30, AspectRatio.R9_16), clips = clips.subList(1, 4).toList(),
-                texts = texts.subList(1, 4).mapIndexed { k, x -> x.copy(startMs = k * segMs) })
-            val b = System.currentTimeMillis(); val u2 = ExportEngine(ctx).export(p2) { _, _ -> }
-            log("stage2 looks+text export ${System.currentTimeMillis() - b} ms"); copyOut(u2, "stage2_looks.mp4")
-        }
+        // transitions: every type must compile + draw (each has its own small shader now)
+        log("transition types=" + TransitionType.values().size)
         val t0 = System.currentTimeMillis()
         val eng = ExportEngine(ctx)
         val u1 = eng.export(showcase) { _, _ -> }

@@ -6,6 +6,9 @@ package com.dk.videoeditor.engine.opengl
  * Type ids match [com.dk.videoeditor.model.TransitionType.id].
  */
 object TransitionShader {
+    /** Shader specialised for one type id (constant branch, so the compiler drops every other transition). */
+    fun forType(id: Int): String = "#define DK_TT $id\n" + FRAGMENT
+
     const val FRAGMENT = """
 precision highp float;
 varying vec2 vUv;
@@ -43,7 +46,7 @@ void main() {
     float r = 1.0 - abs(p * 2.0 - 1.0);      // 0 -> 1 (at the cut) -> 0
     vec2 c = vec2(0.5);
     vec2 asp = vec2(uRatio, 1.0);
-    int t = int(uType + 0.5);
+    int t = DK_TT;
     vec4 col;
     if (t == 1) {                              // dissolve
         col = mix(fromC(uv), toC(uv), q);
