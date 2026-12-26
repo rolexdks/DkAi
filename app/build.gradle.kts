@@ -104,6 +104,9 @@ dependencies {
     // Media3: ExoPlayer (preview) + Transformer (export) + Effect (OpenGL pipeline)
     implementation("androidx.media3:media3-exoplayer:$media3")
     implementation("androidx.media3:media3-ui:$media3")
+    // downloader "देखें": watch HLS / DASH streams without downloading
+    implementation("androidx.media3:media3-exoplayer-hls:$media3")
+    implementation("androidx.media3:media3-exoplayer-dash:$media3")
     implementation("androidx.media3:media3-effect:$media3")
     implementation("androidx.media3:media3-transformer:$media3")
     implementation("androidx.media3:media3-common:$media3")

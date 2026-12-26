@@ -53,4 +53,31 @@ class DownloaderTest {
         assertEquals("1080p", MediaParser.qualityName(1080))
         assertEquals("720p", MediaParser.qualityName(720))
     }
+
+    @Test fun browserSnifferFindsVideosAndSkipsPieces() {
+
+        val B = com.dk.videoeditor.downloader.BrowserActivity
+        assertEquals(com.dk.videoeditor.downloader.FoundMedia.Kind.FILE, B.classify("https://cdn.x.com/v/a.mp4?token=1", null))
+        assertEquals(com.dk.videoeditor.downloader.FoundMedia.Kind.HLS, B.classify("https://cdn.x.com/master.m3u8", null))
+        assertEquals(com.dk.videoeditor.downloader.FoundMedia.Kind.DASH, B.classify("https://cdn.x.com/manifest.mpd", null))
+        assertNull(B.classify("https://cdn.x.com/seg001.ts", null))
+        assertNull(B.classify("https://cdn.x.com/logo.png", null))
+        assertEquals(B.dedupeKey("https://a.com/v.mp4?x=1"), B.dedupeKey("https://a.com/v.mp4?x=1&range=0-1000"))
+    }
+
+    @Test fun instagramRestrictedAsksForLogin() {
+        val err = "ERROR: [Instagram] DhUUtttyCYT: This content isn't available to everyone: It can't be seen by certain audiences."
+        val msg = com.dk.videoeditor.downloader.YtDlp.friendlyError(err)
+        assertTrue(msg, msg.startsWith(com.dk.videoeditor.downloader.SiteLogin.NEEDS_LOGIN))
+        assertFalse(msg, msg.contains("[Instagram]"))
+        assertEquals("Instagram", com.dk.videoeditor.downloader.SiteLogin.siteFor("https://www.instagram.com/reel/DhUUtttyCYT/")?.name)
+        assertEquals("TeraBox", com.dk.videoeditor.downloader.SiteLogin.siteFor("https://1024terabox.com/s/1abc")?.name)
+        assertEquals("यह लिंक सीधे सपोर्टेड नहीं है", com.dk.videoeditor.downloader.YtDlp.friendlyError("ERROR: Unsupported URL: https://x.y"))
+    }
+
+    @Test fun youTubeIds() {
+        assertEquals("dQw4w9WgXcQ", com.dk.videoeditor.downloader.youTubeId("https://youtu.be/dQw4w9WgXcQ?si=1"))
+        assertEquals("dQw4w9WgXcQ", com.dk.videoeditor.downloader.youTubeId("https://www.youtube.com/shorts/dQw4w9WgXcQ"))
+        assertTrue(com.dk.videoeditor.downloader.isYouTube("https://m.youtube.com/watch?v=dQw4w9WgXcQ"))
+    }
 }

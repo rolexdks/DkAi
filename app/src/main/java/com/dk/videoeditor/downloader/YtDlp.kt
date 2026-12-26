@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.RandomAccessFile
 import java.net.HttpURLConnection
@@ -58,11 +59,13 @@ object YtDlp {
     private fun base(c: Context) = File(c.applicationContext.noBackupFilesDir, "dk-ytdlp")
     private fun pyDir(c: Context) = File(base(c), "python-$PY_VERSION")
     private fun ytdlpFile(c: Context) = File(base(c), "yt-dlp")
+    /** yt-dlp unpacked from its zip: Python can then keep compiled .pyc files (a zip is re-compiled on every run). */
+    private fun srcDir(c: Context) = File(base(c), "yt-dlp-src")
     private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("dk_ytdlp", Context.MODE_PRIVATE)
     private fun nativeDir(c: Context) = File(c.applicationContext.applicationInfo.nativeLibraryDir)
 
     fun isInstalled(c: Context): Boolean =
-        abi != null && File(pyDir(c), ".ok").exists() && ytdlpFile(c).length() > 100_000 &&
+        abi != null && File(pyDir(c), ".ok").exists() && File(srcDir(c), ".ok").exists() &&
             File(nativeDir(c), "libpython.so").exists()
 
     fun version(c: Context): String? = prefs(c).getString("ver", null)
@@ -94,14 +97,49 @@ object YtDlp {
                 if (y.length() < 100_000) {
                     progress(0.85f, "yt-dlp डाउनलोड हो रहा है…")
                     installYtDlp(c, force = true)
-                } else if (System.currentTimeMillis() - prefs(c).getLong("checked", 0) > UPDATE_EVERY_MS) {
-                    runCatching { installYtDlp(c, force = false) }
+                } else if (!File(srcDir(c), ".ok").exists()) {
+                    unpack(c)
                 }
                 progress(1f, "तैयार")
             }
         }
         r.exceptionOrNull()?.let { lastError = "डाउनलोड इंजन तैयार नहीं हुआ: ${it.message ?: it.javaClass.simpleName}" }
+        if (r.isSuccess) background(c)
         r.isSuccess
+    }
+
+    private val bg = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO)
+    @Volatile private var bgRunning = false
+
+    /**
+     * Never in the way of the user: the yt-dlp update check (every 2 days) and compiling all
+     * Python files once (so later runs start fast) happen in the background.
+     */
+    private fun background(c: Context) {
+        if (bgRunning) return
+        bgRunning = true
+        val app = c.applicationContext
+        bg.launch {
+            try {
+                if (System.currentTimeMillis() - prefs(app).getLong("checked", 0) > UPDATE_EVERY_MS) {
+                    runCatching { installYtDlp(app, force = false) }
+                }
+                warm(app)
+            } finally { bgRunning = false }
+        }
+    }
+
+    /** Compiles Python's own files and yt-dlp once (low priority), so every later run starts in ~1 s. */
+    fun warm(c: Context) {
+        val key = "warm_" + (version(c) ?: "x")
+        if (prefs(c).getBoolean(key, false)) return
+        val py = File(pyDir(c), "usr/lib/python$PY_VERSION")
+        val t0 = System.currentTimeMillis()
+        val r = runCatching {
+            exec(c, listOf("-m", "compileall", "-q", "-x", "(/test/|/tests/|idlelib|tkinter|turtledemo|lib2to3|ensurepip|/site-packages/pip)", py.absolutePath, srcDir(c).absolutePath), lowPriority = true)
+        }.getOrNull()
+        android.util.Log.i("DK-ytdlp", "warm exit=${r?.exit} ${System.currentTimeMillis() - t0} ms")
+        if (r != null) prefs(c).edit().putBoolean(key, true).apply()
     }
 
     /** Downloads the newest yt-dlp release if it is newer than the installed one. */
@@ -117,7 +155,42 @@ object YtDlp {
         check(tmp.length() > 100_000) { "yt-dlp फ़ाइल अधूरी है" }
         if (!tmp.renameTo(y)) { tmp.copyTo(y, true); tmp.delete() }
         prefs(c).edit().putString("ver", latest ?: "bundled").apply()
+        unpack(c)
         return true
+    }
+
+    /** Unpacks the yt-dlp zip (it starts with a "#!/usr/bin/env python3" line) into [srcDir]. */
+    private fun unpack(c: Context) {
+        val dst = srcDir(c)
+        val tmp = File(dst.parentFile, dst.name + ".new")
+        tmp.deleteRecursively(); tmp.mkdirs()
+        val root = tmp.canonicalPath + File.separator
+        val bytes = ytdlpFile(c).readBytes()
+        var start = 0
+        while (start + 4 <= bytes.size && !(bytes[start] == 0x50.toByte() && bytes[start + 1] == 0x4b.toByte() && bytes[start + 2] == 3.toByte() && bytes[start + 3] == 4.toByte())) start++
+        check(start + 4 <= bytes.size) { "yt-dlp फ़ाइल ख़राब है" }
+        var n = 0
+        java.util.zip.ZipInputStream(bytes.inputStream(start, bytes.size - start)).use { zin ->
+            while (true) {
+                val e = zin.nextEntry ?: break
+                val f = File(tmp, e.name)
+                require(f.canonicalPath.startsWith(root)) { "bad entry ${e.name}" }
+                if (e.isDirectory) { f.mkdirs(); continue }
+                f.parentFile?.mkdirs()
+                f.outputStream().use { zin.copyTo(it, 64 * 1024) }
+                n++
+            }
+        }
+        check(File(tmp, "yt_dlp/__init__.py").exists() && n > 100) { "yt-dlp फ़ाइल अधूरी है" }
+        // the release zip has __main__.py at its root, "python -m yt_dlp" needs it inside the package
+        val main = File(tmp, "yt_dlp/__main__.py")
+        if (!main.exists()) main.writeText("import sys\nimport yt_dlp\n\nif __name__ == '__main__':\n    sys.exit(yt_dlp.main())\n")
+        File(tmp, ".ok").writeText(version(c) ?: "")
+        val old = File(dst.parentFile, dst.name + ".old")
+        old.deleteRecursively()
+        if (dst.exists()) dst.renameTo(old)
+        check(tmp.renameTo(dst)) { "yt-dlp इंस्टॉल नहीं हुआ" }
+        old.deleteRecursively()
     }
 
     /** "2026.12.12" from the redirect of /releases/latest (no API rate limit). */
@@ -140,15 +213,23 @@ object YtDlp {
      * can be cancelled (Process.destroy()).
      */
     fun run(c: Context, args: List<String>, onStart: (Process) -> Unit = {}, onLine: ((String) -> Unit)? = null): Result {
-        val py = pyDir(c)
         val native = nativeDir(c)
         val cmd = ArrayList<String>()
-        cmd += File(native, "libpython.so").absolutePath
-        cmd += ytdlpFile(c).absolutePath
+        cmd += listOf("-m", "yt_dlp")
         cmd += listOf("--cache-dir", File(base(c), "cache").absolutePath)
         cmd += listOf("--js-runtimes", "quickjs:" + File(native, "libqjs.so").absolutePath)
         cmd += listOf("--no-color", "--ignore-config")
         cmd += args
+        return exec(c, cmd, onStart = onStart, onLine = onLine)
+    }
+
+    /** Runs Python with [pyArgs] (yt-dlp is importable). */
+    fun exec(c: Context, pyArgs: List<String>, lowPriority: Boolean = false, onStart: (Process) -> Unit = {}, onLine: ((String) -> Unit)? = null): Result {
+        val py = pyDir(c)
+        val native = nativeDir(c)
+        val cmd = ArrayList<String>()
+        cmd += File(native, "libpython.so").absolutePath
+        cmd += pyArgs
         val pb = ProcessBuilder(cmd)
         pb.environment().apply {
             put("LD_LIBRARY_PATH", File(py, "usr/lib").absolutePath)
@@ -159,8 +240,11 @@ object YtDlp {
             put("PYTHONIOENCODING", "utf-8")
             put("PYTHONUNBUFFERED", "1")
             put("PATH", (System.getenv("PATH") ?: "/system/bin") + ":" + native.absolutePath)
+            put("PYTHONPATH", srcDir(c).absolutePath)
+            remove("PYTHONDONTWRITEBYTECODE") // keep .pyc files: much faster next start
         }
         val p = pb.start()
+        if (lowPriority) runCatching { val pid = p.javaClass.getDeclaredField("pid").apply { isAccessible = true }.getInt(p); android.os.Process.setThreadPriority(pid, android.os.Process.THREAD_PRIORITY_BACKGROUND) }
         onStart(p)
         val err = StringBuilder()
         val errThread = Thread {
@@ -181,14 +265,16 @@ object YtDlp {
     /** Short, readable error from yt-dlp's stderr. */
     fun friendlyError(err: String): String {
         val line = err.lines().lastOrNull { it.startsWith("ERROR:") } ?: err.lines().lastOrNull { it.isNotBlank() } ?: "अज्ञात त्रुटि"
-        val e = line.removePrefix("ERROR:").trim()
+        // "[Instagram] DhUU…: This content isn't available…" -> just the reason
+        val e = line.removePrefix("ERROR:").trim().replace(Regex("""^\[[^\]]+\]\s*[^:]{1,80}:\s*"""), "")
         return when {
-            e.contains("Unsupported URL", true) -> "यह लिंक सपोर्टेड नहीं है"
-            e.contains("login", true) || e.contains("cookies", true) || e.contains("rate-limit", true) ->
-                "यह वीडियो प्राइवेट है या साइट ने लॉगिन माँगा है (सिर्फ़ पब्लिक वीडियो डाउनलोड होते हैं)"
-            e.contains("Private video", true) -> "यह वीडियो प्राइवेट है"
-            e.contains("unavailable", true) -> "वीडियो उपलब्ध नहीं है"
-            e.contains("Unable to download", true) || e.contains("timed out", true) || e.contains("resolve", true) -> "इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें"
+            e.contains("Unsupported URL", true) -> "यह लिंक सीधे सपोर्टेड नहीं है"
+            e.contains("timed out", true) || e.contains("resolve", true) || e.contains("Network is unreachable", true) || e.contains("Connection reset", true) ->
+                "इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें"
+            SiteLogin.isLoginError(e) -> SiteLogin.NEEDS_LOGIN + "यह वीडियो सिर्फ़ लॉगिन करने पर दिखता है (18+ / सबके लिए नहीं / प्राइवेट)। एक बार DK में लॉगिन करें, फिर सीधे डाउनलोड होगा।"
+            e.contains("unavailable", true) || e.contains("not available", true) || e.contains("removed", true) -> "वीडियो उपलब्ध नहीं है (हटा दिया गया हो सकता है)"
+            e.contains("No video formats", true) || e.contains("no video", true) -> "इस पेज में सीधे वीडियो नहीं मिला"
+            e.contains("Unable to download", true) || e.contains("HTTP Error", true) -> "साइट ने जवाब नहीं दिया, फिर कोशिश करें"
             else -> e.take(220)
         }
     }

@@ -25,6 +25,9 @@ data class Fmt(
     val protocol: String = "https",
     val note: String = "",
     val dynamicRange: String? = null,
+    /** direct stream link + the headers the site wants (used by the fast multi-connection download / player) */
+    val url: String? = null,
+    val headers: Map<String, String> = emptyMap(),
 ) {
     val hasVideo get() = vcodec != null && vcodec != "none"
     val hasAudio get() = acodec != null && acodec != "none"
@@ -38,6 +41,8 @@ data class Fmt(
     val isAac get() = ac.startsWith("mp4a") || ac == "aac"
     val isOpus get() = ac.startsWith("opus") || ac.startsWith("vorbis")
     val isHls get() = protocol.contains("m3u8")
+    /** a plain file on a web server: can be fetched with many connections at once */
+    val isPlainHttp get() = url != null && (protocol == "https" || protocol == "http")
     val isStoryboard get() = ext == "mhtml" || note.contains("storyboard", true)
 }
 
@@ -116,6 +121,8 @@ object MediaParser {
             protocol = o.str("protocol") ?: "https",
             note = o.str("format_note") ?: o.str("format") ?: "",
             dynamicRange = o.str("dynamic_range"),
+            url = o.str("url"),
+            headers = (o["http_headers"] as? JsonObject)?.mapNotNull { (k, v) -> (v as? JsonPrimitive)?.contentOrNull?.let { k to it } }?.toMap().orEmpty(),
         )
     }
 

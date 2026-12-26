@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -39,9 +41,25 @@ data class DlJob(
     val outUri: String? = null,
     val createdAt: Long = System.currentTimeMillis(),
     val attempts: Int = 0,
+    /** direct links of each part (same order as choice.parts); empty = let yt-dlp fetch it */
+    val srcs: List<Src?> = emptyList(),
+    val sizeBytes: Long = 0,
 ) {
     enum class State { QUEUED, RUNNING, DONE, FAILED, CANCELLED }
     val active get() = state == State.QUEUED || state == State.RUNNING
+}
+
+/** A direct stream link (from yt-dlp's info or found by the in-app browser). */
+@Serializable
+data class Src(
+    val url: String,
+    val headers: Map<String, String> = emptyMap(),
+    val protocol: String = "https",
+    val ext: String = "mp4",
+    val size: Long = 0,
+) {
+    val plain get() = protocol == "https" || protocol == "http"
+    val hls get() = protocol.contains("m3u8")
 }
 
 /**
@@ -57,7 +75,7 @@ object Downloads {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var worker: Job? = null
     @Volatile private var loaded = false
-    @Volatile private var process: Process? = null
+    private val processes = java.util.Collections.synchronizedSet(HashSet<Process>())
     @Volatile private var cancelId: String? = null
 
     private fun file(c: Context) = File(c.applicationContext.filesDir, "downloads.json")
@@ -92,6 +110,24 @@ object Downloads {
         val job = DlJob(
             id = "dl" + System.currentTimeMillis().toString(36) + (100..999).random(),
             url = info.url, title = info.title, thumbnail = info.thumbnail, site = info.site, choice = choice,
+            srcs = choice.parts.map { id -> info.formats.firstOrNull { it.id == id }?.takeIf { it.url != null }?.let { Src(it.url!!, it.headers, it.protocol, it.ext, it.size) } },
+            sizeBytes = choice.sizeBytes,
+        )
+        synchronized(this) { _jobs.value = listOf(job) + _jobs.value }
+        save(c)
+        startService(c)
+        return job
+    }
+
+    /** A video found by the in-app browser (any site): downloaded directly with the page's cookies. */
+    fun enqueueDirect(c: Context, title: String, pageUrl: String, src: Src, thumbnail: String? = null): DlJob {
+        load(c)
+        val ext = if (src.hls) "mp4" else src.ext
+        val choice = DlChoice("direct", "वीडियो", src.protocol.uppercase(), false, listOf("direct"), ext, src.size, remux = src.hls)
+        val job = DlJob(
+            id = "dl" + System.currentTimeMillis().toString(36) + (100..999).random(),
+            url = pageUrl, title = title, thumbnail = thumbnail, site = runCatching { java.net.URI(pageUrl).host }.getOrNull(),
+            choice = choice, srcs = listOf(src), sizeBytes = src.size,
         )
         synchronized(this) { _jobs.value = listOf(job) + _jobs.value }
         save(c)
@@ -101,7 +137,7 @@ object Downloads {
 
     fun cancel(c: Context, id: String) {
         val j = _jobs.value.firstOrNull { it.id == id } ?: return
-        if (j.state == DlJob.State.RUNNING) { cancelId = id; process?.destroy() }
+        if (j.state == DlJob.State.RUNNING) { cancelId = id; synchronized(processes) { processes.forEach { it.destroy() } } }
         update(c, id) { it.copy(state = DlJob.State.CANCELLED, status = "रोक दिया") }
         cleanup(c, id)
     }
@@ -115,6 +151,17 @@ object Downloads {
         if (_jobs.value.firstOrNull { it.id == id }?.active == true) cancel(c, id)
         synchronized(this) { _jobs.value = _jobs.value.filter { it.id != id } }
         save(c); cleanup(c, id)
+    }
+
+    /** Removes from the list and deletes the saved file from the phone. */
+    fun deleteFile(c: Context, id: String) {
+        _jobs.value.firstOrNull { it.id == id }?.outUri?.let { u -> runCatching { c.contentResolver.delete(Uri.parse(u), null, null) } }
+        remove(c, id)
+    }
+
+    fun clearFailed(c: Context) {
+        synchronized(this) { _jobs.value = _jobs.value.filter { it.active || it.state == DlJob.State.DONE } }
+        save(c)
     }
 
     fun clearFinished(c: Context) {
@@ -168,19 +215,43 @@ object Downloads {
             }
             val ch = job.choice
             val dir = workDir(c)
-            val sizes = ch.parts.map { 1f }.toMutableList()
-            if (ch.parts.size == 2) { sizes[0] = 0.85f; sizes[1] = 0.15f } // video is most of the bytes
-            val weightAll = sizes.sum()
-            val files = ArrayList<File>()
-            var before = 0f
-            for ((i, fmt) in ch.parts.withIndex()) {
-                val prefix = "${job.id}_p$i"
-                val existing = dir.listFiles { f -> f.name.startsWith("$prefix.") && !f.name.endsWith(".part") && !f.name.endsWith(".ytdl") }?.firstOrNull()
-                val f = existing ?: downloadPart(c, job, fmt, prefix, dir) { p, s ->
-                    update(c, job.id, persist = false) { it.copy(progress = ((before + p * sizes[i]) / weightAll) * 0.95f, status = s) }
+            // all parts (video + audio) download at the same time, each with several connections
+            val n = ch.parts.size
+            val doneB = LongArray(n); val totalB = LongArray(n); val speedB = LongArray(n); val frac = FloatArray(n)
+            var lastUi = 0L
+            fun report() {
+                val now = System.currentTimeMillis()
+                if (now - lastUi < 400) return
+                lastUi = now
+                val done = doneB.sum(); val total = totalB.sum(); val speed = speedB.sum()
+                val p = if (total > 0 && totalB.all { it > 0 }) done.toFloat() / total
+                    else if (n == 2) frac[0] * 0.85f + frac[1] * 0.15f else frac.average().toFloat()
+                val s = buildString {
+                    append(MediaParser.humanSize(done))
+                    if (total > 0) append(" / ").append(MediaParser.humanSize(total))
+                    if (speed > 0) append(" · ").append(MediaParser.humanSize(speed)).append("/s")
+                    if (speed > 0 && total > done) {
+                        val eta = (total - done) / speed
+                        append(" · ").append(if (eta >= 60) "${eta / 60} मिनट" else "$eta सेकंड").append(" बाकी")
+                    }
                 }
-                files += f
-                before += sizes[i]
+                update(c, job.id, persist = false) { it.copy(progress = p.coerceIn(0f, 1f) * 0.95f, status = s) }
+            }
+            val abort = java.util.concurrent.atomic.AtomicBoolean(false)
+            val files = kotlinx.coroutines.coroutineScope {
+                ch.parts.mapIndexed { i, fmt ->
+                    async(Dispatchers.IO) { try {
+                        val prefix = "${job.id}_p$i"
+                        val existing = dir.listFiles { f -> f.name.startsWith("$prefix.") && !f.name.endsWith(".part") && !f.name.endsWith(".ytdl") && !f.name.endsWith(".segs") && !f.name.endsWith(".fast") }?.firstOrNull()
+                        existing ?: downloadPart(c, job, i, fmt, prefix, dir, conns = if (n == 2 && i == 1) 3 else 6, stop = { abort.get() }) { d, t, sp, f ->
+                            synchronized(doneB) { doneB[i] = d; totalB[i] = t; speedB[i] = sp; frac[i] = f; report() }
+                        }
+                    } catch (e: Throwable) {
+                        // one part failed: stop the other one too
+                        abort.set(true); synchronized(processes) { processes.forEach { it.destroy() } }
+                        throw e
+                    } }
+                }.awaitAll()
             }
             if (cancelId == job.id) return
             // merge / clean / extract audio
@@ -203,9 +274,10 @@ object Downloads {
             }
             update(c, job.id, persist = false) { it.copy(progress = 0.98f, status = "गैलरी में सेव हो रहा है…") }
             val realExt = if (ch.parts.size == 1 && !ch.extractAudio && !ch.remux) files[0].extension.ifBlank { ch.ext } else ch.ext
+            val realSize = out.length()
             val uri = saveToGallery(c, out, job.title, ch, realExt)
             out.delete(); cleanup(c, job.id)
-            update(c, job.id) { it.copy(state = DlJob.State.DONE, progress = 1f, status = "सेव हो गया", outUri = uri.toString()) }
+            update(c, job.id) { it.copy(state = DlJob.State.DONE, progress = 1f, status = "सेव हो गया", outUri = uri.toString(), sizeBytes = realSize) }
             DownloadService.notifyDone(c, _jobs.value.first { it.id == job.id })
         } catch (e: Throwable) {
             if (cancelId == job.id || _jobs.value.firstOrNull { it.id == job.id }?.state == DlJob.State.CANCELLED) return
@@ -228,37 +300,58 @@ object Downloads {
         }
     }
 
-    private fun downloadPart(c: Context, job: DlJob, fmt: String, prefix: String, dir: File, progress: (Float, String) -> Unit): File {
-        val args = listOf(
-            "-f", fmt, "--no-playlist", "--newline", "--continue", "--no-mtime", "--no-warnings", "--fixup", "never",
-            "--retries", "15", "--fragment-retries", "15", "--socket-timeout", "30", "--concurrent-fragments", "4",
+    private fun downloadPart(
+        c: Context, job: DlJob, index: Int, fmt: String, prefix: String, dir: File, conns: Int, stop: () -> Boolean,
+        progress: (done: Long, total: Long, speed: Long, frac: Float) -> Unit,
+    ): File {
+        val src = job.srcs.getOrNull(index)
+        if (src != null && src.plain) {
+            // fast path: direct link, many connections
+            val f = File(dir, "$prefix.${src.ext.ifBlank { "mp4" }}.fast")
+            try {
+                FastHttp.download(src.url, src.headers, f, src.size, conns, cancelled = { cancelId == job.id || stop() }) { p ->
+                    progress(p.done, p.total, p.speed, if (p.total > 0) p.done.toFloat() / p.total else 0f)
+                }
+                val out = File(dir, "$prefix.${src.ext.ifBlank { "mp4" }}")
+                if (!f.renameTo(out)) { f.copyTo(out, true); f.delete() }
+                return out
+            } catch (e: InterruptedException) {
+                throw e
+            } catch (e: FastHttp.LinkExpired) {
+                // the link is old (YouTube links last ~6 h): yt-dlp gets a fresh one below
+                f.delete(); File(f.path + ".segs").delete()
+                if (fmt == "direct") throw IllegalStateException("लिंक की समय-सीमा ख़त्म हो गई, पेज फिर से खोलें")
+            }
+        }
+        val target = if (src != null && fmt == "direct") src.url else job.url
+        val args = ArrayList<String>()
+        if (src != null && fmt == "direct") {
+            args += listOf("-f", "best")
+            src.headers.forEach { (k, v) -> args += listOf("--add-header", "$k:$v") }
+        } else args += listOf("-f", fmt)
+        args += listOf(
+            "--no-playlist", "--newline", "--continue", "--no-mtime", "--no-warnings", "--fixup", "never",
+            "--retries", "15", "--fragment-retries", "15", "--socket-timeout", "30",
+            // speed: many fragments at once (HLS / DASH) and 10 MB pieces (YouTube slows down bigger requests)
+            "--concurrent-fragments", "8", "--http-chunk-size", "10M", "--buffer-size", "1M",
             "--progress-template", "download:DKP %(progress.downloaded_bytes)s|%(progress.total_bytes)s|%(progress.total_bytes_estimate)s|%(progress.speed)s|%(progress.eta)s",
             "-o", File(dir, "$prefix.%(ext)s").absolutePath,
-            job.url,
+            target,
         )
-        var last = 0L
-        val r = YtDlp.run(c, args, onStart = { process = it }) { line ->
+        val ck = if (fmt != "direct") SiteLogin.cookiesFile(c, job.url) else null
+        if (ck != null) args.addAll(args.size - 1, listOf("--cookies", ck.absolutePath))
+        var proc: Process? = null
+        val r = try { YtDlp.run(c, args, onStart = { proc = it; processes += it }) { line ->
             if (!line.startsWith("DKP ")) return@run
             val p = line.removePrefix("DKP ").split('|')
             val done = p.getOrNull(0)?.toDoubleOrNull() ?: return@run
             val total = p.getOrNull(1)?.toDoubleOrNull() ?: p.getOrNull(2)?.toDoubleOrNull() ?: 0.0
             val speed = p.getOrNull(3)?.toDoubleOrNull() ?: 0.0
-            val eta = p.getOrNull(4)?.toDoubleOrNull()?.toLong()
-            val now = System.currentTimeMillis()
-            if (now - last < 400) return@run
-            last = now
-            val frac = if (total > 0) (done / total).toFloat().coerceIn(0f, 1f) else 0f
-            val s = buildString {
-                append(MediaParser.humanSize(done.toLong()))
-                if (total > 0) append(" / ").append(MediaParser.humanSize(total.toLong()))
-                if (speed > 0) append(" · ").append(MediaParser.humanSize(speed.toLong())).append("/s")
-                if (eta != null && eta > 0) append(" · ").append(if (eta >= 60) "${eta / 60} मिनट" else "$eta सेकंड").append(" बाकी")
-            }
-            progress(frac, s)
-        }
-        process = null
+            progress(done.toLong(), total.toLong(), speed.toLong(), if (total > 0) (done / total).toFloat().coerceIn(0f, 1f) else 0f)
+        } } finally { ck?.delete() }
+        proc?.let { processes -= it }
         if (cancelId == job.id) throw InterruptedException("cancelled")
-        val f = dir.listFiles { f -> f.name.startsWith("$prefix.") && !f.name.endsWith(".part") && !f.name.endsWith(".ytdl") && !f.name.contains(".part-Frag") }?.maxByOrNull { it.length() }
+        val f = dir.listFiles { f -> f.name.startsWith("$prefix.") && !f.name.endsWith(".part") && !f.name.endsWith(".ytdl") && !f.name.contains(".part-Frag") && !f.name.endsWith(".segs") && !f.name.endsWith(".fast") }?.maxByOrNull { it.length() }
         if (r.exit != 0 || f == null || f.length() == 0L) throw IllegalStateException(YtDlp.friendlyError(r.err))
         return f
     }
