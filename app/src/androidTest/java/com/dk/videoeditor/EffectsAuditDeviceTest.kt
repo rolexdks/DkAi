@@ -161,7 +161,7 @@ class EffectsAuditDeviceTest {
     @Test fun auditEveryLookOnRawVideo() = runBlocking {
         val raw = rawVideo()
         val mmr = MediaMetadataRetriever(); mmr.setDataSource(raw.absolutePath)
-        val frame = mmr.getFrameAtTime(3_000_000, MediaMetadataRetriever.OPTION_CLOSEST)!!
+        val frame = mmr.getFrameAtTime(3_000_000, MediaMetadataRetriever.OPTION_CLOSEST) ?: mmr.getFrameAtTime(3_000_000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC) ?: error("emulator could not decode the raw video")
         mmr.release()
         log("raw frame ${frame.width}x${frame.height}")
 
@@ -329,7 +329,7 @@ class EffectsAuditDeviceTest {
         val meta = ArrayList<String>()
         segs.forEachIndexed { i, s ->
             val src = (i * 1300L) % (10_000L - segMs)
-            var c = VideoClip(uri = uri, name = s.label, sourceDurationMs = 10_500, width = 1080, height = 1920, fps = 29.97f, hasAudio = false,
+            var c = VideoClip(uri = uri, name = s.label, sourceDurationMs = 10_500, width = 720, height = 1280, fps = 29.97f, hasAudio = false,
                 trimStartMs = src, trimEndMs = src + segMs)
             c = s.clip(c)
             // a few cuts show transitions (animation between clips)
@@ -352,7 +352,7 @@ class EffectsAuditDeviceTest {
         // one-tap template on 4 raw shots
         val tpl = EDIT_TEMPLATES.firstOrNull { it.id == "c_blockbuster" } ?: EDIT_TEMPLATES.first()
         tpl.effectIds.forEach { effect(it) }
-        val shots = (0 until 4).map { k -> VideoClip(uri = uri, name = "Shot ${k + 1}", sourceDurationMs = 10_500, width = 1080, height = 1920, fps = 29.97f, hasAudio = false, trimStartMs = k * 2500L, trimEndMs = k * 2500L + 2500) }
+        val shots = (0 until 4).map { k -> VideoClip(uri = uri, name = "Shot ${k + 1}", sourceDurationMs = 10_500, width = 720, height = 1280, fps = 29.97f, hasAudio = false, trimStartMs = k * 2500L, trimEndMs = k * 2500L + 2500) }
         val baseP = Project(title = "Template", settings = ExportSettings(Resolution.HD, 30, AspectRatio.R9_16), clips = shots)
         val built = TemplateEngine.build(baseP, tpl, TemplateOptions(sound = false), okEffects = tpl.effectIds.toSet(), sfxFiles = emptyMap(), lutPath = tpl.lut?.let { lut(it) })
         File(out, "template.txt").writeText("${tpl.id} ${tpl.name} filter=${tpl.filter} lut=${tpl.lut} clips=${built.clips.size} fx=${built.adjustments.map { it.effectId }} texts=${built.texts.map { it.text }} trs=${built.clips.map { it.transition }}")
