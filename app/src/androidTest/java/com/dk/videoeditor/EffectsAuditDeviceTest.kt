@@ -49,7 +49,7 @@ import kotlin.math.abs
 class EffectsAuditDeviceTest {
     private val ctx = InstrumentationRegistry.getInstrumentation().targetContext
     private val base = InstrumentationRegistry.getArguments().getString("dkBase") ?: "https://raw.githubusercontent.com/rolexdks/DkAi/main/"
-    private val out = File(ctx.getExternalFilesDir(null), "dktest").apply { mkdirs() }
+    private val out = File(ctx.filesDir, "dktest").apply { mkdirs() }
 
     private fun log(s: String) { Log.i("DKTEST", s) }
 
@@ -237,7 +237,9 @@ class EffectsAuditDeviceTest {
         }
         // 4) every downloadable effect (body effects without a person mask)
         catalog.forEach { (id, cat) ->
-            val fp = FrameParams.build(project, clip, 0, 1000).copy(effects = listOf(ActiveFx(id, 0.8f, 1.2f, 0.5f, null, -1)))
+            // timed effects (flash, iris, confetti...) are checked at the moment they show most
+            val fp = listOf(0.15f, 0.5f, 0.85f).map { p -> FrameParams.build(project, clip, 0, 1000).copy(effects = listOf(ActiveFx(id, 0.8f, p * 3f, p, null, -1))) }
+                .maxByOrNull { diff(orig, render(it)) }!!
             check("effect", id, cat, fp, colourOnly = false)
         }
         // 5) colour sliders one by one
@@ -343,6 +345,16 @@ class EffectsAuditDeviceTest {
         }
         File(out, "showcase_segments.json").writeText("[\n" + meta.joinToString(",\n") + "\n]")
         val showcase = Project(title = "DK effects showcase", settings = ExportSettings(Resolution.HD, 30, AspectRatio.R9_16), clips = clips, texts = texts, adjustments = adjs)
+        // stage 1: plain clip, stage 2: three looks + text (finds where an export would stop)
+        run {
+            val p1 = Project(title = "plain", settings = ExportSettings(Resolution.HD, 30, AspectRatio.R9_16), clips = listOf(clips[0]))
+            val a = System.currentTimeMillis(); val u = ExportEngine(ctx).export(p1) { _, _ -> }
+            log("stage1 plain export ${System.currentTimeMillis() - a} ms"); copyOut(u, "stage1_plain.mp4")
+            val p2 = Project(title = "three", settings = ExportSettings(Resolution.HD, 30, AspectRatio.R9_16), clips = clips.subList(1, 4).toList(),
+                texts = texts.subList(1, 4).mapIndexed { k, x -> x.copy(startMs = k * segMs) })
+            val b = System.currentTimeMillis(); val u2 = ExportEngine(ctx).export(p2) { _, _ -> }
+            log("stage2 looks+text export ${System.currentTimeMillis() - b} ms"); copyOut(u2, "stage2_looks.mp4")
+        }
         val t0 = System.currentTimeMillis()
         val eng = ExportEngine(ctx)
         val u1 = eng.export(showcase) { _, _ -> }

@@ -37,8 +37,10 @@ jobs:
             adb shell am instrument -w -e dkBase https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/ com.dk.videoeditor.test/androidx.test.runner.AndroidJUnitRunner | tee inst.txt
             adb logcat -d -s DKTEST:I > dktest_log.txt || true
             tail -40 dktest_log.txt
-            adb pull /sdcard/Android/data/com.dk.videoeditor/files/dktest dktest || true
-            cp dktest_log.txt inst.txt dktest/ 2>/dev/null || true
+            adb logcat -d -v time > full_log.txt || true
+            mkdir -p dktest && adb exec-out run-as com.dk.videoeditor tar cf - -C files dktest > dktest.tar || true
+            tar xf dktest.tar || true
+            cp dktest_log.txt inst.txt full_log.txt dktest/ 2>/dev/null || true
             grep -q "OK (" inst.txt
       - name: Upload effects audit + showcase videos
         if: always()

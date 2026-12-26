@@ -259,10 +259,13 @@ void main() {
         c += (c0 - b1) * sharpen * 2.0;
     }
     if (abs(clarity) > 0.001) {
-        vec3 b2 = (blur9(tc, dpx * 3.0) + blur9(tc, dpx * 6.0)) * 0.5;
+        // mid-frequency (local contrast) band only: fine detail / edges are never smeared,
+        // negative clarity gives a soft dreamy look but the picture stays sharp
+        float bs = luma(blur9(tc, dpx * 1.5));
+        float bl = luma((blur9(tc, dpx * 4.0) + blur9(tc, dpx * 8.0)) * 0.5);
         float l = luma(c);
         float mid = 1.0 - abs(l - 0.5) * 2.0;
-        c += vec3((l - luma(b2)) * clarity * 2.0 * mid);
+        c += vec3((bs - bl) * clarity * 2.0 * mid);
     }
 
     // ---- Adjust

@@ -121,7 +121,9 @@ object CpuGrade {
         val scale = max(w, h) / 1280f
         val step = max(1, (scale + 0.5f).toInt())
         val b1 = if (sharpen > 0.001f || nr > 0.001f) boxBlur(px, w, h, step) else null
-        val b2 = if (abs(clarity) > 0.001f) boxBlur(px, w, h, max(2, (7f * scale).toInt())) else null
+        // clarity works on the mid-frequency band only (small blur minus large blur) so fine detail stays sharp
+        val bS = if (abs(clarity) > 0.001f) boxBlur(px, w, h, max(1, (1.5f * scale + 0.5f).toInt())) else null
+        val b2 = if (abs(clarity) > 0.001f) boxBlur(px, w, h, max(3, (6f * scale).toInt())) else null
         val lut = lut(g)
         val vg = n(g.vignette)
         val aspect = w.toFloat() / h
@@ -156,12 +158,13 @@ object CpuGrade {
                         }
                         if (sharpen > 0.001f) { r += (r0c - br) * sharpen * 2f; gg += (g0c - bg) * sharpen * 2f; b += (b0c - bb) * sharpen * 2f }
                     }
-                    if (b2 != null) {
-                        val q = b2[i]
+                    if (b2 != null && bS != null) {
+                        val q = b2[i]; val qs = bS[i]
                         val l = luma(r, gg, b)
+                        val ls = luma(((qs shr 16) and 255) / 255f, ((qs shr 8) and 255) / 255f, (qs and 255) / 255f)
                         val lb = luma(((q shr 16) and 255) / 255f, ((q shr 8) and 255) / 255f, (q and 255) / 255f)
                         val mid = 1f - abs(l - 0.5f) * 2f
-                        val d = (l - lb) * clarity * 2f * mid
+                        val d = (ls - lb) * clarity * 2f * mid
                         r += d; gg += d; b += d
                     }
                     r = r.coerceIn(0f, 1f); gg = gg.coerceIn(0f, 1f); b = b.coerceIn(0f, 1f)

@@ -204,6 +204,9 @@ class ExportEngine(private val context: Context) {
                 val holder = ProgressHolder()
                 val t = Transformer.Builder(context)
                     .setVideoMimeType(mime)
+                    // heavy effects on a slow phone can take a while per frame: don't abort the export
+                    // after a few seconds without output (Media3's default watchdog), only if really stuck
+                    .setMaxDelayBetweenMuxerSamplesMs(180_000)
                     .setEncoderFactory(
                         forcedCodec?.let { name ->
                             ForcedSizeEncoderFactory(context, name, mime, bitrate, Math.round(fps).toInt().coerceIn(1, 120), DefaultEncoderFactory.Builder(context).build())
