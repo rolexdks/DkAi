@@ -181,7 +181,10 @@ object YtDlp {
                 n++
             }
         }
-        check(File(tmp, "yt_dlp/__main__.py").exists() && n > 100) { "yt-dlp फ़ाइल अधूरी है" }
+        check(File(tmp, "yt_dlp/__init__.py").exists() && n > 100) { "yt-dlp फ़ाइल अधूरी है" }
+        // the release zip has __main__.py at its root, "python -m yt_dlp" needs it inside the package
+        val main = File(tmp, "yt_dlp/__main__.py")
+        if (!main.exists()) main.writeText("import sys\nimport yt_dlp\n\nif __name__ == '__main__':\n    sys.exit(yt_dlp.main())\n")
         File(tmp, ".ok").writeText(version(c) ?: "")
         val old = File(dst.parentFile, dst.name + ".old")
         old.deleteRecursively()
