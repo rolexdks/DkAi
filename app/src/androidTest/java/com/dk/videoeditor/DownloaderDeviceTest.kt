@@ -26,12 +26,26 @@ class DownloaderDeviceTest {
         val ok = YtDlp.ensure(ctx)
         android.util.Log.i("DKTEST", "ytdlp engine=$ok err=${YtDlp.lastError} ver=${YtDlp.version(ctx)} abi=${YtDlp.abi}")
         assertTrue("engine: ${YtDlp.lastError}", ok)
+        var t = System.currentTimeMillis()
         val v = YtDlp.run(ctx, listOf("--version"))
-        android.util.Log.i("DKTEST", "yt-dlp --version exit=${v.exit} out=${v.out.trim()} err=${v.err.takeLast(400)}")
+        android.util.Log.i("DKTEST", "yt-dlp --version exit=${v.exit} out=${v.out.trim()} cold=${System.currentTimeMillis() - t} ms err=${v.err.takeLast(400)}")
         assertEquals(v.err, 0, v.exit)
+        t = System.currentTimeMillis(); YtDlp.warm(ctx)
+        android.util.Log.i("DKTEST", "warm(compile) ${System.currentTimeMillis() - t} ms")
+        t = System.currentTimeMillis(); val v2 = YtDlp.run(ctx, listOf("--version"))
+        android.util.Log.i("DKTEST", "yt-dlp --version warm=${System.currentTimeMillis() - t} ms exit=${v2.exit}")
+        // YouTube fast path: log only (network from CI may be blocked)
+        runCatching {
+            t = System.currentTimeMillis()
+            val yt = fetchInfo(ctx, "https://www.youtube.com/watch?v=jNQXAC9IVRw") { _, _ -> }
+            android.util.Log.i("DKTEST", "youtube info ok=${yt.isSuccess} ${System.currentTimeMillis() - t} ms formats=${yt.getOrNull()?.formats?.size} err=${yt.exceptionOrNull()?.message}")
+        }
 
         val url = "${base}backgrounds/videos/intro_blue_silk.mp4"
+        t = System.currentTimeMillis()
         val info = fetchInfo(ctx, url) { _, _ -> }.getOrThrow()
+        android.util.Log.i("DKTEST", "direct info ${System.currentTimeMillis() - t} ms")
+        t = System.currentTimeMillis()
         val choices = MediaParser.choices(info, android.os.Build.VERSION.SDK_INT)
         android.util.Log.i("DKTEST", "formats=${info.formats.size} choices=${choices.map { it.label }}")
         assertTrue("no choices", choices.isNotEmpty())
@@ -46,7 +60,7 @@ class DownloaderDeviceTest {
             }
             @Suppress("UNREACHABLE_CODE") job
         }
-        android.util.Log.i("DKTEST", "download state=${done.state} err=${done.error} uri=${done.outUri}")
+        android.util.Log.i("DKTEST", "download ${System.currentTimeMillis() - t} ms state=${done.state} err=${done.error} uri=${done.outUri}")
         assertEquals(done.error, DlJob.State.DONE, done.state)
         val size = ctx.contentResolver.openInputStream(android.net.Uri.parse(done.outUri!!))!!.use { it.readBytes().size }
         assertTrue("size $size", size > 10_000)

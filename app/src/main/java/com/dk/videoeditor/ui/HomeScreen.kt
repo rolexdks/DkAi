@@ -72,6 +72,8 @@ fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel
                 Text("Offline · Free · No watermark", color = DkColors.TextDim, fontSize = 13.sp)
             }
             val hasUpdate = com.dk.videoeditor.update.AppUpdater.state is com.dk.videoeditor.update.UpdateState.Available
+            // DK Video Downloader (triangle icon)
+            IconButton(onClick = { DownloaderNav.open = true }) { com.dk.videoeditor.downloader.DkDownloaderIcon(Modifier.size(28.dp)) }
             Box {
                 IconButton(onClick = onSettings) { Icon(androidx.compose.material.icons.Icons.Default.Settings, "Settings", tint = DkColors.Text, modifier = Modifier.size(28.dp)) }
                 if (hasUpdate) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(10.dp).clip(androidx.compose.foundation.shape.CircleShape).background(DkColors.Yellow))

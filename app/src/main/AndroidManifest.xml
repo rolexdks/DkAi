@@ -80,6 +80,17 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".downloader.PlayerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.DkVideo"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|screenLayout|uiMode|density" />
+        <activity
+            android:name=".downloader.BrowserActivity"
+            android:exported="false"
+            android:theme="@style/Theme.DkVideo"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|screenLayout|uiMode|density" />
         <service
             android:name=".downloader.DownloadService"
             android:exported="false"
