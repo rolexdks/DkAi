@@ -311,7 +311,7 @@ class ThumbRenderer(private val context: Context) {
 
     // ------------------------------------------------------------------ photo pipeline
 
-    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx, l.grade, l.removeBg && com.dk.videoeditor.engine.cutout.HdSegmenter.isReady, l.maskFile)
+    private fun keyOf(l: ThumbLayer, maxPx: Int) = Key(l.uri ?: "", l.videoMs, l.crop, l.removeBg, l.art, l.artAmount, l.adjust.pixelPart, l.mask, l.outline, maxPx, l.fullGrade, l.removeBg && com.dk.videoeditor.engine.cutout.HdSegmenter.isReady, l.maskFile)
 
     /** Cached processed photo. In the preview a missing / outdated one is (re)made in the background. */
     fun processedFor(l: ThumbLayer, maxPx: Int, allowAsync: Boolean): Processed? {
@@ -425,7 +425,7 @@ class ThumbRenderer(private val context: Context) {
         px = ArtFilters.apply(px, w, h, l.art, l.artAmount)
         if (!l.adjust.pixelPart.isIdentity) px = ArtFilters.adjust(px, w, h, l.adjust.pixelPart)
         // full colour grade (same maths as the video editor's Adjust / Curves / Wheels / HSL)
-        if (!l.grade.isIdentity) px = com.dk.videoeditor.engine.opengl.CpuGrade.apply(px, w, h, l.grade)
+        l.fullGrade.let { fg -> if (!fg.isIdentity) px = com.dk.videoeditor.engine.opengl.CpuGrade.apply(px, w, h, fg) }
         val base = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { setPixels(px, 0, w, 0, 0, w, h) }
         // remove background (HD model if downloaded, else ML Kit; the same engine as the video cut-out)
         var out = base

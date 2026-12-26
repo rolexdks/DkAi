@@ -125,6 +125,14 @@ private fun LayerPanel(vm: ThumbViewModel, l: ThumbLayer, done: () -> Unit, mod:
             var tab by remember { mutableIntStateOf(0) }
             val g = l.grade
             Text("Same pro grading as the video editor: filters, white balance, HSL, colour wheels and curves.", color = DkColors.TextDim, fontSize = 11.sp)
+            com.dk.videoeditor.ui.sheets.AutoGradeBox(
+                on = l.autoGrade != null, k = l.autoK, busy = vm.autoGrading,
+                summary = l.autoGrade?.let { com.dk.videoeditor.engine.opengl.AutoGrade.describe(it) },
+                onAuto = { vm.autoGradeSelected() },
+                onK = { k -> vm.liveSelected { it.copy(autoK = k) } },
+                onEnd = { vm.endLive() },
+                onOff = { vm.updateSelected { it.copy(autoGrade = null) } },
+            )
             ChipRow { Chip("170+ फ़िल्टर देखें", false) { vm.tool = ThumbTool.PHOTO_FILTER } }
             ChipRow { com.dk.videoeditor.ui.sheets.GRADE_TABS.forEachIndexed { i, t -> Chip(t, tab == i) { tab = i } } }
             com.dk.videoeditor.ui.sheets.GradeTabContent(tab, g, { ng -> vm.liveSelected { it.copy(grade = ng) } }, { vm.endLive() })

@@ -132,7 +132,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
             scope.launch { delay(4000); if (_audioStatus.value?.startsWith("Frames are dropping") == true) _audioStatus.value = null }
             return
         }
-        val next = when { shortEdge > 720 -> 720; shortEdge > 540 -> 540; shortEdge > 400 -> 400; else -> return }
+        // never below 540p automatically: lower looks blurry on a phone screen (the user can still pick Low)
+        val next = when { shortEdge > 720 -> 720; shortEdge > 540 -> 540; else -> return }
         lastTune = now
         shortEdge = next
         scope.launch {

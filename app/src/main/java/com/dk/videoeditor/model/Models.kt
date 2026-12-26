@@ -165,6 +165,9 @@ data class VideoClip(
     val mirror: Boolean = false,
     val opacity: Float = 1f,
     val grade: ColorGrade = ColorGrade(),
+    /** Auto colour grade made from the whole clip (see AutoGrade), null = off; [autoK] = its strength 0..1. */
+    val autoGrade: ColorGrade? = null,
+    val autoK: Float = 1f,
     val filterId: String = "none",
     val filterIntensity: Float = 1f,
     /** Cinematic colour grade (3D LUT, see LutLibrary): id, ready file on the phone, strength 0..1. */

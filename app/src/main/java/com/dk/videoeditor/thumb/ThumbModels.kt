@@ -133,6 +133,9 @@ data class ThumbLayer(
     val adjust: PhotoAdjust = PhotoAdjust(),
     /** Pro colour grade (filters, adjust, white balance, HSL, wheels, curves). */
     val grade: com.dk.videoeditor.model.ColorGrade = com.dk.videoeditor.model.ColorGrade(),
+    /** Auto colour grade of this photo (null = off) and its strength 0..1. */
+    val autoGrade: com.dk.videoeditor.model.ColorGrade? = null,
+    val autoK: Float = 1f,
     /** Last filter picked in the filter gallery (UI highlight + intensity). */
     val filterId: String = "none",
     val filterAmount: Float = 1f,
@@ -177,3 +180,10 @@ data class ThumbProject(
     val h: Int get() = size.h
     val ratio: Float get() = size.w.toFloat() / size.h
 }
+
+/** Colour grade that is really drawn: the manual grade plus the auto grade at its strength. */
+val ThumbLayer.fullGrade: com.dk.videoeditor.model.ColorGrade
+    get() {
+        val a = autoGrade ?: return grade
+        return if (autoK > 0.001f) grade.combine(a, autoK.coerceIn(0f, 1f)) else grade
+    }

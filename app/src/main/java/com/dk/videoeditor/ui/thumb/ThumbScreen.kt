@@ -337,7 +337,7 @@ private fun PhotoTools(vm: ThumbViewModel, l: ThumbLayer) {
         ToolButton(Icons.Default.Photo, "फ़िल्टर", active = l.filterId != "none") { vm.tool = ThumbTool.PHOTO_FILTER }
         ToolButton(Icons.Default.AutoAwesome, "Art / कार्टून", active = l.art != ArtStyle.NONE) { vm.tool = ThumbTool.PHOTO_ART }
         ToolButton(Icons.Default.Tune, "Adjust", active = !l.adjust.isIdentity) { vm.tool = ThumbTool.PHOTO_ADJUST }
-        ToolButton(Icons.Default.Palette, "Color grade", active = !l.grade.isIdentity) { vm.tool = ThumbTool.PHOTO_GRADE }
+        ToolButton(Icons.Default.Palette, "Color grade", active = !l.fullGrade.isIdentity) { vm.tool = ThumbTool.PHOTO_GRADE }
         ToolButton(Icons.Default.ContentCut, "Remove BG", active = l.removeBg) { vm.updateSelected { it.copy(removeBg = !it.removeBg) }; if (!l.removeBg) vm.toast("Removing background on this phone…") }
         ToolButton(Icons.Default.AutoFixHigh, "Erase / Restore", active = l.mask.isNotEmpty()) { vm.tool = ThumbTool.PHOTO_CUT; vm.maskMode = true }
         ToolButton(Icons.Default.BorderOuter, "Outline / Glow", active = l.outline != Outline()) { vm.tool = ThumbTool.PHOTO_OUTLINE }

@@ -111,6 +111,7 @@ data class FrameParams(
             val timelineMs = clipStartMs + relMs
             val (tr, op) = interpolate(clip.keyframes, clip.transform, clip.opacity, relMs)
             var grade = clip.grade
+            clip.autoGrade?.let { if (clip.autoK > 0.001f) grade = grade.combine(it, clip.autoK.coerceIn(0f, 1f)) }
             val curveSets = ArrayList<Curves>(3)
             curveSets += clip.grade.curves
             if (clip.filterId != "none") {

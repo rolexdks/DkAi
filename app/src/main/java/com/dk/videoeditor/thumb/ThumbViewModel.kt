@@ -213,6 +213,30 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun clearManualMask() = updateSelected { it.copy(maskFile = null) }
+    /** Auto colour grading is analysing the photo. */
+    var autoGrading by mutableStateOf(false)
+        private set
+
+    /** "Auto" in Color grading: analyses the selected photo (or video frame) and grades it. */
+    fun autoGradeSelected() {
+        val l = selected ?: return
+        val uri = l.uri ?: return
+        if (autoGrading) return
+        autoGrading = true
+        viewModelScope.launch {
+            val g = try {
+                withContext(Dispatchers.Default) {
+                    val px = if (l.videoMs >= 0) com.dk.videoeditor.engine.opengl.AutoGrade.sampleVideo(ctx, uri, l.videoMs, l.videoMs + 1, 1)
+                    else com.dk.videoeditor.engine.opengl.AutoGrade.samplePhoto(ctx, uri)
+                    if (px.size < 300) null else com.dk.videoeditor.engine.opengl.AutoGrade.compute(px)
+                }
+            } finally { autoGrading = false }
+            if (g == null) { toast("फ़ोटो नहीं पढ़ पाए"); return@launch }
+            updateLayer(l.id) { it.copy(autoGrade = g, autoK = if (it.autoGrade != null) it.autoK else 1f) }
+            toast("ऑटो कलर ग्रेडिंग: " + com.dk.videoeditor.engine.opengl.AutoGrade.describe(g))
+        }
+    }
+
     fun liveSelected(f: (ThumbLayer) -> ThumbLayer) { selectedId?.let { liveLayer(it, f) } }
 
     private fun add(l: ThumbLayer, record: Boolean = true) {
