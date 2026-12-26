@@ -8,7 +8,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import com.dk.videoeditor.editor.EditorViewModel
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import com.dk.videoeditor.ui.DkApp
+import com.dk.videoeditor.ui.DownloaderNav
+import com.dk.videoeditor.ui.clipboardLink
 import com.dk.videoeditor.ui.theme.DkTheme
 
 class MainActivity : ComponentActivity() {
@@ -24,6 +30,26 @@ class MainActivity : ComponentActivity() {
         com.dk.videoeditor.engine.face.FaceLandmarker.init(this)
         com.dk.videoeditor.engine.render.FontLibrary.init(this)
         askNotifications()
+        // an export / download that Android stopped (or a phone restart) continues now
+        com.dk.videoeditor.background.BackgroundHelper.resumePending(this, fromBoot = false)
+        // first save: ask once to let DK run in the background (so a locked phone does not stop it)
+        lifecycleScope.launch {
+            com.dk.videoeditor.engine.export.BackgroundExport.state
+                .map { it is com.dk.videoeditor.engine.export.BackgroundExport.State.Running }
+                .distinctUntilChanged()
+                .collect { if (it) com.dk.videoeditor.background.BackgroundHelper.askOnce(this@MainActivity) }
+        }
+    }
+
+    /** A video link copied in another app: offer to download it when DK opens. */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus || vm.inEditor || DownloaderNav.link != null) return
+        val link = clipboardLink(this) ?: return
+        val prefs = getSharedPreferences("dk_dl", MODE_PRIVATE)
+        if (prefs.getString("last_clip", null) == link) return
+        prefs.edit().putString("last_clip", link).apply()
+        if (com.dk.videoeditor.downloader.MediaParser.isVideoSite(link)) DownloaderNav.link = link
     }
 
     /** Android 13+: the export progress / "video saved" notification needs this permission (asked once). */
@@ -45,6 +71,14 @@ class MainActivity : ComponentActivity() {
     /** Media shared to the app (Share / Open with / Edit with). */
     private fun handleShare(i: Intent?) {
         i ?: return
+        if (i.action == com.dk.videoeditor.downloader.DownloadService.ACTION_OPEN_DOWNLOADS) {
+            DownloaderNav.open = true; setIntent(Intent(Intent.ACTION_MAIN)); return
+        }
+        // a link (not a file) shared here: open the format picker
+        if (i.action == Intent.ACTION_SEND && i.type?.startsWith("text/") == true) {
+            com.dk.videoeditor.downloader.DownloadActivity.linkOf(i)?.let { DownloaderNav.link = it; DownloaderNav.open = true }
+            setIntent(Intent(Intent.ACTION_MAIN)); return
+        }
         val uris = LinkedHashSet<Uri>()
         @Suppress("DEPRECATION")
         when (i.action) {

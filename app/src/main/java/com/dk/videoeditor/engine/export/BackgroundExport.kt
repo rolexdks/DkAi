@@ -33,6 +33,11 @@ import kotlinx.coroutines.withTimeoutOrNull
  * Export that keeps running when you leave the app, switch apps or lock the phone:
  * the work runs in an app-wide scope (not tied to the screen), a foreground service with a
  * progress notification keeps the process alive and a wake lock keeps the CPU awake.
+ *
+ * If Android still stops the app (battery savers on Xiaomi / Vivo / Oppo…, or the phone is switched
+ * off / restarts), the export job is saved to a file and starts again by itself: when the service is
+ * restarted by the system (START_STICKY), after a reboot ([com.dk.videoeditor.background.BootReceiver])
+ * or the next time the app opens.
  */
 object BackgroundExport {
     sealed class State {
@@ -51,12 +56,43 @@ object BackgroundExport {
 
     val running get() = job?.isActive == true
 
-    fun start(context: Context, project: Project) {
+    private val json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true; encodeDefaults = false; allowSpecialFloatingPointValues = true }
+    private fun jobFile(c: Context) = java.io.File(c.applicationContext.filesDir, "export_job.json")
+    private fun jobPrefs(c: Context) = c.applicationContext.getSharedPreferences("dk_export_job", Context.MODE_PRIVATE)
+
+    /** An export that was started but did not finish (app killed / phone restarted). */
+    fun hasPendingJob(c: Context): Boolean = jobFile(c).exists()
+
+    /** Starts the saved export again (it begins from the start: a half-written video can't be continued). */
+    fun resume(context: Context, fromBoot: Boolean = false): Boolean {
+        if (running) return true
+        val app = context.applicationContext
+        val f = jobFile(app)
+        val project = runCatching { json.decodeFromString(Project.serializer(), f.readText()) }.getOrNull()
+        val tries = jobPrefs(app).getInt("tries", 0)
+        if (project == null || tries >= 3) {
+            f.delete()
+            if (project != null) ExportService.finish(app, State.Failed("एक्सपोर्ट 3 बार बीच में रुका। Settings > बैकग्राउंड में बैटरी पाबंदी हटाएँ और फिर से सेव करें।"))
+            return false
+        }
+        com.dk.videoeditor.background.BackgroundHelper.markKilled(app)
+        jobPrefs(app).edit().putInt("tries", tries + 1).apply()
+        start(app, project, resumed = true)
+        return true
+    }
+
+    fun start(context: Context, project: Project, resumed: Boolean = false) {
         if (running) return
         val app = context.applicationContext
+        if (!resumed) jobPrefs(app).edit().putInt("tries", 0).apply()
+        // saved first, so the export can start again if Android stops the app
+        runCatching {
+            val f = jobFile(app); val tmp = java.io.File(f.parentFile, f.name + ".tmp")
+            tmp.writeText(json.encodeToString(Project.serializer(), project)); tmp.renameTo(f)
+        }
         val e = ExportEngine(app)
         engine = e
-        _state.value = State.Running(0f, "तैयारी…")
+        _state.value = State.Running(0f, if (resumed) "फिर से शुरू हो रहा है…" else "तैयारी…")
         runCatching { ContextCompat.startForegroundService(app, Intent(app, ExportService::class.java)) }
         job = scope.launch {
             try {
@@ -73,6 +109,8 @@ object BackgroundExport {
                 _state.value = State.Failed(ex.message ?: ex.javaClass.simpleName)
             } finally {
                 engine = null
+                // finished, cancelled or a real error: nothing to restart any more
+                jobFile(app).delete()
                 ExportService.finish(app, _state.value)
             }
         }
@@ -103,8 +141,14 @@ class ExportService : Service() {
         super.onCreate()
         channel(this)
         val n = progressNotification(this, 0f, "वीडियो एक्सपोर्ट शुरू हो रहा है…")
-        if (Build.VERSION.SDK_INT >= 29) ServiceCompat.startForeground(this, ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
-        else startForeground(ID, n)
+        try {
+            if (Build.VERSION.SDK_INT >= 29) ServiceCompat.startForeground(this, ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            else startForeground(ID, n)
+        } catch (e: Exception) {
+            // Android 12+ can refuse a foreground start from the background: ask the user to tap once
+            resumeHint(this)
+            stopSelf(); return
+        }
         wake = (getSystemService(POWER_SERVICE) as PowerManager).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "DK:export").apply {
             setReferenceCounted(false); acquire(3 * 60 * 60 * 1000L)
         }
@@ -120,9 +164,13 @@ class ExportService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACTION_CANCEL) BackgroundExport.cancel()
-        if (!BackgroundExport.running && intent?.action != null) stopSelf()
-        return START_NOT_STICKY
+        when (intent?.action) {
+            ACTION_CANCEL -> BackgroundExport.cancel()
+            // null intent = Android restarted us after killing the app: continue the saved export
+            null, ACTION_RESUME -> if (!BackgroundExport.running && BackgroundExport.hasPendingJob(this)) BackgroundExport.resume(this)
+        }
+        if (!BackgroundExport.running) stopSelf()
+        return START_STICKY
     }
 
     // Swiping the app away from Recents does NOT stop the export.
@@ -140,6 +188,7 @@ class ExportService : Service() {
         private const val ID = 4101
         private const val ID_DONE = 4102
         const val ACTION_CANCEL = "com.dk.videoeditor.CANCEL_EXPORT"
+        const val ACTION_RESUME = "com.dk.videoeditor.RESUME_EXPORT"
 
         private fun nm(c: Context) = c.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 
@@ -160,11 +209,22 @@ class ExportService : Service() {
                 .setSmallIcon(R.drawable.ic_stat_dk)
                 .setContentTitle("DK: वीडियो सेव हो रहा है ${(p * 100).toInt()}%")
                 .setContentText("$label  ऐप बंद करें या फ़ोन लॉक करें, एक्सपोर्ट चलता रहेगा।")
+                .setStyle(NotificationCompat.BigTextStyle().bigText("$label\nऐप बंद करें, फ़ोन लॉक करें या स्क्रीन बंद करें, एक्सपोर्ट चलता रहेगा। फ़ोन रीस्टार्ट हुआ तो अपने आप फिर शुरू होगा।"))
                 .setProgress(100, (p * 100).toInt(), false)
                 .setOngoing(true).setOnlyAlertOnce(true).setSilent(true)
                 .setContentIntent(openApp(c))
                 .addAction(0, "रोकें", cancel)
                 .build()
+        }
+
+        /** Shown when Android did not allow continuing in the background: one tap continues. */
+        fun resumeHint(c: Context) {
+            channel(c)
+            val n = NotificationCompat.Builder(c, CH_DONE).setSmallIcon(R.drawable.ic_stat_dk).setAutoCancel(true)
+                .setContentTitle("वीडियो सेव अधूरा है")
+                .setContentText("जारी रखने के लिए टैप करें, एक्सपोर्ट अपने आप फिर शुरू होगा")
+                .setContentIntent(openApp(c)).build()
+            runCatching { nm(c).notify(ID_DONE, n) }
         }
 
         /** Shows the result notification and stops the service. */

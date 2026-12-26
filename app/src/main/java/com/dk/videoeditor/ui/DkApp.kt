@@ -21,8 +21,10 @@ fun DkApp(vm: EditorViewModel, tvm: ThumbViewModel) {
         tvm.open -> ThumbScreen(tvm)
         vm.inEditor -> EditorScreen(vm)
         settings -> SettingsScreen(onBack = { settings = false })
+        DownloaderNav.open -> DownloaderScreen(onBack = { DownloaderNav.open = false }, onEdit = { vm.pendingShare = listOf(it) })
         else -> HomeScreen(vm, tvm, onSettings = { settings = true })
     }
+    DownloadPickerOverlay()
     if (vm.pendingShare.isNotEmpty()) ShareDialog(vm, tvm)
     if (!vm.inEditor && !tvm.open) UpdatePopup(onOpenSettings = { settings = true })
 }
