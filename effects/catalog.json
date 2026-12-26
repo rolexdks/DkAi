@@ -1506,6 +1506,591 @@
    "sha": "195641f29f"
   },
   {
+   "id": "dslr_portrait",
+   "name": "DSLR Portrait",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4609278f2c"
+  },
+  {
+   "id": "dslr_bokeh",
+   "name": "DSLR Bokeh",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6b3cbb812d"
+  },
+  {
+   "id": "lens_blur",
+   "name": "Lens Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4b48227bf9"
+  },
+  {
+   "id": "bokeh_night",
+   "name": "Night Bokeh",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8cefd4938c"
+  },
+  {
+   "id": "bokeh_hex",
+   "name": "Hex Bokeh",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7816ab3894"
+  },
+  {
+   "id": "anamorphic_bokeh",
+   "name": "Anamorphic Bokeh",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d8b7dbab88"
+  },
+  {
+   "id": "rack_focus",
+   "name": "Rack Focus",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d686ae75ff"
+  },
+  {
+   "id": "focus_in",
+   "name": "Focus In",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 2000,
+   "sha": "ed1fc7bcb1"
+  },
+  {
+   "id": "focus_out",
+   "name": "Focus Out",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 2000,
+   "sha": "820d34bba4"
+  },
+  {
+   "id": "focus_pull_lr",
+   "name": "Focus Pull Sweep",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a15f0c3722"
+  },
+  {
+   "id": "tilt_shift_dslr",
+   "name": "Tilt Shift DSLR",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c2b185678b"
+  },
+  {
+   "id": "tilt_shift_v",
+   "name": "Tilt Shift Vertical",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9ef4f745ed"
+  },
+  {
+   "id": "iris_blur",
+   "name": "Iris Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dd047c06a8"
+  },
+  {
+   "id": "macro_focus",
+   "name": "Macro Focus",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0425666ac3"
+  },
+  {
+   "id": "depth_top",
+   "name": "Depth Blur Top",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "700f88ec51"
+  },
+  {
+   "id": "depth_bottom",
+   "name": "Depth Blur Bottom",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "476f52e85d"
+  },
+  {
+   "id": "edge_blur",
+   "name": "Edge Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ab96156b5b"
+  },
+  {
+   "id": "soft_blur",
+   "name": "Soft Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dffb1dea72"
+  },
+  {
+   "id": "heavy_blur",
+   "name": "Heavy Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "80b89c973e"
+  },
+  {
+   "id": "frosted_glass",
+   "name": "Frosted Glass",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "69f76812f8"
+  },
+  {
+   "id": "rain_glass",
+   "name": "Rain On Glass",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 4000,
+   "sha": "d473450f35"
+  },
+  {
+   "id": "motion_blur_h",
+   "name": "Motion Blur Horizontal",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7e54544e27"
+  },
+  {
+   "id": "motion_blur_v",
+   "name": "Motion Blur Vertical",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c1fbfcaf5"
+  },
+  {
+   "id": "motion_blur_diag",
+   "name": "Motion Blur Diagonal",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "273d2d4953"
+  },
+  {
+   "id": "spin_blur_fx",
+   "name": "Spin Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e29a8dce7c"
+  },
+  {
+   "id": "zoom_blur_beat",
+   "name": "Zoom Blur Beat",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ac013774d7"
+  },
+  {
+   "id": "chroma_blur",
+   "name": "Chroma Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f0af526192"
+  },
+  {
+   "id": "shake_blur",
+   "name": "Shake Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6cf94ac20e"
+  },
+  {
+   "id": "ghost_trail",
+   "name": "Ghost Trail",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2b48ec4e5b"
+  },
+  {
+   "id": "swirl_blur",
+   "name": "Swirl Blur",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e1409a36e8"
+  },
+  {
+   "id": "blur_reveal",
+   "name": "Blur Reveal",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 2000,
+   "sha": "c79e5ce9e5"
+  },
+  {
+   "id": "lens_breathing",
+   "name": "Lens Breathing",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "54bb7c096e"
+  },
+  {
+   "id": "cinema_dof",
+   "name": "Cinema Depth",
+   "category": "video",
+   "group": "Blur / DSLR",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0ef21f9ce5"
+  },
+  {
+   "id": "pro_mist",
+   "name": "Pro Mist",
+   "category": "video",
+   "group": "Glow",
+   "mask": false,
+   "ms": 3000,
+   "sha": "004cd32725"
+  },
+  {
+   "id": "black_mist",
+   "name": "Black Mist",
+   "category": "video",
+   "group": "Glow",
+   "mask": false,
+   "ms": 3000,
+   "sha": "67d50cb9f9"
+  },
+  {
+   "id": "orton_glow",
+   "name": "Orton Glow",
+   "category": "video",
+   "group": "Glow",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ef51bcaf1b"
+  },
+  {
+   "id": "dream_haze",
+   "name": "Dream Haze",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8ca841c2af"
+  },
+  {
+   "id": "heavy_hd",
+   "name": "Heavy HD",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c4a31ddb56"
+  },
+  {
+   "id": "hd_4k_clarity",
+   "name": "4K Clarity",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f7e43bdb33"
+  },
+  {
+   "id": "slowmo_glow",
+   "name": "SlowMo Glow",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f669e3ad01"
+  },
+  {
+   "id": "velocity_blur",
+   "name": "Velocity Blur",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d56ccdc097"
+  },
+  {
+   "id": "beat_zoom_blur",
+   "name": "Beat Zoom Blur",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "44fcce563d"
+  },
+  {
+   "id": "rgb_beat_shake",
+   "name": "RGB Beat Shake",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "584f0b49f4"
+  },
+  {
+   "id": "freeze_flash",
+   "name": "Freeze Flash",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2f53edb7ed"
+  },
+  {
+   "id": "strobe_bw",
+   "name": "Strobe B&W",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2d88ae46ed"
+  },
+  {
+   "id": "handheld_cam",
+   "name": "Handheld Camera",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 4000,
+   "sha": "65f1d32ffe"
+  },
+  {
+   "id": "earthquake_blur",
+   "name": "Earthquake Blur",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d4a894c84c"
+  },
+  {
+   "id": "zoom_lens_3x",
+   "name": "Zoom Lens",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 4000,
+   "sha": "bc896a41fa"
+  },
+  {
+   "id": "flash_zoom_out",
+   "name": "Flash Zoom Out",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 1500,
+   "sha": "f11a25c258"
+  },
+  {
+   "id": "glow_flicker",
+   "name": "Glow Flicker",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5964300c9c"
+  },
+  {
+   "id": "vignette_pulse",
+   "name": "Vignette Pulse",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4cd44300e8"
+  },
+  {
+   "id": "sad_vibe",
+   "name": "Sad Vibe",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2f9eb33335"
+  },
+  {
+   "id": "gangster_vibe",
+   "name": "Gangster Vibe",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5ab101329d"
+  },
+  {
+   "id": "the_end",
+   "name": "The End",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 2500,
+   "sha": "7fba6d2b93"
+  },
+  {
+   "id": "live_photo",
+   "name": "Live Photo",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 2000,
+   "sha": "e099d78644"
+  },
+  {
+   "id": "stop_motion",
+   "name": "Stop Motion",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "45908776d4"
+  },
+  {
+   "id": "sun_flare_sweep",
+   "name": "Sun Flare Sweep",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 4000,
+   "sha": "6f446bb3ca"
+  },
+  {
+   "id": "film_flash",
+   "name": "Film Flash",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b396d2363b"
+  },
+  {
+   "id": "shine_sweep",
+   "name": "Shine Sweep",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "70a1abc90a"
+  },
+  {
+   "id": "edge_neon_beat",
+   "name": "Neon Edge Beat",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ccbd094f6b"
+  },
+  {
+   "id": "love_bokeh",
+   "name": "Love Bokeh",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 4000,
+   "sha": "7de2b6265f"
+  },
+  {
+   "id": "gold_bokeh_rain",
+   "name": "Gold Bokeh Rain",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 4000,
+   "sha": "533019fb0e"
+  },
+  {
+   "id": "pixel_shake",
+   "name": "Pixel Shake",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "026c022e2b"
+  },
+  {
+   "id": "cinematic_teal",
+   "name": "Cinematic Teal Orange",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1f21741cab"
+  },
+  {
+   "id": "glow_portrait",
+   "name": "Glow Portrait",
+   "category": "video",
+   "group": "Trending",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5ecbeb25e0"
+  },
+  {
    "id": "body_outline_white",
    "name": "White Outline",
    "category": "body",
@@ -1792,6 +2377,60 @@
    "mask": true,
    "ms": 4000,
    "sha": "ce28fca428"
+  },
+  {
+   "id": "body_dslr",
+   "name": "DSLR Background Blur",
+   "category": "body",
+   "group": "DSLR",
+   "mask": true,
+   "ms": 4000,
+   "sha": "360ae550fd"
+  },
+  {
+   "id": "body_dslr_bokeh",
+   "name": "DSLR Bokeh Lights",
+   "category": "body",
+   "group": "DSLR",
+   "mask": true,
+   "ms": 4000,
+   "sha": "6c373d88cb"
+  },
+  {
+   "id": "body_dslr_bw",
+   "name": "DSLR B&W Background",
+   "category": "body",
+   "group": "DSLR",
+   "mask": true,
+   "ms": 4000,
+   "sha": "4605a4f8c4"
+  },
+  {
+   "id": "body_focus_pull",
+   "name": "Focus Pull Subject",
+   "category": "body",
+   "group": "DSLR",
+   "mask": true,
+   "ms": 4000,
+   "sha": "6486aeec6c"
+  },
+  {
+   "id": "body_spot_blur",
+   "name": "Spotlight Subject",
+   "category": "body",
+   "group": "DSLR",
+   "mask": true,
+   "ms": 4000,
+   "sha": "a19a5e5ab0"
+  },
+  {
+   "id": "body_tilt_bokeh",
+   "name": "Creamy Portrait",
+   "category": "body",
+   "group": "DSLR",
+   "mask": true,
+   "ms": 4000,
+   "sha": "3ed10f44d7"
   },
   {
    "id": "ph_kenburns_in",

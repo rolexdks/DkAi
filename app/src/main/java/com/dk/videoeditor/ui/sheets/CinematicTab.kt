@@ -72,7 +72,7 @@ private fun RenderTile(label: String, style: TextStyle, selected: Boolean, clock
     }
 }
 
-/** "Cinematic" tab: 160 light + motion titles in categories, plus the classic looks. */
+/** "Cinematic" tab: 560 light + motion titles in categories, plus the classic looks. */
 @Composable
 internal fun CinematicTab(st: TextStyle, onPick: (CinematicPreset) -> Unit, onClassic: (TextPreset) -> Unit) {
     val ctx = LocalContext.current
@@ -83,7 +83,7 @@ internal fun CinematicTab(st: TextStyle, onPick: (CinematicPreset) -> Unit, onCl
     Column(Modifier.fillMaxSize()) {
         HindiInfo("एक टैप में फ़िल्मी टाइटल: हर स्टाइल में अलग रोशनी (लाइट स्वीप, लेंस फ्लेयर, स्पॉटलाइट, नियॉन, किरणें) और अलग एनिमेशन है। ऊपर ↕ बटन से पूरी स्क्रीन पर खोलें। रोशनी का रंग 'Animation › रोशनी' में बदलें।")
         ChipRow { CINEMATIC_CATEGORIES.forEach { c -> Chip(c, cat == c) { cat = c } } }
-        val list = remember(cat) { if (cat == "सभी") CINEMATIC_PRESETS else CINEMATIC_PRESETS.filter { it.category == cat } }
+        val list = remember(cat) { if (cat == "सभी") CINEMATIC_PRESETS else CINEMATIC_PRESETS.filter { cat in it.tags } }
         LazyVerticalGrid(GridCells.Adaptive(108.dp), Modifier.fillMaxWidth().weight(1f)) {
             if (cat != "क्लासिक") items(list, key = { it.id }) { p ->
                 val look = remember(p.id) { p.style(TextStyle()) }

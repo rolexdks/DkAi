@@ -22,10 +22,10 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri >/dev/null
           pip install -q moderngl pillow numpy
-          python3 effects/tools/preview.py $(python3 -c "import json;print(' '.join(e['id'] for e in json.load(open('effects/catalog.json'))['effects'] if e['id'].startswith('d3_')))") || true
+          python3 effects/tools/preview.py $(python3 -c "import json,os;print(' '.join(e['id'] for e in json.load(open('effects/catalog.json'))['effects'] if not os.path.exists('effects/preview/'+e['id']+'.jpg')))") || true
       - uses: actions/upload-artifact@v4
         with:
           name: shots
           path: |
             app/build/shots/*.png
-            effects/preview/d3_*.jpg
+            effects/preview/*.jpg
