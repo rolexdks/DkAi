@@ -185,6 +185,9 @@ suspend fun loadThumb(url: String?): Bitmap? = if (url == null) null else withCo
  */
 @Composable
 fun DownloadPicker(url: String, onClose: () -> Unit, onStarted: (DlJob) -> Unit, modifier: Modifier = Modifier) {
+    // video plays only inside its own app (DiskWala…): say so and open that app
+    val appOnly = remember(url) { AppOnly.of(url) }
+    if (appOnly != null) { AppOnlyCard(appOnly, url, onClose, modifier); return }
     val ctx = LocalContext.current
     var info by remember(url) { mutableStateOf<MediaInfo?>(InfoCache.get(url)) }
     var preview by remember(url) { mutableStateOf<QuickPreview?>(null) }

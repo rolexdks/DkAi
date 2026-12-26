@@ -80,4 +80,11 @@ class DownloaderTest {
         assertEquals("dQw4w9WgXcQ", com.dk.videoeditor.downloader.youTubeId("https://www.youtube.com/shorts/dQw4w9WgXcQ"))
         assertTrue(com.dk.videoeditor.downloader.isYouTube("https://m.youtube.com/watch?v=dQw4w9WgXcQ"))
     }
+
+    @Test fun diskWalaOpensInItsApp() {
+        val A = com.dk.videoeditor.downloader.AppOnly
+        assertEquals("com.diskwalaapp", A.of("https://www.diskwala.com/app/6b2e8cded1b63d653e3c53a1")?.pkg)
+        assertNull(A.of("https://www.instagram.com/reel/abc/"))
+        assertNull(A.of("not a link"))
+    }
 }
