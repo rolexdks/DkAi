@@ -52,8 +52,11 @@ class EditTemplate(
     /** Gentle push-in on video shots (feels like a moving camera). */
     val videoPush: Float = 0f,
     val accent: Long = 0xFFFFD60A,
+    /** Playback speed for video shots (0.5 = slow motion like the viral SlowMo edits), photos stay as they are. */
+    val speed: Float = 1f,
 ) {
     val tags: List<String> get() = buildList {
+        if (speed < 0.99f) add("स्लो-मो")
         if (beatSync) add("बीट-सिंक")
         if (transitions.any { it in THREE_D }) add("3D")
         if (lut != null) add("फ़िल्म रंग")
@@ -91,7 +94,7 @@ data class TemplateOptions(
 )
 
 val TEMPLATE_CATEGORIES = listOf(
-    "सभी", "ट्रेंडिंग", "सिनेमैटिक", "व्लॉग / ट्रैवल", "शादी / प्यार", "त्योहार / भक्ति", "बर्थडे / पार्टी",
+    "सभी", "ट्रेंडिंग", "स्लो-मो", "सिनेमैटिक", "व्लॉग / ट्रैवल", "शादी / प्यार", "त्योहार / भक्ति", "बर्थडे / पार्टी",
     "एक्शन / स्पोर्ट्स", "3D", "विंटेज / रेट्रो", "मूडी / सैड", "नेचर", "बिज़नेस / न्यूज़",
 )
 
@@ -299,6 +302,86 @@ val EDIT_TEMPLATES: List<EditTemplate> = listOf(
     EditTemplate("x_corporate", "कॉर्पोरेट", "बिज़नेस / न्यूज़", "प्रोफ़ेशनल: साफ़ ठंडा रंग, मिनिमल टाइटल, स्मूद स्लाइड",
         "cool_steel", 0.7f, listOf(SLIDE_LEFT, DISSOLVE, WIPE), 600, S, 3200,
         title = "c26_4", titleText = "OUR STORY", end = "c18_1", endText = "Thank you", accent = 0xFF00B8D4),
+    // ---------------- स्लो-मो (viral SlowMo edits)
+    EditTemplate("sm_slowmo", "स्लो मोशन", "स्लो-मो", "हर शॉट आधी स्पीड पर, हल्का ग्लो और स्मूद ब्लर ट्रांज़िशन",
+        "viv_clean", 0.8f, listOf(DISSOLVE, BLUR, DREAM), 700, S, 2600,
+        title = "c18_3", titleText = "slow down", wholeFx = "slowmo_glow", cutSfx = "swoosh", speed = 0.5f, accent = 0xFFFFFFFF),
+    EditTemplate("sm_viral", "वायरल स्लो-मो", "स्लो-मो", "स्लो-मो + बीट पर वेलोसिटी ब्लर और फ्लैश - रील वाला ट्रेंड",
+        "viv_reel", 0.9f, listOf(FLASH, CROSS_ZOOM, WHIP_LEFT), 350, STRONG, 1800,
+        title = "c4_2", titleText = "VIBE", wholeFx = "heavy_hd", cutFx = "velocity_blur", cutSfx = "whoosh_fast", speed = 0.5f, accent = 0xFFFF3FA4),
+    EditTemplate("sm_heavy_hd", "हेवी HD स्लो-मो", "स्लो-मो", "4K जैसी साफ़ डिटेल, गहरे रंग और धीमी चाल",
+        "hd_4k_ultra", 0.9f, listOf(CROSS_ZOOM, DISSOLVE, ZOOM_IN), 500, S, 2400,
+        title = "c2_1", titleText = "HD", wholeFx = "hd_4k_clarity", cutFx = "zoom_blur_beat", cutSfx = "whoosh_fast", speed = 0.5f, accent = 0xFF7FF6FF),
+    EditTemplate("sm_sad", "सैड स्लो-मो", "स्लो-मो", "नीले-ग्रे रंग, किनारों पर ब्लर और धीमे फेड",
+        "mo_sad", 0.85f, listOf(DISSOLVE, FADE_BLACK, DREAM), 900, S, 3000,
+        title = "c18_0", titleText = "alone", wholeFx = "sad_vibe", introSfx = "drone", speed = 0.5f, accent = 0xFF90A4AE),
+    EditTemplate("sm_new_trend", "न्यू ट्रेंड स्लो-मो", "स्लो-मो", "स्लो-मो के बीच बीट पर ज़ूम-ब्लर झटका",
+        "viv_punch", 0.85f, listOf(ZOOM_IN, WHIP_RIGHT, SPIN_BLUR), 400, STRONG, 2000,
+        title = "c8_2", titleText = "NEW TREND", cutFx = "beat_zoom_blur", cutSfx = "swipe", speed = 0.6f, accent = 0xFFFF5252),
+    EditTemplate("sm_dslr", "DSLR स्लो-मो", "स्लो-मो", "कैमरे जैसा बैकग्राउंड ब्लर (बोकेह) और धीमी चाल",
+        "por_natural", 0.8f, listOf(BOKEH, DISSOLVE, LUMA), 700, S, 2800,
+        title = "c24_1", titleText = "Portrait", wholeFx = "dslr_portrait", introFx = "focus_in", speed = 0.5f, accent = 0xFFFFF1D6),
+    EditTemplate("sm_glow", "ग्लो स्लो-मो", "स्लो-मो", "चमकता चेहरा, सॉफ्ट ग्लो, 0.75x स्पीड",
+        "por_glow", 0.85f, listOf(BOKEH, OVEREXPOSE, DISSOLVE), 600, S, 2400,
+        title = "c14_1", titleText = "Glow", wholeFx = "glow_portrait", cutSfx = "swoosh", speed = 0.75f, accent = 0xFFFFB6D9),
+
+    // ---------------- ट्रेंडिंग (more)
+    EditTemplate("t_insta_trend", "इंस्टाग्राम ट्रेंडिंग", "ट्रेंडिंग", "तेज़ बीट कट, RGB शेक और ज़ूम-ब्लर",
+        "viv_insta", 0.85f, listOf(WHIP_LEFT, CROSS_ZOOM, CHROMA, WHIP_UP), 300, STRONG, 1100,
+        title = "c5_2", titleText = "TRENDING", cutFx = "rgb_beat_shake", introFx = "flash_zoom_out", cutSfx = "swipe", videoPush = 0.05f, accent = 0xFFFF3FA4),
+    EditTemplate("t_4k_trend", "4K ट्रेंडिंग", "ट्रेंडिंग", "4K क्लैरिटी, पंची कलर और साफ़ कट",
+        "hd_4k_crisp", 0.9f, listOf(CROSS_ZOOM, SLIDE_LEFT, ZOOM_IN), 400, S, 1800,
+        title = "c2_3", titleText = "4K", wholeFx = "hd_4k_clarity", cutSfx = "whoosh_fast", accent = 0xFF7FF6FF),
+    EditTemplate("t_gangster", "गैंगस्टर वाइब", "ट्रेंडिंग", "डार्क कॉन्ट्रास्ट, ग्रेन, व्हिप पैन और ब्राम साउंड",
+        "cine_thriller", 0.9f, listOf(WHIP_LEFT, FADE_BLACK, WHIP_RIGHT), 350, STRONG, 1600,
+        title = "c11_2", titleText = "BOSS", wholeFx = "gangster_vibe", cutFx = "earthquake_blur", introSfx = "braam", cutSfx = "impact", speed = 0.8f, accent = 0xFFB0BEC5),
+    EditTemplate("t_the_end", "द एंड", "ट्रेंडिंग", "आख़िर में धीरे-धीरे ब्लैक-एंड-व्हाइट होकर खत्म",
+        "cine_epic", 0.85f, listOf(DISSOLVE, FADE_BLACK, LIGHT_LEAK), 700, S, 2600,
+        title = "c3_1", titleText = "MEMORIES", end = "c0_3", endText = "THE END", outroFx = "the_end", introSfx = "riser", accent = 0xFFFFFFFF),
+    EditTemplate("t_stop_motion", "स्टॉप मोशन", "ट्रेंडिंग", "छोटे-छोटे झटकेदार शॉट, स्टॉप-मोशन जैसा",
+        "film_analog", 0.8f, listOf(FLASH), 200, STRONG, 700,
+        title = "c22_0", titleText = "STOP", wholeFx = "stop_motion", cutSfx = "click", accent = 0xFFFFC46B),
+    EditTemplate("t_live_photo", "लाइव फोटो", "ट्रेंडिंग", "हर फोटो/शॉट धुंधले से साफ़ होकर ज़िंदा होता है",
+        "soft_air", 0.8f, listOf(DISSOLVE, ZOOM_OUT, BOKEH), 600, S, 2200,
+        title = "c18_2", titleText = "live", cutFx = "live_photo", cutSfx = "shutter", accent = 0xFFFFFFFF),
+    EditTemplate("t_five_clip", "5 क्लिप एडिट", "ट्रेंडिंग", "5 शॉट की तेज़ कहानी, क्रॉस-ज़ूम और व्हिप",
+        "viv_pop", 0.85f, listOf(CROSS_ZOOM, WHIP_LEFT, ZOOM_IN, WHIP_UP, FLASH), 350, STRONG, 1600,
+        title = "c26_2", titleText = "5 MOMENTS", cutFx = "zoom_blur_beat", cutSfx = "whoosh_fast", accent = 0xFFFFD60A),
+    EditTemplate("t_handheld", "हैंडहेल्ड व्लॉग", "ट्रेंडिंग", "हाथ में कैमरे जैसा हल्का हिलना, नैचुरल रंग",
+        "lively", 0.8f, listOf(SLIDE_LEFT, WHIP_RIGHT, DISSOLVE), 450, S, 2200,
+        title = "c18_1", titleText = "vlog", wholeFx = "handheld_cam", cutSfx = "swipe", accent = 0xFF8BC34A),
+    EditTemplate("t_freeze_flash", "फ्रीज़ फ्लैश", "ट्रेंडिंग", "हर कट पर ब्लैक-एंड-व्हाइट फ्लैश और ज़ूम",
+        "viv_sharp", 0.85f, listOf(FLASH, ZOOM_IN, OVEREXPOSE), 300, STRONG, 1500,
+        title = "c0_4", titleText = "FREEZE", cutFx = "freeze_flash", cutSfx = "shutter", accent = 0xFFFFFFFF),
+    EditTemplate("t_neon_edge", "नियॉन एज बीट", "ट्रेंडिंग", "बीट पर चमकती नियॉन आउटलाइन",
+        "night_neon", 0.85f, listOf(GLITCH, CHROMA, PRISM), 350, STRONG, 1400,
+        title = "c5_4", titleText = "NEON", cutFx = "edge_neon_beat", cutSfx = "glitch", accent = 0xFF00E5FF),
+    EditTemplate("t_shine", "शाइन स्वीप", "ट्रेंडिंग", "चमकती रोशनी की पट्टी और सनफ्लेयर",
+        "golden", 0.8f, listOf(LIGHT_LEAK, LENS_FLARE, DISSOLVE), 600, S, 2200,
+        title = "c1_2", titleText = "SHINE", wholeFx = "shine_sweep", introFx = "sun_flare_sweep", cutSfx = "swoosh", accent = 0xFFFFE08A),
+
+    // ---------------- DSLR / सिनेमैटिक (more)
+    EditTemplate("c_dslr_cinema", "DSLR सिनेमा", "सिनेमैटिक", "बैकग्राउंड बोकेह ब्लर, ब्लैक बार और टील-ऑरेंज",
+        "teal_orange", 0.85f, listOf(FADE_BLACK, BOKEH, DISSOLVE), 800, S, 3000,
+        title = "c0_1", titleText = "CINEMATIC", wholeFx = "cinema_dof", introFx = "focus_in", introSfx = "boom", videoPush = 0.05f, accent = 0xFFFFB347),
+    EditTemplate("c_pro_mist", "प्रो मिस्ट फ़िल्म", "सिनेमैटिक", "कैमरा फ़िल्टर जैसी नरम रोशनी, फ़िल्म रंग",
+        "film_portra", 0.85f, listOf(DISSOLVE, LIGHT_LEAK, FILM_BURN), 800, S, 3000,
+        title = "c24_0", titleText = "Golden Days", wholeFx = "pro_mist", introSfx = "drone", videoPush = 0.05f, accent = 0xFFFFF1D6),
+    EditTemplate("c_rack_focus", "रैक फोकस", "सिनेमैटिक", "फोकस आगे-पीछे खिसकता है, फ़िल्म जैसा",
+        "cine_hollywood", 0.85f, listOf(BOKEH, DISSOLVE, LUMA), 800, S, 3000,
+        title = "c3_2", titleText = "FOCUS", wholeFx = "rack_focus", introSfx = "riser", accent = 0xFFFFE08A),
+    EditTemplate("v_tilt_shift", "मिनिएचर सिटी", "व्लॉग / ट्रैवल", "टिल्ट-शिफ्ट ब्लर: शहर खिलौने जैसा दिखे",
+        "viv_summer", 0.85f, listOf(SLIDE_LEFT, CROSS_ZOOM, DISSOLVE), 500, S, 2200,
+        title = "c26_1", titleText = "TINY CITY", wholeFx = "tilt_shift_dslr", cutSfx = "swipe", accent = 0xFF8BC34A),
+    EditTemplate("w_dslr_wedding", "DSLR वेडिंग", "शादी / प्यार", "बोकेह लाइट, सुनहरी बारिश और धीमी चाल",
+        "wed_golden", 0.85f, listOf(BOKEH, DISSOLVE, LIGHT_LEAK), 900, S, 3200,
+        title = "c7_0", titleText = "शुभ विवाह", end = "c25_0", endText = "धन्यवाद", wholeFx = "gold_bokeh_rain", introFx = "dslr_bokeh", introSfx = "ding", speed = 0.7f, accent = 0xFFE8C66A),
+    EditTemplate("w_love_bokeh", "लव बोकेह", "शादी / प्यार", "दिल वाले बोकेह और गुलाबी सॉफ्ट रंग",
+        "wed_pastel", 0.85f, listOf(HEART, DISSOLVE, BOKEH), 700, S, 2800,
+        title = "c14_0", titleText = "Forever", wholeFx = "love_bokeh", cutSfx = "swoosh", speed = 0.8f, accent = 0xFFFFB6D9),
+    EditTemplate("p_strobe", "स्ट्रोब पार्टी", "बर्थडे / पार्टी", "बीट पर ब्लैक-एंड-व्हाइट स्ट्रोब और तेज़ कट",
+        "night_party", 0.85f, listOf(FLASH, GLITCH, ZOOM_IN), 300, STRONG, 1200,
+        title = "c21_2", titleText = "PARTY", cutFx = "strobe_bw", cutSfx = "impact", accent = 0xFFFF2D95),
 )
 
 /** Pure builder (unit-tested): applies [t] to [base]. */
@@ -331,6 +414,7 @@ object TemplateEngine {
         val clips = base.clips.mapIndexed { i, c0 ->
             var c = if (t.lut != null && lutPath != null) c0.copy(filterId = "none", lutId = t.lut, lutPath = lutPath, lutIntensity = 0.85f)
             else c0.copy(filterId = t.filter, filterIntensity = t.filterK, lutId = null, lutPath = null)
+            if (!c.isPhoto && t.speed in 0.2f..0.99f && kotlin.math.abs(c.speed - 1f) < 0.01f) c = c.copy(speed = t.speed)
             var want: Long? = null
             if (o.autoCut && t.paceMs > 0) want = t.paceMs
             if (c.isPhoto && want == null) want = if (t.paceMs > 0) t.paceMs else c.durationMs
