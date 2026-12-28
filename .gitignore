@@ -6,3 +6,6 @@ local.properties
 .DS_Store
 captures/
 __pycache__/
+tools/ffmpeg/.work/
+# FFmpeg program is built by CI (.github/actions/dk-ffmpeg), not committed
+app/src/main/jniLibs/*/libdkffmpeg.so

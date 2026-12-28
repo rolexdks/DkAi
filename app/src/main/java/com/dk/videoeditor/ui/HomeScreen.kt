@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -106,6 +107,23 @@ fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel
             }
         }
         Spacer(Modifier.height(10.dp))
+        // DK Voice Studio (record + clean voice, offline)
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(DkColors.Panel)
+                .border(1.dp, DkColors.Panel3, RoundedCornerShape(16.dp))
+                .clickable { com.dk.videoeditor.voice.VoiceNav.open = true }.padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(0xFFFF3B30)), contentAlignment = Alignment.Center) {
+                Icon(androidx.compose.material.icons.Icons.Default.Mic, null, tint = Color.White)
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text("DK Voice Studio", color = DkColors.Text, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text("आवाज़ रिकॉर्ड करें, फ़ाइल से आवाज़ लाएँ, WAV / MP3 / M4A में निकालें", color = DkColors.TextDim, fontSize = 12.sp, lineHeight = 15.sp)
+            }
+        }
+        Spacer(Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (section == 0) TextButton(onClick = { vm.newProject() }) { Text("Empty video project", color = DkColors.TextDim) }
             else TextButton(onClick = { tvm.newDesign() }) { Text("Blank thumbnail canvas", color = DkColors.TextDim) }
