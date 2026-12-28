@@ -9,9 +9,12 @@ import java.io.File
 
 /**
  * Plays a clip list straight from the source WAVs (nothing is rendered first, so it starts at once
- * even on long projects). 48 kHz float AudioTrack, one small buffer.
+ * even on long projects). 48 kHz float AudioTrack, one small buffer. The audio goes through the same
+ * [MixStream] as the export (studio chain + music + ducking), [live] changes are heard at once.
  */
 class VoicePlayer {
+    /** Studio settings read by the audio thread; null in [play] = raw clip list (takes, single parts). */
+    val live = VoiceLive()
     private val _playing = MutableStateFlow(false)
     val playing: StateFlow<Boolean> = _playing
     /** Position in frames of the clip list. */
@@ -20,15 +23,27 @@ class VoicePlayer {
     @Volatile private var stopFlag = false
     private var worker: Thread? = null
 
-    fun play(project: VoiceProject, srcDir: File, from: Long = 0) {
+    fun play(project: VoiceProject, srcDir: File, from: Long = 0, studio: Boolean = false) {
         stop()
         if (project.durationFrames <= 0) return
         stopFlag = false
         _playing.value = true
-        worker = Thread({ run(project, srcDir, from) }, "dk-voice-play").apply { start() }
+        worker = Thread({ run(project, srcDir, from, studio) }, "dk-voice-play").apply { start() }
     }
 
-    private fun run(project: VoiceProject, srcDir: File, from: Long) {
+    /** One stream interface for raw parts and the full studio mix. */
+    private interface Source : AutoCloseable { fun read(dst: FloatArray, n: Int): Int; val inPos: Long }
+
+    private fun open(project: VoiceProject, srcDir: File, from: Long, studio: Boolean): Source =
+        if (studio) {
+            val m = MixStream(project, srcDir, live).also { it.seek(from) }
+            object : Source { override fun read(dst: FloatArray, n: Int) = m.read(dst, n); override val inPos get() = m.inputPosition; override fun close() = m.close() }
+        } else {
+            val c = ClipStream(project, srcDir).also { it.seek(from) }
+            object : Source { override fun read(dst: FloatArray, n: Int) = c.read(dst, n); override val inPos get() = c.position; override fun close() = c.close() }
+        }
+
+    private fun run(project: VoiceProject, srcDir: File, from: Long, studio: Boolean) {
         val min = AudioTrack.getMinBufferSize(VoiceFormat.SR, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_FLOAT)
         val track = runCatching {
             AudioTrack.Builder()
@@ -40,9 +55,18 @@ class VoicePlayer {
         }.getOrNull()
         if (track == null) { _playing.value = false; return }
         try {
-            ClipStream(project, srcDir).use { s ->
-                s.seek(from)
-                val start = s.position
+            open(project, srcDir, from, studio).use { s ->
+                // output frame -> timeline frame (with "स्पीड" the two differ), so the playhead stays exact
+                val marks = ArrayDeque<LongArray>()
+                marks.addLast(longArrayOf(0, from))
+                var written = 0L
+                fun shown(head: Long): Long {
+                    while (marks.size > 1 && marks.elementAt(1)[0] <= head) marks.removeFirst()
+                    val a = marks.first()
+                    val b = marks.elementAtOrNull(1) ?: return a[1]
+                    val f = (head - a[0]).toDouble() / (b[0] - a[0]).coerceAtLeast(1)
+                    return a[1] + ((b[1] - a[1]) * f).toLong()
+                }
                 val buf = FloatArray(2048)
                 track.play()
                 while (!stopFlag) {
@@ -54,16 +78,17 @@ class VoicePlayer {
                         if (w <= 0) break
                         off += w
                     }
-                    _pos.value = start + track.playbackHeadPosition.toLong()
+                    written += n
+                    marks.addLast(longArrayOf(written, s.inPos))
+                    _pos.value = shown(track.playbackHeadPosition.toLong())
                 }
                 // let the last buffer play out
                 if (!stopFlag) {
-                    val end = s.position
                     var guard = 0
-                    while (!stopFlag && start + track.playbackHeadPosition < end && guard++ < 200) {
-                        _pos.value = start + track.playbackHeadPosition.toLong(); Thread.sleep(10)
+                    while (!stopFlag && track.playbackHeadPosition < written && guard++ < 200) {
+                        _pos.value = shown(track.playbackHeadPosition.toLong()); Thread.sleep(10)
                     }
-                    _pos.value = end
+                    _pos.value = s.inPos
                 }
             }
         } catch (_: Throwable) {

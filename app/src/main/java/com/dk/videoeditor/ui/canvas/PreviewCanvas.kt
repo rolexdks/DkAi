@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FitScreen
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.material.icons.filled.Compare
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Icon
@@ -76,24 +77,12 @@ fun PreviewCanvas(
     Box(modifier.background(Color.Black), contentAlignment = Alignment.Center) {
         Box(Modifier.aspectRatio(aspect, matchHeightConstraintsFirst = aspect < 1f).clipToBounds().background(Color(0xFF0B0B0C))) {
             VideoSurface(vm)
+            BridgeLayer(vm)
             StillLayer(vm)
             LocalPreviewPlaceholder.current?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
             OverlayLayer(vm, editingTextId, doodle)
         }
-        if (p.clips.isNotEmpty() && doodle == null) PreviewQualityChip(vm, Modifier.align(Alignment.BottomStart).padding(8.dp))
-        if (p.clips.isNotEmpty() && doodle == null) LookBadge(vm, Modifier.align(Alignment.TopStart).padding(8.dp))
-        if (p.clips.isNotEmpty() && doodle == null) {
-            val filled = vm.isClipFilled()
-            Row(
-                Modifier.align(Alignment.BottomEnd).padding(8.dp)
-                    .clip(RoundedCornerShape(14.dp)).background(Color(0xCC1C1C1E))
-                    .clickable { vm.toggleFit() }.padding(horizontal = 10.dp, vertical = 5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(if (filled) Icons.Default.FitScreen else Icons.Default.Fullscreen, null, tint = DkColors.Yellow, modifier = Modifier.size(16.dp))
-                Text(if (filled) " Fit" else " Fill", color = Color.White, fontSize = 12.sp)
-            }
-        }
+        // 100% clean preview: quality, Fit/Fill and Before/After live in the controls bar below the video
     }
 }
 
@@ -112,6 +101,25 @@ private fun StillLayer(vm: EditorViewModel) {
     AndroidView(
         factory = { c -> StillPreviewView(c).apply { setFrames { vm.preview.transitionFrames.peek(it) } } },
         update = { v -> v.setFrame(f!!.bitmap); v.setParams(params) },
+        modifier = Modifier.fillMaxSize(),
+    )
+}
+
+/**
+ * While playing near a transition cut: a transparent GL view (shaders already compiled) that draws the
+ * cut from pre-decoded frames if the video decoder needs a moment there, so the picture never freezes.
+ */
+@Composable
+private fun BridgeLayer(vm: EditorViewModel) {
+    val armed by vm.preview.bridgeArmed.collectAsState()
+    val bridge by vm.preview.bridge.collectAsState()
+    if (!armed && bridge == null) return
+    AndroidView(
+        factory = { c -> StillPreviewView(c, translucent = true).apply { setFrames { vm.preview.transitionFrames.peek(it) } } },
+        update = { v ->
+            val b = bridge
+            if (b == null) v.clearFrame() else { v.setFrame(b.bitmap); v.setParams(b.params) }
+        },
         modifier = Modifier.fillMaxSize(),
     )
 }
@@ -301,38 +309,6 @@ fun hitTest(vm: EditorViewModel, pt: Offset, size: IntSize): Selection? {
 
 
 /** Low / Medium / High / Ultra editing preview (the difference is visible right away). */
-@Composable
-private fun PreviewQualityChip(vm: EditorViewModel, modifier: Modifier) {
-    var open by remember { mutableStateOf(false) }
-    val q = vm.previewQuality
-    Box(modifier) {
-        Row(
-            Modifier.clip(RoundedCornerShape(14.dp)).background(Color(0xCC1C1C1E))
-                .clickable { open = true }.padding(horizontal = 10.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Default.HighQuality, null, tint = DkColors.Yellow, modifier = Modifier.size(16.dp))
-            Text(" ${q.label} ${q.edge}p", color = Color.White, fontSize = 12.sp)
-        }
-        androidx.compose.material3.DropdownMenu(open, { open = false }, Modifier.background(Color(0xFF1C1C1E))) {
-            Text("प्रीव्यू क्वालिटी (रुकने पर फ्रेम हमेशा HD)", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
-            com.dk.videoeditor.model.PreviewQuality.entries.forEach { o ->
-                androidx.compose.material3.DropdownMenuItem(
-                    text = {
-                        Column {
-                            Text(o.label, color = if (o == q) DkColors.Yellow else Color.White, fontSize = 14.sp, fontWeight = if (o == q) FontWeight.Bold else FontWeight.Normal)
-                            Text(o.hint, color = DkColors.TextDim, fontSize = 11.sp)
-                        }
-                    },
-                    onClick = { open = false; if (o != q) vm.choosePreviewQuality(o) },
-                )
-            }
-            Text("एक्सपोर्ट क्वालिटी अलग है (Next → क्वालिटी: HD / 2K / 4K)।", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
-        }
-    }
-}
-
-
 /** Everything that changes the look of the clip under the playhead, in Hindi (empty = plain video). */
 fun appliedLooks(p: Project, t: Long): List<String> {
     val (idx, _) = p.clipAt(t) ?: return emptyList()
@@ -346,36 +322,3 @@ fun appliedLooks(p: Project, t: Long): List<String> {
     return out
 }
 
-/**
- * Top-left of the preview: what is applied here ("लगा है: …") and a press-and-hold "पहले" button that shows
- * the original video, so the difference a filter / template / effect makes is always clear.
- */
-@Composable
-private fun LookBadge(vm: EditorViewModel, modifier: Modifier) {
-    val t by vm.preview.position.collectAsState()
-    val looks = remember(vm.project, t / 200) { appliedLooks(vm.project, t) }
-    if (looks.isEmpty()) return
-    var holding by remember { mutableStateOf(false) }
-    DisposableEffect(Unit) { onDispose { vm.preview.compareOriginal = false } }
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Row(
-            Modifier.clip(RoundedCornerShape(14.dp)).background(if (holding) Color(0xFFFFFFFF) else DkColors.Yellow)
-                .pointerInput(Unit) {
-                    detectTapGestures(onPress = {
-                        holding = true; vm.preview.compareOriginal = true
-                        try { tryAwaitRelease() } finally { holding = false; vm.preview.compareOriginal = false }
-                    })
-                }
-                .padding(horizontal = 10.dp, vertical = 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(if (holding) "असली वीडियो" else "दबाएँ: पहले / बाद", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-        }
-        if (!holding) Text(
-            "लगा है: " + looks.joinToString(" · "),
-            color = Color.White, fontSize = 11.sp, maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 6.dp).widthIn(max = 220.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xCC1C1C1E)).padding(horizontal = 8.dp, vertical = 4.dp),
-        )
-    }
-}

@@ -75,11 +75,13 @@ private val HANDLE_W = 14.dp
  * Unlimited lanes per track type; only visible items/thumbnails are composed (keeps it fast).
  */
 @Composable
-fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit, onTransition: (Int) -> Unit = {}, modifier: Modifier = Modifier) {
+fun Timeline(vm: EditorViewModel, onAddAudio: () -> Unit, onAddClip: () -> Unit, onTransition: (Int) -> Unit = {}, modifier: Modifier = Modifier, zoom: MutableFloatState? = null) {
     val p = vm.project
     val posState = vm.preview.position.collectAsState()
     val density = LocalDensity.current
-    var pxPerSec by remember { mutableFloatStateOf(with(density) { 64.dp.toPx() }) }
+    // zoom (px per second) can be owned by the caller (tablet timeline toolbar has a zoom slider)
+    val ownZoom = remember { mutableFloatStateOf(with(density) { 64.dp.toPx() }) }
+    var pxPerSec by (zoom ?: ownZoom)
     var widthPx by remember { mutableIntStateOf(0) }
     val pxPerMs = pxPerSec / 1000f
     val center = widthPx / 2f

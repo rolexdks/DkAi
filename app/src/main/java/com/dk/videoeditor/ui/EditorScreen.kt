@@ -11,6 +11,14 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -147,24 +155,42 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     }
 
     val openPanel: (Panel) -> Unit = { panel = it; if (it == Panel.TEXT) editingTextId = vm.selectedText()?.id }
+    // "Before / After" floating pill over the preview (press-and-hold the compare icon)
+    var compareLabel by remember { mutableStateOf<String?>(null) }
+    var compareTick by remember { mutableIntStateOf(0) }
+    val onCompare: (Boolean) -> Unit = { down ->
+        vm.preview.compareOriginal = down
+        compareLabel = if (down) "Before" else "After"
+        compareTick++
+    }
+    LaunchedEffect(compareTick) {
+        if (compareLabel == "After") { kotlinx.coroutines.delay(800); if (compareLabel == "After") compareLabel = null }
+    }
+    DisposableEffect(Unit) { onDispose { vm.preview.compareOriginal = false } }
     val preview: @Composable (Modifier) -> Unit = { m ->
         Box(m) {
             PreviewCanvas(vm, Modifier.fillMaxSize(), null, if (panel == Panel.DOODLE) doodle else null)
             if (editingTextId != null) OnCanvasTextField(vm, editingTextId!!) { editingTextId = null }
-        }
-    }
-    val chevron: @Composable () -> Unit = {
-        Box(Modifier.fillMaxWidth().height(22.dp), contentAlignment = Alignment.Center) {
-            Icon(
-                if (fullscreen) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, "Fullscreen", tint = DkColors.TextDim,
-                modifier = Modifier.size(26.dp).clip(RoundedCornerShape(13.dp)).clickable { fullscreen = !fullscreen },
-            )
+            androidx.compose.animation.AnimatedVisibility(
+                visible = compareLabel != null,
+                enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(150)),
+                exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(250)),
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp),
+            ) {
+                var last by remember { mutableStateOf("Before") }
+                compareLabel?.let { last = it }
+                Text(
+                    last, color = if (last == "Before") Color.Black else Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(if (last == "Before") Color.White.copy(alpha = 0.92f) else Color(0xCC161616))
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+            }
         }
     }
     val panelOpen = panel != Panel.NONE
-    val panelContent: @Composable (Modifier) -> Unit = { m ->
+    val panelContent: @Composable (Modifier, Boolean) -> Unit = { m, allowExpand ->
         Box(m.background(DkColors.Panel)) {
-            androidx.compose.runtime.CompositionLocalProvider(LocalPanelExpand provides (panelExpanded to { panelExpanded = !panelExpanded })) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalPanelExpand provides (if (allowExpand) (panelExpanded to { panelExpanded = !panelExpanded }) else null)) {
                 PanelHost(vm, panel, { panel = it }, pickers, doodle, onEditText = { editingTextId = it })
             }
         }
@@ -172,42 +198,73 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     val toolbar: @Composable () -> Unit = {
         if (vm.selection == Selection.None) MainToolbar(vm, pickers, openPanel) else ContextToolbar(vm, pickers, openPanel)
     }
+    val timeline: @Composable (Modifier, MutableFloatState?) -> Unit = { m, z ->
+        Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, onTransition = { vm.transitionCut = it; panel = Panel.TRANSITION }, modifier = m, zoom = z)
+    }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding().imePadding()) {
         val landscape = maxWidth > maxHeight
         val h = maxHeight
+        val w = maxWidth
+        val tablet = minOf(w, h) >= 600.dp
         when {
             fullscreen -> Column(Modifier.fillMaxSize()) {
                 preview(Modifier.weight(1f).fillMaxWidth())
-                chevron()
-                PlaybackRow(vm)
+                ControlsBar(vm, Modifier.height(52.dp), onCompare, onFullscreen = { fullscreen = false }, fullscreenOn = true)
             }
-            // Landscape + tool open: video on the left, the full tool panel on the right.
+            // TABLET LANDSCAPE: top 7% · middle 50% (side panel 30% | preview + controls 70%) · bottom 43% timeline
+            landscape && tablet -> Column(Modifier.fillMaxSize()) {
+                TopBar(vm, h * 0.07f, onNext = { showSettings = true })
+                Row(Modifier.fillMaxWidth().height(h * 0.50f)) {
+                    SidePanel(vm, panel, { panel = it }, pickers, Modifier.weight(0.30f).fillMaxHeight()) { panelContent(Modifier.fillMaxSize(), false) }
+                    Column(Modifier.weight(0.70f).fillMaxHeight()) {
+                        preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp))
+                        ControlsBar(vm, Modifier.height(48.dp), onCompare, onFullscreen = { fullscreen = true })
+                    }
+                }
+                Column(Modifier.fillMaxWidth().height(h * 0.43f)) {
+                    val zoom = remember { mutableFloatStateOf(64f * 2f) }
+                    TimelineToolbar(vm, zoom)
+                    timeline(Modifier.weight(1f), zoom)
+                    toolbar()
+                }
+            }
+            // PHONE LANDSCAPE + tool open: video on the left, the full tool panel on the right.
             landscape && panelOpen && panel != Panel.SLIP -> Column(Modifier.fillMaxSize()) {
-                TopBar(vm, compact = true, onSettings = { showSettings = true })
+                TopBar(vm, 42.dp, onNext = { showSettings = true })
                 Row(Modifier.weight(1f).fillMaxWidth()) {
                     Column(Modifier.weight(1f).fillMaxHeight()) {
                         preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp))
-                        PlaybackRow(vm)
+                        ControlsBar(vm, Modifier.height(46.dp), onCompare, onFullscreen = { fullscreen = true })
                     }
-                    panelContent(Modifier.weight(1f).fillMaxHeight())
+                    panelContent(Modifier.weight(1f).fillMaxHeight(), true)
                 }
             }
-            // Portrait and landscape: video on top (as big as possible), timeline below (~42%), scrolls.
-            else -> Column(Modifier.fillMaxSize()) {
-                TopBar(vm, compact = landscape, onSettings = { showSettings = true })
+            // PHONE LANDSCAPE: video on top, timeline below
+            landscape -> Column(Modifier.fillMaxSize()) {
+                TopBar(vm, 42.dp, onNext = { showSettings = true })
                 preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 2.dp))
-                if (!landscape) chevron()
-                PlaybackRow(vm, onFullscreen = if (landscape) ({ fullscreen = true }) else null)
-                val big = panel == Panel.TRANSITION || panel == Panel.FX_LIBRARY || panel == Panel.TEXT || panel == Panel.FILTERS || panel == Panel.BACKGROUND || panel == Panel.EYE_CONTACT || panel == Panel.FACE_TRACK || panel == Panel.TEMPLATES || panel == Panel.LUT
-                val bottomH = if (panelOpen) h * (if (panelExpanded) 0.86f else if (landscape) 0.5f else if (big) 0.66f else if (panel == Panel.ADJUST || panel == Panel.CROP) 0.60f else 0.46f) else h * (if (landscape) 0.45f else 0.40f)
-                Column(Modifier.fillMaxWidth().height(bottomH)) {
+                ControlsBar(vm, Modifier.height(46.dp), onCompare, onFullscreen = { fullscreen = true })
+                Column(Modifier.fillMaxWidth().height(if (panelExpanded && panelOpen) h * 0.86f else h * 0.45f)) {
+                    if (panelOpen) {
+                        if (panel == Panel.SLIP) timeline(Modifier.weight(0.45f), null)
+                        panelContent(Modifier.weight(1f).fillMaxWidth(), true)
+                    } else { timeline(Modifier.weight(1f), null); toolbar() }
+                }
+            }
+            // PORTRAIT (phone 8/45/7/40, tablet 6/48/6/40): the preview height is locked, tools open only in the bottom zone
+            else -> Column(Modifier.fillMaxSize()) {
+                val (topF, prevF, ctrlF) = if (tablet) Triple(0.06f, 0.48f, 0.06f) else Triple(0.08f, 0.45f, 0.07f)
+                TopBar(vm, h * topF, onNext = { showSettings = true })
+                preview(Modifier.fillMaxWidth().height(h * prevF).padding(horizontal = 2.dp))
+                ControlsBar(vm, Modifier.height(h * ctrlF), onCompare, onFullscreen = { fullscreen = true })
+                Column(Modifier.fillMaxWidth().weight(1f)) {
                     if (panelOpen) {
                         // tool panel replaces the timeline (Slip keeps a small timeline to see the clip)
-                        if (panel == Panel.SLIP) Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, onTransition = { vm.transitionCut = it; panel = Panel.TRANSITION }, modifier = Modifier.weight(0.45f))
-                        panelContent(Modifier.weight(1f).fillMaxWidth())
+                        if (panel == Panel.SLIP) timeline(Modifier.weight(0.45f), null)
+                        panelContent(Modifier.weight(1f).fillMaxWidth(), false)
                     } else {
-                        Timeline(vm, onAddAudio = { panel = Panel.AUDIO_ADD }, onAddClip = pickers.media, onTransition = { vm.transitionCut = it; panel = Panel.TRANSITION }, modifier = Modifier.weight(1f))
+                        timeline(Modifier.weight(1f), null)
                         toolbar()
                     }
                 }
@@ -215,45 +272,23 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
         }
     }
 
-    if (showSettings) ExportSettingsDialog(vm) { showSettings = false }
+    if (showSettings) ExportSheet(vm) { showSettings = false }
     vm.busy?.let { BusyOverlay(it, vm) }
     vm.captionProgress?.let { (p, s) -> BusyOverlay(com.dk.videoeditor.editor.Busy("Captions: $s", p), vm) }
     vm.exportedUri?.let { uri -> ExportDoneDialog(uri) { vm.exportedUri = null } }
 }
 
 @Composable
-private fun TopBar(vm: EditorViewModel, compact: Boolean = false, onSettings: () -> Unit) {
-    var editing by remember { mutableStateOf(false) }
-    var title by remember(vm.project.id) { mutableStateOf(vm.project.title) }
-    val focus = remember { FocusRequester() }
-    val fm = LocalFocusManager.current
-    Row(Modifier.fillMaxWidth().height(if (compact) 42.dp else 50.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun TopBar(vm: EditorViewModel, height: androidx.compose.ui.unit.Dp, onNext: () -> Unit) {
+    // Project name lives on the Home screen; resolution / fps are on the export screen after "Next".
+    Row(Modifier.fillMaxWidth().height(height.coerceIn(40.dp, 60.dp)).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { vm.closeEditor() }) { Icon(Icons.Default.Close, "Close", tint = DkColors.Text) }
-        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            if (editing) {
-                BasicTextField(
-                    title, { title = it.take(60) }, singleLine = true,
-                    textStyle = TextStyle(color = DkColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold),
-                    cursorBrush = SolidColor(DkColors.Yellow),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { vm.setTitle(title); editing = false; fm.clearFocus() }),
-                    modifier = Modifier.focusRequester(focus).background(DkColors.Panel2, RoundedCornerShape(8.dp)).padding(horizontal = 10.dp, vertical = 6.dp),
-                )
-                LaunchedEffect(Unit) { focus.requestFocus() }
-            } else {
-                Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable { title = vm.project.title; editing = true }.padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(vm.project.title, color = DkColors.Text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-                    Icon(Icons.Default.KeyboardArrowDown, null, tint = DkColors.Text, modifier = Modifier.size(18.dp))
-                }
-            }
-        }
-        Box(
-            Modifier.clip(RoundedCornerShape(8.dp)).background(DkColors.Panel2).clickable(onClick = onSettings).padding(horizontal = 10.dp, vertical = 7.dp),
-        ) { Text(vm.project.settings.resolution.shortLabel, color = DkColors.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold) }
+        Spacer(Modifier.weight(1f))
+        AspectButton(vm)
         Spacer(Modifier.width(8.dp))
         Row(
-            Modifier.clip(RoundedCornerShape(20.dp)).background(Color.White).clickable { if (editing) { vm.setTitle(title); editing = false }; vm.export() }
-                .padding(start = 16.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+            Modifier.clip(RoundedCornerShape(20.dp)).background(DkColors.Yellow).clickable(onClick = onNext)
+                .padding(start = 16.dp, end = 10.dp, top = 7.dp, bottom = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("Next", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 14.sp)
@@ -262,40 +297,253 @@ private fun TopBar(vm: EditorViewModel, compact: Boolean = false, onSettings: ()
     }
 }
 
+/** One compact canvas-format button (9:16 Reels/Shorts, 16:9 YouTube, 1:1 ...). */
 @Composable
-private fun PlaybackRow(vm: EditorViewModel, onFullscreen: (() -> Unit)? = null) {
+private fun AspectButton(vm: EditorViewModel) {
+    var open by remember { mutableStateOf(false) }
+    val s = vm.project.settings
+    Box {
+        Row(
+            Modifier.clip(RoundedCornerShape(8.dp)).background(DkColors.Panel2).clickable { open = true }.padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Default.AspectRatio, "Aspect ratio", tint = DkColors.Text, modifier = Modifier.size(16.dp))
+            Text(" ${s.aspect.label}", color = DkColors.Text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        }
+        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.background(DkColors.Panel)) {
+            val options = listOf(
+                AspectRatio.R9_16 to "9:16  Reels / Shorts",
+                AspectRatio.R16_9 to "16:9  YouTube",
+                AspectRatio.R1_1 to "1:1  Square",
+                AspectRatio.R3_4 to "3:4  Post",
+            )
+            options.forEach { (a, label) ->
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(label, color = if (s.aspect == a) DkColors.Yellow else DkColors.Text, fontSize = 14.sp) },
+                    onClick = { open = false; vm.setSettings(s.copy(aspect = a)) },
+                )
+            }
+            vm.project.clips.firstOrNull()?.let { c ->
+                val m = AspectRatio.closestTo(c.width, c.height)
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text("Match video (${m.label})", color = DkColors.TextDim, fontSize = 14.sp) },
+                    onClick = { open = false; vm.setSettings(s.copy(aspect = m)) },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Controls bar under the preview: play + time on the left; undo, redo, compare (hold), preview quality,
+ * Fit/Fill and quick split on the right. Nothing sits on top of the video any more.
+ */
+@Composable
+private fun ControlsBar(vm: EditorViewModel, modifier: Modifier, onCompare: (Boolean) -> Unit, onFullscreen: (() -> Unit)? = null, fullscreenOn: Boolean = false) {
     val playing by vm.preview.playing.collectAsState()
     val tState = vm.preview.position.collectAsState()
-    // recomposes only when the answer changes, not on every playback tick
     val hasKey by remember(vm.project, vm.selection) { derivedStateOf { tState.value; vm.keyframeAtPlayhead() } }
-    val audioStatus by vm.preview.audioStatus.collectAsState()
-    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        val buffering by vm.preview.buffering.collectAsState()
-        Box(
-            Modifier.padding(horizontal = 4.dp).size(38.dp).clip(CircleShape).background(DkColors.Yellow).clickable { vm.preview.toggle() },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, if (playing) "Pause" else "Play", tint = Color.Black, modifier = Modifier.size(26.dp))
-            if (buffering) CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(36.dp))
+    val hasClips = vm.project.clips.isNotEmpty()
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val roomy = maxWidth >= 440.dp
+        val wide = maxWidth >= 560.dp
+        Row(Modifier.fillMaxSize().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            val buffering by vm.preview.buffering.collectAsState()
+            Box(
+                Modifier.size(38.dp).clip(CircleShape).background(DkColors.Yellow).clickable { vm.preview.toggle() },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, if (playing) "Pause" else "Play", tint = Color.Black, modifier = Modifier.size(26.dp))
+                if (buffering) CircularProgressIndicator(color = Color.Black, strokeWidth = 2.dp, modifier = Modifier.size(36.dp))
+            }
+            Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                TimeLabel(tState, vm.project.durationMs)
+                val problem by vm.preview.problem.collectAsState()
+                problem?.let { Text(it, color = Color(0xFFFF6B6B), fontSize = 9.sp, lineHeight = 10.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.clickable { vm.preview.dismissProblem() }) }
+                vm.optimizeStatus?.let { st ->
+                    Text(st + "  ✕", color = DkColors.Yellow, fontSize = 9.sp, maxLines = 1, modifier = Modifier.clickable { vm.cancelOptimize() })
+                }
+            }
+            BarIcon(Icons.AutoMirrored.Filled.Undo, "Undo", vm.canUndo) { vm.undo() }
+            BarIcon(Icons.AutoMirrored.Filled.Redo, "Redo", vm.canRedo) { vm.redo() }
+            CompareButton(hasClips, onCompare)
+            if (hasClips) {
+                QualityPill(vm)
+                Spacer(Modifier.width(4.dp))
+                FitFillPill(vm)
+            }
+            if (roomy && hasClips) BarIcon(Icons.Default.ContentCut, "Split", true) { vm.splitGeneric() }
+            if (wide && hasClips) BarIcon(Icons.Default.Diamond, "Keyframe", true, tint = if (hasKey) DkColors.Yellow else null) { vm.toggleKeyframe() }
+            if (wide && onFullscreen != null) BarIcon(if (fullscreenOn) Icons.Default.FullscreenExit else Icons.Default.Fullscreen, "Fullscreen", true, onClick = onFullscreen)
         }
-        if (onFullscreen != null) IconButton(onClick = onFullscreen) { Icon(Icons.Default.Fullscreen, "Fullscreen", tint = DkColors.Text) }
-        IconButton(onClick = { vm.toggleKeyframe() }) {
-            Icon(Icons.Default.Diamond, "Keyframe", tint = if (hasKey) DkColors.Yellow else DkColors.Text, modifier = Modifier.size(20.dp))
+    }
+}
+
+@Composable
+private fun BarIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, desc: String, enabled: Boolean, tint: Color? = null, onClick: () -> Unit) {
+    Box(
+        Modifier.size(34.dp).clip(RoundedCornerShape(8.dp)).clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, desc, tint = tint ?: if (enabled) DkColors.Text else DkColors.TextDim.copy(alpha = 0.4f), modifier = Modifier.size(20.dp)) }
+}
+
+/**
+ * Before/After compare: a 21 dp rounded square split down the middle, left half filled, right half dashed.
+ * Press and hold = original video (all effects, filters and colour bypassed); release = edited again.
+ */
+@Composable
+private fun CompareButton(enabled: Boolean, onCompare: (Boolean) -> Unit) {
+    var held by remember { mutableStateOf(false) }
+    val tint = if (!enabled) DkColors.TextDim.copy(alpha = 0.4f) else if (held) DkColors.Yellow else DkColors.Text
+    Box(
+        Modifier.size(34.dp).clip(RoundedCornerShape(8.dp)).then(
+            if (enabled) Modifier.pointerInput(Unit) {
+                detectTapGestures(onPress = {
+                    held = true; onCompare(true)
+                    try { tryAwaitRelease() } finally { held = false; onCompare(false) }
+                })
+            } else Modifier,
+        ),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.foundation.Canvas(Modifier.size(21.dp).semantics { contentDescription = "Before / After" }) {
+            val r = 4.dp.toPx()
+            val sw = 1.6.dp.toPx()
+            val half = size.width / 2
+            // left half: solid
+            val left = androidx.compose.ui.graphics.Path().apply {
+                addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, androidx.compose.ui.geometry.CornerRadius(r)))
+            }
+            clipRect(right = half) { drawPath(left, tint) }
+            // right half: dashed outline
+            clipRect(left = half) {
+                drawRoundRect(
+                    tint, topLeft = androidx.compose.ui.geometry.Offset(sw / 2, sw / 2),
+                    size = androidx.compose.ui.geometry.Size(size.width - sw, size.height - sw),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(r),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = sw, pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(2.5.dp.toPx(), 2.dp.toPx()))),
+                )
+            }
+            drawRect(tint, topLeft = androidx.compose.ui.geometry.Offset(half - sw / 2, 0f), size = androidx.compose.ui.geometry.Size(sw, size.height))
         }
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            TimeLabel(tState, vm.project.durationMs)
-            audioStatus?.let { Text(it, color = DkColors.TextDim, fontSize = 10.sp, maxLines = 1) }
-            val problem by vm.preview.problem.collectAsState()
-            problem?.let { Text(it, color = Color(0xFFFF6B6B), fontSize = 10.sp, lineHeight = 12.sp, maxLines = 3, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.clickable { vm.preview.dismissProblem() }) }
-            vm.optimizeStatus?.let { st ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(st, color = DkColors.Yellow, fontSize = 10.sp, maxLines = 1)
-                    Text("  Cancel", color = DkColors.TextDim, fontSize = 10.sp, modifier = Modifier.clickable { vm.cancelOptimize() })
+    }
+}
+
+/** Preview quality: one tap steps 360p → 540p → 720p (playback only; paused frames are always sharp). */
+@Composable
+private fun QualityPill(vm: EditorViewModel) {
+    val steps = listOf(com.dk.videoeditor.model.PreviewQuality.LOW, com.dk.videoeditor.model.PreviewQuality.MEDIUM, com.dk.videoeditor.model.PreviewQuality.HIGH)
+    val q = vm.previewQuality
+    Text(
+        "${q.edge}p", color = DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).border(1.dp, DkColors.Panel3, RoundedCornerShape(10.dp)).background(DkColors.Panel2)
+            .clickable { vm.choosePreviewQuality(steps[(steps.indexOf(q) + 1).mod(steps.size)]) }.padding(horizontal = 7.dp, vertical = 4.dp),
+    )
+}
+
+@Composable
+private fun FitFillPill(vm: EditorViewModel) {
+    val filled = vm.isClipFilled()
+    Row(
+        Modifier.clip(RoundedCornerShape(10.dp)).border(1.dp, DkColors.Panel3, RoundedCornerShape(10.dp)).background(DkColors.Panel2)
+            .clickable { vm.toggleFit() }.padding(horizontal = 6.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(if (filled) Icons.Default.FitScreen else Icons.Default.Fullscreen, null, tint = DkColors.Yellow, modifier = Modifier.size(13.dp))
+        Text(if (filled) " Fit" else " Fill", color = DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+/** Tablet landscape: always-visible side panel with tabs (never covers the preview or the timeline). */
+@Composable
+private fun SidePanel(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pickers: Pickers, modifier: Modifier, content: @Composable () -> Unit) {
+    val tabs = listOf(
+        Triple("Media", Icons.Default.PermMedia, Panel.NONE),
+        Triple("Effects", Icons.Default.AutoAwesome, Panel.FX_LIBRARY),
+        Triple("Transitions", Icons.Default.Animation, Panel.TRANSITION),
+        Triple("Filters", Icons.Default.Filter, Panel.FILTERS),
+        Triple("Adjust", Icons.Default.Tune, Panel.ADJUST),
+    )
+    Column(modifier.padding(start = 6.dp, end = 2.dp).clip(RoundedCornerShape(12.dp)).background(DkColors.Panel)) {
+        // five equal tabs (icon over label): all of them always visible, nothing scrolls away
+        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            tabs.forEach { (label, icon, target) ->
+                val on = panel == target
+                Column(
+                    Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (on) DkColors.Yellow else DkColors.Panel2)
+                        .clickable { if (target == Panel.TRANSITION && vm.transitionCut < 0) vm.transitionCut = 0; setPanel(target) }
+                        .padding(vertical = 5.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Icon(icon, null, tint = if (on) Color.Black else DkColors.TextDim, modifier = Modifier.size(16.dp))
+                    Text(label, color = if (on) Color.Black else DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
                 }
             }
         }
-        IconButton(onClick = { vm.undo() }, enabled = vm.canUndo) { Icon(Icons.AutoMirrored.Filled.Undo, "Undo", tint = if (vm.canUndo) DkColors.Text else DkColors.TextDim.copy(alpha = 0.4f)) }
-        IconButton(onClick = { vm.redo() }, enabled = vm.canRedo) { Icon(Icons.AutoMirrored.Filled.Redo, "Redo", tint = if (vm.canRedo) DkColors.Text else DkColors.TextDim.copy(alpha = 0.4f)) }
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            if (panel == Panel.NONE) MediaTab(vm, pickers) else content()
+        }
+    }
+}
+
+@Composable
+private fun MediaTab(vm: EditorViewModel, pickers: Pickers) {
+    val items = listOf(
+        Triple("Video / Photo", Icons.Default.VideoLibrary, pickers.media),
+        Triple("Overlay", Icons.Default.PictureInPicture, pickers.overlay),
+        Triple("Music", Icons.Default.MusicNote, pickers.audio),
+        Triple("Sound FX", Icons.Default.GraphicEq, pickers.sfx),
+        Triple("Sticker", Icons.Default.EmojiEmotions, pickers.sticker),
+        Triple("Audio from video", Icons.Default.Movie, pickers.videoForAudio),
+    )
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(8.dp)) {
+        Text("${vm.project.clips.size} clips · ${formatTime(vm.project.durationMs)}", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(start = 2.dp, bottom = 6.dp))
+        items.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                row.forEach { (label, icon, action) ->
+                    Column(
+                        Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2).clickable { runCatching { action() } }.padding(vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Icon(icon, null, tint = DkColors.Yellow, modifier = Modifier.size(20.dp))
+                        Text(label, color = DkColors.Text, fontSize = 11.sp, maxLines = 1)
+                    }
+                }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** Tablet landscape timeline toolbar: Split, Delete and a zoom slider. */
+@Composable
+private fun TimelineToolbar(vm: EditorViewModel, zoom: MutableFloatState) {
+    Row(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        SmallTool(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
+        Spacer(Modifier.width(6.dp))
+        SmallTool(Icons.Default.Delete, "Delete", enabled = vm.selection != Selection.None) { vm.deleteSelected() }
+        Spacer(Modifier.weight(1f))
+        Icon(Icons.Default.ZoomOut, null, tint = DkColors.TextDim, modifier = Modifier.size(16.dp))
+        // log scale 8..2400 px/s
+        val lo = kotlin.math.ln(8f); val hi = kotlin.math.ln(2400f)
+        Slider(
+            value = ((kotlin.math.ln(zoom.floatValue.coerceIn(8f, 2400f)) - lo) / (hi - lo)),
+            onValueChange = { zoom.floatValue = kotlin.math.exp(lo + it * (hi - lo)) },
+            modifier = Modifier.width(220.dp).height(28.dp),
+            colors = SliderDefaults.colors(thumbColor = DkColors.Yellow, activeTrackColor = DkColors.Yellow, inactiveTrackColor = DkColors.Panel3),
+        )
+        Icon(Icons.Default.ZoomIn, null, tint = DkColors.TextDim, modifier = Modifier.size(16.dp))
+    }
+}
+
+@Composable
+private fun SmallTool(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Row(
+        Modifier.clip(RoundedCornerShape(8.dp)).background(DkColors.Panel2).clickable(enabled = enabled, onClick = onClick).padding(horizontal = 10.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, tint = if (enabled) DkColors.Text else DkColors.TextDim, modifier = Modifier.size(15.dp))
+        Text(" $label", color = if (enabled) DkColors.Text else DkColors.TextDim, fontSize = 12.sp)
     }
 }
 
@@ -527,11 +775,13 @@ private fun OnCanvasTextField(vm: EditorViewModel, id: String, onDone: () -> Uni
 }
 
 @Composable
-private fun ExportSettingsDialog(vm: EditorViewModel, onDismiss: () -> Unit) {
+private fun ExportSheet(vm: EditorViewModel, onDismiss: () -> Unit) {
     val s = vm.project.settings
     Dialog(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(18.dp)).padding(18.dp)) {
-            Text("Resolution", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
+        Column(Modifier.fillMaxWidth().background(DkColors.Panel, RoundedCornerShape(18.dp)).verticalScroll(rememberScrollState()).padding(18.dp)) {
+            Text("Export", color = DkColors.Text, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+            Spacer(Modifier.height(10.dp))
+            Text("Quality", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(8.dp))
             val fpsCheck = (if (s.fps > 0) s.fps.toDouble() else (vm.project.clips.maxOfOrNull { it.fps }?.toDouble()?.takeIf { it > 1 } ?: 30.0))
             // which sizes this phone's encoder can REALLY write (checked once per aspect / fps)
@@ -561,22 +811,12 @@ private fun ExportSettingsDialog(vm: EditorViewModel, onDismiss: () -> Unit) {
                 color = DkColors.TextDim, fontSize = 11.sp,
             )
             Spacer(Modifier.height(10.dp))
-            Text("Aspect ratio", color = DkColors.Text, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.height(8.dp))
-            ChipRow {
-                vm.project.clips.firstOrNull()?.let { c ->
-                    val m = AspectRatio.closestTo(c.width, c.height)
-                    Chip("Match video (${m.label})", false) { vm.setSettings(s.copy(aspect = m)) }
-                }
-                AspectRatio.entries.forEach { a -> Chip(a.label, s.aspect == a) { vm.setSettings(s.copy(aspect = a)) } }
-            }
-            Spacer(Modifier.height(10.dp))
             val (w, h) = s.outputSize()
             Text("Output: ${w}×${h} · ${if (s.fps == 0) (srcLabel ?: "Auto") else s.fps} fps · MP4 (H.264 or HEVC) + AAC", color = DkColors.TextDim, fontSize = 12.sp)
             if (s.resolution == Resolution.K4 && vm.profile.tier == com.dk.videoeditor.data.DeviceProfile.Tier.LOW)
                 Text("This phone may be slow to export 4K.", color = DkColors.Yellow, fontSize = 12.sp)
             Spacer(Modifier.height(14.dp))
-            PrimaryButton("Done", onClick = onDismiss)
+            PrimaryButton("Export", onClick = { onDismiss(); vm.export() })
         }
     }
 }

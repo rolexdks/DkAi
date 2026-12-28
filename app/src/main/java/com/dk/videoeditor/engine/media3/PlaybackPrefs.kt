@@ -11,4 +11,7 @@ object PlaybackPrefs {
     /** Automatically make the light editing copy of a clip that keeps freezing. */
     fun autoOptimize(ctx: Context) = ctx.getSharedPreferences(P, 0).getBoolean("playback_autooptimize", true)
     fun setAutoOptimize(ctx: Context, v: Boolean) = ctx.getSharedPreferences(P, 0).edit().putBoolean("playback_autooptimize", v).apply()
+    /** Pre-warm a second video decoder for the next clip (seamless cuts). Off only for phones where it misbehaves. */
+    fun prewarm(ctx: Context) = ctx.getSharedPreferences(P, 0).getBoolean("playback_prewarm", true)
+    fun setPrewarm(ctx: Context, v: Boolean) = ctx.getSharedPreferences(P, 0).edit().putBoolean("playback_prewarm", v).apply()
 }

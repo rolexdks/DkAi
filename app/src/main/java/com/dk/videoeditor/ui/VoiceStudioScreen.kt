@@ -57,7 +57,7 @@ fun VoiceStudioScreen(vm: VoiceStudioViewModel, onBack: () -> Unit) {
 }
 
 @Composable
-private fun ToastBar(vm: VoiceStudioViewModel) {
+internal fun ToastBar(vm: VoiceStudioViewModel) {
     val msg = vm.toast ?: return
     val ctx = LocalContext.current
     Row(
@@ -145,103 +145,27 @@ private fun LicenseDialog(onClose: () -> Unit) {
 
 // ============================================================================ project
 @Composable
-private fun VoiceProjectScreen(vm: VoiceStudioViewModel, p: VoiceProject) {
-    val rec = vm.recorder ?: return
-    val state by rec.state.collectAsState()
-    val playing by vm.player.playing.collectAsState()
-    val pos by vm.player.pos.collectAsState()
-    var rename by remember { mutableStateOf(false) }
-    var exportSheet by remember { mutableStateOf(false) }
-    var removePart by remember { mutableStateOf<VoiceSource?>(null) }
-    BackHandler { vm.closeProject() }
-    // the screen stays on while recording
-    val view = LocalView.current
-    DisposableEffect(state) {
-        view.keepScreenOn = state != RecState.IDLE
-        onDispose { view.keepScreenOn = false }
-    }
-    val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importAudio(uri) }
-
-    Column(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { vm.closeProject() }) { Icon(Icons.Default.ArrowBack, "वापस", tint = DkColors.Text) }
-            Column(Modifier.weight(1f).clickable(enabled = state == RecState.IDLE) { rename = true }) {
-                Text(p.name, color = DkColors.Text, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                Text("कुल ${formatTime(p.durationMs)} · अपने आप सहेजा जाता है", color = DkColors.TextDim, fontSize = 12.sp)
-            }
-            if (state == RecState.IDLE) IconButton(onClick = { rename = true }) { Icon(Icons.Default.Edit, "नाम बदलें", tint = DkColors.TextDim) }
-        }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
-            RecordPanel(vm, rec, state)
-            Spacer(Modifier.height(14.dp))
-            if (state == RecState.IDLE && p.durationFrames > 0) {
-                VoiceEditorPanel(vm, p, enabled = vm.busy == null)
-                Spacer(Modifier.height(14.dp))
-            }
-            val parts = p.sources.filter { s -> p.clips.any { it.sourceId == s.id } }
-            if (parts.isNotEmpty()) {
-                Text("आवाज़ के हिस्से (क्रम से)", color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-                Spacer(Modifier.height(6.dp))
-                parts.forEach { s -> PartRow(vm, p, s, enabled = state == RecState.IDLE, onRemove = { removePart = s }) }
-            } else if (state == RecState.IDLE) {
-                Text("अभी कोई आवाज़ नहीं है। ऊपर रिकॉर्ड करें या किसी ऑडियो / वीडियो फ़ाइल से आवाज़ लाएँ।", color = DkColors.TextDim, fontSize = 13.sp)
-            }
-            Spacer(Modifier.height(16.dp))
-        }
-        if (state == RecState.IDLE) {
-            if (playing && p.durationFrames > 0) LinearProgressIndicator(
-                progress = { (pos.toFloat() / p.durationFrames).coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp), color = DkColors.Yellow, trackColor = DkColors.Panel3,
-            )
-            Row(Modifier.fillMaxWidth().padding(10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                BarButton(if (playing) Icons.Default.Stop else Icons.Default.PlayArrow, if (playing) "रोकें" else "सब सुनें", Modifier.weight(1f), enabled = p.durationFrames > 0) {
-                    if (playing) vm.stopPlay() else vm.play()
-                }
-                BarButton(Icons.Default.FileOpen, "फ़ाइल लाएँ", Modifier.weight(1f)) { runCatching { importer.launch(arrayOf("audio/*", "video/*")) } }
-                BarButton(Icons.Default.IosShare, "निकालें", Modifier.weight(1f), enabled = p.durationFrames > 0, highlight = true) { exportSheet = true }
-            }
-        }
-        ToastBar(vm)
-    }
-
-    if (rename) {
-        var t by remember { mutableStateOf(p.name) }
-        AlertDialog(
-            onDismissRequest = { rename = false }, containerColor = DkColors.Panel,
-            title = { Text("नाम बदलें", color = DkColors.Text) },
-            text = { OutlinedTextField(t, { t = it.take(60) }, singleLine = true) },
-            confirmButton = { TextButton(onClick = { vm.rename(t); rename = false }) { Text("सहेजें", color = DkColors.Yellow) } },
-            dismissButton = { TextButton(onClick = { rename = false }) { Text("रहने दें", color = DkColors.TextDim) } },
-        )
-    }
-    removePart?.let { s ->
-        AlertDialog(
-            onDismissRequest = { removePart = null }, containerColor = DkColors.Panel,
-            title = { Text("यह हिस्सा हटाएँ?", color = DkColors.Text) },
-            text = { Text("\"${s.label}\" आवाज़ की पटरी से हट जाएगा।", color = DkColors.TextDim) },
-            confirmButton = { TextButton(onClick = { vm.removeSource(s.id); removePart = null }) { Text("हटाएँ", color = DkColors.Danger) } },
-            dismissButton = { TextButton(onClick = { removePart = null }) { Text("रहने दें", color = DkColors.TextDim) } },
-        )
-    }
-    if (exportSheet) ExportDialog(onPick = { exportSheet = false; vm.export(it) }, onClose = { exportSheet = false })
-}
-
-@Composable
-private fun BarButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, modifier: Modifier, enabled: Boolean = true, highlight: Boolean = false, onClick: () -> Unit) {
-    val bg = if (highlight && enabled) DkColors.Yellow else DkColors.Panel2
-    val fg = when { !enabled -> DkColors.TextDim.copy(alpha = 0.5f); highlight -> Color.Black; else -> DkColors.Text }
-    Column(
-        modifier.clip(RoundedCornerShape(12.dp)).background(bg).clickable(enabled = enabled, onClick = onClick).padding(vertical = 9.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(icon, null, tint = fg, modifier = Modifier.size(22.dp))
-        Text(label, color = fg, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-    }
-}
+private fun VoiceProjectScreen(vm: VoiceStudioViewModel, p: VoiceProject) = VoiceStudioProject(vm, p)
 
 // ============================================================================ recording
+/** Opens from the red "रिकॉर्ड" button. Can't be closed while a recording runs. */
 @Composable
-private fun RecordPanel(vm: VoiceStudioViewModel, rec: StudioRecorder, state: RecState) {
+internal fun RecordSheet(vm: VoiceStudioViewModel, rec: StudioRecorder, state: RecState, onClose: () -> Unit) {
+    val idle = rememberUpdatedState(state == RecState.IDLE)
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true, confirmValueChange = { it != SheetValue.Hidden || idle.value })
+    ModalBottomSheet(
+        onDismissRequest = { if (idle.value) onClose() }, sheetState = sheetState,
+        containerColor = Color(0xFF161616), contentColor = DkColors.Text,
+        dragHandle = { Box(Modifier.padding(top = 10.dp, bottom = 6.dp).size(36.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF3A3A3A))) },
+    ) {
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp).padding(bottom = 18.dp)) {
+            RecordPanel(vm, rec, state)
+        }
+    }
+}
+
+@Composable
+internal fun RecordPanel(vm: VoiceStudioViewModel, rec: StudioRecorder, state: RecState) {
     val ctx = LocalContext.current
     val level by rec.level.collectAsState()
     val kept by rec.kept.collectAsState()
@@ -267,25 +191,36 @@ private fun RecordPanel(vm: VoiceStudioViewModel, rec: StudioRecorder, state: Re
         }
     }
 
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(DkColors.Panel).padding(14.dp)) {
+    Column(Modifier.fillMaxWidth()) {
         when (state) {
             RecState.IDLE -> {
+                Text("रिकॉर्डिंग", color = DkColors.Text, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                Spacer(Modifier.height(12.dp))
                 Text("माइक चुनें", color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                 Spacer(Modifier.height(6.dp))
                 ChipRow { inputs.forEach { m -> Chip(m.name, m.id == mic.id) { micId = m.id } } }
-                Text("तार वाला या USB माइक लगाने पर वह यहाँ अपने आप दिखेगा।", color = DkColors.TextDim, fontSize = 11.sp)
-                Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.size(64.dp).clip(CircleShape).background(RecRed).clickable { start() },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Icons.Default.Mic, "रिकॉर्ड शुरू करें", tint = Color.White, modifier = Modifier.size(32.dp)) }
-                    Spacer(Modifier.width(14.dp))
+                    Icon(Icons.Default.Usb, null, tint = DkColors.TextDim, modifier = Modifier.size(14.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("USB / तार वाला माइक लगाते ही यहाँ अपने आप दिखेगा", color = DkColors.TextDim, fontSize = 11.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFF1E1E1E)).padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Default.GraphicEq, null, tint = DkColors.Yellow, modifier = Modifier.size(22.dp))
+                    Spacer(Modifier.width(10.dp))
                     Column {
-                        Text("रिकॉर्ड शुरू करें", color = DkColors.Text, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Text("कमरे का शोर नापना", color = DkColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         Text("पहले 3 सेकंड चुप रहें, कमरे का शोर नापा जाएगा", color = DkColors.TextDim, fontSize = 12.sp)
                     }
                 }
+                Spacer(Modifier.height(16.dp))
+                Button(
+                    onClick = { start() }, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(26.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = RecRed, contentColor = Color.White),
+                ) { Icon(Icons.Default.Mic, null); Spacer(Modifier.width(8.dp)); Text("रिकॉर्ड शुरू करें", fontWeight = FontWeight.Bold, fontSize = 16.sp) }
                 error?.let { Spacer(Modifier.height(8.dp)); Text(it, color = DkColors.Danger, fontSize = 13.sp) }
             }
             RecState.ROOM_TONE -> {
@@ -415,79 +350,7 @@ private fun LiveWave(rec: StudioRecorder, tick: Int) {
     }
 }
 
-// ============================================================================ parts
-@Composable
-private fun PartRow(vm: VoiceStudioViewModel, p: VoiceProject, s: VoiceSource, enabled: Boolean, onRemove: () -> Unit) {
-    val len = p.clips.filter { it.sourceId == s.id }.sumOf { it.lengthFrames }
-    Row(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(DkColors.Panel).padding(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        IconButton(onClick = { vm.playSource(s.id) }, enabled = enabled, modifier = Modifier.size(40.dp).clip(CircleShape).background(DkColors.Panel3)) {
-            Icon(Icons.Default.PlayArrow, "सुनें", tint = DkColors.Text)
-        }
-        Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(if (s.kind == SourceKind.RECORDING) Icons.Default.Mic else Icons.Default.AudioFile, null, tint = DkColors.TextDim, modifier = Modifier.size(14.dp))
-                Spacer(Modifier.width(4.dp))
-                Text(s.label, color = DkColors.Text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
-                Text(formatTime(VoiceFormat.framesToMs(len)), color = DkColors.TextDim, fontSize = 12.sp)
-            }
-            val pk = vm.peaks[s.id]
-            if (pk != null) MiniWave(pk, Modifier.fillMaxWidth().height(28.dp).padding(vertical = 3.dp))
-            val info = buildList {
-                s.mic?.takeIf { it.isNotBlank() }?.let { add(it) }
-                s.noiseFloorDb?.let { add("कमरा: " + RoomNoise.verdict(it)) }
-                if (s.clipped > 0) add("कुछ जगह आवाज़ फटी")
-            }.joinToString(" · ")
-            if (info.isNotEmpty()) Text(info, color = if (s.clipped > 0) RecRed else DkColors.TextDim, fontSize = 11.sp, maxLines = 2)
-        }
-        IconButton(onClick = onRemove, enabled = enabled) { Icon(Icons.Default.Close, "हटाएँ", tint = DkColors.TextDim) }
-    }
-}
-
-@Composable
-private fun MiniWave(peaks: FloatArray, modifier: Modifier) {
-    Canvas(modifier) {
-        if (peaks.isEmpty()) return@Canvas
-        val cols = (size.width / 2f).toInt().coerceAtLeast(1)
-        val mid = size.height / 2
-        for (c in 0 until cols) {
-            val a = (c.toLong() * peaks.size / cols).toInt()
-            val b = (((c + 1).toLong() * peaks.size / cols).toInt()).coerceAtLeast(a + 1).coerceAtMost(peaks.size)
-            var m = 0f
-            for (k in a until b) if (peaks[k] > m) m = peaks[k]
-            val h = (m.coerceIn(0f, 1f) * mid).coerceAtLeast(0.5f)
-            drawRect(DkColors.TextDim, topLeft = Offset(c * 2f, mid - h), size = Size(1.4f, h * 2))
-        }
-    }
-}
-
-// ============================================================================ export / busy
-@Composable
-private fun ExportDialog(onPick: (ExportFormat) -> Unit, onClose: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onClose, containerColor = DkColors.Panel,
-        title = { Text("आवाज़ निकालें", color = DkColors.Text) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("फ़ाइल Music/DK Voice में सहेजी जाएगी।", color = DkColors.TextDim, fontSize = 12.sp)
-                ExportFormat.values().forEach { f ->
-                    Column(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).border(1.dp, DkColors.Panel3, RoundedCornerShape(12.dp)).clickable { onPick(f) }.padding(12.dp),
-                    ) {
-                        Text(f.label, color = DkColors.Text, fontWeight = FontWeight.Bold)
-                        Text(f.detail, color = DkColors.TextDim, fontSize = 12.sp)
-                    }
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = { TextButton(onClick = onClose) { Text("रहने दें", color = DkColors.TextDim) } },
-    )
-}
-
+// ============================================================================ busy
 @Composable
 private fun BusyDialog(b: VoiceBusy, onCancel: () -> Unit) {
     AlertDialog(

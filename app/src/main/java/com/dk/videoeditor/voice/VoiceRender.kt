@@ -61,6 +61,30 @@ class ClipStream(private val project: VoiceProject, private val srcDir: File) : 
 }
 
 object VoiceRender {
+    /**
+     * Writes the final studio mix (voice chain + music + ducking) into one float WAV: exactly the blocks
+     * the player plays, so the export sounds like the preview.
+     */
+    fun renderMixToWav(project: VoiceProject, srcDir: File, out: File, cancelled: () -> Boolean = { false }, progress: (Float) -> Unit = {}): Boolean {
+        MixStream(project, srcDir, VoiceLive.of(project)).use { s ->
+            s.seek(0)
+            FloatWavWriter(out).use { w ->
+                val buf = FloatArray(16384)
+                val total = s.totalFrames.coerceAtLeast(1)
+                var last = 0L
+                while (true) {
+                    if (cancelled()) return false
+                    val n = s.read(buf, buf.size)
+                    if (n <= 0) break
+                    w.write(buf, 0, n)
+                    if (s.inputPosition - last > VoiceFormat.SR * 5L) { last = s.inputPosition; progress(s.inputPosition.toFloat() / total) }
+                }
+            }
+        }
+        progress(1f)
+        return true
+    }
+
     /** Writes the whole clip list into one float WAV (the input of every export / FFmpeg chain). */
     fun renderToWav(project: VoiceProject, srcDir: File, out: File, cancelled: () -> Boolean = { false }, progress: (Float) -> Unit = {}): Boolean {
         ClipStream(project, srcDir).use { s ->
