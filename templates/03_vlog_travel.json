@@ -1,0 +1,3410 @@
+{
+ "version": 1,
+ "category": "vlog_travel",
+ "label": "प्रो व्लॉग / ट्रैवल",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "v_travel",
+  "v_daily",
+  "v_roadtrip",
+  "v_mountains",
+  "v_beach",
+  "v_food",
+  "v_tilt_shift",
+  "v_photo_dump",
+  "v_date_stamp",
+  "v_map_travel",
+  "v_summer_vlog",
+  "n_green",
+  "n_sunset",
+  "n_rain"
+ ],
+ "generated": 36,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_vlog_trav_001",
+   "name": "बीच डे",
+   "desc": "Offset Slide ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.89,
+   "lut": "film_portra",
+   "lutK": 0.66,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "WHIP_RIGHT",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "Day 01",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "Follow the journey",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": null,
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FF7043",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "selfie",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_002",
+   "name": "मॉर्निंग डायरी",
+   "desc": "Offset Slide ट्रांज़िशन, Floating Dust लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_summer",
+   "filterK": 0.9,
+   "lut": "tr_vivid",
+   "lutK": 0.6,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "FLY_THROUGH",
+    "PUSH"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "floating_dust",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.32,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "nature",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_003",
+   "name": "स्ट्रीट डे",
+   "desc": "Whip Up ट्रांज़िशन, Kodak Look लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "warm_honey",
+   "filterK": 0.76,
+   "lut": "cine_golden",
+   "lutK": 0.58,
+   "transitions": [
+    "WHIP_UP",
+    "OFFSET_SLIDE",
+    "FAST_SLIDE"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "Day 01",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_2",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": null,
+    "whole": "kodak_look",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 550,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_004",
+   "name": "पहाड़ जर्नी",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Golden Hour लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_clear_sky",
+   "filterK": 0.81,
+   "lut": "tr_vivid",
+   "lutK": 0.57,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "INFINITE_ZOOM",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_2",
+    "text": "Follow the journey",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "golden_hour",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#FFC107",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_005",
+   "name": "वीकेंड स्टोरी",
+   "desc": "व्हिप ट्रांज़िशन, Halation लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.81,
+   "lut": "film_400h",
+   "lutK": 0.67,
+   "transitions": [
+    "WHIP_LEFT",
+    "SUN_FLARE_CUT",
+    "FLY_THROUGH"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "City Walk",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "fade_out",
+    "whole": "halation",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 200,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "food",
+    "lifestyle"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_006",
+   "name": "सिटी डे",
+   "desc": "Whip Up ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_clear_sky",
+   "filterK": 0.87,
+   "lut": "tr_vivid",
+   "lutK": 0.56,
+   "transitions": [
+    "WHIP_UP",
+    "SOFT_FADE",
+    "PUSH"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "Travel Diary",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_2",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "vignette_soft",
+    "whole": "leak_warm",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FFC107",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_007",
+   "name": "विंटर डे",
+   "desc": "Pull In ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_golden",
+   "filterK": 0.8,
+   "lut": "film_kodachrome",
+   "lutK": 0.68,
+   "transitions": [
+    "PULL_IN",
+    "DIP_WHITE",
+    "WHIP_UP"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_1",
+    "text": "गोवा डायरी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_008",
+   "name": "मानसून डायरी",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.88,
+   "lut": "film_portra",
+   "lutK": 0.61,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "OFFSET_SLIDE",
+    "WHIP_UP"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_2",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_009",
+   "name": "कैफ़े डे",
+   "desc": "Light Sweep ट्रांज़िशन, Pro Mist लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_clear_sky",
+   "filterK": 0.75,
+   "lut": "tr_sunset",
+   "lutK": 0.58,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "WHIP_UP",
+    "PULL_IN"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_1",
+    "text": "City Walk",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "vignette_soft",
+    "whole": "pro_mist",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_010",
+   "name": "पहाड़ स्टोरी",
+   "desc": "Offset Slide ट्रांज़िशन, Golden Hour लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_bright",
+   "filterK": 0.75,
+   "lut": "film_400h",
+   "lutK": 0.69,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "PULL_IN",
+    "SUN_FLARE_CUT"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 2700,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "Travel Diary",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "vignette_soft",
+    "whole": "golden_hour",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#FF7043",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "lifestyle",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_011",
+   "name": "कैफ़े डायरी",
+   "desc": "Cross Zoom ट्रांज़िशन, Film Grain लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.81,
+   "lut": "tr_vivid",
+   "lutK": 0.61,
+   "transitions": [
+    "CROSS_ZOOM",
+    "WHIP_DOWN",
+    "PULL_IN"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_1",
+    "text": "Weekend Vibes",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "vignette_soft",
+    "whole": "film_grain",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_012",
+   "name": "बीच व्लॉग",
+   "desc": "Offset Slide ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_bright",
+   "filterK": 0.9,
+   "lut": "cine_golden",
+   "lutK": 0.69,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "FLY_THROUGH",
+    "INFINITE_ZOOM"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_1",
+    "text": "गोवा डायरी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_2",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_013",
+   "name": "पहाड़ डायरी",
+   "desc": "पुश ट्रांज़िशन, Kodak Look लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.86,
+   "lut": "tr_sunset",
+   "lutK": 0.63,
+   "transitions": [
+    "PUSH",
+    "FILM_DISSOLVE",
+    "WHIP_DOWN"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "vignette_soft",
+    "whole": "kodak_look",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.33,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FF7043",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "selfie",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_014",
+   "name": "रोड ट्रिप जर्नी",
+   "desc": "Zoom Slide ट्रांज़िशन, Golden Hour लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_bright",
+   "filterK": 0.85,
+   "lut": "tr_vivid",
+   "lutK": 0.68,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "LIGHT_SWEEP",
+    "DIP_WHITE"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_1",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "golden_hour",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "nature",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_015",
+   "name": "स्ट्रीट व्लॉग",
+   "desc": "Cross Zoom ट्रांज़िशन, Soft Glow लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "warm_honey",
+   "filterK": 0.8,
+   "lut": "film_400h",
+   "lutK": 0.7,
+   "transitions": [
+    "CROSS_ZOOM",
+    "WHIP_UP",
+    "WHIP_LEFT"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "Weekend Vibes",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "Follow the journey",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "vignette_soft",
+    "whole": "glow_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.32,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "lifestyle",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_016",
+   "name": "बीच जर्नी",
+   "desc": "लाइट लीक ट्रांज़िशन, Halation लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "warm_honey",
+   "filterK": 0.81,
+   "lut": "film_400h",
+   "lutK": 0.62,
+   "transitions": [
+    "LIGHT_LEAK",
+    "WHIP_DOWN",
+    "FAST_SLIDE"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_1",
+    "text": "City Walk",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "Follow the journey",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "vignette_soft",
+    "whole": "halation",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FFC107",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "nature",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_017",
+   "name": "कैफ़े व्लॉग",
+   "desc": "पुश ट्रांज़िशन, Fuji Look लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_golden",
+   "filterK": 0.86,
+   "lut": "film_kodachrome",
+   "lutK": 0.65,
+   "transitions": [
+    "PUSH",
+    "LIGHT_LEAK",
+    "SUN_FLARE_CUT"
+   ],
+   "trMs": 425,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_1",
+    "text": "गोवा डायरी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "vignette_soft",
+    "whole": "fuji_look",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "outdoor",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_018",
+   "name": "कैफ़े स्टोरी",
+   "desc": "Zoom Slide ट्रांज़िशन, Golden Hour लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.82,
+   "lut": "cine_golden",
+   "lutK": 0.57,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "DIP_WHITE",
+    "INFINITE_ZOOM"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "Day 01",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "Follow the journey",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "fade_out",
+    "whole": "golden_hour",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.32,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 550,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_019",
+   "name": "सिटी जर्नी",
+   "desc": "Pull In ट्रांज़िशन, Halation लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_golden",
+   "filterK": 0.72,
+   "lut": "cine_golden",
+   "lutK": 0.56,
+   "transitions": [
+    "PULL_IN",
+    "LIGHT_LEAK",
+    "DIP_WHITE"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_2",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": null,
+    "whole": "halation",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_020",
+   "name": "विंटर स्टोरी",
+   "desc": "लाइट लीक ट्रांज़िशन, Golden Hour लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_skin",
+   "filterK": 0.89,
+   "lut": "tr_sunset",
+   "lutK": 0.63,
+   "transitions": [
+    "LIGHT_LEAK",
+    "FAST_SLIDE",
+    "WHIP_DOWN"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": null,
+    "whole": "golden_hour",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 400,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "nature",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_021",
+   "name": "वीकेंड डे",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Golden Hour लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_golden",
+   "filterK": 0.73,
+   "lut": "cine_golden",
+   "lutK": 0.61,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "FLY_THROUGH",
+    "SOFT_FADE"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "Weekend Vibes",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "golden_hour",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FF7043",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "travel",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_022",
+   "name": "मानसून डे",
+   "desc": "Infinite Zoom ट्रांज़िशन, Pro Mist लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_summer",
+   "filterK": 0.73,
+   "lut": "film_portra",
+   "lutK": 0.57,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "FILM_DISSOLVE",
+    "SUN_FLARE_CUT"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 2700,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "Day 01",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_2",
+    "text": "Follow the journey",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "vignette_soft",
+    "whole": "pro_mist",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.35,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "selfie",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_023",
+   "name": "रोड ट्रिप स्टोरी",
+   "desc": "व्हिप ट्रांज़िशन, Soft Glow लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.85,
+   "lut": "film_kodachrome",
+   "lutK": 0.63,
+   "transitions": [
+    "WHIP_LEFT",
+    "WHIP_UP",
+    "WHIP_DOWN"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_1",
+    "text": "Weekend Vibes",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "Follow the journey",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "vignette_soft",
+    "whole": "glow_soft",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_024",
+   "name": "स्ट्रीट डायरी",
+   "desc": "Infinite Zoom ट्रांज़िशन, Kodak Look लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.89,
+   "lut": "tr_sunset",
+   "lutK": 0.59,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "SUN_FLARE_CUT",
+    "WHIP_UP"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_1",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "vignette_soft",
+    "whole": "kodak_look",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#FFC107",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "selfie",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_025",
+   "name": "कैफ़े जर्नी",
+   "desc": "Light Sweep ट्रांज़िशन, Fuji Look लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "warm_honey",
+   "filterK": 0.81,
+   "lut": "film_400h",
+   "lutK": 0.69,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "ZOOM_SLIDE",
+    "WHIP_LEFT"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "fade_out",
+    "whole": "fuji_look",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FFC107",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "nature",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_026",
+   "name": "बीच डायरी",
+   "desc": "पुश ट्रांज़िशन, Soft Glow लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_bright",
+   "filterK": 0.9,
+   "lut": "film_kodachrome",
+   "lutK": 0.68,
+   "transitions": [
+    "PUSH",
+    "FILM_DISSOLVE",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "Day 01",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_1",
+    "text": "See you next trip",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "glow_soft",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.32,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#FFC107",
+   "aspect": "9:16",
+   "sceneTags": [
+    "nature",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_027",
+   "name": "वीकेंड जर्नी",
+   "desc": "Whip Up ट्रांज़िशन, Halation लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_summer",
+   "filterK": 0.79,
+   "lut": "film_400h",
+   "lutK": 0.6,
+   "transitions": [
+    "WHIP_UP",
+    "LIGHT_LEAK",
+    "WHIP_LEFT"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_1",
+    "text": "Weekend Vibes",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "vignette_soft",
+    "whole": "halation",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF7043",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lifestyle",
+    "travel",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_028",
+   "name": "वीकेंड व्लॉग",
+   "desc": "Cross Zoom ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_skin",
+   "filterK": 0.74,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CROSS_ZOOM",
+    "INFINITE_ZOOM",
+    "SUN_FLARE_CUT"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_1",
+    "text": "Weekend Vibes",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "Follow the journey",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "nature",
+    "selfie",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_029",
+   "name": "गोवा जर्नी",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Pro Mist लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.82,
+   "lut": "film_kodachrome",
+   "lutK": 0.67,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "LIGHT_SWEEP",
+    "SUN_FLARE_CUT"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "Weekend Vibes",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "vignette_soft",
+    "whole": "pro_mist",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.22,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "lifestyle",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_030",
+   "name": "मानसून व्लॉग",
+   "desc": "Infinite Zoom ट्रांज़िशन, Halation लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.73,
+   "lut": "film_portra",
+   "lutK": 0.64,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "WHIP_DOWN",
+    "SUN_FLARE_CUT"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2700,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_1",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "vignette_soft",
+    "whole": "halation",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "food",
+    "lifestyle",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_031",
+   "name": "मॉर्निंग डे",
+   "desc": "व्हिप ट्रांज़िशन, Pro Mist लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_golden",
+   "filterK": 0.84,
+   "lut": "film_kodachrome",
+   "lutK": 0.65,
+   "transitions": [
+    "WHIP_RIGHT",
+    "WHIP_DOWN",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "गोवा डायरी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c26_1",
+    "text": "Follow the journey",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "vignette_soft",
+    "whole": "pro_mist",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 350,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "nature",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_032",
+   "name": "मॉर्निंग व्लॉग",
+   "desc": "Offset Slide ट्रांज़िशन, Soft Glow लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_bright",
+   "filterK": 0.75,
+   "lut": "cine_golden",
+   "lutK": 0.67,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "FLY_THROUGH",
+    "PULL_IN"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "गोवा डायरी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "Follow the journey",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "glow_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FF7043",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "lifestyle",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_033",
+   "name": "रोड ट्रिप डे",
+   "desc": "व्हिप ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_golden",
+   "filterK": 0.76,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "WHIP_RIGHT",
+    "CROSS_ZOOM",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "पहाड़ों में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_1",
+    "text": "See you next trip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "leak_warm",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.33,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FFC107",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "food",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_034",
+   "name": "स्ट्रीट स्टोरी",
+   "desc": "Light Sweep ट्रांज़िशन, Fuji Look लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_clear_sky",
+   "filterK": 0.82,
+   "lut": "film_kodachrome",
+   "lutK": 0.65,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "WHIP_RIGHT",
+    "WHIP_UP"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c31_4",
+    "text": "City Walk",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "See you next trip",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "vignette_soft",
+    "whole": "fuji_look",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "film_click",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 600,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#69F0AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "nature",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_camera_shutter"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_035",
+   "name": "विंटर डायरी",
+   "desc": "Sun Flare Cut ट्रांज़िशन, Halation लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_summer",
+   "filterK": 0.81,
+   "lut": "cine_golden",
+   "lutK": 0.64,
+   "transitions": [
+    "SUN_FLARE_CUT",
+    "FAST_SLIDE",
+    "INFINITE_ZOOM"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_1",
+    "text": "Travel Diary",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c31_4",
+    "text": "Follow the journey",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "halation",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#00B8D4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "outdoor",
+    "travel",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_vlog_trav_036",
+   "name": "गोवा स्टोरी",
+   "desc": "लाइट लीक ट्रांज़िशन, Halation लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_golden",
+   "filterK": 0.86,
+   "lut": "film_kodachrome",
+   "lutK": 0.57,
+   "transitions": [
+    "LIGHT_LEAK",
+    "WHIP_RIGHT",
+    "FAST_SLIDE"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c26_2",
+    "text": "City Walk",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_1",
+    "text": "फिर मिलते हैं",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": null,
+    "whole": "halation",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_LEFT",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FF7043",
+   "aspect": "9:16",
+   "sceneTags": [
+    "city",
+    "food",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  }
+ ]
+}

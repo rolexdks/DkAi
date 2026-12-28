@@ -3966,6 +3966,18 @@
    "sha": "95573084e0"
   },
   {
+   "id": "face_retouch",
+   "name": "Face Retouch",
+   "category": "video",
+   "group": "Pro",
+   "mask": false,
+   "ms": 4000,
+   "sha": "07066380db",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
    "id": "fade_in",
    "name": "Fade In",
    "category": "video",

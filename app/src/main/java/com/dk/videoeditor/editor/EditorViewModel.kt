@@ -586,15 +586,35 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
             val fxLib = com.dk.videoeditor.engine.effects.EffectLibrary
             val ok = HashSet<String>()
             t.effectIds.forEachIndexed { i, id -> if (fxLib.download(id)) ok += id; pr(0.25f + 0.5f * (i + 1) / t.effectIds.size.coerceAtLeast(1)) }
-            val fonts = listOfNotNull(TemplateEngine.titleStyle(t.title)?.fontId, TemplateEngine.titleStyle(t.end)?.fontId)
+            val fonts = listOfNotNull(t.fontId, TemplateEngine.titleStyle(t.title)?.fontId, TemplateEngine.titleStyle(t.end)?.fontId).distinct()
             runCatching { com.dk.videoeditor.engine.render.FontLibrary.downloadAll(fonts) }
             // film colour grade (3D LUT, ~20 KB)
             val lutPath = t.lut?.let { runCatching { com.dk.videoeditor.engine.lut.LutLibrary.file(it) }.getOrNull() }
             pr(0.85f)
             // 3) sound effects (made on the phone)
-            val sfx = if (opts.sound) withContext(Dispatchers.IO) { t.sfxIds.associateWith { SfxLibrary.file(ctx, it).absolutePath } } else emptyMap()
+            // (pro cloud templates use the DK sound library: downloaded once, ~20 KB each)
+            val sfx = if (opts.sound) withContext(Dispatchers.IO) {
+                val lib = com.dk.videoeditor.engine.audio.SoundLibrary
+                if (t.sfxIds.any { id -> SfxLibrary.all.none { it.id == id } }) lib.init(ctx)
+                t.sfxIds.mapNotNull { id ->
+                    if (SfxLibrary.all.any { it.id == id }) id to SfxLibrary.file(ctx, id).absolutePath
+                    else lib.catalog.value.sfx.firstOrNull { it.id == id }?.let { info -> runCatching { lib.download(ctx, info) }.getOrNull()?.let { id to it.absolutePath } }
+                }.toMap()
+            } else emptyMap()
             val missing = t.effectIds.size - ok.size
-            withContext(Dispatchers.Default) { TemplateEngine.build(base, t, opts, ok, sfx, lutPath) } to missing
+            var built = withContext(Dispatchers.Default) { TemplateEngine.build(base, t, opts, ok, sfx, lutPath) }
+            // auto audio ducking: music goes down to t.duckBgm while people talk in the video
+            val mus = TemplateEngine.music(built)
+            if (t.duckBgm > 0f && mus != null && built.clips.any { it.hasAudio && !it.isPhoto }) {
+                pr(0.9f)
+                val job = coroutineContext[Job]
+                val r = runCatching { withContext(Dispatchers.Default) { DuckingEngine.duck(ctx, built, mus, DuckSource.VOICE_IN_VIDEO, t.duckBgm, maxOf(t.duckBgm, mus.duckGapLevel), { job?.isActive == false }) } }.getOrNull()
+                if (r is DuckResult.Success) built = built.copy(audio = built.audio.map {
+                    if (it.id == mus.id) it.copy(gainKeys = r.keys, duckOn = true, duckLevel = t.duckBgm, duckSource = DuckSource.VOICE_IN_VIDEO,
+                        duckSpeech = r.speech.map { s -> com.dk.videoeditor.model.SpeechSpan(s.startMs, s.endMs) }) else it
+                })
+            }
+            built to missing
         }, done = { (p, missing) ->
             commit(p)
             templateId = t.id

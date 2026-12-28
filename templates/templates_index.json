@@ -1,0 +1,7841 @@
+{
+ "version": 1,
+ "generatedBy": "templates/tools/template_factory.py",
+ "perCategory": 50,
+ "categories": [
+  {
+   "key": "cartoon_2d_story",
+   "file": "01_cartoon_2d_story.json",
+   "label": "कार्टून स्टोरी",
+   "count": 50,
+   "builtin": 0,
+   "generated": 50
+  },
+  {
+   "key": "facts_mystery_shorts",
+   "file": "02_facts_mystery_shorts.json",
+   "label": "फ़ैक्ट्स / मिस्ट्री",
+   "count": 50,
+   "builtin": 3,
+   "generated": 47
+  },
+  {
+   "key": "vlog_travel",
+   "file": "03_vlog_travel.json",
+   "label": "प्रो व्लॉग / ट्रैवल",
+   "count": 50,
+   "builtin": 14,
+   "generated": 36
+  },
+  {
+   "key": "talking_head_creator",
+   "file": "04_talking_head_creator.json",
+   "label": "टॉकिंग हेड क्रिएटर",
+   "count": 50,
+   "builtin": 10,
+   "generated": 40
+  },
+  {
+   "key": "reels_velocity_beatsync",
+   "file": "05_reels_velocity_beatsync.json",
+   "label": "रील्स वेलोसिटी / बीट",
+   "count": 50,
+   "builtin": 21,
+   "generated": 29
+  },
+  {
+   "key": "cinematic_mass_entry",
+   "file": "06_cinematic_mass_entry.json",
+   "label": "सिनेमैटिक मास एंट्री",
+   "count": 50,
+   "builtin": 14,
+   "generated": 36
+  },
+  {
+   "key": "business_ecommerce",
+   "file": "07_business_ecommerce.json",
+   "label": "बिज़नेस / ई-कॉमर्स",
+   "count": 50,
+   "builtin": 6,
+   "generated": 44
+  },
+  {
+   "key": "emotional_lyrical_status",
+   "file": "08_emotional_lyrical_status.json",
+   "label": "इमोशनल / लिरिकल स्टेटस",
+   "count": 50,
+   "builtin": 8,
+   "generated": 42
+  },
+  {
+   "key": "gaming_action_montage",
+   "file": "09_gaming_action_montage.json",
+   "label": "गेमिंग / एक्शन मोंटाज",
+   "count": 50,
+   "builtin": 7,
+   "generated": 43
+  },
+  {
+   "key": "festivals_wedding_events",
+   "file": "10_festivals_wedding_events.json",
+   "label": "त्योहार / शादी / इवेंट",
+   "count": 50,
+   "builtin": 21,
+   "generated": 29
+  }
+ ],
+ "templates": [
+  {
+   "id": "pro_cartoon_2d_001",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जंगल पॉप",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_002",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "दादी की कहानी",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "fun"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_003",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "मज़ेदार कहानी",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_004",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जंगल कहानी",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_005",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "सुपरहीरो डूडल",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_006",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "रोबोट कॉमिक",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_007",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "चूहा-बिल्ली कॉमिक",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_008",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "चूहा-बिल्ली डूडल",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_009",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "परी एडवेंचर",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "kids"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_010",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जंगल एडवेंचर",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_011",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "मज़ेदार पॉप",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_012",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "दादी की कॉमिक",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_013",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "मज़ेदार एडवेंचर",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_014",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "मज़ेदार कॉमिक",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_015",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "सुपरहीरो कॉमिक",
+   "sceneTags": [
+    "animation",
+    "kids",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_016",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "अंतरिक्ष कहानी",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_017",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "दादी की एडवेंचर",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_018",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "परी पॉप",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "fun"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_019",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "स्कूल कॉमिक",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_020",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "डायनो एडवेंचर",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_021",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "सुपरहीरो एडवेंचर",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_022",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "मज़ेदार डूडल",
+   "sceneTags": [
+    "bedtime",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_023",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "दादी की डूडल",
+   "sceneTags": [
+    "kids",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_024",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "रोबोट कहानी",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_025",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "परी कहानी",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "fun"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_026",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जादुई कॉमिक",
+   "sceneTags": [
+    "moral_story",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_027",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "डायनो पॉप",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_028",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "डायनो डूडल",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_029",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "डायनो कॉमिक",
+   "sceneTags": [
+    "fun",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_030",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "दादी की पॉप",
+   "sceneTags": [
+    "kids",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_031",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जादुई डूडल",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_032",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "अंतरिक्ष पॉप",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_033",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "स्कूल पॉप",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_034",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "सुपरहीरो पॉप",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_035",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "स्कूल कहानी",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_036",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "अंतरिक्ष एडवेंचर",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_037",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जंगल डूडल",
+   "sceneTags": [
+    "moral_story",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_038",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "चूहा-बिल्ली कहानी",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_039",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "सुपरहीरो कहानी",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_040",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जादुई एडवेंचर",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "kids"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_041",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "रोबोट पॉप",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_042",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "परी डूडल",
+   "sceneTags": [
+    "animation",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_043",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "चूहा-बिल्ली पॉप",
+   "sceneTags": [
+    "fun",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_044",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "परी कॉमिक",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_045",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "डायनो कहानी",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_046",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "रोबोट डूडल",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_047",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "जादुई पॉप",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_048",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "स्कूल डूडल",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_049",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "रोबोट एडवेंचर",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_cartoon_2d_050",
+   "category": "cartoon_2d_story",
+   "source": "cloud",
+   "name": "अंतरिक्ष कॉमिक",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "ed_facts",
+   "category": "facts_mystery_shorts",
+   "source": "builtin",
+   "name": "रोचक तथ्य"
+  },
+  {
+   "id": "x_news",
+   "category": "facts_mystery_shorts",
+   "source": "builtin",
+   "name": "न्यूज़ ब्रेकिंग"
+  },
+  {
+   "id": "m_dark",
+   "category": "facts_mystery_shorts",
+   "source": "builtin",
+   "name": "डार्क मूड"
+  },
+  {
+   "id": "pro_facts_myst_001",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "इतिहास राज़",
+   "sceneTags": [
+    "documentary",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_002",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "दुनिया के मिस्ट्री",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_003",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अंतरिक्ष फ़ाइल्स",
+   "sceneTags": [
+    "facts",
+    "history",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_004",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "खोया हुआ फ़ैक्ट्स",
+   "sceneTags": [
+    "mystery",
+    "science",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_005",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "समुद्र मिस्ट्री",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_006",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "समुद्र सच",
+   "sceneTags": [
+    "documentary",
+    "mystery",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_007",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "खोया हुआ फ़ाइल्स",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_008",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "इतिहास सच",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_009",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अंतरिक्ष मिस्ट्री",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_010",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "प्राचीन सच",
+   "sceneTags": [
+    "facts",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_011",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अंतरिक्ष फ़ैक्ट्स",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_012",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "दुनिया के राज़",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "history"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_013",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "इतिहास फ़ाइल्स",
+   "sceneTags": [
+    "history",
+    "science",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_014",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "डरावना मिस्ट्री",
+   "sceneTags": [
+    "facts",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_015",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "विज्ञान सच",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_016",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "रहस्यमयी मिस्ट्री",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_017",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "दुनिया के सच",
+   "sceneTags": [
+    "facts",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_018",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "रहस्यमयी सच",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_019",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "समुद्र फ़ैक्ट्स",
+   "sceneTags": [
+    "history",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_020",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "दुनिया के फ़ाइल्स",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "history"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_021",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "दिमाग़ के फ़ाइल्स",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_022",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अनसुलझा फ़ैक्ट्स",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_023",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "डरावना फ़ैक्ट्स",
+   "sceneTags": [
+    "facts",
+    "history",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_024",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "रहस्यमयी फ़ाइल्स",
+   "sceneTags": [
+    "facts",
+    "history",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_025",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "दिमाग़ के मिस्ट्री",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "mystery"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_026",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "प्राचीन फ़ाइल्स",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_027",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अनसुलझा सच",
+   "sceneTags": [
+    "mystery",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_028",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "खोया हुआ सच",
+   "sceneTags": [
+    "facts",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_029",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "प्राचीन मिस्ट्री",
+   "sceneTags": [
+    "facts",
+    "history",
+    "mystery"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_030",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अंतरिक्ष सच",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_031",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "समुद्र राज़",
+   "sceneTags": [
+    "science",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_032",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "दिमाग़ के राज़",
+   "sceneTags": [
+    "mystery",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_033",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "डरावना फ़ाइल्स",
+   "sceneTags": [
+    "documentary",
+    "science",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_034",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "इतिहास मिस्ट्री",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_035",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अनसुलझा राज़",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_036",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "डरावना सच",
+   "sceneTags": [
+    "facts",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_037",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "विज्ञान फ़ैक्ट्स",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_038",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "विज्ञान मिस्ट्री",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "mystery"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_039",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "रहस्यमयी फ़ैक्ट्स",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_040",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अंतरिक्ष राज़",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_041",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "विज्ञान फ़ाइल्स",
+   "sceneTags": [
+    "facts",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_042",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "डरावना राज़",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_043",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "अनसुलझा फ़ाइल्स",
+   "sceneTags": [
+    "facts",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_044",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "प्राचीन राज़",
+   "sceneTags": [
+    "mystery",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_045",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "रहस्यमयी राज़",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_046",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "समुद्र फ़ाइल्स",
+   "sceneTags": [
+    "facts",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_facts_myst_047",
+   "category": "facts_mystery_shorts",
+   "source": "cloud",
+   "name": "विज्ञान राज़",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "v_travel",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "ट्रैवल डायरी"
+  },
+  {
+   "id": "v_daily",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "डेली व्लॉग"
+  },
+  {
+   "id": "v_roadtrip",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "रोड ट्रिप"
+  },
+  {
+   "id": "v_mountains",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "पहाड़"
+  },
+  {
+   "id": "v_beach",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "बीच वाइब्स"
+  },
+  {
+   "id": "v_food",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "फ़ूड व्लॉग"
+  },
+  {
+   "id": "v_tilt_shift",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "मिनिएचर सिटी"
+  },
+  {
+   "id": "v_photo_dump",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "फ़ोटो डंप"
+  },
+  {
+   "id": "v_date_stamp",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "डेट स्टैम्प व्लॉग"
+  },
+  {
+   "id": "v_map_travel",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "ट्रैवल मैप"
+  },
+  {
+   "id": "v_summer_vlog",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "समर व्लॉग"
+  },
+  {
+   "id": "n_green",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "हरियाली"
+  },
+  {
+   "id": "n_sunset",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "सनसेट"
+  },
+  {
+   "id": "n_rain",
+   "category": "vlog_travel",
+   "source": "builtin",
+   "name": "बारिश"
+  },
+  {
+   "id": "pro_vlog_trav_001",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "बीच डे",
+   "sceneTags": [
+    "city",
+    "selfie",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_002",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "मॉर्निंग डायरी",
+   "sceneTags": [
+    "city",
+    "nature",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_003",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "स्ट्रीट डे",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_004",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "पहाड़ जर्नी",
+   "sceneTags": [
+    "city",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_005",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "वीकेंड स्टोरी",
+   "sceneTags": [
+    "city",
+    "food",
+    "lifestyle"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_006",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "सिटी डे",
+   "sceneTags": [
+    "city",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_007",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "विंटर डे",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_008",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "मानसून डायरी",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_009",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "कैफ़े डे",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_010",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "पहाड़ स्टोरी",
+   "sceneTags": [
+    "food",
+    "lifestyle",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_011",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "कैफ़े डायरी",
+   "sceneTags": [
+    "city",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_012",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "बीच व्लॉग",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_013",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "पहाड़ डायरी",
+   "sceneTags": [
+    "lifestyle",
+    "selfie",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_014",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "रोड ट्रिप जर्नी",
+   "sceneTags": [
+    "city",
+    "nature",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_015",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "स्ट्रीट व्लॉग",
+   "sceneTags": [
+    "city",
+    "lifestyle",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_016",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "बीच जर्नी",
+   "sceneTags": [
+    "food",
+    "nature",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_017",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "कैफ़े व्लॉग",
+   "sceneTags": [
+    "food",
+    "outdoor",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_018",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "कैफ़े स्टोरी",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_019",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "सिटी जर्नी",
+   "sceneTags": [
+    "lifestyle",
+    "nature",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_020",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "विंटर स्टोरी",
+   "sceneTags": [
+    "food",
+    "nature",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_021",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "वीकेंड डे",
+   "sceneTags": [
+    "food",
+    "travel",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_022",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "मानसून डे",
+   "sceneTags": [
+    "food",
+    "selfie",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_023",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "रोड ट्रिप स्टोरी",
+   "sceneTags": [
+    "lifestyle",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_024",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "स्ट्रीट डायरी",
+   "sceneTags": [
+    "lifestyle",
+    "selfie",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_025",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "कैफ़े जर्नी",
+   "sceneTags": [
+    "food",
+    "nature",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_026",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "बीच डायरी",
+   "sceneTags": [
+    "nature",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_027",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "वीकेंड जर्नी",
+   "sceneTags": [
+    "lifestyle",
+    "travel",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_028",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "वीकेंड व्लॉग",
+   "sceneTags": [
+    "nature",
+    "selfie",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_029",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "गोवा जर्नी",
+   "sceneTags": [
+    "city",
+    "lifestyle",
+    "selfie"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_030",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "मानसून व्लॉग",
+   "sceneTags": [
+    "food",
+    "lifestyle",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_031",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "मॉर्निंग डे",
+   "sceneTags": [
+    "nature",
+    "outdoor",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_032",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "मॉर्निंग व्लॉग",
+   "sceneTags": [
+    "city",
+    "lifestyle",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_033",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "रोड ट्रिप डे",
+   "sceneTags": [
+    "city",
+    "food",
+    "outdoor"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_034",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "स्ट्रीट स्टोरी",
+   "sceneTags": [
+    "nature",
+    "outdoor",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_035",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "विंटर डायरी",
+   "sceneTags": [
+    "outdoor",
+    "travel",
+    "vlog"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_vlog_trav_036",
+   "category": "vlog_travel",
+   "source": "cloud",
+   "name": "गोवा स्टोरी",
+   "sceneTags": [
+    "city",
+    "food",
+    "travel"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "yt_podcast",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "पॉडकास्ट क्लिप"
+  },
+  {
+   "id": "ed_tutorial",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "ट्यूटोरियल"
+  },
+  {
+   "id": "yt_subscribe",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "सब्सक्राइब एंड"
+  },
+  {
+   "id": "yt_outro",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "यूट्यूब आउट्रो"
+  },
+  {
+   "id": "yt_vlog_chapter",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "व्लॉग चैप्टर"
+  },
+  {
+   "id": "ed_listicle",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "टॉप 5 लिस्ट"
+  },
+  {
+   "id": "ed_reaction",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "रिएक्शन वीडियो"
+  },
+  {
+   "id": "ed_before_after",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "पहले / बाद में"
+  },
+  {
+   "id": "yt_intro",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "यूट्यूब इंट्रो"
+  },
+  {
+   "id": "yt_shorts_hook",
+   "category": "talking_head_creator",
+   "source": "builtin",
+   "name": "शॉर्ट्स हुक"
+  },
+  {
+   "id": "pro_talking_head_001",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "मोटिवेशन एक्सप्लेनर",
+   "sceneTags": [
+    "creator",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_002",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टेक शो",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_003",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "फ़ाइनेंस क्लिप",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_004",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टेक क्लिप",
+   "sceneTags": [
+    "podcast",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_005",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "रिव्यू शो",
+   "sceneTags": [
+    "creator",
+    "education",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_006",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "रिव्यू क्लिप",
+   "sceneTags": [
+    "creator",
+    "education",
+    "face_cam"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_007",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "पॉडकास्ट टॉक",
+   "sceneTags": [
+    "interview",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_008",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "पॉडकास्ट एक्सप्लेनर",
+   "sceneTags": [
+    "creator",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_009",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "करियर ब्रीफ़",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_010",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "कोचिंग ब्रीफ़",
+   "sceneTags": [
+    "face_cam",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_011",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "हेल्थ क्लिप",
+   "sceneTags": [
+    "education",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_012",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "मोटिवेशन क्लिप",
+   "sceneTags": [
+    "creator",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_013",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टिप्स शो",
+   "sceneTags": [
+    "education",
+    "podcast",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_014",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "न्यूज़ एक्सप्लेनर",
+   "sceneTags": [
+    "face_cam",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_015",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "करियर क्लिप",
+   "sceneTags": [
+    "education",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_016",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "रिव्यू ब्रीफ़",
+   "sceneTags": [
+    "creator",
+    "face_cam",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_017",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "न्यूज़ शो",
+   "sceneTags": [
+    "creator",
+    "education",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_018",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टेक एक्सप्लेनर",
+   "sceneTags": [
+    "face_cam",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_019",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "करियर टॉक",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_020",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "करियर एक्सप्लेनर",
+   "sceneTags": [
+    "face_cam",
+    "interview",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_021",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "न्यूज़ क्लिप",
+   "sceneTags": [
+    "education",
+    "face_cam",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_022",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "करियर शो",
+   "sceneTags": [
+    "education",
+    "face_cam",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_023",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टेक टॉक",
+   "sceneTags": [
+    "creator",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_024",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "रिव्यू एक्सप्लेनर",
+   "sceneTags": [
+    "education",
+    "interview",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_025",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "फ़ाइनेंस शो",
+   "sceneTags": [
+    "creator",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_026",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "हेल्थ शो",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_027",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "पॉडकास्ट ब्रीफ़",
+   "sceneTags": [
+    "creator",
+    "education",
+    "interview"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_028",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "स्टडी शो",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_029",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "पॉडकास्ट क्लिप",
+   "sceneTags": [
+    "creator",
+    "education",
+    "interview"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_030",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "कोचिंग टॉक",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_031",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "हेल्थ ब्रीफ़",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_032",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "पॉडकास्ट शो",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_033",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "न्यूज़ ब्रीफ़",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_034",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "कोचिंग शो",
+   "sceneTags": [
+    "creator",
+    "education",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_035",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "फ़ाइनेंस एक्सप्लेनर",
+   "sceneTags": [
+    "education",
+    "face_cam",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_036",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टिप्स ब्रीफ़",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_037",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "फ़ाइनेंस ब्रीफ़",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_038",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टिप्स टॉक",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_039",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "टिप्स एक्सप्लेनर",
+   "sceneTags": [
+    "creator",
+    "education",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_talking_head_040",
+   "category": "talking_head_creator",
+   "source": "cloud",
+   "name": "न्यूज़ टॉक",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "t_reel_beat",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "रील बीट"
+  },
+  {
+   "id": "t_velocity",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "वेलोसिटी"
+  },
+  {
+   "id": "t_glow_up",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "ग्लो अप"
+  },
+  {
+   "id": "t_trend_flash",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "फ्लैश कट"
+  },
+  {
+   "id": "t_insta_clean",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "क्लीन इंस्टा"
+  },
+  {
+   "id": "t_neon_night",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "नियॉन नाइट"
+  },
+  {
+   "id": "sm_viral",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "वायरल स्लो-मो"
+  },
+  {
+   "id": "sm_new_trend",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "न्यू ट्रेंड स्लो-मो"
+  },
+  {
+   "id": "t_insta_trend",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "इंस्टाग्राम ट्रेंडिंग"
+  },
+  {
+   "id": "t_4k_trend",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "4K ट्रेंडिंग"
+  },
+  {
+   "id": "t_five_clip",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "5 क्लिप एडिट"
+  },
+  {
+   "id": "t_freeze_flash",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "फ्रीज़ फ्लैश"
+  },
+  {
+   "id": "t_neon_edge",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "नियॉन एज बीट"
+  },
+  {
+   "id": "t_shine",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "शाइन स्वीप"
+  },
+  {
+   "id": "p_strobe",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "स्ट्रोब पार्टी"
+  },
+  {
+   "id": "st_whatsapp",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "व्हाट्सऐप स्टेटस"
+  },
+  {
+   "id": "t_live_photo",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "लाइव फोटो"
+  },
+  {
+   "id": "t_stop_motion",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "स्टॉप मोशन"
+  },
+  {
+   "id": "t_handheld",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "हैंडहेल्ड व्लॉग"
+  },
+  {
+   "id": "sm_glow",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "ग्लो स्लो-मो"
+  },
+  {
+   "id": "sm_heavy_hd",
+   "category": "reels_velocity_beatsync",
+   "source": "builtin",
+   "name": "हेवी HD स्लो-मो"
+  },
+  {
+   "id": "pro_reels_velo_001",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "हाइप रील",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "reels"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_002",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "बीट रील",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_003",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "पंच सिंक",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_004",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "स्पीड रील",
+   "sceneTags": [
+    "dance",
+    "fashion",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_005",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "स्वैग एडिट",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_006",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "स्पीड रश",
+   "sceneTags": [
+    "reels",
+    "transition_edit",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_007",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ग्लो सिंक",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "reels"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_008",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ड्रॉप रील",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_009",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "हाइप सिंक",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_010",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "फ़्लैश एडिट",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_011",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "नियॉन रश",
+   "sceneTags": [
+    "beat_sync",
+    "transition_edit",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_012",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "स्वैग सिंक",
+   "sceneTags": [
+    "reels",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_013",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "पंच रश",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_014",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ट्रेंड रील",
+   "sceneTags": [
+    "dance",
+    "transition_edit",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_015",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "नियॉन कट",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "reels"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_016",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "फ़्लैश रील",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_017",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "नियॉन एडिट",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_018",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "स्वैग रील",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "fashion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_019",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "वेलोसिटी रील",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_020",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "फ़्लैश सिंक",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_021",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "स्पीड सिंक",
+   "sceneTags": [
+    "fashion",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_022",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ड्रॉप रश",
+   "sceneTags": [
+    "dance",
+    "transition_edit",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_023",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ग्लो कट",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_024",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ट्रेंड सिंक",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_025",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "हाइप रश",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_026",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ड्रॉप कट",
+   "sceneTags": [
+    "dance",
+    "fashion",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_027",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "हाइप एडिट",
+   "sceneTags": [
+    "dance",
+    "fashion",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_028",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "बीट कट",
+   "sceneTags": [
+    "transition_edit",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_reels_velo_029",
+   "category": "reels_velocity_beatsync",
+   "source": "cloud",
+   "name": "ट्रेंड रश",
+   "sceneTags": [
+    "fashion",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "c_blockbuster",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "ब्लॉकबस्टर ट्रेलर"
+  },
+  {
+   "id": "c_hollywood",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "हॉलीवुड एपिक"
+  },
+  {
+   "id": "c_nolan",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "डार्क नॉयर"
+  },
+  {
+   "id": "c_dune",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "डेज़र्ट एपिक"
+  },
+  {
+   "id": "c_scifi",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "साइ-फाई"
+  },
+  {
+   "id": "c_thriller",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "थ्रिलर"
+  },
+  {
+   "id": "c_dslr_cinema",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "DSLR सिनेमा"
+  },
+  {
+   "id": "c_pro_mist",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "प्रो मिस्ट फ़िल्म"
+  },
+  {
+   "id": "c_rack_focus",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "रैक फोकस"
+  },
+  {
+   "id": "t_gangster",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "गैंगस्टर वाइब"
+  },
+  {
+   "id": "t_the_end",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "द एंड"
+  },
+  {
+   "id": "st_attitude",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "एटीट्यूड स्टेटस"
+  },
+  {
+   "id": "sm_slowmo",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "स्लो मोशन"
+  },
+  {
+   "id": "sm_dslr",
+   "category": "cinematic_mass_entry",
+   "source": "builtin",
+   "name": "DSLR स्लो-मो"
+  },
+  {
+   "id": "pro_cinematic_mass_001",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "हीरो एंट्री",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_002",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "किंग एंट्री",
+   "sceneTags": [
+    "mass_entry",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_003",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बादशाह स्वैग",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_004",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बादशाह राज",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_005",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "किंग स्वैग",
+   "sceneTags": [
+    "hero",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_006",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बाहुबली राज",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_007",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "रॉयल टीज़र",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_008",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "डॉन राज",
+   "sceneTags": [
+    "mass_entry",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_009",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "डॉन एंट्री",
+   "sceneTags": [
+    "cinematic",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_010",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बाहुबली टीज़र",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_011",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "शेर राज",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_012",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "टाइगर टीज़र",
+   "sceneTags": [
+    "cinematic",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_013",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "शेर एंट्री",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_014",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "हीरो स्वैग",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_015",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "वॉरियर स्लो-मो",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_016",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "हीरो टीज़र",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_017",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बाहुबली स्लो-मो",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_018",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "शेर स्वैग",
+   "sceneTags": [
+    "cinematic",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_019",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "हीरो स्लो-मो",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "hero"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_020",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "वॉरियर टीज़र",
+   "sceneTags": [
+    "slow_motion",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_021",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "लीजेंड टीज़र",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_022",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बाहुबली एंट्री",
+   "sceneTags": [
+    "attitude",
+    "mass_entry",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_023",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "मास एंट्री",
+   "sceneTags": [
+    "mass_entry",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_024",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "लीजेंड स्लो-मो",
+   "sceneTags": [
+    "attitude",
+    "hero",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_025",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "टाइगर स्वैग",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_026",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "मास स्वैग",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_027",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "डॉन टीज़र",
+   "sceneTags": [
+    "hero",
+    "mass_entry",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_028",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "हीरो राज",
+   "sceneTags": [
+    "attitude",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_029",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "किंग टीज़र",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_030",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "टाइगर राज",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_031",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "डॉन स्लो-मो",
+   "sceneTags": [
+    "cinematic",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_032",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "लीजेंड स्वैग",
+   "sceneTags": [
+    "attitude",
+    "hero",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_033",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "वॉरियर एंट्री",
+   "sceneTags": [
+    "mass_entry",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_034",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बादशाह स्लो-मो",
+   "sceneTags": [
+    "hero",
+    "mass_entry",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_035",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "लीजेंड राज",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "pro_cinematic_mass_036",
+   "category": "cinematic_mass_entry",
+   "source": "cloud",
+   "name": "बादशाह एंट्री",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "aspect": "21:9"
+  },
+  {
+   "id": "x_promo",
+   "category": "business_ecommerce",
+   "source": "builtin",
+   "name": "प्रोडक्ट प्रोमो"
+  },
+  {
+   "id": "x_corporate",
+   "category": "business_ecommerce",
+   "source": "builtin",
+   "name": "कॉर्पोरेट"
+  },
+  {
+   "id": "x_flash_sale",
+   "category": "business_ecommerce",
+   "source": "builtin",
+   "name": "फ़्लैश सेल"
+  },
+  {
+   "id": "x_price_tag",
+   "category": "business_ecommerce",
+   "source": "builtin",
+   "name": "प्राइस टैग"
+  },
+  {
+   "id": "x_real_estate",
+   "category": "business_ecommerce",
+   "source": "builtin",
+   "name": "रियल एस्टेट"
+  },
+  {
+   "id": "x_restaurant",
+   "category": "business_ecommerce",
+   "source": "builtin",
+   "name": "रेस्टोरेंट / फ़ूड"
+  },
+  {
+   "id": "pro_business_ecom_001",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "मेन्यू प्रोमो",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_002",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "स्टार्टअप प्रोमो",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_003",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "मेन्यू शोकेस",
+   "sceneTags": [
+    "brand",
+    "price",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_004",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "स्टार्टअप ऐड",
+   "sceneTags": [
+    "price",
+    "product",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_005",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "मेन्यू लॉन्च",
+   "sceneTags": [
+    "price",
+    "product",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_006",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "स्टार्टअप शोकेस",
+   "sceneTags": [
+    "price",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_007",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रोडक्ट ऐड",
+   "sceneTags": [
+    "price",
+    "product",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_008",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रॉपर्टी शोकेस",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_009",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "मेन्यू स्टोरी",
+   "sceneTags": [
+    "ecommerce",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_010",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "फ़ैशन ऐड",
+   "sceneTags": [
+    "price",
+    "product",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_011",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रोडक्ट प्रोमो",
+   "sceneTags": [
+    "brand",
+    "price",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_012",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ब्यूटी ऐड",
+   "sceneTags": [
+    "brand",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_013",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ऑफ़र शोकेस",
+   "sceneTags": [
+    "brand",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_014",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "शॉप लॉन्च",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_015",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ऑफ़र ऐड",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_016",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "सेल ऐड",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_017",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "शॉप स्टोरी",
+   "sceneTags": [
+    "product",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_018",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "शॉप प्रोमो",
+   "sceneTags": [
+    "brand",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_019",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "गैजेट शोकेस",
+   "sceneTags": [
+    "ecommerce",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_020",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ब्रांड शोकेस",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_021",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "सेल लॉन्च",
+   "sceneTags": [
+    "brand",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_022",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "फ़ैशन शोकेस",
+   "sceneTags": [
+    "price",
+    "product",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_023",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "स्टार्टअप लॉन्च",
+   "sceneTags": [
+    "product",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_024",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "फ़ैशन लॉन्च",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_025",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "मेन्यू ऐड",
+   "sceneTags": [
+    "product",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_026",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ब्रांड ऐड",
+   "sceneTags": [
+    "price",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_027",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "सेल प्रोमो",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_028",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रॉपर्टी स्टोरी",
+   "sceneTags": [
+    "brand",
+    "price",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_029",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "शॉप ऐड",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_030",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रोडक्ट शोकेस",
+   "sceneTags": [
+    "ecommerce",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_031",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ब्यूटी शोकेस",
+   "sceneTags": [
+    "ecommerce",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_032",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "सेल स्टोरी",
+   "sceneTags": [
+    "price",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_033",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ऑफ़र लॉन्च",
+   "sceneTags": [
+    "price",
+    "product",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_034",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रोडक्ट स्टोरी",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_035",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ऑफ़र प्रोमो",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_036",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "सेल शोकेस",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_037",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "गैजेट प्रोमो",
+   "sceneTags": [
+    "product",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_038",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ब्यूटी प्रोमो",
+   "sceneTags": [
+    "price",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_039",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "गैजेट लॉन्च",
+   "sceneTags": [
+    "brand",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_040",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रॉपर्टी प्रोमो",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_041",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ब्रांड लॉन्च",
+   "sceneTags": [
+    "brand",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_042",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रोडक्ट लॉन्च",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_043",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "प्रॉपर्टी ऐड",
+   "sceneTags": [
+    "ecommerce",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_business_ecom_044",
+   "category": "business_ecommerce",
+   "source": "cloud",
+   "name": "ऑफ़र स्टोरी",
+   "sceneTags": [
+    "price",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "st_lyrical",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "लिरिकल स्टेटस"
+  },
+  {
+   "id": "st_sad_lyric",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "सैड लिरिक्स"
+  },
+  {
+   "id": "st_love_lyric",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "लव लिरिक्स"
+  },
+  {
+   "id": "m_sad",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "सैड स्टेटस"
+  },
+  {
+   "id": "m_bw",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "ब्लैक एंड व्हाइट"
+  },
+  {
+   "id": "sm_sad",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "सैड स्लो-मो"
+  },
+  {
+   "id": "c_romance_film",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "फ़िल्मी रोमांस"
+  },
+  {
+   "id": "st_devotional",
+   "category": "emotional_lyrical_status",
+   "source": "builtin",
+   "name": "भक्ति स्टेटस"
+  },
+  {
+   "id": "pro_emotional_lyri_001",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "पहला प्यार पल",
+   "sceneTags": [
+    "lyrical",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_002",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "इश्क़ मेलोडी",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_003",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "सफ़र मेलोडी",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_004",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दोस्ती स्टेटस",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_005",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दिल शायरी",
+   "sceneTags": [
+    "lyrical",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_006",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "माँ शायरी",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_007",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "तन्हा लिरिकल",
+   "sceneTags": [
+    "emotional",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_008",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "बारिश मेलोडी",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_009",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "इश्क़ स्टेटस",
+   "sceneTags": [
+    "love",
+    "sad",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_010",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "माँ स्टेटस",
+   "sceneTags": [
+    "love",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_011",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "यादें लिरिकल",
+   "sceneTags": [
+    "emotional",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_012",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "बारिश स्टेटस",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_013",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "चाँद लिरिकल",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_014",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दिल स्टेटस",
+   "sceneTags": [
+    "lyrical",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_015",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "यादें स्टेटस",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_016",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "सफ़र स्टेटस",
+   "sceneTags": [
+    "lyrical",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_017",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "माँ लिरिकल",
+   "sceneTags": [
+    "emotional",
+    "sad",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_018",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "माँ पल",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_019",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दिल लिरिकल",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_020",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "यादें पल",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_021",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "इश्क़ लिरिकल",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_022",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दोस्ती मेलोडी",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_023",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "चाँद पल",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_024",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "तन्हा स्टेटस",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_025",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "पहला प्यार स्टेटस",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_026",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "तन्हा शायरी",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_027",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "यादें मेलोडी",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_028",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "इश्क़ पल",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_029",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "सफ़र लिरिकल",
+   "sceneTags": [
+    "love",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_030",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "पहला प्यार शायरी",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "lyrical"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_031",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "चाँद शायरी",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_032",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दिल मेलोडी",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_033",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "ख़्वाब मेलोडी",
+   "sceneTags": [
+    "love",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_034",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "ख़्वाब स्टेटस",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "lyrical"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_035",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "बारिश पल",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_036",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "माँ मेलोडी",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_037",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "बारिश लिरिकल",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_038",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "चाँद मेलोडी",
+   "sceneTags": [
+    "lyrical",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_039",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "चाँद स्टेटस",
+   "sceneTags": [
+    "lyrical",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_040",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दोस्ती शायरी",
+   "sceneTags": [
+    "emotional",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_041",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "दोस्ती लिरिकल",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_emotional_lyri_042",
+   "category": "emotional_lyrical_status",
+   "source": "cloud",
+   "name": "ख़्वाब पल",
+   "sceneTags": [
+    "love",
+    "sad",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "a_gaming",
+   "category": "gaming_action_montage",
+   "source": "builtin",
+   "name": "गेमिंग"
+  },
+  {
+   "id": "a_gaming_montage",
+   "category": "gaming_action_montage",
+   "source": "builtin",
+   "name": "गेमिंग मोंटाज"
+  },
+  {
+   "id": "a_esports",
+   "category": "gaming_action_montage",
+   "source": "builtin",
+   "name": "ईस्पोर्ट्स हाईलाइट"
+  },
+  {
+   "id": "a_action",
+   "category": "gaming_action_montage",
+   "source": "builtin",
+   "name": "एक्शन हीरो"
+  },
+  {
+   "id": "a_gym",
+   "category": "gaming_action_montage",
+   "source": "builtin",
+   "name": "जिम / फ़िटनेस"
+  },
+  {
+   "id": "a_cricket",
+   "category": "gaming_action_montage",
+   "source": "builtin",
+   "name": "क्रिकेट हाईलाइट"
+  },
+  {
+   "id": "a_bike",
+   "category": "gaming_action_montage",
+   "source": "builtin",
+   "name": "बाइक / कार"
+  },
+  {
+   "id": "pro_gaming_acti_001",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "स्नाइपर प्ले",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_002",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बूयाह किल्स",
+   "sceneTags": [
+    "action",
+    "esports",
+    "gaming"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_003",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "विक्ट्री प्ले",
+   "sceneTags": [
+    "esports",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_004",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "स्क्वाड रश",
+   "sceneTags": [
+    "esports",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_005",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "क्लच हाईलाइट",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_006",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बूयाह मोंटाज",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_007",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "स्क्वाड किल्स",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_008",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "हेडशॉट हाईलाइट",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_009",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "कॉम्बो किल्स",
+   "sceneTags": [
+    "esports",
+    "fps",
+    "gaming"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_010",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "हेडशॉट किल्स",
+   "sceneTags": [
+    "action",
+    "fps",
+    "gaming"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_011",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रैंक-अप प्ले",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_012",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रैंक-अप रश",
+   "sceneTags": [
+    "action",
+    "esports",
+    "fps"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_013",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बॉस मोंटाज",
+   "sceneTags": [
+    "fps",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_014",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बॉस रश",
+   "sceneTags": [
+    "gaming",
+    "highlight",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_015",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रश हाईलाइट",
+   "sceneTags": [
+    "gaming",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_016",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "कॉम्बो प्ले",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_017",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "स्क्वाड हाईलाइट",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_018",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बूयाह हाईलाइट",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_019",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "कॉम्बो हाईलाइट",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_020",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बॉस किल्स",
+   "sceneTags": [
+    "action",
+    "esports",
+    "fps"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_021",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बॉस हाईलाइट",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_022",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "हेडशॉट मोंटाज",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_023",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "पेंटा किल्स",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_024",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "हेडशॉट प्ले",
+   "sceneTags": [
+    "highlight",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_025",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रश प्ले",
+   "sceneTags": [
+    "action",
+    "fps",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_026",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "विक्ट्री हाईलाइट",
+   "sceneTags": [
+    "action",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_027",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "पेंटा रश",
+   "sceneTags": [
+    "fps",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_028",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "बूयाह रश",
+   "sceneTags": [
+    "action",
+    "esports",
+    "fps"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_029",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रैंक-अप हाईलाइट",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_030",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रश मोंटाज",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_031",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रश रश",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_032",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "रश किल्स",
+   "sceneTags": [
+    "action",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_033",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "विक्ट्री रश",
+   "sceneTags": [
+    "action",
+    "esports",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_034",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "विक्ट्री मोंटाज",
+   "sceneTags": [
+    "action",
+    "fps",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_035",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "स्नाइपर किल्स",
+   "sceneTags": [
+    "esports",
+    "fps",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_036",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "क्लच मोंटाज",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_037",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "कॉम्बो मोंटाज",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_038",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "हेडशॉट रश",
+   "sceneTags": [
+    "action",
+    "fps",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_039",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "क्लच रश",
+   "sceneTags": [
+    "action",
+    "fps",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_040",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "पेंटा प्ले",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_041",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "पेंटा हाईलाइट",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_042",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "स्नाइपर रश",
+   "sceneTags": [
+    "action",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_gaming_acti_043",
+   "category": "gaming_action_montage",
+   "source": "cloud",
+   "name": "कॉम्बो रश",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "w_royal",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "रॉयल वेडिंग"
+  },
+  {
+   "id": "w_haldi",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "हल्दी"
+  },
+  {
+   "id": "w_mehndi",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "मेहंदी"
+  },
+  {
+   "id": "w_sangeet",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "संगीत नाइट"
+  },
+  {
+   "id": "w_love",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "लव स्टोरी"
+  },
+  {
+   "id": "w_prewed",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "प्री-वेडिंग"
+  },
+  {
+   "id": "w_dslr_wedding",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "DSLR वेडिंग"
+  },
+  {
+   "id": "w_love_bokeh",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "लव बोकेह"
+  },
+  {
+   "id": "w_anniversary",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "सालगिरह"
+  },
+  {
+   "id": "w_save_date",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "सेव द डेट"
+  },
+  {
+   "id": "f_diwali",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "दिवाली"
+  },
+  {
+   "id": "f_holi",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "होली"
+  },
+  {
+   "id": "f_bhakti",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "भक्ति"
+  },
+  {
+   "id": "f_festival",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "त्योहार"
+  },
+  {
+   "id": "f_eid",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "ईद मुबारक"
+  },
+  {
+   "id": "f_independence",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "देशभक्ति"
+  },
+  {
+   "id": "f_navratri",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "नवरात्रि / गरबा"
+  },
+  {
+   "id": "b_birthday",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "हैप्पी बर्थडे"
+  },
+  {
+   "id": "b_party",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "पार्टी नाइट"
+  },
+  {
+   "id": "b_kids",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "बच्चों की मस्ती"
+  },
+  {
+   "id": "b_friends",
+   "category": "festivals_wedding_events",
+   "source": "builtin",
+   "name": "दोस्ती"
+  },
+  {
+   "id": "pro_festivals_wedd_001",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "बर्थडे धमाका",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_002",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "शादी सेलिब्रेशन",
+   "sceneTags": [
+    "festival",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_003",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "हल्दी यादें",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "traditional"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_004",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "करवा चौथ शुभ",
+   "sceneTags": [
+    "event",
+    "party",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_005",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "न्यू ईयर शुभ",
+   "sceneTags": [
+    "festival",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_006",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "संगीत हाईलाइट",
+   "sceneTags": [
+    "family",
+    "party",
+    "traditional"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_007",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "बर्थडे यादें",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_008",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "दिवाली यादें",
+   "sceneTags": [
+    "event",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_009",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "दिवाली शुभ",
+   "sceneTags": [
+    "event",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_010",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "न्यू ईयर हाईलाइट",
+   "sceneTags": [
+    "celebration",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_011",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "करवा चौथ हाईलाइट",
+   "sceneTags": [
+    "celebration",
+    "party",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_012",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "करवा चौथ यादें",
+   "sceneTags": [
+    "event",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_013",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "शादी धमाका",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_014",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "बर्थडे हाईलाइट",
+   "sceneTags": [
+    "family",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_015",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "दिवाली धमाका",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_016",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "रक्षाबंधन धमाका",
+   "sceneTags": [
+    "event",
+    "festival",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_017",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "करवा चौथ धमाका",
+   "sceneTags": [
+    "event",
+    "festival",
+    "traditional"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_018",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "दिवाली सेलिब्रेशन",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_019",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "हल्दी शुभ",
+   "sceneTags": [
+    "party",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_020",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "न्यू ईयर सेलिब्रेशन",
+   "sceneTags": [
+    "event",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_021",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "हल्दी धमाका",
+   "sceneTags": [
+    "event",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_022",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "शादी यादें",
+   "sceneTags": [
+    "event",
+    "family",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_023",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "संगीत यादें",
+   "sceneTags": [
+    "family",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_024",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "करवा चौथ सेलिब्रेशन",
+   "sceneTags": [
+    "celebration",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_025",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "मेहंदी यादें",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_026",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "गणपति धमाका",
+   "sceneTags": [
+    "celebration",
+    "event",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_027",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "होली यादें",
+   "sceneTags": [
+    "celebration",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_028",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "रक्षाबंधन सेलिब्रेशन",
+   "sceneTags": [
+    "family",
+    "festival",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  },
+  {
+   "id": "pro_festivals_wedd_029",
+   "category": "festivals_wedding_events",
+   "source": "cloud",
+   "name": "रक्षाबंधन यादें",
+   "sceneTags": [
+    "family",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "aspect": "9:16"
+  }
+ ]
+}

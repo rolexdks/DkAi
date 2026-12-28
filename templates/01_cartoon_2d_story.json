@@ -1,0 +1,4711 @@
+{
+ "version": 1,
+ "category": "cartoon_2d_story",
+ "label": "कार्टून स्टोरी",
+ "aspect": "9:16",
+ "builtinRefs": [],
+ "generated": 50,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_cartoon_2d_001",
+   "name": "जंगल पॉप",
+   "desc": "बादल ट्रांज़िशन, Crayon Drawing लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.73,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CLOUD_PUFF",
+    "ZIGZAG",
+    "PAINT_SPLASH"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 2700,
+   "beatSync": false,
+   "title": {
+    "preset": "c23_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "pop_out",
+    "whole": "crayon",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 450,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_002",
+   "name": "दादी की कहानी",
+   "desc": "Swipe Bounce ट्रांज़िशन, Dreamy Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_candy",
+   "filterK": 0.75,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SWIPE_BOUNCE",
+    "HALFTONE",
+    "COMIC_PANELS"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c21_2",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "pop_in",
+    "outro": "pop_out",
+    "whole": "dreamy_anime",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 500,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 250,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "fun"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_003",
+   "name": "मज़ेदार कहानी",
+   "desc": "Polka Dots ट्रांज़िशन, Paper Cutout लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.77,
+   "lut": "film_kodachrome",
+   "lutK": 0.77,
+   "transitions": [
+    "POLKA_DOTS",
+    "CLOUD_PUFF",
+    "CARTOON_SMEAR"
+   ],
+   "trMs": 675,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "The End",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "dizzy_stars",
+    "whole": "paper_cutout",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 400,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_004",
+   "name": "जंगल कहानी",
+   "desc": "Halftone ट्रांज़िशन, Paper Cutout लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "soft_sky",
+   "filterK": 0.74,
+   "lut": "cine_pastel",
+   "lutK": 0.87,
+   "transitions": [
+    "HALFTONE",
+    "BUBBLES",
+    "BRUSH_STROKE"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "रोबो दोस्त",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "dizzy_stars",
+    "whole": "paper_cutout",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 550,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 200,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_005",
+   "name": "सुपरहीरो डूडल",
+   "desc": "Speed Lines ट्रांज़िशन, Clay Look लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "pastel",
+   "filterK": 0.83,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SPEED_LINES",
+    "BUBBLES",
+    "SWIPE_BOUNCE"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "मज़ेदार कहानी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": "pop_out",
+    "whole": "clay_look",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 450,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_006",
+   "name": "रोबोट कॉमिक",
+   "desc": "Wave Wipe ट्रांज़िशन, Comic Dots लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_pop",
+   "filterK": 0.76,
+   "lut": "film_kodachrome",
+   "lutK": 0.72,
+   "transitions": [
+    "WAVE_WIPE",
+    "PAINT_SPLASH",
+    "PAGE_CURL"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "मज़ेदार कहानी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": null,
+    "whole": "comic_halftone",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_007",
+   "name": "चूहा-बिल्ली कॉमिक",
+   "desc": "Speed Lines ट्रांज़िशन, Comic Dots लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.86,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SPEED_LINES",
+    "POP",
+    "PAGE_CURL"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c21_2",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": null,
+    "whole": "comic_halftone",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 150,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_008",
+   "name": "चूहा-बिल्ली डूडल",
+   "desc": "Polka Dots ट्रांज़िशन, Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_pop",
+   "filterK": 0.76,
+   "lut": "film_kodachrome",
+   "lutK": 0.73,
+   "transitions": [
+    "POLKA_DOTS",
+    "BUBBLES",
+    "TORN_PAPER"
+   ],
+   "trMs": 675,
+   "easing": "EXPO_OUT",
+   "paceMs": 2700,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "मज़ेदार कहानी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "pop_in",
+    "outro": "pop_out",
+    "whole": "anime_look",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 550,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 300,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_009",
+   "name": "परी एडवेंचर",
+   "desc": "Swipe Bounce ट्रांज़िशन, Cartoon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.77,
+   "lut": "film_kodachrome",
+   "lutK": 0.74,
+   "transitions": [
+    "SWIPE_BOUNCE",
+    "ZIGZAG",
+    "CLOUD_PUFF"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2700,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": "dizzy_stars",
+    "whole": "cartoon",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "kids"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_010",
+   "name": "जंगल एडवेंचर",
+   "desc": "Wave Wipe ट्रांज़िशन, Comic Dots लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.76,
+   "lut": "cine_pastel",
+   "lutK": 0.88,
+   "transitions": [
+    "WAVE_WIPE",
+    "SWIPE_BOUNCE",
+    "HALFTONE"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "dizzy_stars",
+    "whole": "comic_halftone",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_011",
+   "name": "मज़ेदार पॉप",
+   "desc": "Wave Wipe ट्रांज़िशन, Rainbow Toon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_candy",
+   "filterK": 0.81,
+   "lut": "tr_vivid",
+   "lutK": 0.86,
+   "transitions": [
+    "WAVE_WIPE",
+    "INK_DROP",
+    "STAR_IRIS"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "The End",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "pop_out",
+    "whole": "rainbow_toon",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 400,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 200,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_012",
+   "name": "दादी की कॉमिक",
+   "desc": "Page Curl ट्रांज़िशन, Toon Outline लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.87,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "PAGE_CURL",
+    "POLKA_DOTS",
+    "INK_DROP"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": false,
+   "title": {
+    "preset": "c23_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": null,
+    "whole": "toon_outline",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 400,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 200,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_013",
+   "name": "मज़ेदार एडवेंचर",
+   "desc": "Star Iris ट्रांज़िशन, Hand-drawn Boil लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_pop",
+   "filterK": 0.85,
+   "lut": "cine_pastel",
+   "lutK": 0.88,
+   "transitions": [
+    "STAR_IRIS",
+    "COMIC_PANELS",
+    "BRUSH_STROKE"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "dizzy_stars",
+    "whole": "hand_drawn_boil",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 650,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 150,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_014",
+   "name": "मज़ेदार कॉमिक",
+   "desc": "Brush Stroke ट्रांज़िशन, Rainbow Toon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "soft_sky",
+   "filterK": 0.88,
+   "lut": "tr_vivid",
+   "lutK": 0.76,
+   "transitions": [
+    "BRUSH_STROKE",
+    "CLOUD_PUFF",
+    "CARTOON_SMEAR"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": null,
+    "whole": "rainbow_toon",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 600,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_015",
+   "name": "सुपरहीरो कॉमिक",
+   "desc": "बादल ट्रांज़िशन, Paper Cutout लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.87,
+   "lut": "cine_pastel",
+   "lutK": 0.86,
+   "transitions": [
+    "CLOUD_PUFF",
+    "POP",
+    "STAR_IRIS"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "मज़ेदार कहानी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "pop_in",
+    "outro": "pop_out",
+    "whole": "paper_cutout",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 350,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "kids",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_016",
+   "name": "अंतरिक्ष कहानी",
+   "desc": "कॉमिक बर्स्ट ट्रांज़िशन, Hand-drawn Boil लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.75,
+   "lut": "tr_vivid",
+   "lutK": 0.71,
+   "transitions": [
+    "COMIC_BURST",
+    "POP",
+    "TORN_PAPER"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "The Brave Bunny",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": "pop_out",
+    "whole": "hand_drawn_boil",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 550,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_017",
+   "name": "दादी की एडवेंचर",
+   "desc": "Page Curl ट्रांज़िशन, Clay Look लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "fresh",
+   "filterK": 0.76,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "PAGE_CURL",
+    "WAVE_WIPE",
+    "CARTOON_IRIS"
+   ],
+   "trMs": 700,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": null,
+    "whole": "clay_look",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_018",
+   "name": "परी पॉप",
+   "desc": "Polka Dots ट्रांज़िशन, Crayon Drawing लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.86,
+   "lut": "tr_vivid",
+   "lutK": 0.86,
+   "transitions": [
+    "POLKA_DOTS",
+    "INK_DROP",
+    "POP"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c23_2",
+    "text": "मज़ेदार कहानी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "The End",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": "dizzy_stars",
+    "whole": "crayon",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 350,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 150,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "fun"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_019",
+   "name": "स्कूल कॉमिक",
+   "desc": "Star Iris ट्रांज़िशन, Pop Art लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "pastel",
+   "filterK": 0.84,
+   "lut": "tr_vivid",
+   "lutK": 0.75,
+   "transitions": [
+    "STAR_IRIS",
+    "SWIPE_BOUNCE",
+    "CARTOON_SMEAR"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c23_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "dizzy_stars",
+    "whole": "toon_pop",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 350,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 200,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_020",
+   "name": "डायनो एडवेंचर",
+   "desc": "कार्टून आइरिस ट्रांज़िशन, Pop Art लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_candy",
+   "filterK": 0.85,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CARTOON_IRIS",
+    "SWIPE_BOUNCE",
+    "BRUSH_STROKE"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 2800,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "Once Upon A Time",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "The End",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": null,
+    "whole": "toon_pop",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_021",
+   "name": "सुपरहीरो एडवेंचर",
+   "desc": "Star Iris ट्रांज़िशन, Rainbow Toon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.77,
+   "lut": "cine_pastel",
+   "lutK": 0.85,
+   "transitions": [
+    "STAR_IRIS",
+    "PAINT_SPLASH",
+    "POLKA_DOTS"
+   ],
+   "trMs": 700,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "The Brave Bunny",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": null,
+    "whole": "rainbow_toon",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 650,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 250,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_022",
+   "name": "मज़ेदार डूडल",
+   "desc": "Brush Stroke ट्रांज़िशन, Clay Look लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.81,
+   "lut": "tr_vivid",
+   "lutK": 0.75,
+   "transitions": [
+    "BRUSH_STROKE",
+    "WAVE_WIPE",
+    "HALFTONE"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": "dizzy_stars",
+    "whole": "clay_look",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 650,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 150,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_023",
+   "name": "दादी की डूडल",
+   "desc": "Cartoon Smear ट्रांज़िशन, Hand-drawn Boil लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.86,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CARTOON_SMEAR",
+    "COMIC_PANELS",
+    "BRUSH_STROKE"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "The Brave Bunny",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": "dizzy_stars",
+    "whole": "hand_drawn_boil",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 500,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 300,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "kids",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_024",
+   "name": "रोबोट कहानी",
+   "desc": "Brush Stroke ट्रांज़िशन, Hand-drawn Boil लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.8,
+   "lut": "film_kodachrome",
+   "lutK": 0.79,
+   "transitions": [
+    "BRUSH_STROKE",
+    "CARTOON_SMEAR",
+    "SPIRAL"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": "pop_out",
+    "whole": "hand_drawn_boil",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 600,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 200,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_025",
+   "name": "परी कहानी",
+   "desc": "Cartoon Smear ट्रांज़िशन, Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "soft_sky",
+   "filterK": 0.74,
+   "lut": "tr_vivid",
+   "lutK": 0.86,
+   "transitions": [
+    "CARTOON_SMEAR",
+    "BRUSH_STROKE",
+    "SPEED_LINES"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "pop_in",
+    "outro": "pop_out",
+    "whole": "anime_look",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 650,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "fun"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_026",
+   "name": "जादुई कॉमिक",
+   "desc": "Comic Panels ट्रांज़िशन, Cel Shade लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "soft_sky",
+   "filterK": 0.83,
+   "lut": "cine_pastel",
+   "lutK": 0.83,
+   "transitions": [
+    "COMIC_PANELS",
+    "ZIGZAG",
+    "BRUSH_STROKE"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "cel_shade",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 350,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "moral_story",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_027",
+   "name": "डायनो पॉप",
+   "desc": "Bubbles ट्रांज़िशन, Cartoon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "soft_sky",
+   "filterK": 0.8,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "BUBBLES",
+    "INK_DROP",
+    "PAINT_SPLASH"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c21_2",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": null,
+    "whole": "cartoon",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 300,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_028",
+   "name": "डायनो डूडल",
+   "desc": "Ink Drop ट्रांज़िशन, Cartoon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.74,
+   "lut": "film_kodachrome",
+   "lutK": 0.71,
+   "transitions": [
+    "INK_DROP",
+    "BRUSH_STROKE",
+    "CARTOON_IRIS"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "The Brave Bunny",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": "pop_out",
+    "whole": "cartoon",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 300,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_029",
+   "name": "डायनो कॉमिक",
+   "desc": "Pop ट्रांज़िशन, Storybook लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "fresh",
+   "filterK": 0.75,
+   "lut": "tr_vivid",
+   "lutK": 0.81,
+   "transitions": [
+    "POP",
+    "COMIC_PANELS",
+    "HALFTONE"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c23_2",
+    "text": "The Brave Bunny",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": "pop_out",
+    "whole": "story_book",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 500,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_030",
+   "name": "दादी की पॉप",
+   "desc": "कार्टून आइरिस ट्रांज़िशन, Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.88,
+   "lut": "tr_vivid",
+   "lutK": 0.88,
+   "transitions": [
+    "CARTOON_IRIS",
+    "POLKA_DOTS",
+    "HALFTONE"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "The End",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "pop_in",
+    "outro": "dizzy_stars",
+    "whole": "anime_look",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 600,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "kids",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_031",
+   "name": "जादुई डूडल",
+   "desc": "Zigzag ट्रांज़िशन, Dreamy Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "fresh",
+   "filterK": 0.89,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "ZIGZAG",
+    "SPIRAL",
+    "HALFTONE"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "pop_out",
+    "whole": "dreamy_anime",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 600,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 200,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_032",
+   "name": "अंतरिक्ष पॉप",
+   "desc": "Page Curl ट्रांज़िशन, Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "soft_sky",
+   "filterK": 0.77,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "PAGE_CURL",
+    "CLOUD_PUFF",
+    "WAVE_WIPE"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": "pop_out",
+    "whole": "anime_look",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_033",
+   "name": "स्कूल पॉप",
+   "desc": "Zigzag ट्रांज़िशन, Toon Outline लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.84,
+   "lut": "tr_vivid",
+   "lutK": 0.88,
+   "transitions": [
+    "ZIGZAG",
+    "PAGE_CURL",
+    "CLOUD_PUFF"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "pop_out",
+    "whole": "toon_outline",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 650,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_034",
+   "name": "सुपरहीरो पॉप",
+   "desc": "Pop ट्रांज़िशन, Paper Cutout लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.8,
+   "lut": "film_kodachrome",
+   "lutK": 0.77,
+   "transitions": [
+    "POP",
+    "STAR_IRIS",
+    "PAINT_SPLASH"
+   ],
+   "trMs": 700,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "dizzy_stars",
+    "whole": "paper_cutout",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_035",
+   "name": "स्कूल कहानी",
+   "desc": "Brush Stroke ट्रांज़िशन, Storybook लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.82,
+   "lut": "film_kodachrome",
+   "lutK": 0.79,
+   "transitions": [
+    "BRUSH_STROKE",
+    "COMIC_PANELS",
+    "BUBBLES"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c23_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "The End",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "story_book",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_036",
+   "name": "अंतरिक्ष एडवेंचर",
+   "desc": "Torn Paper ट्रांज़िशन, Dreamy Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "fresh",
+   "filterK": 0.79,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "TORN_PAPER",
+    "COMIC_BURST",
+    "HALFTONE"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2700,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": null,
+    "whole": "dreamy_anime",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 650,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 200,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_037",
+   "name": "जंगल डूडल",
+   "desc": "कार्टून आइरिस ट्रांज़िशन, Rainbow Toon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "pastel",
+   "filterK": 0.8,
+   "lut": "cine_pastel",
+   "lutK": 0.71,
+   "transitions": [
+    "CARTOON_IRIS",
+    "INK_DROP",
+    "WAVE_WIPE"
+   ],
+   "trMs": 475,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "The Brave Bunny",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": null,
+    "whole": "rainbow_toon",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "moral_story",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_038",
+   "name": "चूहा-बिल्ली कहानी",
+   "desc": "Wave Wipe ट्रांज़िशन, Pop Art लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "lively",
+   "filterK": 0.87,
+   "lut": "tr_vivid",
+   "lutK": 0.82,
+   "transitions": [
+    "WAVE_WIPE",
+    "ZIGZAG",
+    "SPEED_LINES"
+   ],
+   "trMs": 675,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c21_2",
+    "text": "मज़ेदार कहानी",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "pop_in",
+    "outro": "pop_out",
+    "whole": "toon_pop",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 400,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 200,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "fun",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_039",
+   "name": "सुपरहीरो कहानी",
+   "desc": "Ink Drop ट्रांज़िशन, Pop Art लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_candy",
+   "filterK": 0.87,
+   "lut": "tr_vivid",
+   "lutK": 0.75,
+   "transitions": [
+    "INK_DROP",
+    "ZIGZAG",
+    "SPIRAL"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "रोबो दोस्त",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "dizzy_stars",
+    "whole": "toon_pop",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "narration"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_040",
+   "name": "जादुई एडवेंचर",
+   "desc": "Comic Panels ट्रांज़िशन, Pop Art लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_candy",
+   "filterK": 0.87,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "COMIC_PANELS",
+    "COMIC_BURST",
+    "SPEED_LINES"
+   ],
+   "trMs": 675,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c21_2",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "dizzy_stars",
+    "whole": "toon_pop",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "kids"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_041",
+   "name": "रोबोट पॉप",
+   "desc": "Brush Stroke ट्रांज़िशन, Cartoon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "fresh",
+   "filterK": 0.83,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "BRUSH_STROKE",
+    "WAVE_WIPE",
+    "SWIPE_BOUNCE"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "एक बार की बात है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "dizzy_stars",
+    "whole": "cartoon",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 300,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_042",
+   "name": "परी डूडल",
+   "desc": "Comic Panels ट्रांज़िशन, Paper Cutout लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "pastel",
+   "filterK": 0.85,
+   "lut": "film_kodachrome",
+   "lutK": 0.74,
+   "transitions": [
+    "COMIC_PANELS",
+    "WAVE_WIPE",
+    "SPIRAL"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "pop_out",
+    "whole": "paper_cutout",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SWING",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_043",
+   "name": "चूहा-बिल्ली पॉप",
+   "desc": "Brush Stroke ट्रांज़िशन, Rainbow Toon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_candy",
+   "filterK": 0.73,
+   "lut": "tr_vivid",
+   "lutK": 0.76,
+   "transitions": [
+    "BRUSH_STROKE",
+    "SPEED_LINES",
+    "HALFTONE"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c21_2",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "pop_in",
+    "outro": "pop_out",
+    "whole": "rainbow_toon",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 450,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "narration",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_044",
+   "name": "परी कॉमिक",
+   "desc": "पेंट स्प्लैश ट्रांज़िशन, Dreamy Anime लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_pop",
+   "filterK": 0.75,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "PAINT_SPLASH",
+    "PAGE_CURL",
+    "CLOUD_PUFF"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_4",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": null,
+    "whole": "dreamy_anime",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 400,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 150,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "kids",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_045",
+   "name": "डायनो कहानी",
+   "desc": "Pop ट्रांज़िशन, Comic Dots लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.82,
+   "lut": "tr_vivid",
+   "lutK": 0.81,
+   "transitions": [
+    "POP",
+    "CLOUD_PUFF",
+    "CARTOON_SMEAR"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "doodle_border",
+    "outro": "dizzy_stars",
+    "whole": "comic_halftone",
+    "cut": "wiggle_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 300,
+   "clipCombo": "SWAY",
+   "audioBlendMs": 150,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fun",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_046",
+   "name": "रोबोट डूडल",
+   "desc": "Spiral ट्रांज़िशन, Comic Dots लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_pop",
+   "filterK": 0.85,
+   "lut": "tr_vivid",
+   "lutK": 0.72,
+   "transitions": [
+    "SPIRAL",
+    "SPEED_LINES",
+    "PAINT_SPLASH"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2700,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "Once Upon A Time",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "dizzy_stars",
+    "whole": "comic_halftone",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ELASTIC",
+   "clipInMs": 450,
+   "clipCombo": "WOBBLE",
+   "audioBlendMs": 150,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "fun",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_047",
+   "name": "जादुई पॉप",
+   "desc": "Speed Lines ट्रांज़िशन, Rainbow Toon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_pop",
+   "filterK": 0.74,
+   "lut": "tr_vivid",
+   "lutK": 0.7,
+   "transitions": [
+    "SPEED_LINES",
+    "POLKA_DOTS",
+    "POP"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "The Brave Bunny",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "The End",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": "dizzy_stars",
+    "whole": "rainbow_toon",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "DROP",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "moral_story",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_048",
+   "name": "स्कूल डूडल",
+   "desc": "बादल ट्रांज़िशन, Paper Cutout लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "pastel",
+   "filterK": 0.82,
+   "lut": "film_kodachrome",
+   "lutK": 0.82,
+   "transitions": [
+    "CLOUD_PUFF",
+    "ZIGZAG",
+    "SPEED_LINES"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c4_2",
+    "text": "रोबो दोस्त",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "कहानी ख़त्म",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "drop_bounce",
+    "outro": "pop_out",
+    "whole": "paper_cutout",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_049",
+   "name": "रोबोट एडवेंचर",
+   "desc": "Bubbles ट्रांज़िशन, Pop Art लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_pop",
+   "filterK": 0.76,
+   "lut": "tr_vivid",
+   "lutK": 0.78,
+   "transitions": [
+    "BUBBLES",
+    "PAGE_CURL",
+    "COMIC_BURST"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 2800,
+   "beatSync": false,
+   "title": {
+    "preset": "c23_2",
+    "text": "जादुई जंगल",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "The End",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "pop_out",
+    "whole": "toon_pop",
+    "cut": "squash_stretch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "bedtime",
+    "kids",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cartoon_2d_050",
+   "name": "अंतरिक्ष कॉमिक",
+   "desc": "Ink Drop ट्रांज़िशन, Rainbow Toon लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "viv_clean",
+   "filterK": 0.8,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "INK_DROP",
+    "SWIPE_BOUNCE",
+    "BRUSH_STROKE"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "रोबो दोस्त",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "फिर मिलेंगे",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "comic_burst_fx",
+    "outro": "dizzy_stars",
+    "whole": "rainbow_toon",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "BOUNCE",
+   "clipInMs": 600,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#76FF03",
+   "aspect": "9:16",
+   "sceneTags": [
+    "animation",
+    "bedtime",
+    "moral_story"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    30,
+    90
+   ],
+   "bgmCategory": "Cartoon & Funny",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  }
+ ]
+}

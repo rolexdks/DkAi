@@ -1,0 +1,4433 @@
+{
+ "version": 1,
+ "category": "facts_mystery_shorts",
+ "label": "फ़ैक्ट्स / मिस्ट्री",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "ed_facts",
+  "x_news",
+  "m_dark"
+ ],
+ "generated": 47,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_facts_myst_001",
+   "name": "इतिहास राज़",
+   "desc": "Fade Black ट्रांज़िशन, Floor Fog लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_thriller",
+   "filterK": 0.81,
+   "lut": "cine_space",
+   "lutK": 0.77,
+   "transitions": [
+    "FADE_BLACK",
+    "OPTICAL_BLUR",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 3800,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Did You Know?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": null,
+    "whole": "floor_fog",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_002",
+   "name": "दुनिया के मिस्ट्री",
+   "desc": "Smoke Wipe ट्रांज़िशन, Film Grain लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_moody_dark",
+   "filterK": 0.8,
+   "lut": "bw_noir",
+   "lutK": 0.8,
+   "transitions": [
+    "SMOKE_WIPE",
+    "ZOOM_BLUR",
+    "INK_DROP"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "fade_out",
+    "whole": "film_grain",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_003",
+   "name": "अंतरिक्ष फ़ाइल्स",
+   "desc": "Defocus ट्रांज़िशन, Dust & Scratches लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.82,
+   "lut": "cine_fincher",
+   "lutK": 0.8,
+   "transitions": [
+    "DEFOCUS",
+    "OPTICAL_BLUR",
+    "FADE_BLACK"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "क्या आप जानते हैं?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c9_4",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "dust_scratches",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 350,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "history",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_004",
+   "name": "खोया हुआ फ़ैक्ट्स",
+   "desc": "Infinite Zoom ट्रांज़िशन, Cold Blue लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.9,
+   "lut": "cine_space",
+   "lutK": 0.81,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "FADE_BLACK",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 725,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "UNSOLVED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "fade_out",
+    "whole": "cold_blue",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "mystery",
+    "science",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_005",
+   "name": "समुद्र मिस्ट्री",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, White Smoke लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.86,
+   "lut": "film_eterna",
+   "lutK": 0.79,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "SOFT_FADE",
+    "DIP_COLOR"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Did You Know?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "Follow for Part 2",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "smoke_white",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_006",
+   "name": "समुद्र सच",
+   "desc": "Ink Drop ट्रांज़िशन, Soft Vignette लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.76,
+   "lut": "mo_forest",
+   "lutK": 0.81,
+   "transitions": [
+    "INK_DROP",
+    "LENS_WIPE",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 500,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "क्या आप जानते हैं?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "close_iris",
+    "whole": "vignette_soft",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "mystery",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_007",
+   "name": "खोया हुआ फ़ाइल्स",
+   "desc": "Radial Blur ट्रांज़िशन, Black Mist लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "noir",
+   "filterK": 0.82,
+   "lut": "film_eterna",
+   "lutK": 0.86,
+   "transitions": [
+    "RADIAL_BLUR",
+    "FADE_BLACK",
+    "SMOKE_WIPE"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "close_iris",
+    "whole": "black_mist",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_008",
+   "name": "इतिहास सच",
+   "desc": "मॉर्फ कट ट्रांज़िशन, White Smoke लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.9,
+   "lut": "cine_fincher",
+   "lutK": 0.81,
+   "transitions": [
+    "MORPH_CUT",
+    "INK_DROP",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "smoke_white",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_009",
+   "name": "अंतरिक्ष मिस्ट्री",
+   "desc": "Smoke Wipe ट्रांज़िशन, White Smoke लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_thriller",
+   "filterK": 0.88,
+   "lut": "bw_noir",
+   "lutK": 0.71,
+   "transitions": [
+    "SMOKE_WIPE",
+    "MORPH_CUT",
+    "DEFOCUS"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Top Secret",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "Follow for Part 2",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "fade_out",
+    "whole": "smoke_white",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_010",
+   "name": "प्राचीन सच",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_dark",
+   "filterK": 0.89,
+   "lut": "bw_noir",
+   "lutK": 0.87,
+   "transitions": [
+    "SOFT_FADE",
+    "LIGHT_SWEEP",
+    "FADE_BLACK"
+   ],
+   "trMs": 675,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c9_4",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": null,
+    "whole": "floating_dust",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_011",
+   "name": "अंतरिक्ष फ़ैक्ट्स",
+   "desc": "Infinite Zoom ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "moody",
+   "filterK": 0.82,
+   "lut": "film_eterna",
+   "lutK": 0.83,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "CROSS_ZOOM",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 700,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Did You Know?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "Follow for Part 2",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "close_iris",
+    "whole": "floating_dust",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_012",
+   "name": "दुनिया के राज़",
+   "desc": "Infinite Zoom ट्रांज़िशन, Dust & Scratches लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.89,
+   "lut": "mo_teal",
+   "lutK": 0.73,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "DEFOCUS",
+    "ZOOM_BLUR"
+   ],
+   "trMs": 625,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3500,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "fade_out",
+    "whole": "dust_scratches",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "history"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_013",
+   "name": "इतिहास फ़ाइल्स",
+   "desc": "Radial Blur ट्रांज़िशन, Mist लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.8,
+   "lut": "mo_forest",
+   "lutK": 0.84,
+   "transitions": [
+    "RADIAL_BLUR",
+    "SMOKE_WIPE",
+    "LENS_WIPE"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "Did You Know?",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "Follow for Part 2",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "mist",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "science",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_014",
+   "name": "डरावना मिस्ट्री",
+   "desc": "Radial Blur ट्रांज़िशन, Dust & Scratches लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.75,
+   "lut": "mo_teal",
+   "lutK": 0.8,
+   "transitions": [
+    "RADIAL_BLUR",
+    "SOFT_FADE",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "क्या आप जानते हैं?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": null,
+    "whole": "dust_scratches",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_015",
+   "name": "विज्ञान सच",
+   "desc": "Zoom Blur ट्रांज़िशन, Noir लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_thriller",
+   "filterK": 0.8,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "ZOOM_BLUR",
+    "PULL_IN",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3700,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "Did You Know?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "fade_out",
+    "whole": "noir",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_016",
+   "name": "रहस्यमयी मिस्ट्री",
+   "desc": "मॉर्फ कट ट्रांज़िशन, Black Mist लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_teal",
+   "filterK": 0.74,
+   "lut": "film_eterna",
+   "lutK": 0.76,
+   "transitions": [
+    "MORPH_CUT",
+    "OPTICAL_BLUR",
+    "CROSS_ZOOM"
+   ],
+   "trMs": 725,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "black_mist",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_017",
+   "name": "दुनिया के सच",
+   "desc": "Zoom Blur ट्रांज़िशन, White Smoke लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_dark",
+   "filterK": 0.86,
+   "lut": "cine_fincher",
+   "lutK": 0.83,
+   "transitions": [
+    "ZOOM_BLUR",
+    "DEFOCUS",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Top Secret",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "close_iris",
+    "whole": "smoke_white",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_018",
+   "name": "रहस्यमयी सच",
+   "desc": "Infinite Zoom ट्रांज़िशन, White Smoke लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_moody_dark",
+   "filterK": 0.83,
+   "lut": "cine_fincher",
+   "lutK": 0.87,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "LENS_WIPE",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "close_iris",
+    "whole": "smoke_white",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 350,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_019",
+   "name": "समुद्र फ़ैक्ट्स",
+   "desc": "Zoom Blur ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_thriller",
+   "filterK": 0.74,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "ZOOM_BLUR",
+    "SOFT_FADE",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 2800,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Did You Know?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for Part 2",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "fade_out",
+    "whole": "floating_dust",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_020",
+   "name": "दुनिया के फ़ाइल्स",
+   "desc": "मॉर्फ कट ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_moody_dark",
+   "filterK": 0.84,
+   "lut": "mo_forest",
+   "lutK": 0.83,
+   "transitions": [
+    "MORPH_CUT",
+    "OPTICAL_BLUR",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 750,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Did You Know?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "floating_dust",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "history"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_021",
+   "name": "दिमाग़ के फ़ाइल्स",
+   "desc": "Smoke Wipe ट्रांज़िशन, Film Grain लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_teal",
+   "filterK": 0.74,
+   "lut": "cine_fincher",
+   "lutK": 0.87,
+   "transitions": [
+    "SMOKE_WIPE",
+    "FILM_DISSOLVE",
+    "SOFT_FADE"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 3800,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "क्या आप जानते हैं?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "close_iris",
+    "whole": "film_grain",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 350,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_022",
+   "name": "अनसुलझा फ़ैक्ट्स",
+   "desc": "पुश ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_thriller",
+   "filterK": 0.78,
+   "lut": "bw_noir",
+   "lutK": 0.81,
+   "transitions": [
+    "PUSH",
+    "FILM_DISSOLVE",
+    "LENS_WIPE"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "UNSOLVED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "close_iris",
+    "whole": "floating_dust",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_023",
+   "name": "डरावना फ़ैक्ट्स",
+   "desc": "Dip Color ट्रांज़िशन, Soft Vignette लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.77,
+   "lut": "cine_space",
+   "lutK": 0.76,
+   "transitions": [
+    "DIP_COLOR",
+    "INFINITE_ZOOM",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 750,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3700,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Top Secret",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "history",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_024",
+   "name": "रहस्यमयी फ़ाइल्स",
+   "desc": "Optical Blur ट्रांज़िशन, White Smoke लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.72,
+   "lut": "bw_noir",
+   "lutK": 0.88,
+   "transitions": [
+    "OPTICAL_BLUR",
+    "FADE_BLACK",
+    "DEFOCUS"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "UNSOLVED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "smoke_white",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "history",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_025",
+   "name": "दिमाग़ के मिस्ट्री",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_moody_dark",
+   "filterK": 0.79,
+   "lut": "cine_space",
+   "lutK": 0.82,
+   "transitions": [
+    "SOFT_FADE",
+    "FADE_BLACK",
+    "INK_DROP"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "fade_out",
+    "whole": "floating_dust",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "mystery"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_026",
+   "name": "प्राचीन फ़ाइल्स",
+   "desc": "Pull In ट्रांज़िशन, Dark Vignette लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.82,
+   "lut": "cine_space",
+   "lutK": 0.73,
+   "transitions": [
+    "PULL_IN",
+    "INK_DROP",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c9_4",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "close_iris",
+    "whole": "vignette_dark",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_027",
+   "name": "अनसुलझा सच",
+   "desc": "पुश ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_thriller",
+   "filterK": 0.79,
+   "lut": "mo_teal",
+   "lutK": 0.73,
+   "transitions": [
+    "PUSH",
+    "PULL_IN",
+    "DIP_COLOR"
+   ],
+   "trMs": 625,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "fade_out",
+    "whole": "floating_dust",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "mystery",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_028",
+   "name": "खोया हुआ सच",
+   "desc": "Light Sweep ट्रांज़िशन, Mist लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "moody",
+   "filterK": 0.86,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "FILM_DISSOLVE",
+    "MORPH_CUT"
+   ],
+   "trMs": 475,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "UNSOLVED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "close_iris",
+    "whole": "mist",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 500,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_029",
+   "name": "प्राचीन मिस्ट्री",
+   "desc": "Lens Wipe ट्रांज़िशन, Noir लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.72,
+   "lut": "mo_forest",
+   "lutK": 0.71,
+   "transitions": [
+    "LENS_WIPE",
+    "DEFOCUS",
+    "PUSH"
+   ],
+   "trMs": 725,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "क्या आप जानते हैं?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c9_4",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "close_iris",
+    "whole": "noir",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "history",
+    "mystery"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_030",
+   "name": "अंतरिक्ष सच",
+   "desc": "Light Sweep ट्रांज़िशन, Film Grain लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.89,
+   "lut": "cine_fincher",
+   "lutK": 0.84,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "DEFOCUS",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 500,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "close_iris",
+    "whole": "film_grain",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_031",
+   "name": "समुद्र राज़",
+   "desc": "Exposure Fade ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.84,
+   "lut": "bw_noir",
+   "lutK": 0.87,
+   "transitions": [
+    "EXPOSURE_FADE",
+    "CROSS_ZOOM",
+    "DIP_COLOR"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3800,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "UNSOLVED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "close_iris",
+    "whole": "floating_dust",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "science",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_032",
+   "name": "दिमाग़ के राज़",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Black Mist लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "moody",
+   "filterK": 0.89,
+   "lut": "cine_space",
+   "lutK": 0.77,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "SMOKE_WIPE",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "black_mist",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "mystery",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_033",
+   "name": "डरावना फ़ाइल्स",
+   "desc": "Dip Color ट्रांज़िशन, Soft Vignette लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.89,
+   "lut": "film_eterna",
+   "lutK": 0.76,
+   "transitions": [
+    "DIP_COLOR",
+    "FADE_BLACK",
+    "PULL_IN"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "vignette_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "science",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_034",
+   "name": "इतिहास मिस्ट्री",
+   "desc": "Infinite Zoom ट्रांज़िशन, White Smoke लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "noir",
+   "filterK": 0.83,
+   "lut": "film_eterna",
+   "lutK": 0.84,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "LIGHT_SWEEP",
+    "MORPH_CUT"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "smoke_white",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_035",
+   "name": "अनसुलझा राज़",
+   "desc": "Lens Wipe ट्रांज़िशन, Cold Blue लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_moody_dark",
+   "filterK": 0.8,
+   "lut": "cine_fincher",
+   "lutK": 0.82,
+   "transitions": [
+    "LENS_WIPE",
+    "PULL_IN",
+    "RADIAL_BLUR"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 3700,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "fade_out",
+    "whole": "cold_blue",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_036",
+   "name": "डरावना सच",
+   "desc": "Infinite Zoom ट्रांज़िशन, Mist लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.83,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "FILM_DISSOLVE",
+    "SOFT_FADE"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3800,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "UNSOLVED",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for Part 2",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": "fade_out",
+    "whole": "mist",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_037",
+   "name": "विज्ञान फ़ैक्ट्स",
+   "desc": "Light Sweep ट्रांज़िशन, Soft Vignette लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "moody",
+   "filterK": 0.83,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "INFINITE_ZOOM",
+    "PUSH"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "close_iris",
+    "whole": "vignette_soft",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_038",
+   "name": "विज्ञान मिस्ट्री",
+   "desc": "पुश ट्रांज़िशन, Fog लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_dark",
+   "filterK": 0.81,
+   "lut": "cine_space",
+   "lutK": 0.76,
+   "transitions": [
+    "PUSH",
+    "FILM_DISSOLVE",
+    "SMOKE_WIPE"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3300,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Top Secret",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c9_4",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "fog",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "mystery"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_039",
+   "name": "रहस्यमयी फ़ैक्ट्स",
+   "desc": "पुश ट्रांज़िशन, Black Mist लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.8,
+   "lut": "cine_space",
+   "lutK": 0.77,
+   "transitions": [
+    "PUSH",
+    "SOFT_FADE",
+    "RADIAL_BLUR"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Did You Know?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "black_mist",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "history",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_040",
+   "name": "अंतरिक्ष राज़",
+   "desc": "Radial Blur ट्रांज़िशन, Dust & Scratches लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.8,
+   "lut": "mo_forest",
+   "lutK": 0.73,
+   "transitions": [
+    "RADIAL_BLUR",
+    "MORPH_CUT",
+    "INK_DROP"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3200,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "Did You Know?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "close_iris",
+    "whole": "dust_scratches",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_041",
+   "name": "विज्ञान फ़ाइल्स",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_thriller",
+   "filterK": 0.76,
+   "lut": "cine_space",
+   "lutK": 0.84,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "SMOKE_WIPE",
+    "CROSS_ZOOM"
+   ],
+   "trMs": 475,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "Top Secret",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c9_4",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "floating_dust",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FFD740",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "mystery",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_042",
+   "name": "डरावना राज़",
+   "desc": "Infinite Zoom ट्रांज़िशन, Floating Dust लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_cold_blue",
+   "filterK": 0.84,
+   "lut": "film_eterna",
+   "lutK": 0.73,
+   "transitions": [
+    "INFINITE_ZOOM",
+    "LIGHT_SWEEP",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 750,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Top Secret",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "सोचिए",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": null,
+    "whole": "floating_dust",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "facts",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_043",
+   "name": "अनसुलझा फ़ाइल्स",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, Dust & Scratches लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_dark",
+   "filterK": 0.9,
+   "lut": "cine_fincher",
+   "lutK": 0.78,
+   "transitions": [
+    "SOFT_FADE",
+    "DEFOCUS",
+    "INFINITE_ZOOM"
+   ],
+   "trMs": 700,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Did You Know?",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for Part 2",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "dust_scratches",
+    "cut": "beat_defocus"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 500,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_044",
+   "name": "प्राचीन राज़",
+   "desc": "Exposure Fade ट्रांज़िशन, Noir लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.76,
+   "lut": "mo_forest",
+   "lutK": 0.86,
+   "transitions": [
+    "EXPOSURE_FADE",
+    "SOFT_FADE",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c8_1",
+    "text": "Top Secret",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "noir",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#18FFFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "mystery",
+    "science",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_045",
+   "name": "रहस्यमयी राज़",
+   "desc": "Exposure Fade ट्रांज़िशन, Dark Vignette लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "mo_storm",
+   "filterK": 0.82,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "EXPOSURE_FADE",
+    "INK_DROP",
+    "PUSH"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "सच क्या है?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "vignette_dark",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "documentary",
+    "space",
+    "voiceover"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_046",
+   "name": "समुद्र फ़ाइल्स",
+   "desc": "Smoke Wipe ट्रांज़िशन, Noir लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "noir",
+   "filterK": 0.8,
+   "lut": "cine_fincher",
+   "lutK": 0.78,
+   "transitions": [
+    "SMOKE_WIPE",
+    "RADIAL_BLUR",
+    "ZOOM_BLUR"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": false,
+   "title": {
+    "preset": "c9_4",
+    "text": "रहस्य",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "Follow for Part 2",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "open_iris",
+    "outro": null,
+    "whole": "noir",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "facts",
+    "history",
+    "space"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_facts_myst_047",
+   "name": "विज्ञान राज़",
+   "desc": "पुश ट्रांज़िशन, Cold Blue लुक, बोलते समय म्यूज़िक धीमा",
+   "filter": "cine_moody_dark",
+   "filterK": 0.76,
+   "lut": "film_eterna",
+   "lutK": 0.86,
+   "transitions": [
+    "PUSH",
+    "SMOKE_WIPE",
+    "LENS_WIPE"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 3400,
+   "beatSync": false,
+   "title": {
+    "preset": "c2_1",
+    "text": "Top Secret",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "और जानें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "cold_blue",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#B388FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "history",
+    "mystery",
+    "science"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "low_light",
+   "durationRangeSec": [
+    20,
+    60
+   ],
+   "bgmCategory": "Fact & Documentary",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  }
+ ]
+}

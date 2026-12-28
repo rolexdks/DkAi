@@ -811,7 +811,11 @@ enum class TransitionEasing(val label: String) {
     SMOOTH("Smooth"),
     EASE_IN("Ease in"),
     EASE_OUT("Ease out"),
-    STRONG("Strong");
+    STRONG("Strong"),
+    /** cubic-bezier(0.16, 1, 0.3, 1): fast start, long soft landing (pro templates). */
+    EXPO_OUT("Expo out"),
+    /** cubic-bezier(0.76, 0, 0.24, 1): slow - fast - slow, very smooth (pro templates). */
+    QUART_IN_OUT("Quart in-out");
 
     fun apply(x: Float): Float {
         val t = x.coerceIn(0f, 1f)
@@ -821,6 +825,8 @@ enum class TransitionEasing(val label: String) {
             EASE_IN -> t * t * t
             EASE_OUT -> 1 - (1 - t) * (1 - t) * (1 - t)
             STRONG -> if (t < 0.5f) 16 * t * t * t * t * t else 1 - 16 * (1 - t) * (1 - t) * (1 - t) * (1 - t) * (1 - t)
+            EXPO_OUT -> CubicBezier.EXPO_OUT.y(t)
+            QUART_IN_OUT -> CubicBezier.QUART_IN_OUT.y(t)
         }
     }
 }
@@ -832,4 +838,32 @@ enum class PreviewQuality(val label: String, val edge: Int, val hint: String) {
     MEDIUM("Medium", 540, "540p · स्मूद और साफ़"),
     HIGH("High", 720, "720p · HD, शार्प"),
     ULTRA("Ultra", 1080, "1080p · फ़ुल HD, सबसे शार्प (तेज़ फ़ोन चाहिए)"),
+}
+
+/** CSS-style cubic-bezier(x1, y1, x2, y2) easing curve (x solved with Newton + bisection). */
+class CubicBezier(private val x1: Float, private val y1: Float, private val x2: Float, private val y2: Float) {
+    private fun bez(t: Float, a: Float, b: Float): Float { val u = 1 - t; return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t }
+    private fun dBez(t: Float, a: Float, b: Float): Float { val u = 1 - t; return 3 * u * u * a + 6 * u * t * (b - a) + 3 * t * t * (1 - b) }
+
+    fun y(x: Float): Float {
+        val xx = x.coerceIn(0f, 1f)
+        if (xx <= 0f) return 0f
+        if (xx >= 1f) return 1f
+        var t = xx
+        repeat(6) {
+            val e = bez(t, x1, x2) - xx
+            val d = dBez(t, x1, x2)
+            if (kotlin.math.abs(e) < 1e-5f) return bez(t, y1, y2)
+            if (kotlin.math.abs(d) < 1e-6f) return@repeat
+            t = (t - e / d).coerceIn(0f, 1f)
+        }
+        var lo = 0f; var hi = 1f
+        repeat(20) { val m = (lo + hi) / 2; if (bez(m, x1, x2) < xx) lo = m else hi = m; t = m }
+        return bez(t, y1, y2)
+    }
+
+    companion object {
+        val EXPO_OUT = CubicBezier(0.16f, 1f, 0.3f, 1f)
+        val QUART_IN_OUT = CubicBezier(0.76f, 0f, 0.24f, 1f)
+    }
 }

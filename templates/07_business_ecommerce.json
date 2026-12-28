@@ -1,0 +1,4154 @@
+{
+ "version": 1,
+ "category": "business_ecommerce",
+ "label": "बिज़नेस / ई-कॉमर्स",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "x_promo",
+  "x_corporate",
+  "x_flash_sale",
+  "x_price_tag",
+  "x_real_estate",
+  "x_restaurant"
+ ],
+ "generated": 44,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_business_ecom_001",
+   "name": "मेन्यू प्रोमो",
+   "desc": "Cross Zoom ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "crisp",
+   "filterK": 0.8,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CROSS_ZOOM",
+    "TILES",
+    "SQUARES"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "New Arrival",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Call Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_002",
+   "name": "स्टार्टअप प्रोमो",
+   "desc": "Split Open ट्रांज़िशन, HD Sharp लुक",
+   "filter": "viv_clean",
+   "filterK": 0.83,
+   "lut": "film_eterna",
+   "lutK": 0.71,
+   "transitions": [
+    "SPLIT_OPEN",
+    "MULTI_PANEL",
+    "PUSH"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "New Arrival",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 450,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 200,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_003",
+   "name": "मेन्यू शोकेस",
+   "desc": "Slide Up ट्रांज़िशन",
+   "filter": "food_delicious",
+   "filterK": 0.9,
+   "lut": "film_eterna",
+   "lutK": 0.76,
+   "transitions": [
+    "SLIDE_UP",
+    "LIGHT_SWEEP",
+    "WIPE_LEFT"
+   ],
+   "trMs": 425,
+   "easing": "EXPO_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "₹ 499 only",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Order Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": null,
+    "whole": null,
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 450,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 200,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "price",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_004",
+   "name": "स्टार्टअप ऐड",
+   "desc": "Zoom Slide ट्रांज़िशन, HD Sharp लुक",
+   "filter": "viv_sharp",
+   "filterK": 0.77,
+   "lut": "tr_vivid",
+   "lutK": 0.86,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "SLIDE_UP",
+    "SLIDE_LEFT"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "product",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_005",
+   "name": "मेन्यू लॉन्च",
+   "desc": "Slide Up ट्रांज़िशन, HD Sharp लुक",
+   "filter": "fresh",
+   "filterK": 0.86,
+   "lut": "film_eterna",
+   "lutK": 0.84,
+   "transitions": [
+    "SLIDE_UP",
+    "SQUARES",
+    "WIPE_LEFT"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "Launch Day",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Call Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "sharp_hd",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 150,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "product",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_006",
+   "name": "स्टार्टअप शोकेस",
+   "desc": "Squares ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "hd_hdr_natural",
+   "filterK": 0.8,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SQUARES",
+    "SPLIT_OPEN",
+    "SWIPE_BOUNCE"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "Shop Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Order Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 300,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 150,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_007",
+   "name": "प्रोडक्ट ऐड",
+   "desc": "Stripes ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "crisp",
+   "filterK": 0.76,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "STRIPES",
+    "SLIDE_UP",
+    "COVER"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "New Arrival",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "Call Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "product",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_008",
+   "name": "प्रॉपर्टी शोकेस",
+   "desc": "Barn Door V ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "hd_hdr_natural",
+   "filterK": 0.84,
+   "lut": "film_400h",
+   "lutK": 0.83,
+   "transitions": [
+    "BARN_DOOR_V",
+    "ZOOM_SLIDE",
+    "COVER"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "New Arrival",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 550,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 200,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_009",
+   "name": "मेन्यू स्टोरी",
+   "desc": "Swipe Bounce ट्रांज़िशन",
+   "filter": "hd_hdr_natural",
+   "filterK": 0.76,
+   "lut": "cine_pastel",
+   "lutK": 0.8,
+   "transitions": [
+    "SWIPE_BOUNCE",
+    "BARN_DOOR_V",
+    "MULTI_PANEL"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Call Now",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 450,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 150,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_010",
+   "name": "फ़ैशन ऐड",
+   "desc": "Stripes ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "crisp",
+   "filterK": 0.85,
+   "lut": "cine_pastel",
+   "lutK": 0.7,
+   "transitions": [
+    "STRIPES",
+    "SPLIT_CLOSE",
+    "MULTI_PANEL"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c2_2",
+    "text": "₹ 499 only",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 550,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 200,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "product",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_011",
+   "name": "प्रोडक्ट प्रोमो",
+   "desc": "Zoom Slide ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "light",
+   "filterK": 0.87,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "WIPE_LEFT",
+    "SWIPE_BOUNCE"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "New Arrival",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 350,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 250,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "price",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_012",
+   "name": "ब्यूटी ऐड",
+   "desc": "Light Sweep ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "fresh",
+   "filterK": 0.8,
+   "lut": "tr_vivid",
+   "lutK": 0.77,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "TILES",
+    "PUSH"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Order Now",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 350,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 200,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_013",
+   "name": "ऑफ़र शोकेस",
+   "desc": "Pop ट्रांज़िशन",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.86,
+   "lut": "tr_vivid",
+   "lutK": 0.71,
+   "transitions": [
+    "POP",
+    "TILES",
+    "BARN_DOOR_V"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "₹ 499 only",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Call Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 150,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_014",
+   "name": "शॉप लॉन्च",
+   "desc": "Wipe Left ट्रांज़िशन",
+   "filter": "hd_hdr_natural",
+   "filterK": 0.84,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "WIPE_LEFT",
+    "BARN_DOOR_V",
+    "SLIDE_LEFT"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "Shop Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "Order Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_015",
+   "name": "ऑफ़र ऐड",
+   "desc": "Light Sweep ट्रांज़िशन",
+   "filter": "light",
+   "filterK": 0.87,
+   "lut": "tr_vivid",
+   "lutK": 0.82,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "PUSH",
+    "SLIDE_UP"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "Launch Day",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": null,
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 650,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 150,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_016",
+   "name": "सेल ऐड",
+   "desc": "Split Close ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "fresh",
+   "filterK": 0.88,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SPLIT_CLOSE",
+    "SQUARES",
+    "DIP_WHITE"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "New Arrival",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Call Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 250,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_017",
+   "name": "शॉप स्टोरी",
+   "desc": "Swipe Bounce ट्रांज़िशन",
+   "filter": "fresh",
+   "filterK": 0.8,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SWIPE_BOUNCE",
+    "BARN_DOOR_V",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Call Now",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 300,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 250,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "product",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_018",
+   "name": "शॉप प्रोमो",
+   "desc": "Dip White ट्रांज़िशन, HD Sharp लुक",
+   "filter": "crisp",
+   "filterK": 0.79,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "DIP_WHITE",
+    "SLIDE_UP",
+    "BARN_DOOR_V"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "New Arrival",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Call Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_019",
+   "name": "गैजेट शोकेस",
+   "desc": "Stripes ट्रांज़िशन",
+   "filter": "fresh",
+   "filterK": 0.85,
+   "lut": "film_eterna",
+   "lutK": 0.76,
+   "transitions": [
+    "STRIPES",
+    "ZOOM_SLIDE",
+    "BARN_DOOR_V"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "50% OFF",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 450,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 250,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_020",
+   "name": "ब्रांड शोकेस",
+   "desc": "Zoom Slide ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "hd_hdr_natural",
+   "filterK": 0.82,
+   "lut": "cine_pastel",
+   "lutK": 0.76,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "SLIDE_UP",
+    "PUSH"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "50% OFF",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Order Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_021",
+   "name": "सेल लॉन्च",
+   "desc": "Pop ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "food_delicious",
+   "filterK": 0.72,
+   "lut": "film_eterna",
+   "lutK": 0.87,
+   "transitions": [
+    "POP",
+    "SLIDE_LEFT",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "Shop Now",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "Order Now",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 650,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 250,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_022",
+   "name": "फ़ैशन शोकेस",
+   "desc": "Light Sweep ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "light",
+   "filterK": 0.75,
+   "lut": "film_400h",
+   "lutK": 0.85,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "MULTI_PANEL",
+    "POP"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "₹ 499 only",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Call Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "product",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_023",
+   "name": "स्टार्टअप लॉन्च",
+   "desc": "Slide Left ट्रांज़िशन",
+   "filter": "crisp",
+   "filterK": 0.75,
+   "lut": "tr_vivid",
+   "lutK": 0.77,
+   "transitions": [
+    "SLIDE_LEFT",
+    "COVER",
+    "POP"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c2_2",
+    "text": "Shop Now",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Order Now",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "product",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_024",
+   "name": "फ़ैशन लॉन्च",
+   "desc": "पुश ट्रांज़िशन",
+   "filter": "viv_clean",
+   "filterK": 0.84,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "PUSH",
+    "WIPE_LEFT",
+    "MULTI_PANEL"
+   ],
+   "trMs": 425,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "Shop Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Call Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 450,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 150,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_025",
+   "name": "मेन्यू ऐड",
+   "desc": "Tiles ट्रांज़िशन",
+   "filter": "crisp",
+   "filterK": 0.81,
+   "lut": "cine_pastel",
+   "lutK": 0.81,
+   "transitions": [
+    "TILES",
+    "WIPE_LEFT",
+    "SLIDE_UP"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "New Arrival",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Order Now",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": null,
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "product",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_026",
+   "name": "ब्रांड ऐड",
+   "desc": "Pop ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "viv_clean",
+   "filterK": 0.78,
+   "lut": "film_400h",
+   "lutK": 0.8,
+   "transitions": [
+    "POP",
+    "MULTI_PANEL",
+    "DIP_WHITE"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "Launch Day",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "Order Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 400,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 150,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_027",
+   "name": "सेल प्रोमो",
+   "desc": "Light Sweep ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "viv_sharp",
+   "filterK": 0.72,
+   "lut": "tr_vivid",
+   "lutK": 0.76,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "SPLIT_CLOSE",
+    "WIPE_LEFT"
+   ],
+   "trMs": 475,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "fade_out",
+    "whole": "vignette_soft",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 550,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 250,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_028",
+   "name": "प्रॉपर्टी स्टोरी",
+   "desc": "Zoom Slide ट्रांज़िशन, HD Sharp लुक",
+   "filter": "viv_clean",
+   "filterK": 0.89,
+   "lut": "cine_pastel",
+   "lutK": 0.82,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "SLIDE_LEFT",
+    "SWIPE_BOUNCE"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "50% OFF",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Call Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "price",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_029",
+   "name": "शॉप ऐड",
+   "desc": "Light Sweep ट्रांज़िशन, HD Sharp लुक",
+   "filter": "viv_clean",
+   "filterK": 0.81,
+   "lut": "film_eterna",
+   "lutK": 0.78,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "SWIPE_BOUNCE",
+    "DIP_WHITE"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c2_2",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Call Now",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 400,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 150,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_030",
+   "name": "प्रोडक्ट शोकेस",
+   "desc": "Dip White ट्रांज़िशन",
+   "filter": "crisp",
+   "filterK": 0.83,
+   "lut": "cine_pastel",
+   "lutK": 0.79,
+   "transitions": [
+    "DIP_WHITE",
+    "LIGHT_SWEEP",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "₹ 499 only",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Order Now",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": null,
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 200,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_031",
+   "name": "ब्यूटी शोकेस",
+   "desc": "Cover ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "viv_clean",
+   "filterK": 0.85,
+   "lut": "cine_pastel",
+   "lutK": 0.84,
+   "transitions": [
+    "COVER",
+    "ZOOM_SLIDE",
+    "PUSH"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c2_2",
+    "text": "Launch Day",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Order Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SLIDE_RIGHT",
+   "clipInMs": 450,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 200,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "product",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_032",
+   "name": "सेल स्टोरी",
+   "desc": "Cover ट्रांज़िशन",
+   "filter": "viv_sharp",
+   "filterK": 0.76,
+   "lut": "tr_vivid",
+   "lutK": 0.8,
+   "transitions": [
+    "COVER",
+    "SPLIT_CLOSE",
+    "SLIDE_LEFT"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "Shop Now",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 150,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_033",
+   "name": "ऑफ़र लॉन्च",
+   "desc": "Zoom Slide ट्रांज़िशन, HD Sharp लुक",
+   "filter": "fresh",
+   "filterK": 0.86,
+   "lut": "film_400h",
+   "lutK": 0.75,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "SLIDE_LEFT",
+    "POP"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c2_2",
+    "text": "Shop Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Call Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "product",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_034",
+   "name": "प्रोडक्ट स्टोरी",
+   "desc": "Multi Panel ट्रांज़िशन, HD Sharp लुक",
+   "filter": "viv_clean",
+   "filterK": 0.78,
+   "lut": "tr_vivid",
+   "lutK": 0.79,
+   "transitions": [
+    "MULTI_PANEL",
+    "PUSH",
+    "SPLIT_OPEN"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "Launch Day",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Order Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_035",
+   "name": "ऑफ़र प्रोमो",
+   "desc": "Split Close ट्रांज़िशन, HD Sharp लुक",
+   "filter": "fresh",
+   "filterK": 0.83,
+   "lut": "tr_vivid",
+   "lutK": 0.87,
+   "transitions": [
+    "SPLIT_CLOSE",
+    "SLIDE_LEFT",
+    "SLIDE_UP"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "50% OFF",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Order Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 250,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_036",
+   "name": "सेल शोकेस",
+   "desc": "Squares ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "food_delicious",
+   "filterK": 0.73,
+   "lut": "film_400h",
+   "lutK": 0.84,
+   "transitions": [
+    "SQUARES",
+    "DIP_WHITE",
+    "STRIPES"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 450,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 200,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_037",
+   "name": "गैजेट प्रोमो",
+   "desc": "Wipe Left ट्रांज़िशन, Clarity Boost लुक",
+   "filter": "light",
+   "filterK": 0.78,
+   "lut": "cine_pastel",
+   "lutK": 0.88,
+   "transitions": [
+    "WIPE_LEFT",
+    "SPLIT_OPEN",
+    "SWIPE_BOUNCE"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "Order Now",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 200,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "product",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_038",
+   "name": "ब्यूटी प्रोमो",
+   "desc": "Tiles ट्रांज़िशन, HD Sharp लुक",
+   "filter": "viv_sharp",
+   "filterK": 0.82,
+   "lut": "film_eterna",
+   "lutK": 0.88,
+   "transitions": [
+    "TILES",
+    "CROSS_ZOOM",
+    "SPLIT_CLOSE"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "New Arrival",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Call Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_039",
+   "name": "गैजेट लॉन्च",
+   "desc": "Tiles ट्रांज़िशन",
+   "filter": "food_delicious",
+   "filterK": 0.83,
+   "lut": "tr_vivid",
+   "lutK": 0.8,
+   "transitions": [
+    "TILES",
+    "STRIPES",
+    "SLIDE_LEFT"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "आज ही ख़रीदें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Call Now",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": null,
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 200,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "sale",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_040",
+   "name": "प्रॉपर्टी प्रोमो",
+   "desc": "Dip White ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.87,
+   "lut": "tr_vivid",
+   "lutK": 0.7,
+   "transitions": [
+    "DIP_WHITE",
+    "BARN_DOOR_V",
+    "STRIPES"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "₹ 499 only",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Order Now",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 350,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 250,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "ecommerce",
+    "product"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_041",
+   "name": "ब्रांड लॉन्च",
+   "desc": "Split Close ट्रांज़िशन, HD Sharp लुक",
+   "filter": "light",
+   "filterK": 0.87,
+   "lut": "cine_pastel",
+   "lutK": 0.85,
+   "transitions": [
+    "SPLIT_CLOSE",
+    "SPLIT_OPEN",
+    "STRIPES"
+   ],
+   "trMs": 425,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_3",
+    "text": "₹ 499 only",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#00C853",
+   "aspect": "9:16",
+   "sceneTags": [
+    "brand",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_042",
+   "name": "प्रोडक्ट लॉन्च",
+   "desc": "Cover ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.85,
+   "lut": "film_eterna",
+   "lutK": 0.8,
+   "transitions": [
+    "COVER",
+    "PUSH",
+    "TILES"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "₹ 499 only",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "लिंक बायो में",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": "fade_out",
+    "whole": "vignette_soft",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "ZOOM_IN_OUT",
+   "audioBlendMs": 200,
+   "accent": "#2979FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "price",
+    "promo"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_043",
+   "name": "प्रॉपर्टी ऐड",
+   "desc": "Slide Left ट्रांज़िशन",
+   "filter": "food_delicious",
+   "filterK": 0.83,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SLIDE_LEFT",
+    "TILES",
+    "COVER"
+   ],
+   "trMs": 525,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "Launch Day",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_3",
+    "text": "Call Now",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sun_flare_sweep",
+    "outro": null,
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "ecommerce",
+    "promo",
+    "shop"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "bright_flat",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_business_ecom_044",
+   "name": "ऑफ़र स्टोरी",
+   "desc": "Split Open ट्रांज़िशन, Soft Vignette लुक",
+   "filter": "viv_clean",
+   "filterK": 0.83,
+   "lut": "cine_pastel",
+   "lutK": 0.72,
+   "transitions": [
+    "SPLIT_OPEN",
+    "WIPE_LEFT",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c3_2",
+    "text": "Shop Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c2_2",
+    "text": "Order Now",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "shine_sweep",
+    "outro": "fade_out",
+    "whole": "vignette_soft",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 300,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 250,
+   "accent": "#FFC400",
+   "aspect": "9:16",
+   "sceneTags": [
+    "price",
+    "promo",
+    "sale"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    45
+   ],
+   "bgmCategory": "Vlog & Happy",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  }
+ ]
+}

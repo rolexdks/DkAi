@@ -61,8 +61,30 @@ class EditTemplate(
     val clipInMs: Long = 450,
     /** Loop animation over every shot, NONE = off. */
     val clipCombo: ClipCombo = ClipCombo.NONE,
+    // ---- Pro Template Factory (cloud templates, see templates/ in the repo)
+    /** Skin smoothing on faces (face_retouch effect), 0 = off, pro range 0.22..0.35. */
+    val faceRetouch: Float = 0f,
+    /** Added to every shot's brightness (e.g. +0.08 for portrait / vlog / talking head). */
+    val brightness: Float = 0f,
+    /** Auto audio ducking: the music drops to this level while people talk (0.18 = 18 %), 0 = off. */
+    val duckBgm: Float = 0f,
+    /** Speed ramp: shots alternate between [rampFast] and [rampSlow] (e.g. 2.0x -> 0.4x), 0 = off. */
+    val rampFast: Float = 0f,
+    val rampSlow: Float = 0f,
+    /** Film LUT id (luts/catalog.json) and strength; null = [TEMPLATE_LUTS] / filter only. */
+    val lutId: String? = null,
+    val lutK: Float = 0.85f,
+    /** Title / end card font (FontLibrary id) instead of the preset font. */
+    val fontId: String? = null,
+    /** L / J cut feel: clip sound fades in / out over this time at every cut (0 = hard audio cut). */
+    val audioBlendMs: Long = 0,
+    /** Cloud template (shows the "Pro" tag). */
+    val pro: Boolean = false,
 ) {
     val tags: List<String> get() = buildList {
+        if (pro) add("PRO")
+        if (faceRetouch > 0f) add("फ़ेस स्मूद")
+        if (rampFast > 0f) add("स्पीड रैंप")
         if (speed < 0.99f) add("स्लो-मो")
         if (beatSync) add("बीट-सिंक")
         if (transitions.any { it in THREE_D }) add("3D")
@@ -72,13 +94,14 @@ class EditTemplate(
     }
 
     /** Cinematic 3D LUT used instead of [filter] when it is on the phone (see LutLibrary), null = filter only. */
-    val lut: String? get() = TEMPLATE_LUTS[id]
+    val lut: String? get() = lutId ?: TEMPLATE_LUTS[id]
 
-    val effectIds: List<String> get() = listOfNotNull(introFx, outroFx, wholeFx, cutFx).distinct()
+    val effectIds: List<String> get() = listOfNotNull(introFx, outroFx, wholeFx, cutFx, if (faceRetouch > 0f) FACE_FX else null).distinct()
     val sfxIds: List<String> get() = listOfNotNull(cutSfx, introSfx).distinct()
 
     companion object {
         val THREE_D = setOf(CUBE, FLIP_3D, DOOR_3D, SWING_3D, TILT_ZOOM, FLIP)
+        const val FACE_FX = "face_retouch"
     }
 }
 
@@ -500,7 +523,7 @@ val EDIT_TEMPLATES: List<EditTemplate> = listOf(
 object TemplateEngine {
     private const val MIN_SHOT = 700L
 
-    fun byId(id: String) = EDIT_TEMPLATES.firstOrNull { it.id == id }
+    fun byId(id: String) = EDIT_TEMPLATES.firstOrNull { it.id == id } ?: CloudTemplates.templates.value.firstOrNull { it.id == id }
 
     fun titleStyle(presetId: String?): TextStyle? {
         val p = CINEMATIC_PRESETS.firstOrNull { it.id == presetId } ?: return null
@@ -524,9 +547,17 @@ object TemplateEngine {
         // ---- shots (cut pace / beat sync)
         var cursor = 0L
         val clips = base.clips.mapIndexed { i, c0 ->
-            var c = if (t.lut != null && lutPath != null) c0.copy(filterId = "none", lutId = t.lut, lutPath = lutPath, lutIntensity = 0.85f)
+            var c = if (t.lut != null && lutPath != null) c0.copy(filterId = "none", lutId = t.lut, lutPath = lutPath, lutIntensity = t.lutK)
             else c0.copy(filterId = t.filter, filterIntensity = t.filterK, lutId = null, lutPath = null)
             if (!c.isPhoto && t.speed in 0.2f..0.99f && kotlin.math.abs(c.speed - 1f) < 0.01f) c = c.copy(speed = t.speed)
+            // speed ramp: fast shot -> slow hero shot -> fast ... (only shots the user left at 1x)
+            if (!c.isPhoto && t.rampFast > 0f && t.rampSlow > 0f && kotlin.math.abs(c0.speed - 1f) < 0.01f) {
+                val sp = if (i % 2 == 0) t.rampFast else t.rampSlow
+                // a slow hero shot needs enough source; a fast one needs 2x the length
+                if (c.sourceDurationMs >= 900) c = c.copy(speed = sp.coerceIn(0.25f, 4f))
+            }
+            if (t.brightness != 0f) c = c.copy(grade = c.grade.copy(brightness = (c0.grade.brightness + t.brightness).coerceIn(-1f, 1f)))
+            if (t.audioBlendMs > 0 && c.hasAudio && !c.isPhoto) c = c.copy(fadeInMs = maxOf(c0.fadeInMs, if (i > 0) t.audioBlendMs else 0), fadeOutMs = maxOf(c0.fadeOutMs, if (i < base.clips.lastIndex) t.audioBlendMs else 0))
             var want: Long? = null
             if (o.autoCut && t.paceMs > 0) want = t.paceMs
             if (c.isPhoto && want == null) want = if (t.paceMs > 0) t.paceMs else c.durationMs
@@ -589,6 +620,8 @@ object TemplateEngine {
             adds += AdjustmentLayer(name = id, startMs = start.coerceAtLeast(0), durationMs = dur, effectId = id, effectCategory = "video", intensity = k, lane = lane)
         }
         fx(t.wholeFx, 0, total, adjLane0, 0.7f)
+        // face retouch: 0.35 = full strength of the effect (smooth skin + small skin brightness lift)
+        if (t.faceRetouch > 0f) fx(EditTemplate.FACE_FX, 0, total, adjLane0 + 4, (t.faceRetouch / 0.35f).coerceIn(0.2f, 1f))
         val edge = minOf(1600L, total / 3)
         fx(t.introFx, 0, edge, adjLane0 + 1)
         fx(t.outroFx, total - edge, edge, adjLane0 + 1)
@@ -600,11 +633,12 @@ object TemplateEngine {
         // ---- titles
         val txtLane0 = (base.texts.maxOfOrNull { it.lane } ?: -1) + 1
         val texts = ArrayList<TextItem>()
-        titleStyle(t.title)?.let { st ->
+        fun font(st: TextStyle) = if (t.fontId != null) st.copy(fontId = t.fontId) else st
+        titleStyle(t.title)?.let(::font)?.let { st ->
             val txt = (o.titleText ?: t.titleText).trim()
             if (txt.isNotEmpty()) texts += TextItem(text = txt, startMs = 0, durationMs = minOf(3200L, maxOf(1500L, total * 45 / 100)), style = st, transform = Transform(y = 0.5f), lane = txtLane0)
         }
-        titleStyle(t.end)?.let { st ->
+        titleStyle(t.end)?.let(::font)?.let { st ->
             val txt = (o.endText ?: t.endText).trim()
             val d = minOf(2600L, total / 3)
             if (txt.isNotEmpty() && total >= 6000) texts += TextItem(text = txt, startMs = total - d, durationMs = d, style = st, transform = Transform(y = 0.5f), lane = txtLane0)
@@ -626,16 +660,22 @@ object TemplateEngine {
             }
         }
 
+        // auto ducking: mark the music, the VM measures the speech and writes the volume keys
+        val m0 = music(base)
+        val audio = if (t.duckBgm > 0f && m0 != null) base.audio.map { if (it.id == m0.id) it.copy(duckOn = true, duckLevel = t.duckBgm) else it } else base.audio
         return base.copy(
             clips = withTr,
             adjustments = base.adjustments + adds,
             texts = base.texts + texts,
-            audio = base.audio + sounds,
+            audio = audio + sounds,
         )
     }
 
     private fun sfxClip(id: String, path: String, at: Long, lane: Int, vol: Float): AudioClip? {
-        val s = com.dk.videoeditor.engine.audio.SfxLibrary.all.firstOrNull { it.id == id } ?: return null
-        return AudioClip(uri = path, name = s.name, startMs = at, sourceDurationMs = s.durationMs, isSfx = true, volume = vol, lane = lane)
+        val s = com.dk.videoeditor.engine.audio.SfxLibrary.all.firstOrNull { it.id == id }
+        if (s != null) return AudioClip(uri = path, name = s.name, startMs = at, sourceDurationMs = s.durationMs, isSfx = true, volume = vol, lane = lane)
+        // cloud sound (sounds/catalog.json, downloaded by the VM)
+        val c = com.dk.videoeditor.engine.audio.SoundLibrary.catalog.value.sfx.firstOrNull { it.id == id } ?: return null
+        return AudioClip(uri = path, name = c.name, startMs = at, sourceDurationMs = c.durMs.toLong().coerceAtLeast(100), isSfx = true, volume = vol, lane = lane)
     }
 }
