@@ -22,6 +22,8 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
+private const val LOCKED = "ट्रैक लॉक है, पहले ताला खोलें"
+
 /** Opens / closes the Voice Studio section (like the downloader). */
 object VoiceNav {
     var open by mutableStateOf(false)
@@ -63,11 +65,19 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     private fun openProject(p: VoiceProject) {
         player.stop()
         project = p
+        player.live.from(p); bypass = false; player.live.bypass = false; fxStart = null
         history.clear(); refreshHistoryFlags()
         cursor = 0; selection = null; selectedClip = -1
         recorder = StudioRecorder(ctx, store.srcDir(p.id))
         lastExport = null
         loadPeaks(p)
+    }
+
+    /** Screenshot tests: shows a ready project with drawn waveforms (no files, no recorder). */
+    fun openForScreenshot(p: VoiceProject, fakePeaks: Map<String, FloatArray>, at: Long = 0) {
+        project = p; player.live.from(p); peaks = fakePeaks; cursor = at
+        if (recorder == null) recorder = runCatching { StudioRecorder(ctx, store.srcDir(p.id)) }.getOrNull()
+        history.clear(); history.push(p); refreshHistoryFlags()
     }
 
     fun closeProject() {
@@ -98,7 +108,86 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     private fun update(p: VoiceProject) {
         val n = p.copy(updatedAt = System.currentTimeMillis())
         project = n
+        player.live.from(n)
         viewModelScope.launch(saveIo) { save(n) }
+    }
+
+    // ------------------------------------------------------------------ studio chain (non-destructive, live)
+    /** "पहले/बाद": true = hear the raw recording (all DSP bypassed), playback keeps running. */
+    var bypass by mutableStateOf(false); private set
+    fun toggleBypass() { bypass = !bypass; player.live.bypass = bypass; toast = if (bypass) "पहले: बिना इफ़ेक्ट" else "बाद: स्टूडियो आवाज़" }
+
+    /** Project before a slider drag started (one undo step per drag). */
+    private var fxStart: VoiceProject? = null
+
+    /** Live change while a slider moves: heard at once, saved and added to undo in [commitFx]. */
+    fun previewFx(fx: VoiceFx) {
+        val p = project ?: return
+        if (p.voiceTrack.lock) { toast = LOCKED; return }
+        if (fxStart == null) fxStart = p
+        val n = p.copy(fx = fx)
+        project = n
+        player.live.fx = fx
+    }
+
+    fun commitFx() {
+        val start = fxStart ?: return
+        fxStart = null
+        val p = project ?: return
+        if (p.fx == start.fx) return
+        history.push(start); refreshHistoryFlags()
+        update(p)
+    }
+
+    /** One-step change of the chain (presets, reset buttons, toggles). */
+    fun setFx(fx: VoiceFx) { previewFx(fx); commitFx() }
+
+    fun applyPreset(id: String) {
+        val pr = VoicePresets.byId(id) ?: return
+        val cur = project?.fx ?: return
+        // effects (pitch, speed, reverb, radio, deep) stay as the user set them; the template brings its own reverb
+        setFx(pr.fx.copy(pitch = cur.pitch, speed = cur.speed, radio = cur.radio, deep = cur.deep, reverb = maxOf(pr.fx.reverb, 0)))
+        toast = "टेम्प्लेट: ${pr.name}"
+    }
+
+    fun resetEq() { project?.let { setFx(it.fx.copy(preset = null, eq = List(5) { 0f })) } }
+
+    /** Changes that are not slider drags (music, tracks): one undo step each. */
+    private fun change(f: (VoiceProject) -> VoiceProject) {
+        val p = project ?: return
+        val n = f(p)
+        if (n == p) return
+        history.push(p); refreshHistoryFlags()
+        update(n)
+    }
+
+    fun setBgm(b: VoiceBgm) { if (project?.bgmTrack?.lock == true) { toast = LOCKED; return }; change { it.copy(bgm = b) } }
+    /** Live music volume while dragging. */
+    fun previewBgm(b: VoiceBgm) {
+        val p = project ?: return
+        if (p.bgmTrack.lock) return
+        if (fxStart == null) fxStart = p
+        project = p.copy(bgm = b); player.live.bgm = b
+    }
+    fun commitBgm() {
+        val start = fxStart ?: return
+        fxStart = null
+        val p = project ?: return
+        if (p.bgm == start.bgm) return
+        history.push(start); refreshHistoryFlags(); update(p)
+    }
+    fun removeBgm() { if (project?.bgmTrack?.lock == true) { toast = LOCKED; return }; change { it.copy(bgm = null) }; toast = "म्यूज़िक हटाया" }
+
+    fun toggleMute(bgm: Boolean) = change { if (bgm) it.copy(bgmTrack = it.bgmTrack.copy(mute = !it.bgmTrack.mute)) else it.copy(voiceTrack = it.voiceTrack.copy(mute = !it.voiceTrack.mute)) }
+    fun toggleSolo(bgm: Boolean) = change {
+        if (bgm) it.copy(bgmTrack = it.bgmTrack.copy(solo = !it.bgmTrack.solo), voiceTrack = it.voiceTrack.copy(solo = false))
+        else it.copy(voiceTrack = it.voiceTrack.copy(solo = !it.voiceTrack.solo), bgmTrack = it.bgmTrack.copy(solo = false))
+    }
+    fun toggleLock(bgm: Boolean) {
+        change { if (bgm) it.copy(bgmTrack = it.bgmTrack.copy(lock = !it.bgmTrack.lock)) else it.copy(voiceTrack = it.voiceTrack.copy(lock = !it.voiceTrack.lock)) }
+        val p = project ?: return
+        val on = if (bgm) p.bgmTrack.lock else p.voiceTrack.lock
+        toast = if (on) "ट्रैक लॉक किया" else "ट्रैक खुला"
     }
 
     private fun loadPeaks(p: VoiceProject) {
@@ -159,7 +248,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         edit(p.clips.filter { it.sourceId != id })
     }
 
-    fun play(from: Long = 0) { playOffset = 0; project?.let { player.play(it, store.srcDir(it.id), from) } }
+    fun play(from: Long = 0) { playOffset = 0; project?.let { player.play(it, store.srcDir(it.id), from, studio = true) } }
     fun playSource(id: String) {
         val p = project ?: return
         player.play(p.copy(clips = p.clips.filter { it.sourceId == id }), store.srcDir(p.id))
@@ -185,6 +274,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     private fun edit(newClips: List<VoiceClip>, newSources: List<VoiceSource>? = null, msg: String? = null): Boolean {
         val p = project ?: return false
         if (newClips == p.clips && newSources == null) return false
+        if (p.voiceTrack.lock) { toast = LOCKED; return false }
         player.stop()
         history.push(p); refreshHistoryFlags()
         update(p.copy(clips = newClips, sources = newSources ?: p.sources))
@@ -375,8 +465,8 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     fun playFromCursor() {
         val p = project ?: return
         val s = selection
-        if (s != null) player.play(p.copy(clips = VoiceEdit.range(p.clips, s[0], s[1])), store.srcDir(p.id)).also { playOffset = s[0] }
-        else { playOffset = 0; player.play(p, store.srcDir(p.id), if (cursor >= p.durationFrames) 0 else cursor) }
+        if (s != null) player.play(p.copy(clips = VoiceEdit.range(p.clips, s[0], s[1])), store.srcDir(p.id), studio = true).also { playOffset = s[0] }
+        else { playOffset = 0; player.play(p, store.srcDir(p.id), if (cursor >= p.durationFrames) 0 else cursor, studio = true) }
     }
 
     /** Timeline frame where the current playback stream starts (selection playback starts at 0 of the slice). */
@@ -385,8 +475,12 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     private fun formatSec(f: Long): String { val t = f / (VoiceFormat.SR / 10); return "${t / 10}.${t % 10} सेकंड" }
 
     // ------------------------------------------------------------------ import
-    fun importAudio(uri: Uri) {
+    /** "म्यूज़िक जोड़ें": a file from the phone becomes the background music track. */
+    fun importBgm(uri: Uri) = importAudio(uri, asBgm = true)
+
+    fun importAudio(uri: Uri, asBgm: Boolean = false) {
         val p = project ?: return
+        if (asBgm && p.bgmTrack.lock) { toast = LOCKED; return }
         if (!ffmpeg.available) { toast = "आवाज़ इंजन (FFmpeg) इस ऐप में नहीं मिला, ऐप अपडेट करें"; return }
         val job = FfmpegRunner.Job()
         busy = VoiceBusy("फ़ाइल ला रहे हैं…", 0f, job)
@@ -395,7 +489,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
             val name = displayName(uri) ?: "audio"
             val copy = File(tmp, "in_" + UUID.randomUUID().toString().take(6) + "." + name.substringAfterLast('.', "bin").take(5))
             val id = UUID.randomUUID().toString().take(10)
-            val out = File(store.srcDir(p.id), "imp_$id.wav")
+            val out = File(store.srcDir(p.id), (if (asBgm) "bgm_" else "imp_") + "$id.wav")
             try {
                 val total = runCatching { ctx.contentResolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
                 ctx.contentResolver.openInputStream(uri)!!.use { ins ->
@@ -416,13 +510,19 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
                 if (!r.ok || !out.exists()) { out.delete(); toast = FfmpegRunner.friendlyError(r.log); return@launch }
                 val frames = WavReader(out).use { it.frames }
                 if (frames < VoiceFormat.SR / 10) { out.delete(); toast = "इस फ़ाइल में आवाज़ नहीं है"; return@launch }
-                val src = VoiceSource(id, out.name, frames, SourceKind.IMPORT, name.substringBeforeLast('.').take(40))
+                val src = VoiceSource(id, out.name, frames, if (asBgm) SourceKind.BGM else SourceKind.IMPORT, name.substringBeforeLast('.').take(40))
                 val clip = VoiceClip(UUID.randomUUID().toString().take(10), id, 0, frames)
                 withContext(Dispatchers.Main) {
                     val cur = project ?: return@withContext
-                    update(cur.copy(sources = cur.sources + src, clips = cur.clips + clip))
+                    if (asBgm) {
+                        history.push(cur); refreshHistoryFlags()
+                        update(cur.copy(sources = cur.sources + src, bgm = (cur.bgm ?: VoiceBgm(id)).copy(sourceId = id)))
+                        toast = "म्यूज़िक जोड़ा: ${src.label}"
+                    } else {
+                        update(cur.copy(sources = cur.sources + src, clips = cur.clips + clip))
+                        toast = "\"${src.label}\" की आवाज़ जोड़ी गई"
+                    }
                     loadPeaks(project!!)
-                    toast = "\"${src.label}\" की आवाज़ जोड़ी गई"
                 }
             } catch (_: InterruptedException) {
                 out.delete(); toast = "रोका गया"
@@ -440,7 +540,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     }.getOrNull()
 
     // ------------------------------------------------------------------ export
-    fun export(format: ExportFormat) {
+    fun export(format: ExportFormat, kbps: Int? = null) {
         val p = project ?: return
         if (p.durationFrames <= 0) { toast = "पहले आवाज़ रिकॉर्ड करें या फ़ाइल लाएँ"; return }
         if (!ffmpeg.available) { toast = "आवाज़ इंजन (FFmpeg) इस ऐप में नहीं मिला, ऐप अपडेट करें"; return }
@@ -452,9 +552,12 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
             val master = File(tmp, "master.wav")
             val out = File(tmp, "export.${format.ext}")
             try {
-                if (!VoiceRender.renderToWav(p, store.srcDir(p.id), master, { job.cancelled }) { f -> busy = busy?.copy(progress = 0.4f * f) }) throw InterruptedException()
-                busy = busy?.copy(label = "${format.label} बना रहे हैं…", progress = 0.4f)
-                val r = ffmpeg.run(VoiceArgs.exportArgs(master, out, format, title = p.name), p.durationMs, job) { f -> busy = busy?.copy(progress = 0.4f + 0.55f * f) }
+                // the same MixStream as the player: what you heard is what you get
+                busy = busy?.copy(label = "स्टूडियो मिक्स बन रहा है…")
+                if (!VoiceRender.renderMixToWav(p, store.srcDir(p.id), master, { job.cancelled }) { f -> busy = busy?.copy(progress = 0.6f * f) }) throw InterruptedException()
+                busy = busy?.copy(label = "${format.label} बना रहे हैं…", progress = 0.6f)
+                val outMs = VoiceFormat.framesToMs(MixStream.outputFrames(p))
+                val r = ffmpeg.run(VoiceArgs.exportArgs(master, out, format, title = p.name, kbps = kbps), outMs, job) { f -> busy = busy?.copy(progress = 0.6f + 0.38f * f) }
                 if (r.cancelled) throw InterruptedException()
                 if (!r.ok || !out.exists() || out.length() == 0L) { toast = FfmpegRunner.friendlyError(r.log); return@launch }
                 val name = safeName(p.name) + "." + format.ext

@@ -6,13 +6,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 object DkColors {
-    val Bg = Color(0xFF000000)
-    val Panel = Color(0xFF141416)
+    val Bg = Color(0xFF0A0A0A)
+    val Panel = Color(0xFF161616)
     val Panel2 = Color(0xFF1F1F23)
     val Panel3 = Color(0xFF2A2A30)
     val Text = Color(0xFFFFFFFF)
     val TextDim = Color(0xFF9A9AA2)
-    val Yellow = Color(0xFFFFD60A)
+    val Yellow = Color(0xFFFFD600)
     val Adjust = Color(0xFFD95B16)
     val Effect = Color(0xFF6D3FD9)
     val Audio = Color(0xFF9C27B0)

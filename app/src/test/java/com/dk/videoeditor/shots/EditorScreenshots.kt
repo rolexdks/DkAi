@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import com.dk.videoeditor.editor.EditorViewModel
 import com.dk.videoeditor.model.*
@@ -13,6 +14,11 @@ import com.dk.videoeditor.ui.Panel
 import com.dk.videoeditor.ui.canvas.LocalPreviewPlaceholder
 import androidx.compose.ui.graphics.asImageBitmap
 import com.dk.videoeditor.ui.theme.DkTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -64,7 +70,7 @@ class EditorScreenshots {
 
     private fun shot(
         name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, cat: String? = null,
-        lut: String? = null, lutCat: String? = null, waitAsync: Boolean = false, filter: String? = null, filterCat: String? = null, setup: (EditorViewModel) -> Unit = {},
+        lut: String? = null, lutCat: String? = null, waitAsync: Boolean = false, filter: String? = null, filterCat: String? = null, hold: String? = null, setup: (EditorViewModel) -> Unit = {},
     ) {
         com.dk.videoeditor.engine.lut.LutLibrary.localMirror = java.io.File("../luts").absoluteFile
         val vm = vm()
@@ -101,6 +107,10 @@ class EditorScreenshots {
         if (tap != null) {
             compose.onAllNodes(androidx.compose.ui.test.hasText(tap) and androidx.compose.ui.test.hasClickAction()).onFirst().performClick()
             compose.waitForIdle()
+        }
+        if (hold != null) {
+            compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(hold)).onFirst().performTouchInput { down(center) }
+            compose.mainClock.advanceTimeBy(400); compose.waitForIdle()
         }
         compose.onRoot().captureRoboImage("build/shots/$name.png")
     }
@@ -209,4 +219,92 @@ class EditorScreenshots {
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotFiltersWarm() = shot("new_filters_warm", Panel.FILTERS, filter = "teal_orange", filterCat = "सिनेमैटिक") { filtered(it, "teal_orange") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotFiltersPlain() = shot("new_filters_plain", Panel.FILTERS, filterCat = "सिनेमैटिक") { filtered(it, "teal_orange") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplateTimeline() = shot("new_template_timeline") { templated(it, "t_reel_beat") }
+
+    // ---------------- final screenshot set: editor on phone / tablet portrait / tablet landscape ----------------
+    private fun nineSixteen(vm: EditorViewModel) = vm.openForScreenshot(vm.project.copy(settings = vm.project.settings.copy(aspect = AspectRatio.R9_16)))
+
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun setPhone() = shot("set_editor_phone")
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun setPhone916() = shot("set_editor_phone_9x16") { nineSixteen(it) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun setPhoneCompare() = shot("set_editor_phone_before_hold", hold = "Before / After")
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun setPhoneEffects() = shot("set_editor_phone_effects", Panel.FX_LIBRARY)
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun setPhoneTransition() = shot("set_editor_phone_transition", Panel.TRANSITION) { twoClips(it) }
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun setTabletPort() = shot("set_editor_tablet_port")
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun setTabletPortEffects() = shot("set_editor_tablet_port_effects", Panel.FX_LIBRARY)
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun setTabletPortTransition() = shot("set_editor_tablet_port_transition", Panel.TRANSITION) { twoClips(it) }
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLand() = shot("set_editor_tablet_land")
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLand916() = shot("set_editor_tablet_land_9x16") { nineSixteen(it) }
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLandTransition() = shot("set_editor_tablet_land_transition", Panel.TRANSITION) { twoClips(it) }
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLandFilters() = shot("set_editor_tablet_land_filters", Panel.FILTERS)
+
+    // ---------------- Voice Studio ----------------
+    private fun voicePeaks(frames: Long, seed: Int, music: Boolean): FloatArray {
+        val n = (frames / com.dk.videoeditor.voice.VoiceRender.PEAK_FRAMES).toInt()
+        val r = java.util.Random(seed.toLong())
+        return FloatArray(n) { i ->
+            if (music) (0.45f + 0.35f * kotlin.math.abs(kotlin.math.sin(i / 23.0)).toFloat() + 0.1f * r.nextFloat())
+            else {
+                val word = kotlin.math.sin(i / 9.0) * kotlin.math.sin(i / 37.0)
+                val pause = (i / 260) % 5 == 4
+                if (pause) 0.02f * r.nextFloat() else (0.1f + 0.75f * kotlin.math.abs(word).toFloat() * (0.7f + 0.3f * r.nextFloat()))
+            }
+        }
+    }
+
+    private fun voiceShot(name: String, tab: com.dk.videoeditor.ui.VoiceTab, withBgm: Boolean = true, setup: (com.dk.videoeditor.voice.VoiceStudioViewModel) -> Unit = {}) {
+        val vm = com.dk.videoeditor.voice.VoiceStudioViewModel(ApplicationProvider.getApplicationContext<Application>())
+        val sr = com.dk.videoeditor.voice.VoiceFormat.SR.toLong()
+        val voice = com.dk.videoeditor.voice.VoiceSource("v1", "rec_1.wav", 97 * sr, com.dk.videoeditor.voice.SourceKind.RECORDING, "रिकॉर्डिंग 1")
+        val music = com.dk.videoeditor.voice.VoiceSource("m1", "bgm_1.wav", 150 * sr, com.dk.videoeditor.voice.SourceKind.BGM, "Soft piano.mp3")
+        val p = com.dk.videoeditor.voice.VoiceProject(
+            "shot", "पॉडकास्ट एपिसोड", 0,
+            sources = if (withBgm) listOf(voice, music) else listOf(voice),
+            clips = listOf(com.dk.videoeditor.voice.VoiceClip("c1", "v1", 0, 52 * sr), com.dk.videoeditor.voice.VoiceClip("c2", "v1", 55 * sr, 97 * sr + 3 * sr)
+                .let { it.copy(endFrame = minOf(it.endFrame, 97 * sr)) }),
+            fx = com.dk.videoeditor.voice.VoicePresets.all[0].fx,
+            bgm = if (withBgm) com.dk.videoeditor.voice.VoiceBgm("m1") else null,
+        )
+        val peaks = buildMap {
+            put("v1", voicePeaks(voice.frames, 3, false))
+            if (withBgm) put("m1", voicePeaks(music.frames, 5, true))
+        }
+        vm.openForScreenshot(p, peaks, 18 * sr)
+        setup(vm)
+        compose.setContent { DkTheme { com.dk.videoeditor.ui.VoiceStudioProject(vm, vm.project!!, initialTab = tab) } }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/shots/$name.png")
+    }
+
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceFix() = voiceShot("set_voice_phone_fix", com.dk.videoeditor.ui.VoiceTab.FIX)
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceTrim() = voiceShot("set_voice_phone_trim", com.dk.videoeditor.ui.VoiceTab.TRIM)
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceEq() = voiceShot("set_voice_phone_eq", com.dk.videoeditor.ui.VoiceTab.EQ) {
+        it.setFx(it.project!!.fx.withEq(0, 4f).withEq(1, -2f).withEq(3, 3f).withEq(4, 5f))
+    }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceTemplate() = voiceShot("set_voice_phone_template", com.dk.videoeditor.ui.VoiceTab.TEMPLATE)
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceMusic() = voiceShot("set_voice_phone_music", com.dk.videoeditor.ui.VoiceTab.MUSIC)
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceFx() = voiceShot("set_voice_phone_fx", com.dk.videoeditor.ui.VoiceTab.FX)
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceNoBgm() = voiceShot("set_voice_phone_no_music", com.dk.videoeditor.ui.VoiceTab.FIX, withBgm = false)
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceBefore() = voiceShot("set_voice_phone_before", com.dk.videoeditor.ui.VoiceTab.FIX) { it.toggleBypass() }
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun voiceTabletPort() = voiceShot("set_voice_tablet_port", com.dk.videoeditor.ui.VoiceTab.FIX)
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun voiceTabletLand() = voiceShot("set_voice_tablet_land", com.dk.videoeditor.ui.VoiceTab.EQ)
+
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun voiceRecordSheet() {
+        val vm = com.dk.videoeditor.voice.VoiceStudioViewModel(ApplicationProvider.getApplicationContext<Application>())
+        val p = com.dk.videoeditor.voice.VoiceProject("shot2", "नया", 0)
+        vm.openForScreenshot(p, emptyMap())
+        val rec = vm.recorder
+        assumeTrue(rec != null)
+        compose.setContent {
+            DkTheme {
+                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xCC000000)), contentAlignment = androidx.compose.ui.Alignment.BottomCenter) {
+                    androidx.compose.foundation.layout.Column(
+                        androidx.compose.ui.Modifier.fillMaxWidth()
+                            .background(androidx.compose.ui.graphics.Color(0xFF161616), androidx.compose.foundation.shape.RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+                            .padding(16.dp)
+                    ) { com.dk.videoeditor.ui.RecordPanel(vm, rec!!, com.dk.videoeditor.voice.RecState.IDLE) }
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("build/shots/set_voice_phone_record_sheet.png")
+    }
 }

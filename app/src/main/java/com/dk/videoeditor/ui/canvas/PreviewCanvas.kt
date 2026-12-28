@@ -82,23 +82,7 @@ fun PreviewCanvas(
             LocalPreviewPlaceholder.current?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
             OverlayLayer(vm, editingTextId, doodle)
         }
-        // phones: small, unobtrusive overlay pills so the video stays visible
-        val compact = com.dk.videoeditor.ui.isCompactWidth()
-        val edge = if (compact) 4.dp else 8.dp
-        if (p.clips.isNotEmpty() && doodle == null) PreviewQualityChip(vm, Modifier.align(Alignment.BottomStart).padding(edge), compact)
-        if (p.clips.isNotEmpty() && doodle == null) LookBadge(vm, Modifier.align(Alignment.TopStart).padding(edge), compact)
-        if (p.clips.isNotEmpty() && doodle == null) {
-            val filled = vm.isClipFilled()
-            Row(
-                Modifier.align(Alignment.BottomEnd).padding(edge)
-                    .clip(RoundedCornerShape(14.dp)).background(Color(if (compact) 0x991C1C1E else 0xCC1C1C1E))
-                    .clickable { vm.toggleFit() }.padding(horizontal = if (compact) 6.dp else 10.dp, vertical = if (compact) 3.dp else 5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(if (filled) Icons.Default.FitScreen else Icons.Default.Fullscreen, null, tint = DkColors.Yellow, modifier = Modifier.size(if (compact) 12.dp else 16.dp))
-                Text(if (filled) " Fit" else " Fill", color = Color.White, fontSize = if (compact) 10.sp else 12.sp)
-            }
-        }
+        // 100% clean preview: quality, Fit/Fill and Before/After live in the controls bar below the video
     }
 }
 
@@ -325,38 +309,6 @@ fun hitTest(vm: EditorViewModel, pt: Offset, size: IntSize): Selection? {
 
 
 /** Low / Medium / High / Ultra editing preview (the difference is visible right away). */
-@Composable
-private fun PreviewQualityChip(vm: EditorViewModel, modifier: Modifier, compact: Boolean = false) {
-    var open by remember { mutableStateOf(false) }
-    val q = vm.previewQuality
-    Box(modifier) {
-        Row(
-            Modifier.clip(RoundedCornerShape(14.dp)).background(Color(if (compact) 0x991C1C1E else 0xCC1C1C1E))
-                .clickable { open = true }.padding(horizontal = if (compact) 6.dp else 10.dp, vertical = if (compact) 3.dp else 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Default.HighQuality, null, tint = DkColors.Yellow, modifier = Modifier.size(if (compact) 12.dp else 16.dp))
-            Text(if (compact) " ${q.edge}p" else " ${q.label} ${q.edge}p", color = Color.White, fontSize = if (compact) 10.sp else 12.sp)
-        }
-        androidx.compose.material3.DropdownMenu(open, { open = false }, Modifier.background(Color(0xFF1C1C1E))) {
-            Text("प्रीव्यू क्वालिटी (रुकने पर फ्रेम हमेशा HD)", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
-            com.dk.videoeditor.model.PreviewQuality.entries.forEach { o ->
-                androidx.compose.material3.DropdownMenuItem(
-                    text = {
-                        Column {
-                            Text(o.label, color = if (o == q) DkColors.Yellow else Color.White, fontSize = 14.sp, fontWeight = if (o == q) FontWeight.Bold else FontWeight.Normal)
-                            Text(o.hint, color = DkColors.TextDim, fontSize = 11.sp)
-                        }
-                    },
-                    onClick = { open = false; if (o != q) vm.choosePreviewQuality(o) },
-                )
-            }
-            Text("एक्सपोर्ट क्वालिटी अलग है (Next → क्वालिटी: HD / 2K / 4K)।", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
-        }
-    }
-}
-
-
 /** Everything that changes the look of the clip under the playhead, in Hindi (empty = plain video). */
 fun appliedLooks(p: Project, t: Long): List<String> {
     val (idx, _) = p.clipAt(t) ?: return emptyList()
@@ -370,42 +322,3 @@ fun appliedLooks(p: Project, t: Long): List<String> {
     return out
 }
 
-/**
- * Top-left of the preview: what is applied here ("लगा है: …") and a press-and-hold "पहले" button that shows
- * the original video, so the difference a filter / template / effect makes is always clear.
- */
-@Composable
-private fun LookBadge(vm: EditorViewModel, modifier: Modifier, compact: Boolean = false) {
-    val t by vm.preview.position.collectAsState()
-    val looks = remember(vm.project, t / 200) { appliedLooks(vm.project, t) }
-    if (looks.isEmpty()) return
-    var holding by remember { mutableStateOf(false) }
-    DisposableEffect(Unit) { onDispose { vm.preview.compareOriginal = false } }
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Row(
-            Modifier.clip(RoundedCornerShape(14.dp)).background(if (holding) Color(0xFFFFFFFF) else DkColors.Yellow)
-                .pointerInput(Unit) {
-                    detectTapGestures(onPress = {
-                        holding = true; vm.preview.compareOriginal = true
-                        try { tryAwaitRelease() } finally { holding = false; vm.preview.compareOriginal = false }
-                    })
-                }
-                .padding(horizontal = if (compact) 6.dp else 10.dp, vertical = if (compact) 3.dp else 5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (compact) {
-                // icon + short label, press and hold to see the original video
-                Icon(Icons.Default.Compare, "पहले / बाद", tint = Color.Black, modifier = Modifier.size(12.dp))
-                Text(if (holding) " असली" else " पहले/बाद", color = Color.Black, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-            } else Text(if (holding) "असली वीडियो" else "दबाएँ: पहले / बाद", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-        }
-        if (!holding) Text(
-            if (compact) looks.first().substringAfter(": ") + (if (looks.size > 1) " +${looks.size - 1}" else "")
-            else "लगा है: " + looks.joinToString(" · "),
-            color = Color.White.copy(alpha = if (compact) 0.85f else 1f), fontSize = if (compact) 9.sp else 11.sp, maxLines = 1,
-            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = if (compact) 4.dp else 6.dp).widthIn(max = if (compact) 140.dp else 220.dp).clip(RoundedCornerShape(10.dp))
-                .background(Color(if (compact) 0x661C1C1E else 0xCC1C1C1E)).padding(horizontal = if (compact) 5.dp else 8.dp, vertical = if (compact) 2.dp else 4.dp),
-        )
-    }
-}

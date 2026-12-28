@@ -17,6 +17,12 @@ data class VoiceProject(
     /** The voice track, played one after the other. */
     val clips: List<VoiceClip> = emptyList(),
     val version: Int = 1,
+    /** Studio chain (cleanup, EQ, loudness, voice FX). Applied live and on export, sources never change. */
+    val fx: VoiceFx = VoiceFx(),
+    /** Optional background music under the voice. */
+    val bgm: VoiceBgm? = null,
+    val voiceTrack: TrackFlags = TrackFlags(),
+    val bgmTrack: TrackFlags = TrackFlags(),
 ) {
     val durationFrames: Long get() = clips.sumOf { it.lengthFrames }
     val durationMs: Long get() = VoiceFormat.framesToMs(durationFrames)
@@ -42,8 +48,8 @@ data class VoiceSource(
 )
 
 @Serializable
-/** EDIT = made by "जोड़ें" from two parts (the original files stay as they were). */
-enum class SourceKind { RECORDING, IMPORT, EDIT }
+/** EDIT = made by "जोड़ें" from two parts (the original files stay as they were). BGM = background music file. */
+enum class SourceKind { RECORDING, IMPORT, EDIT, BGM }
 
 @Serializable
 data class VoiceClip(
