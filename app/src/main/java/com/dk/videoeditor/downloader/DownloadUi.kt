@@ -221,7 +221,8 @@ fun DownloadPicker(url: String, onClose: () -> Unit, onStarted: (DlJob) -> Unit,
     val thumbUrl = info?.thumbnail ?: preview?.thumbnail
     LaunchedEffect(thumbUrl) { if (thumbUrl != null && thumb == null) thumb = loadThumb(thumbUrl) }
     val choices = remember(info) { info?.let { MediaParser.choices(it, android.os.Build.VERSION.SDK_INT) }.orEmpty() }
-    LaunchedEffect(choices) { if (selected == null) selected = choices.firstOrNull { !it.audioOnly }?.key ?: choices.firstOrNull()?.key }
+    // default: the best quality that needs no conversion (fast, plays in the gallery, Instagram-ready)
+    LaunchedEffect(choices) { if (selected == null) selected = (choices.firstOrNull { !it.audioOnly && !it.convert } ?: choices.firstOrNull { !it.audioOnly })?.key ?: choices.firstOrNull()?.key }
 
     Column(modifier.clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(DkColors.Panel).padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -294,7 +295,7 @@ fun DownloadPicker(url: String, onClose: () -> Unit, onStarted: (DlJob) -> Unit,
                     val video = choices.filter { !it.audioOnly }
                     val audio = choices.filter { it.audioOnly }
                     if (video.isNotEmpty()) item { Section("वीडियो (ऑडियो के साथ)") }
-                    items(video, key = { it.key }) { ch -> ChoiceRow(ch, best = ch == video.first(), selected = selected == ch.key) { selected = ch.key } }
+                    items(video, key = { it.key }) { ch -> ChoiceRow(ch, best = ch == (video.firstOrNull { !it.convert } ?: video.first()), selected = selected == ch.key) { selected = ch.key } }
                     if (audio.isNotEmpty()) item { Section("सिर्फ़ ऑडियो") }
                     items(audio, key = { it.key }) { ch -> ChoiceRow(ch, best = false, selected = selected == ch.key) { selected = ch.key } }
                 }

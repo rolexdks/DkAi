@@ -33,8 +33,14 @@ class DownloaderTest {
         val hd = c.first { it.label.contains("1080p") && !it.audioOnly }
         assertEquals("mp4", hd.ext)
         assertEquals(listOf("137", "140"), hd.parts)
-        // 4K on YouTube is VP9 only -> WebM
-        assertEquals("webm", c.first { it.label.contains("4K") }.ext)
+        assertFalse(hd.convert)
+        // 4K on YouTube is VP9 only -> converted to an H.264 MP4 with sound (gallery + Instagram)
+        val uhd = c.first { it.label.contains("4K") }
+        assertEquals("mp4", uhd.ext)
+        assertTrue(uhd.convert)
+        assertEquals(2, uhd.parts.size)
+        // no WebM video is ever offered
+        assertFalse(c.any { !it.audioOnly && it.ext == "webm" })
         // no storyboard formats
         assertFalse(c.any { it.parts.contains("sb0") })
     }
@@ -103,5 +109,13 @@ class DownloaderTest {
         assertFalse(A.isAd("https://www.google.com/search?q=dk", list))
         assertEquals("example.com", A.site("www.m.example.com"))
         assertEquals("127.0.0.1 ads.x.com".let { A.parse(it) }, "ads.x.com")
+    }
+
+    @Test fun fullFileUrlDropsByteRange() {
+        val D = com.dk.videoeditor.downloader.Downloads
+        assertEquals("https://scontent.cdninstagram.com/v/a.mp4?efg=x&oh=1",
+            D.fullFileUrl("https://scontent.cdninstagram.com/v/a.mp4?efg=x&bytestart=0&byteend=9999&oh=1"))
+        assertEquals("https://video.fbcdn.net/v.mp4", D.fullFileUrl("https://video.fbcdn.net/v.mp4?bytestart=10&byteend=20"))
+        assertEquals("https://a.com/v.mp4", D.fullFileUrl("https://a.com/v.mp4"))
     }
 }

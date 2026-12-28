@@ -120,8 +120,10 @@ object Downloads {
     }
 
     /** A video found by the in-app browser (any site): downloaded directly with the page's cookies. */
-    fun enqueueDirect(c: Context, title: String, pageUrl: String, src: Src, thumbnail: String? = null): DlJob {
+    fun enqueueDirect(c: Context, title: String, pageUrl: String, src0: Src, thumbnail: String? = null): DlJob {
         load(c)
+        // "bytestart/byteend" (Facebook / Instagram CDN) would download only a piece of the file
+        val src = src0.copy(url = fullFileUrl(src0.url))
         val ext = if (src.hls) "mp4" else src.ext
         val choice = DlChoice("direct", "वीडियो", src.protocol.uppercase(), false, listOf("direct"), ext, src.size, remux = src.hls)
         val job = DlJob(
@@ -133,6 +135,14 @@ object Downloads {
         save(c)
         startService(c)
         return job
+    }
+
+    /** Removes "only this byte range" parameters so the whole file is downloaded. */
+    fun fullFileUrl(u: String): String {
+        val q = u.substringAfter('?', "")
+        if (q.isEmpty()) return u
+        val kept = q.split('&').filter { p -> val k = p.substringBefore('=').lowercase(); k != "bytestart" && k != "byteend" }
+        return u.substringBefore('?') + if (kept.isEmpty()) "" else "?" + kept.joinToString("&")
     }
 
     fun cancel(c: Context, id: String) {
@@ -255,25 +265,23 @@ object Downloads {
             }
             if (cancelId == job.id) return
             // merge / clean / extract audio
-            val out = File(dir, "${job.id}_final.${ch.ext}")
+            var out = File(dir, "${job.id}_final.${if (ch.audioOnly) ch.ext else "mp4"}")
+            var realExt = if (ch.audioOnly) ch.ext else "mp4"
             when {
-                ch.parts.size == 2 -> {
-                    update(c, job.id, persist = false) { it.copy(progress = 0.95f, status = "वीडियो और ऑडियो जोड़े जा रहे हैं…") }
-                    StreamMerger.merge(files, out, webm = ch.ext == "webm", cancelled = { cancelId == job.id })
-                }
                 ch.extractAudio -> {
                     update(c, job.id, persist = false) { it.copy(progress = 0.95f, status = "ऑडियो निकाला जा रहा है…") }
                     StreamMerger.merge(files, out, webm = false, keep = { it.startsWith("audio/") }, cancelled = { cancelId == job.id })
                 }
-                ch.remux -> {
-                    update(c, job.id, persist = false) { it.copy(progress = 0.95f, status = "फ़ाइल तैयार हो रही है…") }
-                    runCatching { StreamMerger.merge(files, out, webm = false, cancelled = { cancelId == job.id }) }
-                        .onFailure { files[0].copyTo(out, true) }
+                ch.audioOnly -> if (MediaCompat.container(files[0]) == "ts") {
+                    // HLS audio comes as .ts: put it in a clean M4A so players show and play it
+                    StreamMerger.merge(files, out, webm = false, keep = { it.startsWith("audio/") }, cancelled = { cancelId == job.id })
+                } else if (!files[0].renameTo(out)) files[0].copyTo(out, true)
+                else -> {
+                    val r = finishVideo(c, job, files, out)
+                    out = r; realExt = r.extension.ifBlank { "mp4" }
                 }
-                else -> if (!files[0].renameTo(out)) files[0].copyTo(out, true)
             }
             update(c, job.id, persist = false) { it.copy(progress = 0.98f, status = "गैलरी में सेव हो रहा है…") }
-            val realExt = if (ch.parts.size == 1 && !ch.extractAudio && !ch.remux) files[0].extension.ifBlank { ch.ext } else ch.ext
             val realSize = out.length()
             val uri = saveToGallery(c, out, job.title, ch, realExt)
             out.delete(); cleanup(c, job.id)
@@ -298,6 +306,53 @@ object Downloads {
             update(c, job.id) { it.copy(state = DlJob.State.FAILED, status = "डाउनलोड नहीं हुआ", error = msg) }
             DownloadService.notifyDone(c, _jobs.value.first { it.id == job.id })
         }
+    }
+
+    /**
+     * Video + sound in one MP4 that the gallery shows and Instagram / WhatsApp accept.
+     * 1) fast: join / copy without re-encoding (MediaMuxer); 2) check the result (MP4, H.264/H.265,
+     * AAC, sound present); 3) if anything is wrong, convert with Media3 Transformer.
+     * Returns the file to save (normally [out]).
+     */
+    private suspend fun finishVideo(c: Context, job: DlJob, files: List<File>, out: File): File {
+        val ch = job.choice
+        val video = files[0]
+        val audio = files.getOrNull(1)
+        val inputHasAudio = files.any { MediaCompat.probe(it).hasAudio }
+        fun good(f: File): Boolean {
+            if (!f.exists() || f.length() == 0L) return false
+            val p = MediaCompat.probe(f)
+            return MediaCompat.shareReady(p) && p.hasVideo && (p.hasAudio || !inputHasAudio)
+        }
+        if (!ch.convert) {
+            update(c, job.id, persist = false) { it.copy(progress = 0.95f, status = if (audio != null) "वीडियो और ऑडियो जोड़े जा रहे हैं…" else "फ़ाइल तैयार हो रही है…") }
+            runCatching {
+                if (audio != null || MediaCompat.container(video) != "mp4") StreamMerger.merge(files, out, webm = false, cancelled = { cancelId == job.id })
+                else video.copyTo(out, true)
+            }.onFailure { if (it is InterruptedException) throw it; android.util.Log.w("DK-dl", "merge failed, converting", it) }
+            if (good(out)) return out
+        }
+        if (cancelId == job.id) throw InterruptedException("cancelled")
+        update(c, job.id, persist = false) { it.copy(progress = 0.95f, status = "गैलरी / Instagram के लिए MP4 बन रहा है…") }
+        val conv = runCatching {
+            MediaCompat.toMp4(c, video, audio, out, cancelled = { cancelId == job.id }) { p ->
+                update(c, job.id, persist = false) { it.copy(progress = 0.95f + 0.03f * p, status = "गैलरी / Instagram के लिए MP4 बन रहा है… ${(p * 100).toInt()}%") }
+            }
+        }
+        conv.exceptionOrNull()?.let { if (it is InterruptedException) throw it; android.util.Log.w("DK-dl", "convert failed", it) }
+        if (conv.isSuccess && out.exists() && out.length() > 0) {
+            val p = MediaCompat.probe(out)
+            if (p.hasVideo && (p.hasAudio || !inputHasAudio)) return out
+        }
+        // last resort: keep what we have (better than nothing), with its real type
+        if (out.exists() && out.length() > 0 && MediaCompat.probe(out).hasVideo) return out
+        if (audio == null) {
+            val ext = when (MediaCompat.container(video)) { "mp4" -> "mp4"; "webm" -> "webm"; "ts" -> "ts"; else -> video.extension.ifBlank { "mp4" } }
+            val raw = File(out.parentFile, out.nameWithoutExtension + "." + ext)
+            video.copyTo(raw, true)
+            return raw
+        }
+        throw IllegalStateException("वीडियो और आवाज़ नहीं जुड़ पाए: ${conv.exceptionOrNull()?.message ?: "फ़ाइल ख़राब"}")
     }
 
     private fun downloadPart(
@@ -367,6 +422,7 @@ object Downloads {
             "m4a" -> "audio/mp4"
             "webm" -> if (audio) "audio/webm" else "video/webm"
             "mkv" -> "video/x-matroska"
+            "ts" -> "video/mp2t"
             "mp3" -> "audio/mpeg"
             else -> if (audio) "audio/*" else "video/*"
         }
@@ -378,6 +434,9 @@ object Downloads {
                 put(MediaStore.MediaColumns.MIME_TYPE, mime)
                 put(MediaStore.MediaColumns.RELATIVE_PATH, (if (audio) Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_MOVIES) + "/DK Downloads")
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
+                // show it at the top of the gallery (today), not at the video's original upload date
+                put(MediaStore.MediaColumns.DATE_TAKEN, System.currentTimeMillis())
+                put(MediaStore.MediaColumns.DATE_MODIFIED, System.currentTimeMillis() / 1000)
             }
             val uri = resolver.insert(coll, values) ?: error("गैलरी में फ़ाइल नहीं बनी")
             try {
@@ -390,7 +449,7 @@ object Downloads {
             @Suppress("DEPRECATION")
             val root = Environment.getExternalStoragePublicDirectory(if (audio) Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_MOVIES)
             val dir = File(root, "DK Downloads").apply { mkdirs() }
-            val dst = runCatching { File(dir, name).also { file.copyTo(it, true) } }.getOrElse {
+            val dst = runCatching { File(dir, name).also { file.copyTo(it, true); it.setLastModified(System.currentTimeMillis()) } }.getOrElse {
                 // no storage permission on old Android: keep it in the app's folder
                 File(c.getExternalFilesDir(if (audio) Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_MOVIES), name).also { file.copyTo(it, true) }
             }

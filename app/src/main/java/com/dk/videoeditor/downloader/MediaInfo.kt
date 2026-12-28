@@ -74,6 +74,11 @@ data class DlChoice(
     val extractAudio: Boolean = false,
     /** remux a single HLS (.ts) download into a clean MP4 */
     val remux: Boolean = false,
+    /**
+     * the site has this quality only as VP9 / AV1 (YouTube 2K/4K/8K): it is converted to an H.264 MP4
+     * after download, so it plays in every gallery and can be uploaded to Instagram (takes longer)
+     */
+    val convert: Boolean = false,
 )
 
 object MediaParser {
@@ -177,7 +182,6 @@ object MediaParser {
         val bestAac = audioOnly.filter { it.isAac && !it.isHls }.maxByOrNull { maxOf(it.abr, it.tbr) }
             ?: audioOnly.filter { it.isAac }.maxByOrNull { maxOf(it.abr, it.tbr) }
         val bestOpus = audioOnly.filter { it.isOpus && it.ext == "webm" }.maxByOrNull { maxOf(it.abr, it.tbr) }
-        val av1Mp4 = sdk >= 34
 
         val out = ArrayList<DlChoice>()
         val edges = (videoOnly + muxed + unknown).map { it.shortEdge }.filter { it > 0 }.distinct().sortedDescending()
@@ -188,7 +192,7 @@ object MediaParser {
             val sameClass = { f: Fmt -> qualityName(f.shortEdge) == name }
             val pick: DlChoice? = run {
                 // 1) separate video + AAC -> MP4 (best for gallery + editing)
-                val mp4v = videoOnly.filter { sameClass(it) && it.ext == "mp4" && (it.isAvc || it.isHevc || (it.isAv1 && av1Mp4)) }
+                val mp4v = videoOnly.filter { sameClass(it) && it.ext == "mp4" && (it.isAvc || it.isHevc) }
                     .sortedWith(compareByDescending<Fmt> { if (it.isAvc) 2 else if (it.isHevc) 1 else 0 }.thenByDescending { it.fps }.thenByDescending { it.tbr })
                     .firstOrNull()
                 val muxedBest = muxed.filter { sameClass(it) }.sortedWith(compareByDescending<Fmt> { if (it.ext == "mp4") 1 else 0 }.thenByDescending { it.tbr }).firstOrNull()
@@ -203,11 +207,14 @@ object MediaParser {
                 } else if (muxedBest != null) {
                     single(muxedBest, name, edge, dur)
                 } else {
-                    // 2) VP9 + Opus -> WebM (YouTube 4K/8K)
-                    val webm = videoOnly.filter { sameClass(it) && it.ext == "webm" && it.isVp9 }.sortedWith(compareByDescending<Fmt> { it.fps }.thenByDescending { it.tbr }).firstOrNull()
-                    if (webm != null && bestOpus != null) DlChoice(
-                        "v$edge", label(name, edge, webm), detail("WebM", webm, bestOpus), false,
-                        listOf(webm.id, bestOpus.id), "webm", sizeOf(webm, dur) + sizeOf(bestOpus, dur), edge,
+                    // 2) only VP9 / AV1 (YouTube 2K/4K/8K): download it and convert to an H.264 MP4 with sound,
+                    //    because WebM / AV1 files do not show in many galleries and Instagram refuses them
+                    val hi = mp4v ?: videoOnly.filter { sameClass(it) && (it.isVp9 || it.isAv1) }
+                        .sortedWith(compareByDescending<Fmt> { if (it.isVp9) 1 else 0 }.thenByDescending { it.fps }.thenByDescending { it.tbr }).firstOrNull()
+                    val aud = bestAac ?: bestOpus
+                    if (hi != null && aud != null) DlChoice(
+                        "v$edge", label(name, edge, hi), "MP4 · " + (if (hi.width > 0 && hi.height > 0) "${hi.width}×${hi.height} · " else "") + (if (hi.isAvc || hi.isHevc) "आवाज़ AAC में बदलेगी" else "H.264 में बदलेगा · ऑडियो के साथ"), false,
+                        listOf(hi.id, aud.id), "mp4", sizeOf(hi, dur) + sizeOf(aud, dur), edge, convert = true,
                     ) else null
                 }
             }
