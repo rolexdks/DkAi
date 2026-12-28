@@ -174,6 +174,10 @@ private fun VoiceProjectScreen(vm: VoiceStudioViewModel, p: VoiceProject) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 14.dp)) {
             RecordPanel(vm, rec, state)
             Spacer(Modifier.height(14.dp))
+            if (state == RecState.IDLE && p.durationFrames > 0) {
+                VoiceEditorPanel(vm, p, enabled = vm.busy == null)
+                Spacer(Modifier.height(14.dp))
+            }
             val parts = p.sources.filter { s -> p.clips.any { it.sourceId == s.id } }
             if (parts.isNotEmpty()) {
                 Text("आवाज़ के हिस्से (क्रम से)", color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)

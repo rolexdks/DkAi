@@ -63,6 +63,8 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     private fun openProject(p: VoiceProject) {
         player.stop()
         project = p
+        history.clear(); refreshHistoryFlags()
+        cursor = 0; selection = null; selectedClip = -1
         recorder = StudioRecorder(ctx, store.srcDir(p.id))
         lastExport = null
         loadPeaks(p)
@@ -154,16 +156,233 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     /** Removes a part from the voice track (its file stays in the project, nothing is lost). */
     fun removeSource(id: String) {
         val p = project ?: return
-        player.stop()
-        update(p.copy(clips = p.clips.filter { it.sourceId != id }))
+        edit(p.clips.filter { it.sourceId != id })
     }
 
-    fun play(from: Long = 0) { project?.let { player.play(it, store.srcDir(it.id), from) } }
+    fun play(from: Long = 0) { playOffset = 0; project?.let { player.play(it, store.srcDir(it.id), from) } }
     fun playSource(id: String) {
         val p = project ?: return
         player.play(p.copy(clips = p.clips.filter { it.sourceId == id }), store.srcDir(p.id))
     }
     fun stopPlay() = player.stop()
+
+    // ------------------------------------------------------------------ editing ("काट-छाँट")
+    // Only the clip list changes. Source WAVs are never written to, so undo can always bring back the original.
+    private val history = VoiceHistory(100)
+    var canUndo by mutableStateOf(false); private set
+    var canRedo by mutableStateOf(false); private set
+    /** Cursor / playhead on the timeline (frames). */
+    var cursor by mutableStateOf(0L)
+    /** Selected range [a, b) in timeline frames, or null. */
+    var selection by mutableStateOf<LongArray?>(null)
+    /** Index of the selected part (tap on the waveform), -1 = none. */
+    var selectedClip by mutableStateOf(-1)
+    var clipboard by mutableStateOf<List<VoiceClip>>(emptyList()); private set
+
+    private fun refreshHistoryFlags() { canUndo = history.canUndo; canRedo = history.canRedo }
+
+    /** Applies an edit of the clip list: stops playback, keeps undo, autosaves. */
+    private fun edit(newClips: List<VoiceClip>, newSources: List<VoiceSource>? = null, msg: String? = null): Boolean {
+        val p = project ?: return false
+        if (newClips == p.clips && newSources == null) return false
+        player.stop()
+        history.push(p); refreshHistoryFlags()
+        update(p.copy(clips = newClips, sources = newSources ?: p.sources))
+        val total = project!!.durationFrames
+        cursor = cursor.coerceIn(0, total)
+        selectedClip = selectedClip.coerceAtMost(newClips.lastIndex)
+        msg?.let { toast = it }
+        return true
+    }
+
+    fun setCursorAt(frame: Long) {
+        val p = project ?: return
+        cursor = frame.coerceIn(0, p.durationFrames)
+        selectedClip = VoiceEdit.clipAt(p.clips, cursor)
+        player.seekShown(cursor)
+    }
+
+    fun select(a: Long, b: Long) {
+        val p = project ?: return
+        val lo = minOf(a, b).coerceIn(0, p.durationFrames); val hi = maxOf(a, b).coerceIn(0, p.durationFrames)
+        selection = if (hi - lo >= VoiceFormat.SR / 100) longArrayOf(lo, hi) else null
+    }
+
+    fun clearSelection() { selection = null }
+
+    /** Selects the whole part under the cursor. */
+    fun selectPart() {
+        val p = project ?: return
+        val i = VoiceEdit.clipAt(p.clips, cursor); if (i < 0) return
+        val st = VoiceEdit.starts(p.clips)
+        selectedClip = i; selection = longArrayOf(st[i], st[i + 1])
+    }
+
+    fun split() {
+        val p = project ?: return
+        val before = p.clips.size
+        val n = VoiceEdit.split(p.clips, cursor)
+        if (n.size == before) { toast = "यहाँ बाँट नहीं सकते (हिस्से का किनारा है)"; return }
+        edit(n, msg = "हिस्सा बाँटा गया")
+        selectedClip = VoiceEdit.clipAt(n, cursor)
+    }
+
+    fun copySelection() {
+        val p = project ?: return
+        val s = selection ?: run { toast = "पहले आवाज़ का हिस्सा चुनें"; return }
+        clipboard = VoiceEdit.range(p.clips, s[0], s[1])
+        toast = "कॉपी हुआ (${formatSec(s[1] - s[0])})"
+    }
+
+    fun cutSelection() {
+        val p = project ?: return
+        val s = selection ?: run { toast = "पहले आवाज़ का हिस्सा चुनें"; return }
+        clipboard = VoiceEdit.range(p.clips, s[0], s[1])
+        cursor = s[0]; selection = null
+        edit(VoiceEdit.delete(p.clips, s[0], s[1]), msg = "काटा गया (${formatSec(s[1] - s[0])}), चाहें तो कहीं भी चिपकाएँ")
+    }
+
+    fun deleteSelection() {
+        val p = project ?: return
+        val s = selection ?: run { toast = "पहले आवाज़ का हिस्सा चुनें"; return }
+        cursor = s[0]; selection = null
+        edit(VoiceEdit.delete(p.clips, s[0], s[1]), msg = "हटाया गया (${formatSec(s[1] - s[0])})")
+    }
+
+    fun paste() {
+        val p = project ?: return
+        if (clipboard.isEmpty()) { toast = "पहले कुछ कॉपी या कट करें"; return }
+        val len = clipboard.sumOf { it.lengthFrames }
+        val at = cursor
+        edit(VoiceEdit.insert(p.clips, at, clipboard), msg = "चिपकाया गया")
+        selection = longArrayOf(at, at + len)
+        cursor = at + len
+    }
+
+    fun moveSelected(delta: Int) {
+        val p = project ?: return
+        val i = selectedClip
+        if (i !in p.clips.indices) { toast = "पहले वेवफ़ॉर्म पर किसी हिस्से को छुएँ"; return }
+        val j = i + delta
+        if (j !in p.clips.indices) { toast = if (delta < 0) "यह पहले से सबसे आगे है" else "यह पहले से सबसे पीछे है"; return }
+        val n = VoiceEdit.move(p.clips, i, delta)
+        edit(n, msg = if (delta < 0) "हिस्सा आगे खिसकाया" else "हिस्सा पीछे खिसकाया")
+        selectedClip = j
+        val st = VoiceEdit.starts(n)
+        cursor = st[j]; selection = longArrayOf(st[j], st[j + 1])
+    }
+
+    /** Joins the selected part with the next one into a single part. */
+    fun joinWithNext() {
+        val p = project ?: return
+        val i = selectedClip
+        if (i !in 0 until p.clips.lastIndex) { toast = if (p.clips.size < 2) "जोड़ने के लिए कम से कम दो हिस्से चाहिए" else "किसी हिस्से को छुएँ, वो अगले हिस्से से जुड़ेगा"; return }
+        VoiceEdit.joinNeighbours(p.clips, i)?.let { edit(it, msg = "दो हिस्से जुड़कर एक हुए"); selectedClip = i; return }
+        // parts from different places: render them (with their fades and the click-free joint) into one new file
+        player.stop()
+        busy = VoiceBusy("हिस्से जोड़ रहे हैं…", 0f, FfmpegRunner.Job())
+        val job = busy!!.job!!
+        viewModelScope.launch(Dispatchers.IO) {
+            val id = VoiceEdit.newId()
+            val out = File(store.srcDir(p.id), "join_$id.wav")
+            try {
+                val pair = p.copy(clips = listOf(p.clips[i], p.clips[i + 1]))
+                if (!VoiceRender.renderToWav(pair, store.srcDir(p.id), out, { job.cancelled }) { f -> busy = busy?.copy(progress = f) }) throw InterruptedException()
+                val frames = WavReader(out).use { it.frames }
+                val src = VoiceSource(id, out.name, frames, SourceKind.EDIT, "जुड़ा हिस्सा")
+                val clip = VoiceClip(VoiceEdit.newId(), id, 0, frames)
+                val pk = runCatching { VoiceRender.peaks(out) }.getOrNull()
+                withContext(Dispatchers.Main) {
+                    val cur = project ?: return@withContext
+                    if (cur.clips != p.clips) { out.delete(); toast = "इस बीच बदलाव हुआ, फिर से जोड़ें"; return@withContext }
+                    if (pk != null) peaks = peaks + (id to pk)
+                    edit(VoiceEdit.replacePair(cur.clips, i, clip), cur.sources + src, "दो हिस्से जुड़कर एक हुए")
+                    selectedClip = i
+                }
+            } catch (_: InterruptedException) { out.delete(); toast = "रोका गया" }
+            catch (_: Throwable) { out.delete(); toast = "नहीं जुड़ा, फ़ोन में जगह देखें" }
+            finally { busy = null }
+        }
+    }
+
+    fun setFades(inMs: Int, outMs: Int) {
+        val p = project ?: return
+        val i = selectedClip
+        if (i !in p.clips.indices) { toast = "पहले वेवफ़ॉर्म पर किसी हिस्से को छुएँ"; return }
+        edit(VoiceEdit.setFades(p.clips, i, inMs, outMs))
+    }
+
+    /** Fade of the whole track: start of the first part, end of the last one. */
+    fun setTrackFades(inMs: Int, outMs: Int) {
+        val p = project ?: return
+        if (p.clips.isEmpty()) return
+        var c = VoiceEdit.setFades(p.clips, 0, inMs, p.clips[0].fadeOutMs.takeIf { p.clips.size > 1 } ?: outMs)
+        if (c.size > 1) c = VoiceEdit.setFades(c, c.lastIndex, c.last().fadeInMs, outMs)
+        edit(c)
+    }
+
+    /** Result of the silence search, waiting for "हटाएँ" (shown in the dialog). */
+    var silencePreview by mutableStateOf<SilenceFinder.Result?>(null); private set
+
+    fun findSilence(settings: SilenceFinder.Settings) {
+        val p = project ?: return
+        if (p.durationFrames <= 0) { toast = "पहले आवाज़ रिकॉर्ड करें या फ़ाइल लाएँ"; return }
+        player.stop()
+        val job = FfmpegRunner.Job()
+        busy = VoiceBusy("चुप्पी ढूँढ रहे हैं…", 0f, job)
+        silencePreview = null
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val r = SilenceFinder.find(p, store.srcDir(p.id), settings, { job.cancelled }) { f -> busy = busy?.copy(progress = f) }
+                if (r == null) { toast = "रोका गया"; return@launch }
+                withContext(Dispatchers.Main) {
+                    if (project?.clips != p.clips) return@withContext
+                    if (r.ranges.isEmpty()) toast = "कोई लंबी चुप्पी नहीं मिली" else silencePreview = r
+                }
+            } catch (_: Throwable) { toast = "आवाज़ पढ़ी नहीं गई" }
+            finally { busy = null }
+        }
+    }
+
+    fun applySilence() {
+        val p = project ?: return
+        val r = silencePreview ?: return
+        silencePreview = null
+        selection = null; cursor = 0
+        edit(VoiceEdit.deleteAll(p.clips, r.ranges), msg = "${r.ranges.size} चुप्पियाँ हटीं, ${formatSec(r.removedFrames)} छोटा हुआ")
+    }
+
+    fun dismissSilence() { silencePreview = null }
+
+    fun undo() {
+        val p = project ?: return
+        val b = history.undo(p) ?: return
+        player.stop(); update(b); refreshHistoryFlags(); afterHistory(b); toast = "पूर्ववत किया"
+    }
+
+    fun redo() {
+        val p = project ?: return
+        val b = history.redo(p) ?: return
+        player.stop(); update(b); refreshHistoryFlags(); afterHistory(b); toast = "दोबारा किया"
+    }
+
+    private fun afterHistory(p: VoiceProject) {
+        cursor = cursor.coerceIn(0, p.durationFrames)
+        selection = null
+        selectedClip = VoiceEdit.clipAt(p.clips, cursor)
+    }
+
+    fun playFromCursor() {
+        val p = project ?: return
+        val s = selection
+        if (s != null) player.play(p.copy(clips = VoiceEdit.range(p.clips, s[0], s[1])), store.srcDir(p.id)).also { playOffset = s[0] }
+        else { playOffset = 0; player.play(p, store.srcDir(p.id), if (cursor >= p.durationFrames) 0 else cursor) }
+    }
+
+    /** Timeline frame where the current playback stream starts (selection playback starts at 0 of the slice). */
+    var playOffset = 0L; private set
+
+    private fun formatSec(f: Long): String { val t = f / (VoiceFormat.SR / 10); return "${t / 10}.${t % 10} सेकंड" }
 
     // ------------------------------------------------------------------ import
     fun importAudio(uri: Uri) {

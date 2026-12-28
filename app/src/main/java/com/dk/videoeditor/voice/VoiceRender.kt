@@ -33,12 +33,17 @@ class ClipStream(private val project: VoiceProject, private val srcDir: File) : 
             val got = reader(c.sourceId).read(c.startFrame + inClip, dst, want, done)
             if (got < want) java.util.Arrays.fill(dst, done + got, done + want, 0f) // source shorter than expected
             // joints: fade in at a clip start (not the first), fade out at a clip end (not the last)
+            // plus the user's fades ("धीरे शुरू / धीरे खत्म", smooth S-curve, no audible step)
+            val fi = c.fadeInFrames
+            val fo = c.fadeOutFrames
             for (k in 0 until want) {
                 val f = inClip + k
                 var g = 1f
                 if (ci > 0 && f < JOINT) g = f.toFloat() / JOINT
                 val toEnd = c.lengthFrames - 1 - f
                 if (ci < clips.size - 1 && toEnd < JOINT) g = minOf(g, toEnd.toFloat() / JOINT)
+                if (fi > 0 && f < fi) g *= fadeCurve(f.toFloat() / fi)
+                if (fo > 0 && toEnd < fo) g *= fadeCurve(toEnd.toFloat() / fo)
                 if (g < 1f) dst[done + k] *= g
             }
             done += want; position += want
@@ -48,7 +53,11 @@ class ClipStream(private val project: VoiceProject, private val srcDir: File) : 
 
     override fun close() { readers.values.forEach { runCatching { it.close() } }; readers.clear() }
 
-    companion object { const val JOINT = VoiceFormat.SR / 200 } // 5 ms
+    companion object {
+        const val JOINT = VoiceFormat.SR / 200 // 5 ms
+        /** Smooth fade shape 0..1 (sine S-curve): starts and ends softly, sounds natural for voice. */
+        fun fadeCurve(t: Float): Float { val x = t.coerceIn(0f, 1f); return (0.5f - 0.5f * kotlin.math.cos(Math.PI * x).toFloat()) }
+    }
 }
 
 object VoiceRender {

@@ -42,7 +42,8 @@ data class VoiceSource(
 )
 
 @Serializable
-enum class SourceKind { RECORDING, IMPORT }
+/** EDIT = made by "जोड़ें" from two parts (the original files stay as they were). */
+enum class SourceKind { RECORDING, IMPORT, EDIT }
 
 @Serializable
 data class VoiceClip(
@@ -50,8 +51,14 @@ data class VoiceClip(
     val sourceId: String,
     val startFrame: Long,
     val endFrame: Long,
+    /** "धीरे शुरू": fade-in length in ms (0 = none). */
+    val fadeInMs: Int = 0,
+    /** "धीरे खत्म": fade-out length in ms (0 = none). */
+    val fadeOutMs: Int = 0,
 ) {
     val lengthFrames: Long get() = (endFrame - startFrame).coerceAtLeast(0)
+    val fadeInFrames: Long get() = VoiceFormat.msToFrames(fadeInMs.toLong()).coerceIn(0, lengthFrames)
+    val fadeOutFrames: Long get() = VoiceFormat.msToFrames(fadeOutMs.toLong()).coerceIn(0, lengthFrames)
 }
 
 /**
