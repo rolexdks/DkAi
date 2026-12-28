@@ -28,7 +28,7 @@ object FilterPresets {
     val categories: List<Pair<String, String>> = listOf(
         "all" to "सभी", "trending" to "ट्रेंडिंग", "hd" to "HDR / 4K / 8K", "cinematic" to "सिनेमैटिक", "portrait" to "पोर्ट्रेट / चेहरा",
         "nature" to "नेचर", "vintage" to "विंटेज / फ़िल्म", "bw" to "ब्लैक एंड व्हाइट", "moody" to "मूडी / डार्क",
-        "warm" to "गर्म", "cool" to "ठंडा", "food" to "फ़ूड", "wedding" to "शादी", "bollywood" to "बॉलीवुड / देसी",
+        "vlog" to "व्लॉग", "warm" to "गर्म", "cool" to "ठंडा", "food" to "फ़ूड", "wedding" to "शादी", "bollywood" to "बॉलीवुड / देसी",
         "night" to "नाइट / नियॉन", "soft" to "सॉफ्ट / पेस्टल", "vivid" to "वाइवड / पॉप", "basic" to "बेसिक",
     )
 
@@ -36,6 +36,7 @@ object FilterPresets {
         "hd_hdr_natural", "hd_4k_ultra", "hd_8k_detail",
         "teal_orange", "cine_blockbuster", "viv_reel", "por_glow", "film_kodak", "bolly_south", "night_cyber", "mo_teal",
         "nat_sunset", "wed_royal", "film_portra", "viv_insta", "cine_hollywood", "por_selfie", "film_fuji", "cine_amber",
+        "vlog_bright", "vlog_winter", "night_low_boost", "food_delicious",
     )
 
     val all: List<FilterPreset> = listOf(
@@ -229,6 +230,24 @@ object FilterPresets {
         p("viv_glow", "ग्लो", "vivid", ColorGrade(clarity = -30f, exposure = 10f, saturation = 15f, highlights = 10f)),
         p("viv_duo_pink", "पिंक ब्लू", "vivid", ColorGrade(wheelShadows = Wheel(220f, 0.6f), wheelHighlights = Wheel(330f, 0.6f), saturation = 10f, contrast = 10f)),
         p("viv_duo_gold", "गोल्ड ब्लू", "vivid", ColorGrade(wheelShadows = Wheel(230f, 0.6f), wheelHighlights = Wheel(45f, 0.6f), saturation = 5f, contrast = 12f)),
+        p("vlog_bright", "ब्राइट एंड क्लीन", "vlog", ColorGrade(exposure = 10f, shadows = 18f, whites = 10f, contrast = 6f, saturation = 8f, clarity = 8f, sharpen = 10f)),
+        p("vlog_natural", "नैचुरल व्लॉग", "vlog", ColorGrade(contrast = 6f, saturation = 5f, clarity = 6f, highlights = -10f, shadows = 8f)),
+        p("vlog_clear_sky", "क्लियर स्काई", "vlog", ColorGrade(temperature = -6f, hsl = hsl(5 to HslBand(0f, 30f, -8f), 4 to HslBand(0f, 15f, 0f)), highlights = -20f, clarity = 10f)),
+        p("vlog_summer", "वॉर्म समर", "vlog", ColorGrade(temperature = 18f, saturation = 18f, exposure = 6f, highlights = -10f, hsl = hsl(1 to HslBand(0f, 15f, 0f)))),
+        p("vlog_autumn", "कोज़ी ऑटम", "vlog", ColorGrade(temperature = 20f, tint = 4f, fade = 8f, saturation = 6f, hsl = hsl(3 to HslBand(-25f, -10f, 0f), 1 to HslBand(0f, 20f, 0f)), vignette = 15f)),
+        p("vlog_winter", "विंटर फ़्रॉस्ट", "vlog", ColorGrade(temperature = -28f, saturation = -18f, exposure = 8f, whites = 12f, fade = 6f, wheelShadows = Wheel(215f, 0.35f))),
+        p("vlog_golden", "वॉर्म गोल्डन आवर", "vlog", ColorGrade(temperature = 28f, tint = 6f, saturation = 12f, highlights = -18f, wheelHighlights = Wheel(40f, 0.45f), vignette = 12f)),
+        p("cine_cold_blue", "कोल्ड ब्लू", "cinematic", ColorGrade(temperature = -30f, contrast = 15f, saturation = -10f, wheelShadows = Wheel(215f, 0.55f), wheelHighlights = Wheel(200f, 0.25f), vignette = 20f)),
+        p("cine_moody_dark", "मूडी डार्क", "cinematic", ColorGrade(exposure = -10f, contrast = 22f, blacks = -18f, saturation = -20f, highlights = -20f, wheelShadows = Wheel(200f, 0.35f), vignette = 35f)),
+        p("food_delicious", "डिलीशियस", "food", ColorGrade(temperature = 12f, saturation = 25f, contrast = 12f, clarity = 15f, sharpen = 15f, hsl = hsl(0 to HslBand(0f, 15f, 0f), 1 to HslBand(0f, 20f, 5f)))),
+        p("food_crisp", "क्रिस्प फ़ूड", "food", ColorGrade(clarity = 30f, sharpen = 30f, contrast = 15f, whites = 10f, saturation = 12f)),
+        p("food_warm_cafe", "वॉर्म कैफ़े", "food", ColorGrade(temperature = 25f, tint = 5f, fade = 12f, contrast = 10f, saturation = 5f, vignette = 22f)),
+        p("film_vhs", "VHS", "vintage", ColorGrade(saturation = -15f, fade = 20f, tint = 8f, sharpen = -20f, clarity = -25f, wheelShadows = Wheel(250f, 0.3f), curves = Curves(red = listOf(CurvePoint(0f, 0.05f), CurvePoint(0.5f, 0.52f), CurvePoint(1f, 0.95f))))),
+        p("bw_fade_gray", "फ़ेड ग्रे", "bw", ColorGrade(saturation = -100f, fade = 30f, contrast = -12f, exposure = 4f)),
+        p("bw_mono_high", "हाई कंट्रास्ट मोनो", "bw", ColorGrade(saturation = -100f, contrast = 55f, blacks = -30f, whites = 25f, clarity = 30f)),
+        p("night_neon_pink", "नियॉन पिंक", "night", ColorGrade(tint = 30f, saturation = 30f, contrast = 18f, wheelGlobal = Wheel(320f, 0.3f), wheelShadows = Wheel(290f, 0.4f))),
+        p("night_neon_blue", "नियॉन ब्लू", "night", ColorGrade(temperature = -30f, saturation = 25f, contrast = 18f, wheelGlobal = Wheel(210f, 0.3f), wheelHighlights = Wheel(190f, 0.4f))),
+        p("night_low_boost", "लो लाइट बूस्ट", "night", ColorGrade(exposure = 25f, shadows = 45f, blacks = 15f, highlights = -20f, noiseReduction = 40f, saturation = 10f, clarity = 5f)),
     )
 
     fun inCategory(cat: String): List<FilterPreset> = when (cat) {

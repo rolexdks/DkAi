@@ -55,6 +55,9 @@ object EffectLibrary {
     )
     /** Preview sprite: [PREVIEW_FRAMES] square frames side by side. */
     const val PREVIEW_FRAMES = 4
+    /** Bump when the preview images are re-rendered, so phones fetch the new ones instead of the cached copies. */
+    const val PREVIEW_VERSION = 2
+    private const val PREVIEW_DIR = "preview_v$PREVIEW_VERSION"
 
     private val json = Json { ignoreUnknownKeys = true }
     private var dir: File? = null
@@ -80,7 +83,8 @@ object EffectLibrary {
     fun init(context: Context) {
         if (dir != null) return
         val d = File(context.filesDir, "effects").apply { mkdirs() }
-        File(d, "glsl").mkdirs(); File(d, "preview").mkdirs()
+        File(d, "glsl").mkdirs(); File(d, PREVIEW_DIR).mkdirs()
+        File(d, "preview").takeIf { it.isDirectory }?.deleteRecursively()   // old previews (busy photo) are replaced
         dir = d
         runCatching {
             val f = File(d, "catalog.json")
@@ -120,7 +124,7 @@ object EffectLibrary {
 
     private fun remove(id: String) {
         codes.remove(id)
-        dir?.let { File(it, "glsl/$id.glsl").delete(); File(it, "preview/$id.jpg").delete() }
+        dir?.let { File(it, "glsl/$id.glsl").delete(); File(it, "$PREVIEW_DIR/$id.jpg").delete() }
         previews.remove(id)
         _installed.value = _installed.value - id
     }
@@ -168,9 +172,9 @@ object EffectLibrary {
         previews.get(id)?.let { return it }
         val d = dir ?: return null
         return withContext(Dispatchers.IO) {
-            val f = File(d, "preview/$id.jpg")
+            val f = File(d, "$PREVIEW_DIR/$id.jpg")
             if (!f.exists()) {
-                val bytes = getBytes("preview/$id.jpg") ?: return@withContext null
+                val bytes = getBytes("preview/$id.jpg?v=$PREVIEW_VERSION") ?: return@withContext null
                 runCatching { f.writeBytes(bytes) }
             }
             val b = runCatching { BitmapFactory.decodeFile(f.absolutePath) }.getOrNull()

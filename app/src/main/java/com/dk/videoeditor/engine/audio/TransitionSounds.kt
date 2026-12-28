@@ -44,6 +44,20 @@ object TransitionSounds {
             FIREWORK -> listOf("Fireworks", "Confetti Popper")
             RGB_SHAKE, SCANLINE_GLITCH, GLITCH_ZOOM -> listOf("Glitch Transition", "Laser Shot")
             CRT_OFF -> listOf("Power Down", "Tape Stop")
+            CRASH_ZOOM, INFINITE_ZOOM, PERSPECTIVE_ZOOM -> listOf("Dramatic Zoom", "Zoom In")
+            CAMERA_IMPACT, CAMERA_SHAKE -> listOf("Whoosh + Impact", "Punch")
+            SPIN_CCW, SPIN_180, SPIN_360 -> listOf("Spin Transition", "Double Whoosh")
+            WHIP_DOWN, FAST_SLIDE, PUSH, OFFSET_SLIDE -> listOf("Quick Whoosh", "Swipe Left (stereo)")
+            FIRE_BURN -> listOf("Campfire Crackle", "Heavy Whoosh")
+            PAPER_BURN, TORN_PAPER, ORIGAMI -> listOf("Paper Rustle", "Airy Whoosh")
+            SHATTER -> listOf("Glass Break", "Whoosh + Impact")
+            SMOKE_WIPE -> listOf("Real Wind", "Slow Whoosh")
+            CURTAIN -> listOf("Logo Reveal Shimmer", "Slow Whoosh")
+            INK_DROP, BRUSH_STROKE -> listOf("Splat", "Plop")
+            COLOR_FLASH, NEON_FLASH, GLARE, SUN_FLARE_CUT -> listOf("Flash Cut", "Shimmer")
+            RGB_SPLIT, CHROMATIC_SHIFT, VHS_DISTORT -> listOf("Glitch Transition", "Tape Stop")
+            SPEED_RAMP -> listOf("Sub Drop", "Whoosh + Impact")
+            SPLIT_OPEN, SPLIT_CLOSE, V_SLICE, H_SLICE, MULTI_PANEL -> listOf("Digital Swipe", "Camera Shutter")
             else -> emptyList()
         }
         val byGroup = when (t.group) {
@@ -54,6 +68,8 @@ object TransitionSounds {
             "2D" -> listOf("Digital Swipe", "Pop-up Text", "Quick Whoosh", "Small Pop")
             "3D" -> listOf("Spin Transition", "Whoom Bass", "Heavy Whoosh", "Double Whoosh")
             "ट्रेंडिंग" -> listOf("Dramatic Zoom", "Whoosh + Impact", "Sub Drop", "Bass Boom (meme)")
+            "कैमरा" -> listOf("Whoosh + Impact", "Dramatic Zoom", "Quick Whoosh", "Heavy Whoosh")
+            "सोशल" -> listOf("Digital Swipe", "Camera Shutter", "Quick Whoosh", "Small Pop")
             "सिनेमैटिक" -> listOf("Trailer Boom", "Braam Horn", "Long Tension Riser", "Film Projector Roll")
             else -> listOf("Airy Whoosh", "Quick Whoosh", "Short Riser", "Reverse Cymbal")
         }
@@ -64,8 +80,8 @@ object TransitionSounds {
     fun musicCats(t: TransitionType): List<String> = when {
         t == HEART || t == HEART_BURST || t == DREAM || t == LUMA -> listOf("Romantic & Wedding", "Calm & Background")
         t.group == "कार्टून" || t.group == "2D" -> listOf("Cartoon & Funny", "Vlog & Happy")
-        t.group == "ग्लिच" || t.group == "ट्रेंडिंग" -> listOf("Lo-fi & Electronic", "Vlog & Happy")
-        t.group == "सिनेमैटिक" || t.group == "3D" || t.group == "लाइट" -> listOf("Cinematic & Epic", "Fact & Documentary")
+        t.group == "ग्लिच" || t.group == "ट्रेंडिंग" || t.group == "सोशल" -> listOf("Lo-fi & Electronic", "Vlog & Happy")
+        t.group == "सिनेमैटिक" || t.group == "3D" || t.group == "लाइट" || t.group == "कैमरा" -> listOf("Cinematic & Epic", "Fact & Documentary")
         else -> listOf("Vlog & Happy", "Calm & Background")
     }
 

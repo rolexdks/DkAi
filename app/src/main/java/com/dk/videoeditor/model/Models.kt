@@ -711,17 +711,80 @@ enum class TransitionType(val id: Int, val label: String) {
     CRT_OFF(118, "TV switch off"),
     SCANLINE_GLITCH(119, "Scanline glitch"),
     GLITCH_ZOOM(120, "Glitch zoom"),
+    ADDITIVE_DISSOLVE(121, "Additive dissolve"),
+    NON_ADDITIVE_DISSOLVE(122, "Non-additive dissolve"),
+    DIP_WHITE(123, "Dip to white"),
+    DIP_COLOR(124, "Dip to color"),
+    FILM_DISSOLVE(125, "Film dissolve"),
+    MORPH_CUT(126, "Morph cut"),
+    SOFT_FADE(127, "Soft fade"),
+    EXPOSURE_FADE(128, "Exposure fade"),
+    CRASH_ZOOM(129, "Crash zoom"),
+    INFINITE_ZOOM(130, "Infinite zoom"),
+    PULL_IN(131, "Pull in"),
+    PULL_OUT(132, "Pull out"),
+    SPIN_CCW(133, "Spin ↺"),
+    SPIN_180(134, "Spin 180°"),
+    SPIN_360(135, "Spin 360°"),
+    WHIP_DOWN(136, "Whip pan ↓"),
+    FAST_SLIDE(137, "Fast slide"),
+    PUSH(138, "Push up"),
+    CAMERA_SHAKE(139, "Camera shake"),
+    CAMERA_IMPACT(140, "Camera impact"),
+    OFFSET_SLIDE(141, "Offset slide"),
+    PERSPECTIVE_ZOOM(142, "Perspective zoom"),
+    MOTION_BLUR_CUT(143, "Motion blur cut"),
+    RADIAL_BLUR(144, "Radial blur"),
+    ZOOM_BLUR(145, "Zoom blur"),
+    DIRECTIONAL_BLUR(146, "Directional blur"),
+    OPTICAL_BLUR(147, "Optical blur"),
+    DEFOCUS(148, "Defocus"),
+    COLOR_FLASH(149, "Color flash"),
+    GLARE(150, "Glare"),
+    FIRE_BURN(151, "Fire burn"),
+    PAPER_BURN(152, "Paper burn"),
+    INK_DROP(153, "Ink drop"),
+    SMOKE_WIPE(154, "Smoke wipe"),
+    SUN_FLARE_CUT(155, "Sun flare cut"),
+    NEON_FLASH(156, "Neon flash"),
+    RGB_SPLIT(157, "RGB split"),
+    VHS_DISTORT(158, "VHS distortion"),
+    CHROMATIC_SHIFT(159, "Chromatic shift"),
+    WIPE_LEFT(160, "Wipe ←"),
+    WIPE_UP(161, "Wipe ↑"),
+    WIPE_DOWN(162, "Wipe ↓"),
+    BARN_DOOR_V(163, "Barn doors ⇿"),
+    BARN_DOOR_H(164, "Barn doors ↕"),
+    RADIAL_WIPE(165, "Radial wipe"),
+    WEDGE_WIPE(166, "Wedge wipe"),
+    TRIANGLE(167, "Triangle"),
+    BRUSH_STROKE(168, "Brush stroke"),
+    TORN_PAPER(169, "Torn paper"),
+    CURTAIN(170, "Curtain open"),
+    ORIGAMI(171, "Origami fold"),
+    SWING_IN(172, "Swing in"),
+    SWING_OUT(173, "Swing out"),
+    SHATTER(174, "Glass shatter"),
+    KALEIDOSCOPE(175, "Kaleidoscope"),
+    SPLIT_OPEN(176, "Split screen open"),
+    SPLIT_CLOSE(177, "Split screen close"),
+    V_SLICE(178, "Vertical slices"),
+    H_SLICE(179, "Horizontal slices"),
+    MULTI_PANEL(180, "Multi-panel slide"),
+    SPEED_RAMP(181, "Speed ramp"),
     ;
     /** Main Hindi section for the picker chips. */
     val group: String get() = when (id) {
         0 -> "सभी"
-        13, 42, 43, 44, 45, 54, in 59..62 -> "ब्लर"
-        14, 15, 51, in 63..68, in 117..120 -> "ग्लिच"
-        38, 40, 41, 55, in 69..74, in 113..116 -> "लाइट"
+        13, 42, 43, 44, 45, 54, in 59..62, in 143..148 -> "ब्लर"
+        14, 15, 51, in 63..68, in 117..120, in 157..159 -> "ग्लिच"
+        38, 40, 41, 55, in 69..74, in 113..116, in 149..156 -> "लाइट"
         18, 19, 20, 21, 28, 29, 30, 33, 34, 35, 37, in 75..83, in 105..109 -> "कार्टून"
-        22, 23, 24, 25, 26, 27, 31, 32, 36, 58, in 84..92 -> "2D"
-        in 46..50, in 93..99, in 110..112 -> "3D"
+        22, 23, 24, 25, 26, 27, 31, 32, 36, 58, in 84..92, in 160..170 -> "2D"
+        in 46..50, in 93..99, in 110..112, in 171..175 -> "3D"
         in 100..104 -> "ट्रेंडिंग"
+        in 129..142 -> "कैमरा"
+        in 176..181 -> "सोशल"
         39, 52, 53, 56, 57 -> "सिनेमैटिक"
         else -> "बेसिक"
     }
@@ -730,8 +793,8 @@ enum class TransitionType(val id: Int, val label: String) {
     fun inGroup(g: String): Boolean = g == "सभी" || group == g || (g == "ट्रेंडिंग" && trending)
 
     companion object {
-        val GROUPS = listOf("सभी", "ट्रेंडिंग", "बेसिक", "ब्लर", "ग्लिच", "लाइट", "कार्टून", "2D", "3D", "सिनेमैटिक")
-        private val TRENDING_IDS = setOf(3, 14, 38, 42, 43, 44, 54, 59, 63, 69, 70, 90, 97, 100, 101, 102, 103, 104, 106, 113, 117, 120)
+        val GROUPS = listOf("सभी", "ट्रेंडिंग", "बेसिक", "कैमरा", "ब्लर", "ग्लिच", "लाइट", "कार्टून", "2D", "3D", "सोशल", "सिनेमैटिक")
+        private val TRENDING_IDS = setOf(3, 14, 38, 42, 43, 44, 54, 59, 63, 69, 70, 90, 97, 100, 101, 102, 103, 104, 106, 113, 117, 120, 129, 140, 151, 157, 174, 176, 181)
     }
 }
 
