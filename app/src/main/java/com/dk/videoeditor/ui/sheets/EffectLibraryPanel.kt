@@ -224,10 +224,10 @@ fun EffectEditPanel(vm: EditorViewModel, onDone: () -> Unit, onReplace: () -> Un
 }
 
 /** Section order + Hindi names: every kind of effect has its own section. */
-private val GROUP_ORDER = listOf("All", "Trending", "Blur", "Glitch", "Lighting", "Cartoon", "2D Animation", "3D Animation", "Cinematic", "Retro", "Motion",
-    "Lens", "Distort", "Dreamy", "Nature", "Party", "Split", "Frame", "Basic", "Background", "Outline", "Clone", "Style", "Wedding")
+private val GROUP_ORDER = listOf("All", "Trending", "Blur", "Glitch", "Lighting", "Cartoon", "2D Animation", "3D Animation", "Cinematic", "Retro", "Motion", "Shake",
+    "Lens", "Distort", "Dreamy", "Nature", "Party", "Split", "Frame", "Stylize", "Pro", "Basic", "Background", "Outline", "Clone", "Style", "Wedding")
 private val GROUP_HI = mapOf("All" to "सभी", "Trending" to "ट्रेंडिंग", "Blur" to "ब्लर", "Glitch" to "ग्लिच", "Lighting" to "लाइटिंग", "Cartoon" to "कार्टून",
-    "2D Animation" to "2D एनीमेशन", "3D Animation" to "3D एनीमेशन", "Cinematic" to "सिनेमैटिक", "Retro" to "रेट्रो", "Motion" to "मोशन", "Lens" to "लेंस",
+    "2D Animation" to "2D एनीमेशन", "3D Animation" to "3D एनीमेशन", "Cinematic" to "सिनेमैटिक", "Retro" to "रेट्रो", "Motion" to "मोशन", "Shake" to "शेक", "Stylize" to "आर्ट / स्टाइल", "Pro" to "प्रो टूल", "Lens" to "लेंस",
     "Distort" to "डिस्टॉर्ट", "Dreamy" to "ड्रीमी", "Nature" to "नेचर", "Party" to "पार्टी", "Split" to "स्प्लिट", "Frame" to "फ्रेम", "Basic" to "बेसिक",
     "Background" to "बैकग्राउंड", "Outline" to "आउटलाइन", "Clone" to "क्लोन", "Style" to "स्टाइल", "Wedding" to "शादी")
 private fun groupLabel(g: String, n: Int) = (GROUP_HI[g]?.let { "$it · $g" } ?: g) + " ($n)"

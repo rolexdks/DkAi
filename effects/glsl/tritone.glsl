@@ -1,0 +1,7 @@
+float safeS(float a, float b, float x) { float d = b - a; d = abs(d) < 1e-5 ? (d < 0.0 ? -1e-5 : 1e-5) : d; float t = clamp((x - a) / d, 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+
+vec3 fx(vec2 uv) {
+    float l = safeS(0.03, 0.97, luma(tex(uv)));
+    vec3 o = l < 0.5 ? mix(vec3(0.05, 0.1, 0.3), vec3(0.85, 0.3, 0.4), l * 2.0) : mix(vec3(0.85, 0.3, 0.4), vec3(1.0, 0.92, 0.65), l * 2.0 - 1.0);
+    return mix(tex(uv), o, uK);
+}

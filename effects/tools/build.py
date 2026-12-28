@@ -1,6 +1,6 @@
 import json, os, subprocess, sys, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
-import fx_video1, fx_video2, fx_video3, fx_video4, fx_video5, fx_video6
+import fx_video1, fx_video2, fx_video3, fx_video4, fx_video5, fx_video6, fx_video7
 from fx_video1 import E
 from fx_body import B
 from fx_photo import P
@@ -9,8 +9,8 @@ prelude = open(os.path.join(ROOT, "tools", "prelude.glsl")).read()
 items = [dict(e, category="video", mask=False) for e in E] + [dict(e, category="body", mask=True) for e in B] + [dict(e, category="photo", mask=False) for e in P]
 # one section per kind of effect (blur in Blur, glitch in Glitch, light in Lighting ...)
 RENAME = {"Blur / DSLR": "Blur", "Light": "Lighting", "Glow": "Lighting", "3D": "3D Animation"}
-ORDER = ["Trending", "Blur", "Glitch", "Lighting", "Cartoon", "2D Animation", "3D Animation", "Cinematic", "Retro", "Motion",
-         "Lens", "Distort", "Dreamy", "Nature", "Party", "Split", "Frame", "Basic"]
+ORDER = ["Trending", "Blur", "Glitch", "Lighting", "Cartoon", "2D Animation", "3D Animation", "Cinematic", "Retro", "Motion", "Shake",
+         "Lens", "Distort", "Dreamy", "Nature", "Party", "Split", "Frame", "Stylize", "Pro", "Basic"]
 for i in items:
     i["group"] = RENAME.get(i["group"], i["group"])
     if i["category"] == "video" and "blur" in i["name"].lower() and i["group"] not in ("Blur", "Trending", "Frame"):

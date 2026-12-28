@@ -990,6 +990,114 @@
    "sha": "2e2f3470ac"
   },
   {
+   "id": "gaussian_blur",
+   "name": "Gaussian Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3572bbb519"
+  },
+  {
+   "id": "fast_blur",
+   "name": "Fast Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5e2c613699"
+  },
+  {
+   "id": "directional_blur",
+   "name": "Directional Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c757c1614b"
+  },
+  {
+   "id": "halo_blur",
+   "name": "Halo Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8d2b2fab29"
+  },
+  {
+   "id": "diamond_blur",
+   "name": "Diamond Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0198f817cf"
+  },
+  {
+   "id": "oblique_blur",
+   "name": "Oblique Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4548a07041"
+  },
+  {
+   "id": "chrome_blur",
+   "name": "Chrome Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "daf95d8c9f"
+  },
+  {
+   "id": "compound_blur",
+   "name": "Compound Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "adf10968fe"
+  },
+  {
+   "id": "pixelate",
+   "name": "Pixelate",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5b0bd28ba1"
+  },
+  {
+   "id": "vertical_blur",
+   "name": "Vertical Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "46134ea8f3"
+  },
+  {
+   "id": "camera_lens_blur",
+   "name": "Camera Lens Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8dbc7a4865"
+  },
+  {
+   "id": "dof_blur",
+   "name": "Depth of Field",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "73947d54c3"
+  },
+  {
    "id": "glitch_digital",
    "name": "Digital Glitch",
    "category": "video",
@@ -1246,6 +1354,78 @@
    "also": [
     "Trending"
    ]
+  },
+  {
+   "id": "rgb_split_v",
+   "name": "RGB Split Vertical",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2691695a4d"
+  },
+  {
+   "id": "static_noise",
+   "name": "Static Noise",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b6b141fa38"
+  },
+  {
+   "id": "signal_interference",
+   "name": "Signal Interference",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "057fff5609"
+  },
+  {
+   "id": "scanlines",
+   "name": "Scanlines",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b46bee478d"
+  },
+  {
+   "id": "binary_glitch",
+   "name": "Binary Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "175b98c0b4"
+  },
+  {
+   "id": "xray_film",
+   "name": "X-Ray Film",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2e36a9027f"
+  },
+  {
+   "id": "thermal_vision",
+   "name": "Thermal Vision",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "150444573b"
+  },
+  {
+   "id": "signal_freeze",
+   "name": "Freeze Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e566e12288"
   },
   {
    "id": "light_leak",
@@ -1519,6 +1699,189 @@
    "mask": false,
    "ms": 3000,
    "sha": "cff641c206"
+  },
+  {
+   "id": "thunder_strike",
+   "name": "Thunder Strike",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c843b93567"
+  },
+  {
+   "id": "plasma_arc",
+   "name": "Plasma Arc",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7bb28a0e55"
+  },
+  {
+   "id": "laser_beams",
+   "name": "Laser Beams",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c3de412d64"
+  },
+  {
+   "id": "leak_warm",
+   "name": "Warm Light Leak",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "506f617ebd"
+  },
+  {
+   "id": "leak_cold",
+   "name": "Cold Light Leak",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "36105ea861"
+  },
+  {
+   "id": "leak_vintage",
+   "name": "Vintage Light Leak",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cc0b37ffe9"
+  },
+  {
+   "id": "leak_flash",
+   "name": "Flash Light Leak",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f71626d59d",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "flare_blue",
+   "name": "Anamorphic Blue Flare",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9b41825901"
+  },
+  {
+   "id": "flare_sun",
+   "name": "Sun Flare",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c7df48fcca"
+  },
+  {
+   "id": "flare_star",
+   "name": "Star Flare",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3e00536f00"
+  },
+  {
+   "id": "street_glare",
+   "name": "Streetlight Glare",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c9b17c03d9"
+  },
+  {
+   "id": "edge_glow",
+   "name": "Edge Glow",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3951e3ad41"
+  },
+  {
+   "id": "inner_glow",
+   "name": "Inner Glow",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1d11282469"
+  },
+  {
+   "id": "outer_glow",
+   "name": "Outer Glow",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "963e864346"
+  },
+  {
+   "id": "exposure_flash",
+   "name": "Exposure Flash",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "86be9d1ea2",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "color_flash",
+   "name": "Color Flash",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f6c48460e1",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "glitter",
+   "name": "Glitter Kirakira",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6fc6589131",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "star_twinkle",
+   "name": "Star Twinkle",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d025607b50"
+  },
+  {
+   "id": "fire_embers",
+   "name": "Fire Embers",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6ac993ae02"
   },
   {
    "id": "cartoon",
@@ -2217,6 +2580,99 @@
    "sha": "be581f3432"
   },
   {
+   "id": "film_8mm",
+   "name": "8mm Film",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "adb72086be"
+  },
+  {
+   "id": "film_16mm",
+   "name": "16mm Film",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e0bcba5e71"
+  },
+  {
+   "id": "super8",
+   "name": "Super 8",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7c88fe37a5",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "silent_movie",
+   "name": "Silent Movie",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "add6883f33"
+  },
+  {
+   "id": "dust_scratches",
+   "name": "Dust & Scratches",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a244fe127d"
+  },
+  {
+   "id": "vignette_flicker",
+   "name": "Vignette Flicker",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ec27e5c05d"
+  },
+  {
+   "id": "kodak_look",
+   "name": "Kodak Look",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ddaa87f9da"
+  },
+  {
+   "id": "fuji_look",
+   "name": "Fuji Look",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "02c5361cce"
+  },
+  {
+   "id": "newspaper",
+   "name": "Newspaper Print",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9230cac155"
+  },
+  {
+   "id": "halftone",
+   "name": "Halftone",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "59b3df10e5"
+  },
+  {
    "id": "handheld",
    "name": "Handheld",
    "category": "video",
@@ -2307,6 +2763,120 @@
    "sha": "71c40552e9"
   },
   {
+   "id": "shake_mild",
+   "name": "Camera Shake Mild",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ba5dde3c59"
+  },
+  {
+   "id": "shake_medium",
+   "name": "Camera Shake Medium",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3ca50a705b"
+  },
+  {
+   "id": "shake_heavy",
+   "name": "Camera Shake Heavy",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "17e32dc1f7",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "shake_extreme",
+   "name": "Camera Shake Extreme",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "51fad56ca4"
+  },
+  {
+   "id": "shake_vertical",
+   "name": "Vertical Shake",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9fde878a1f"
+  },
+  {
+   "id": "shake_horizontal",
+   "name": "Horizontal Shake",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6ab4b1586c"
+  },
+  {
+   "id": "shake_circular",
+   "name": "Circular Shake",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8feb26c6e9"
+  },
+  {
+   "id": "rebound_swing",
+   "name": "Rebound Swing",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "eb2221adeb"
+  },
+  {
+   "id": "pendulum",
+   "name": "Pendulum",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7e575cf02a"
+  },
+  {
+   "id": "wobble",
+   "name": "Wobble",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3fa15de861"
+  },
+  {
+   "id": "jitter",
+   "name": "Jitter",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "aad35f0cf1"
+  },
+  {
+   "id": "shake_rgb_hit",
+   "name": "Shake Hit RGB",
+   "category": "video",
+   "group": "Shake",
+   "mask": false,
+   "ms": 3000,
+   "sha": "22b1e39824",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
    "id": "fisheye",
    "name": "Fisheye",
    "category": "video",
@@ -2341,6 +2911,87 @@
    "mask": false,
    "ms": 3000,
    "sha": "8d3c53821d"
+  },
+  {
+   "id": "soft_bokeh",
+   "name": "Soft Bokeh",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "23a5c61238"
+  },
+  {
+   "id": "chromatic_bokeh",
+   "name": "Chromatic Bokeh",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2c386a7066"
+  },
+  {
+   "id": "wide_angle",
+   "name": "Wide Angle Lens",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f4119bf233"
+  },
+  {
+   "id": "vignette_soft",
+   "name": "Soft Vignette",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8db8094995"
+  },
+  {
+   "id": "vignette_hard",
+   "name": "Hard Vignette",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c8eeb706c7"
+  },
+  {
+   "id": "vignette_oval",
+   "name": "Oval Vignette",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a469fd6490"
+  },
+  {
+   "id": "vignette_warp",
+   "name": "Warp Vignette",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "898a9fb9ac"
+  },
+  {
+   "id": "binoculars",
+   "name": "Binoculars",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bbceffbfd8"
+  },
+  {
+   "id": "night_scope",
+   "name": "Night Vision Scope",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3c4346c6bc"
   },
   {
    "id": "wave_distort",
@@ -2440,6 +3091,69 @@
    "mask": false,
    "ms": 3000,
    "sha": "5ae2e3eff6"
+  },
+  {
+   "id": "wave_warp",
+   "name": "Wave Warp",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f1a1491b62"
+  },
+  {
+   "id": "water_reflection",
+   "name": "Water Reflection",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "87268d2cf6"
+  },
+  {
+   "id": "turbulent",
+   "name": "Turbulent Displace",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "afeb1666d0"
+  },
+  {
+   "id": "spherize",
+   "name": "Spherize",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c4df881676"
+  },
+  {
+   "id": "rolling_shutter",
+   "name": "Rolling Shutter",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0cb16f4706"
+  },
+  {
+   "id": "glass_distort",
+   "name": "Glass Distortion",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2d8eb1734d"
+  },
+  {
+   "id": "perspective_tilt",
+   "name": "Corner Pin Tilt",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4be8aa4725"
   },
   {
    "id": "dreamy_haze",
@@ -2613,6 +3327,144 @@
    "sha": "28fdb03728"
   },
   {
+   "id": "rain_heavy",
+   "name": "Heavy Rain",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7990aa3355"
+  },
+  {
+   "id": "rain_light",
+   "name": "Light Rain",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "996a8bf1ff"
+  },
+  {
+   "id": "lens_raindrops",
+   "name": "Raindrops On Lens",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7ea2f89452"
+  },
+  {
+   "id": "blizzard",
+   "name": "Blizzard",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c739393cdf"
+  },
+  {
+   "id": "mist",
+   "name": "Mist",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "addd799c08"
+  },
+  {
+   "id": "smoke_white",
+   "name": "White Smoke",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ce65659ab8"
+  },
+  {
+   "id": "smoke_color",
+   "name": "Colored Smoke",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cbd617656c",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "floor_fog",
+   "name": "Floor Fog",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "29bb9c0288"
+  },
+  {
+   "id": "clouds_passing",
+   "name": "Clouds Passing",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "03f906ca26"
+  },
+  {
+   "id": "explosion",
+   "name": "Explosion Flash",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "52601906d2"
+  },
+  {
+   "id": "autumn_leaves",
+   "name": "Autumn Leaves",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1cee6e0c26"
+  },
+  {
+   "id": "rose_petals_fall",
+   "name": "Rose Petals Falling",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a7276c7be7"
+  },
+  {
+   "id": "floating_dust",
+   "name": "Floating Dust",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7fb9424d3f"
+  },
+  {
+   "id": "underwater_bubbles",
+   "name": "Underwater Bubbles",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f1500463ef"
+  },
+  {
+   "id": "ash_cinders",
+   "name": "Ash & Cinders",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "016c659eec"
+  },
+  {
    "id": "disco_lights",
    "name": "Disco",
    "category": "video",
@@ -2757,6 +3609,33 @@
    "sha": "805949188d"
   },
   {
+   "id": "split_2h",
+   "name": "Split 2 Horizontal",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0a4fbb90fa"
+  },
+  {
+   "id": "split_6",
+   "name": "Split 6",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "418e9fdb6a"
+  },
+  {
+   "id": "split_diagonal",
+   "name": "Diagonal Split",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "367d29400c"
+  },
+  {
    "id": "frame_white",
    "name": "White Frame",
    "category": "video",
@@ -2836,6 +3715,255 @@
    "mask": false,
    "ms": 3000,
    "sha": "f23c001ac4"
+  },
+  {
+   "id": "cinemascope",
+   "name": "CinemaScope 21:9",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c58356f0a6",
+   "also": [
+    "Cinematic"
+   ]
+  },
+  {
+   "id": "phone_frame",
+   "name": "Phone Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c6334c1531"
+  },
+  {
+   "id": "tv_frame",
+   "name": "TV Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1eeb55135d"
+  },
+  {
+   "id": "collage_frame",
+   "name": "Collage Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7d0c591fbe"
+  },
+  {
+   "id": "oil_painting",
+   "name": "Oil Painting",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5f5b3ce924"
+  },
+  {
+   "id": "watercolor",
+   "name": "Watercolor",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "be96ac1b0d"
+  },
+  {
+   "id": "charcoal",
+   "name": "Charcoal Sketch",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "33592f4f3d"
+  },
+  {
+   "id": "find_edges",
+   "name": "Find Edges",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3f89c6c469"
+  },
+  {
+   "id": "neon_outline_fx",
+   "name": "Neon Outline",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a33e8da89b"
+  },
+  {
+   "id": "emboss_fx",
+   "name": "Emboss",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6d1919c042"
+  },
+  {
+   "id": "solarize",
+   "name": "Solarize",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0bda99a68d"
+  },
+  {
+   "id": "invert",
+   "name": "Invert",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f49f455e0c"
+  },
+  {
+   "id": "duotone_fx",
+   "name": "Duotone",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b8228d5699"
+  },
+  {
+   "id": "tritone",
+   "name": "Tritone",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "eb69d1d296"
+  },
+  {
+   "id": "colorama",
+   "name": "Colorama",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c585cb3140"
+  },
+  {
+   "id": "posterize",
+   "name": "Posterize",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8bb5a514a9"
+  },
+  {
+   "id": "threshold",
+   "name": "Threshold",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f326ccac2e"
+  },
+  {
+   "id": "leave_red",
+   "name": "Leave Color Red",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a5979af1a6",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "leave_blue",
+   "name": "Leave Color Blue",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2f2ebca04d"
+  },
+  {
+   "id": "leave_yellow",
+   "name": "Leave Color Yellow",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9cba6fbead"
+  },
+  {
+   "id": "channel_mixer",
+   "name": "Channel Mixer Swap",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ce3031d432"
+  },
+  {
+   "id": "tint_fx",
+   "name": "Tint",
+   "category": "video",
+   "group": "Stylize",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2f577b4cc0"
+  },
+  {
+   "id": "denoise",
+   "name": "DeNoise",
+   "category": "video",
+   "group": "Pro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "397d3816ff"
+  },
+  {
+   "id": "unsharp_mask",
+   "name": "Unsharp Mask",
+   "category": "video",
+   "group": "Pro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e25016470f"
+  },
+  {
+   "id": "spill_suppress",
+   "name": "Spill Suppressor",
+   "category": "video",
+   "group": "Pro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a58d6925a0"
+  },
+  {
+   "id": "clarity_boost",
+   "name": "Clarity Boost",
+   "category": "video",
+   "group": "Pro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dfb8180102"
+  },
+  {
+   "id": "low_light_fix",
+   "name": "Low Light Fix",
+   "category": "video",
+   "group": "Pro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "95573084e0"
   },
   {
    "id": "fade_in",
