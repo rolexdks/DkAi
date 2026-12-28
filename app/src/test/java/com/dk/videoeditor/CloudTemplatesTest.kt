@@ -67,6 +67,31 @@ class CloudTemplatesTest {
         assertEquals(0.4f, r.clips[1].speed, 1e-4f)
     }
 
+    @Test fun cartoonStoryTemplates() {
+        val (_, list) = CloudTemplates.parse(::read)
+        val toon = list.filter { it.id.startsWith("pro_cartoon") }
+        assertEquals(50, toon.size)
+        val clean = setOf("toon_2d_clean", "toon_3d_soft", "anime_clean", "storybook_paint", "comic_ink_clean", "crayon_kids", "clay_soft", "paper_cut_clean")
+        toon.forEach { t ->
+            assertTrue(t.id, t.wholeFx in clean)
+            assertTrue(t.id, t.wholeK in 0.8f..1f)
+            assertTrue(t.id, t.cardFx)
+            assertEquals(t.id, "दृश्य", t.sceneLabel)
+            assertEquals(t.id, "notosansdevanagari", t.fontId)
+        }
+        val v = VideoClip(uri = "a.mp4", sourceDurationMs = 20_000)
+        val base = Project(clips = listOf(v, v.copy(id = "c2"), v.copy(id = "c3"), v.copy(id = "c4")))
+        val t = toon.first()
+        val p = TemplateEngine.build(base, t, TemplateOptions(), t.effectIds.toSet(), emptyMap())
+        assertEquals(t.wholeK, p.adjustments.first { it.effectId == t.wholeFx }.intensity, 1e-4f)
+        val labels = p.texts.filter { it.text.startsWith("दृश्य ") }
+        assertTrue(labels.isNotEmpty())
+        assertEquals("दृश्य 2", labels.first().text)
+        // labels never sit on top of the end card (the moral)
+        val endText = p.texts.first { it.text.startsWith("कहानी की सीख") || it.text.startsWith("शुभ रात्रि") }
+        assertTrue(labels.all { it.startMs + it.durationMs <= endText.startMs })
+    }
+
     @Test fun bezierEasing() {
         assertEquals(0f, TransitionEasing.EXPO_OUT.apply(0f), 1e-4f)
         assertEquals(1f, TransitionEasing.EXPO_OUT.apply(1f), 1e-4f)

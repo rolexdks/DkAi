@@ -92,6 +92,9 @@ data class CloudTemplate(
     val clipCombo: String = "NONE",
     val audioBlendMs: Long = 0,
     val accent: String = "#FFD60A",
+    val wholeK: Float = 0.7f,
+    val sceneLabel: String? = null,
+    val cardFx: Boolean = false,
 )
 
 object CloudTemplates {
@@ -188,6 +191,9 @@ object CloudTemplates {
             fontId = t.title?.font ?: t.end?.font,
             audioBlendMs = t.audioBlendMs.coerceIn(0, 800),
             pro = true,
+            wholeK = t.wholeK.coerceIn(0.2f, 1f),
+            sceneLabel = t.sceneLabel?.take(16),
+            cardFx = t.cardFx && t.fx.whole != null,
         )
     }
 

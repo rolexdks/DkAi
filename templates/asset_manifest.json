@@ -848,8 +848,8 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/anamorphic_streak.glsl"
   },
   {
-   "id": "anime_look",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/anime_look.glsl"
+   "id": "anime_clean",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/anime_clean.glsl"
   },
   {
    "id": "ash_cinders",
@@ -892,14 +892,6 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/candle_light.glsl"
   },
   {
-   "id": "cartoon",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/cartoon.glsl"
-  },
-  {
-   "id": "cel_shade",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/cel_shade.glsl"
-  },
-  {
    "id": "cinemascope",
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/cinemascope.glsl"
   },
@@ -908,8 +900,8 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/clarity_boost.glsl"
   },
   {
-   "id": "clay_look",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/clay_look.glsl"
+   "id": "clay_soft",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/clay_soft.glsl"
   },
   {
    "id": "close_iris",
@@ -924,16 +916,16 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/comic_burst_fx.glsl"
   },
   {
-   "id": "comic_halftone",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/comic_halftone.glsl"
+   "id": "comic_ink_clean",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/comic_ink_clean.glsl"
   },
   {
    "id": "confetti",
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/confetti.glsl"
   },
   {
-   "id": "crayon",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/crayon.glsl"
+   "id": "crayon_kids",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/crayon_kids.glsl"
   },
   {
    "id": "denoise",
@@ -954,10 +946,6 @@
   {
    "id": "dream_haze",
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dream_haze.glsl"
-  },
-  {
-   "id": "dreamy_anime",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dreamy_anime.glsl"
   },
   {
    "id": "dreamy_haze",
@@ -1100,10 +1088,6 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/halation.glsl"
   },
   {
-   "id": "hand_drawn_boil",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/hand_drawn_boil.glsl"
-  },
-  {
    "id": "hd_4k_clarity",
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/hd_4k_clarity.glsl"
   },
@@ -1164,8 +1148,8 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/open_iris.glsl"
   },
   {
-   "id": "paper_cutout",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/paper_cutout.glsl"
+   "id": "paper_cut_clean",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/paper_cut_clean.glsl"
   },
   {
    "id": "pixel_shake",
@@ -1186,10 +1170,6 @@
   {
    "id": "rain_light",
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/rain_light.glsl"
-  },
-  {
-   "id": "rainbow_toon",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/rainbow_toon.glsl"
   },
   {
    "id": "rgb_beat_shake",
@@ -1256,8 +1236,8 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/star_twinkle.glsl"
   },
   {
-   "id": "story_book",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/story_book.glsl"
+   "id": "storybook_paint",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/storybook_paint.glsl"
   },
   {
    "id": "sun_flare_sweep",
@@ -1272,12 +1252,12 @@
    "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/thunder_strike.glsl"
   },
   {
-   "id": "toon_outline",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/toon_outline.glsl"
+   "id": "toon_2d_clean",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/toon_2d_clean.glsl"
   },
   {
-   "id": "toon_pop",
-   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/toon_pop.glsl"
+   "id": "toon_3d_soft",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/toon_3d_soft.glsl"
   },
   {
    "id": "velocity_blur",
