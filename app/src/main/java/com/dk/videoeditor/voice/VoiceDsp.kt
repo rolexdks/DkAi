@@ -219,7 +219,7 @@ class Fft(val n: Int) {
             }
             size *= 2
         }
-        if (inverse) for (i in 0 until n) { re[i] /= n; im[i] /= n }
+        if (inverse) { val s = 1.0 / n; for (i in 0 until n) { re[i] = re[i] * s; im[i] = im[i] * s } }
     }
 }
 
