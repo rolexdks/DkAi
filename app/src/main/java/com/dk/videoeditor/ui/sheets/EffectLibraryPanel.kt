@@ -68,9 +68,9 @@ fun EffectLibraryPanel(vm: EditorViewModel, onDone: () -> Unit) {
             }
         }
         val inTab = all.filter { it.category == tab }
-        val groups = listOf("All") + inTab.map { it.group }.distinct()
-        ChipRow { groups.forEach { g -> Chip(g, g == group) { group = g } } }
-        val shown = if (group == "All") inTab else inTab.filter { it.group == group }
+        val groups = listOf("All") + (inTab.flatMap { listOf(it.group) + it.also }).distinct().sortedBy { g -> GROUP_ORDER.indexOf(g).let { if (it < 0) 99 else it } }
+        ChipRow { groups.forEach { g -> Chip(groupLabel(g, inTab.count { it.inGroup(g) || g == "All" }), g == group) { group = g } } }
+        val shown = if (group == "All") inTab else inTab.filter { it.inGroup(group) }
         val missing = shown.count { it.id !in installed }
         Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -186,3 +186,11 @@ fun EffectEditPanel(vm: EditorViewModel, onDone: () -> Unit, onReplace: () -> Un
         }
     }
 }
+
+/** Section order + Hindi names: every kind of effect has its own section. */
+private val GROUP_ORDER = listOf("All", "Trending", "Blur", "Glitch", "Lighting", "Cartoon", "2D Animation", "3D Animation", "Cinematic", "Retro", "Motion",
+    "Lens", "Distort", "Dreamy", "Nature", "Party", "Split", "Frame", "Basic")
+private val GROUP_HI = mapOf("All" to "सभी", "Trending" to "ट्रेंडिंग", "Blur" to "ब्लर", "Glitch" to "ग्लिच", "Lighting" to "लाइटिंग", "Cartoon" to "कार्टून",
+    "2D Animation" to "2D एनीमेशन", "3D Animation" to "3D एनीमेशन", "Cinematic" to "सिनेमैटिक", "Retro" to "रेट्रो", "Motion" to "मोशन", "Lens" to "लेंस",
+    "Distort" to "डिस्टॉर्ट", "Dreamy" to "ड्रीमी", "Nature" to "नेचर", "Party" to "पार्टी", "Split" to "स्प्लिट", "Frame" to "फ्रेम", "Basic" to "बेसिक")
+private fun groupLabel(g: String, n: Int) = (GROUP_HI[g]?.let { "$it · $g" } ?: g) + " ($n)"

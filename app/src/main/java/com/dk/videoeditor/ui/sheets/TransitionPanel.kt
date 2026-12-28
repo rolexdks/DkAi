@@ -38,6 +38,14 @@ import androidx.compose.material.icons.filled.ChevronRight
 import com.dk.videoeditor.editor.EditorViewModel
 import com.dk.videoeditor.engine.opengl.FrameParams
 import com.dk.videoeditor.model.TransitionType
+import android.graphics.BitmapFactory
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 import com.dk.videoeditor.ui.Chip
 import com.dk.videoeditor.ui.ChipRow
 import com.dk.videoeditor.ui.DkSlider
@@ -130,9 +138,16 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
             Text("Pick an animation to play at this cut.", color = DkColors.TextDim, fontSize = 11.sp)
         }
         var group by remember { mutableStateOf("सभी") }
-        HindiInfo("दो क्लिप के बीच का एनिमेशन चुनें। 'सिनेमैटिक' में लाइट लीक, फिल्म बर्न, लेंस फ्लेयर, व्हिप पैन हैं; '3D' में क्यूब, दरवाज़े, फ्लिप। ऊपर ↕ बटन से पूरी स्क्रीन पर खोलें।")
-        ChipRow { listOf("सभी", "सिनेमैटिक", "3D", "बेसिक", "कार्टून / 2D").forEach { g -> Chip(g, group == g) { group = g } } }
-        val shown = TransitionType.entries.filter { group == "सभी" || it == TransitionType.NONE || it.group == group }
+        HindiInfo("दो क्लिप के बीच का एनिमेशन चुनें। 'ट्रेंडिंग' में Reels/Shorts वाले (व्हिप, फ्लैश ज़ूम, वेलोसिटी, शेक ज़ूम, लेंस वाइप); 'ब्लर', 'ग्लिच', 'लाइट', 'कार्टून', '2D', '3D' अलग-अलग सेक्शन में हैं। ऊपर ↕ बटन से पूरी स्क्रीन पर खोलें।")
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        LaunchedEffect(Unit) { if (thumbAtlas == null) thumbAtlas = loadThumbAtlas(ctx) }
+        ChipRow {
+            TransitionType.GROUPS.forEach { g ->
+                val n = TransitionType.entries.count { it != TransitionType.NONE && it.inGroup(g) }
+                Chip("$g ($n)", group == g) { group = g }
+            }
+        }
+        val shown = TransitionType.entries.filter { it == TransitionType.NONE || it.inGroup(group) }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val cols = (maxWidth / 84.dp).toInt().coerceIn(3, 10)
             Column {
@@ -481,7 +496,28 @@ internal fun DrawScope.drawTransitionThumb(type: TransitionType, p: Float) {
             scale(1f + q * 4f, 1f) { frame(false, 1f - k) }
             scale(1f + (1f - q) * 4f, 1f) { frame(true, k) }
         }
+        // Phase 2 transitions: frames pre-rendered from the real GLSL (effects/tools/transition_thumbs.py)
+        else -> {
+            val atlas = thumbAtlas
+            val row = type.id - ATLAS_FIRST
+            if (atlas == null || row < 0 || (row + 1) * ATLAS_H > atlas.height) { mixFrames(smooth(0.4f, 0.6f, p)); return }
+            val k = (p.coerceIn(0f, 1f) * (ATLAS_N - 1)).roundToInt()
+            drawImage(
+                atlas, srcOffset = IntOffset(k * ATLAS_W, row * ATLAS_H), srcSize = IntSize(ATLAS_W, ATLAS_H),
+                dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
+            )
+        }
     }
+}
+
+private const val ATLAS_FIRST = 59
+private const val ATLAS_N = 16
+private const val ATLAS_W = 96
+private const val ATLAS_H = 60
+@Volatile private var thumbAtlas: ImageBitmap? = null
+
+private suspend fun loadThumbAtlas(ctx: android.content.Context): ImageBitmap? = withContext(Dispatchers.IO) {
+    runCatching { ctx.assets.open("transition_thumbs.jpg").use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()
 }
 
 private fun DrawScope.mixFrames(k: Float) { frame(false, 1f); frame(true, k) }

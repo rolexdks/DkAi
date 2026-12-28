@@ -34,7 +34,11 @@ data class EffectInfo(
     val sha: String = "",
     /** minimum app prelude version */
     val min: Int = 1,
-)
+    /** extra sections the effect is also shown in (e.g. "Trending") */
+    val also: List<String> = emptyList(),
+) {
+    fun inGroup(g: String) = group == g || g in also
+}
 
 @Serializable
 data class EffectCatalog(val version: Int = 1, val prelude: Int = 1, val effects: List<EffectInfo> = emptyList())

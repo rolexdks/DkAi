@@ -440,6 +440,314 @@ void main() {
         vec2 s2 = vec2((uv.x - 0.5) / (1.0 + (1.0 - q) * 4.0) + 0.5, uv.y);
         col = mix(fromC(s1), toC(s2), smoothstep(0.4, 0.6, p));
         col.rgb += r * 0.2;
+    } else if (t == 59) {                      // lens wipe: a smudge wipes across, sharp new clip behind it
+        float d = (uv.x + uv.y) * 0.5 + (vnoise(uv * 9.0) - 0.5) * 0.08;
+        float m = smoothstep(q * 1.3 - 0.2, q * 1.3 - 0.05, d);
+        float band = smoothstep(0.18, 0.0, abs(d - (q * 1.3 - 0.12)));
+        vec4 sm = vec4(0.0);
+        for (int i = 0; i < 9; i++) { float f = float(i) / 8.0 - 0.5; sm += mix(fromC(uv + vec2(f, -f) * 0.05), toC(uv + vec2(f, -f) * 0.05), 1.0 - m); }
+        col = mix(mix(toC(uv), fromC(uv), m), sm / 9.0 + 0.08, band);
+    } else if (t == 60) {                      // fluted glass: ribbed glass blurs the cut
+        float n = 12.0; float x = uv.x * n; float f = fract(x) - 0.5;
+        vec2 s = vec2(uv.x + f * 0.08 * r, uv.y);
+        vec4 a = vec4(0.0);
+        for (int i = 0; i < 7; i++) { float o = (float(i) / 6.0 - 0.5) * 0.03 * r; a += mix(fromC(s + vec2(0.0, o)), toC(s + vec2(0.0, o)), smoothstep(0.35, 0.65, p)); }
+        col = a / 7.0 * (1.0 + f * 0.3 * r);
+    } else if (t == 61) {                      // frost: icy grain blur in, clear out
+        vec2 j = (vec2(hash(uv * 517.0), hash(uv * 331.0 + 2.0)) - 0.5) * 0.06 * r;
+        vec4 a = mix(fromC(uv + j), toC(uv + j), smoothstep(0.4, 0.6, p));
+        col = mix(a, vec4(0.85, 0.92, 1.0, 1.0), r * 0.25);
+    } else if (t == 62) {                      // radial slices blur
+        vec2 d = (uv - c) * asp; float ang = atan(d.y, d.x);
+        float sl = floor((ang + 3.14159) / 6.28318 * 10.0);
+        float a2 = (hash(vec2(sl, 3.0)) - 0.5) * 0.6 * r;
+        vec4 acc = vec4(0.0);
+        for (int i = 0; i < 8; i++) { float f = float(i) / 7.0; vec2 s = rot(d, a2 * f) / asp + c; acc += mix(fromC(s), toC(s), smoothstep(0.4, 0.6, p)); }
+        col = acc / 8.0;
+    } else if (t == 63) {                      // slice glitch
+        float row = floor(uv.y * 14.0); float tt = floor(p * 18.0);
+        float on = step(0.45, hash(vec2(row, tt)));
+        vec2 s = uv + vec2((hash(vec2(row * 1.7, tt)) - 0.5) * 0.35 * r * on, 0.0);
+        bool useB = hash(vec2(row, tt + 9.0)) < p;
+        col = useB ? toC(s) : fromC(s);
+        col.rgb += vec3(0.25, -0.1, 0.3) * on * r;
+    } else if (t == 64) {                      // signal noise (TV static at the cut)
+        float n = hash(uv * 800.0 + p * 37.0);
+        vec4 base = mix(fromC(uv), toC(uv), step(0.5, p));
+        float roll = smoothstep(0.03, 0.0, abs(fract(uv.y + p * 3.0) - 0.5));
+        col = mix(base, vec4(vec3(n), 1.0), smoothstep(0.1, 0.9, r)) - roll * 0.3 * r;
+    } else if (t == 65) {                      // datamosh: new clip's brightness drags the old pixels
+        vec4 b = toC(uv);
+        float l = dot(b.rgb, vec3(0.3, 0.59, 0.11));
+        vec2 s = uv + vec2(l - 0.5, 0.5 - l) * 0.15 * r;
+        col = mix(fromC(s), toC(uv + (s - uv) * 0.3), smoothstep(0.3, 0.8, p));
+    } else if (t == 66) {                      // VHS rewind
+        float sp = r * 2.0;
+        vec2 s = vec2(uv.x + (vnoise(vec2(uv.y * 80.0, p * 40.0)) - 0.5) * 0.06 * r, fract(uv.y + p * sp));
+        vec4 a = mix(fromC(s), toC(s), step(0.5, p));
+        float lines = step(0.85, fract(uv.y * 40.0 + p * 60.0)) * r;
+        col = vec4(a.r * 1.1, a.g, a.b * 1.2, 1.0) + lines * 0.35;
+    } else if (t == 67) {                      // pixel melt
+        float colx = floor(uv.x * 70.0);
+        float d = clamp(q * 1.6 - hash(vec2(colx, 1.0)) * 0.6, 0.0, 1.0);
+        vec2 s = vec2(uv.x, uv.y + d);
+        col = s.y > 1.0 ? toC(uv) : fromC(s);
+    } else if (t == 68) {                      // digital blocks
+        vec2 b = floor(uv * vec2(12.0, 20.0));
+        float h = hash(b);
+        bool on = h < q;
+        vec4 a = on ? toC(uv) : fromC(uv);
+        float edge = step(abs(h - q), 0.08);
+        col = mix(a, vec4(a.b, a.r, a.g, 1.0) * 1.3, edge);
+    } else if (t == 69) {                      // flash zoom (2-frame flash + punch)
+        float z = 1.0 + 0.35 * r;
+        vec2 s = c + (uv - c) / z;
+        vec4 base = mix(fromC(s), toC(s), step(0.5, p));
+        col = mix(base, vec4(1.0), smoothstep(0.32, 0.5, p) * (1.0 - smoothstep(0.5, 0.62, p)));
+    } else if (t == 70) {                      // light sweep
+        float x = (uv.x * 0.8 + uv.y * 0.4) - (q * 1.8 - 0.4);
+        float band = exp(-x * x * 30.0);
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(-0.05, 0.05, -x));
+        col = base + vec4(1.0, 0.95, 0.85, 0.0) * band * 0.9;
+    } else if (t == 71) {                      // neon wipe
+        float x = uv.x - q * 1.1 + 0.05;
+        vec4 base = x < 0.0 ? toC(uv) : fromC(uv);
+        float glow = 0.004 / (abs(x) + 0.004);
+        col = base + vec4(1.0, 0.2, 0.9, 0.0) * glow * 0.6 + vec4(0.2, 0.9, 1.0, 0.0) * glow * glow * 0.4;
+    } else if (t == 72) {                      // sparkle burst
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.4, 0.6, p));
+        vec2 g = (uv - c) * asp;
+        float s = 0.0;
+        for (int i = 0; i < 12; i++) {
+            float fi = float(i); float ang = fi * 0.5236 + hash(vec2(fi, 1.0));
+            vec2 pos = vec2(cos(ang), sin(ang)) * q * 0.7 * (0.6 + 0.4 * hash(vec2(fi, 4.0)));
+            vec2 d = abs(g - pos);
+            s += max(0.0, 1.0 - (d.x * d.y * 3000.0 + length(d) * 14.0)) * r;
+        }
+        col = base + vec4(1.0, 0.9, 0.6, 0.0) * s + r * r * 0.25;
+    } else if (t == 73) {                      // rainbow leak
+        float x = uv.x * 0.7 + uv.y * 0.5 - q * 1.6 + 0.2;
+        float band = exp(-x * x * 12.0) * r;
+        vec3 rb = 0.5 + 0.5 * cos(6.28318 * (x * 2.0 + vec3(0.0, 0.33, 0.67)));
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.4, 0.6, p));
+        col = vec4(1.0 - (1.0 - base.rgb) * (1.0 - rb * band), 1.0);
+    } else if (t == 74) {                      // strobe cut
+        float k = floor(p * 10.0);
+        bool b = mod(k, 2.0) > 0.5 ? p > 0.25 : p > 0.75;
+        col = b ? toC(uv) : fromC(uv);
+        col.rgb += step(0.85, fract(p * 10.0)) * r * 0.6;
+    } else if (t == 75) {                      // cloud puff
+        vec2 g = (uv - c) * asp;
+        float cl = fbm(g * 4.0 + p * 2.0) + (0.45 - length(g)) * 0.6;
+        float cover = smoothstep(0.75 - r * 0.9, 0.85 - r * 0.9, cl + r * 0.25);
+        vec4 base = p < 0.5 ? fromC(uv) : toC(uv);
+        col = mix(base, vec4(vec3(0.97 - (1.0 - cl) * 0.12), 1.0), cover);
+    } else if (t == 76) {                      // paint splatter (colour splashes, then the new clip)
+        vec2 g = uv * asp;
+        float m1 = 0.0; float m2 = 0.0; vec3 paint = vec3(0.0);
+        for (int i = 0; i < 5; i++) {
+            float fi = float(i); vec2 cen = vec2(hash(vec2(fi, 2.0)) * asp.x, hash(vec2(fi, 5.0)));
+            float d = length(g - cen) + (vnoise(g * 9.0 + fi * 3.0) - 0.5) * 0.12;
+            float rad = 0.75 * smoothstep(fi * 0.07, fi * 0.07 + 0.45, q);
+            float hit = step(d, rad);
+            paint = mix(paint, 0.55 + 0.45 * cos(6.28318 * (fi * 0.21 + vec3(0.0, 0.33, 0.67))), hit * (1.0 - m1));
+            m1 = max(m1, hit);
+            m2 = max(m2, step(d, 0.8 * smoothstep(0.3 + fi * 0.05, 0.75 + fi * 0.05, q)));
+        }
+        col = mix(fromC(uv), vec4(paint, 1.0), m1);
+        col = mix(col, toC(uv), max(m2, step(0.99, q)));
+    } else if (t == 77) {                      // bubbles
+        vec2 g = uv * asp * 6.0; vec2 id = floor(g); vec2 f = fract(g) - 0.5;
+        float h = hash(id); float grow = clamp((q * 1.6 - h * 0.6) * 2.0, 0.0, 1.5);
+        float d = length(f);
+        bool inB = d < grow * 0.5 || q > 0.97;
+        col = inB ? toC(uv) : fromC(uv);
+        col.rgb += smoothstep(0.04, 0.0, abs(d - grow * 0.5)) * 0.6 * step(grow, 1.0);
+    } else if (t == 78) {                      // zigzag wipe
+        float z = abs(fract(uv.y * 6.0) - 0.5) * 0.12;
+        float x = q * 1.2 - 0.1 + z;
+        col = uv.x < x ? toC(uv) : fromC(uv);
+    } else if (t == 79) {                      // wave wipe
+        float x = q * 1.3 - 0.15 + sin(uv.y * 12.0 + p * 10.0) * 0.06;
+        float m = smoothstep(x + 0.01, x - 0.01, uv.x);
+        col = mix(fromC(uv), toC(uv), m);
+        col.rgb += smoothstep(0.03, 0.0, abs(uv.x - x)) * 0.5;
+    } else if (t == 80) {                      // comic panels slide in
+        float b1 = 0.38; float b2 = 0.66;
+        float k = uv.y < b1 ? 0.0 : (uv.y < b2 ? 1.0 : 2.0);
+        float st = clamp(q * 1.6 - k * 0.3, 0.0, 1.0);
+        float dir = mod(k, 2.0) < 0.5 ? 1.0 : -1.0;
+        vec2 s = uv + vec2(dir * (1.0 - ease(st)), 0.0);
+        bool inP = s.x >= 0.0 && s.x <= 1.0 && st > 0.0;
+        col = inP ? toC(s) : fromC(uv);
+        float line = step(abs(uv.y - b1), 0.006) + step(abs(uv.y - b2), 0.006);
+        col = mix(col, vec4(1.0), line * r * 2.0);
+    } else if (t == 81) {                      // spiral wipe
+        vec2 d = (uv - c) * asp;
+        float a = atan(d.y, d.x) / 6.28318 + 0.5;
+        float rr = length(d) / (0.5 * length(asp));
+        col = (a + floor(rr * 2.0 - a + 1.0)) / 3.0 < q * 1.02 ? toC(uv) : fromC(uv);
+    } else if (t == 82) {                      // heart burst (many hearts open the new clip)
+        vec2 g = uv * asp * 4.0; vec2 id = floor(g); vec2 f = fract(g) - 0.5;
+        float h = hash(id); float s = clamp((q * 1.5 - h * 0.5) * 2.2, 0.0, 2.0);
+        vec2 hp = f / max(s, 0.001) * 1.6; hp.y = hp.y + 0.3;
+        float hx = abs(hp.x); float hy = hp.y - sqrt(hx) * 0.55;
+        bool heart = hx * hx + hy * hy < 0.35 || s >= 2.0;
+        col = heart ? toC(uv) : fromC(uv);
+    } else if (t == 83) {                      // halftone dots reveal
+        vec2 g = uv * asp * 22.0; vec2 f = fract(g) - 0.5;
+        float rad = q * 0.75 - (1.0 - uv.x) * 0.1;
+        col = length(f) < rad ? toC(uv) : fromC(uv);
+    } else if (t == 84) {                      // cover: new clip slides over the old one
+        vec2 s = uv - vec2(1.0 - q, 0.0);
+        col = s.x >= 0.0 ? toC(s) : fromC(uv) * (1.0 - q * 0.4);
+    } else if (t == 85) {                      // uncover: old clip slides away
+        vec2 s = uv + vec2(q, 0.0);
+        col = s.x <= 1.0 ? fromC(s) : toC(uv) * (0.6 + 0.4 * q);
+    } else if (t == 86) {                      // squares pop in (staggered)
+        vec2 g = uv * vec2(uRatio, 1.0) * 6.0; vec2 id = floor(g); vec2 f = fract(g) - 0.5;
+        float st = clamp(q * 2.0 - (id.x + id.y) / 14.0, 0.0, 1.0);
+        col = max(abs(f.x), abs(f.y)) < st * 0.5 + 0.001 ? toC(uv) : fromC(uv);
+    } else if (t == 87) {                      // stripes slide (alternate directions)
+        float k = floor(uv.y * 8.0);
+        float dir = mod(k, 2.0) < 0.5 ? 1.0 : -1.0;
+        vec2 s = uv + vec2(dir * (1.0 - q), 0.0);
+        col = (s.x >= 0.0 && s.x <= 1.0) ? toC(s) : fromC(uv);
+    } else if (t == 88) {                      // tiles shrink away
+        vec2 g = uv * vec2(uRatio, 1.0) * 5.0; vec2 id = floor(g); vec2 f = fract(g) - 0.5;
+        float st = clamp(q * 1.8 - hash(id) * 0.8, 0.0, 1.0);
+        float sc = 1.0 - st;
+        vec2 inner = f / max(sc, 0.001);
+        col = (abs(inner.x) < 0.5 && abs(inner.y) < 0.5 && sc > 0.0) ? fromC((id + inner + 0.5) / (vec2(uRatio, 1.0) * 5.0)) : toC(uv);
+    } else if (t == 89) {                      // zoom & slide
+        float k = smoothstep(0.0, 0.4, p) * (1.0 - smoothstep(0.6, 1.0, p));
+        float sc = 1.0 - 0.25 * k;
+        float sl = smoothstep(0.3, 0.7, p);
+        vec2 s = c + (uv - c) / sc;
+        vec2 a = s + vec2(sl, 0.0);
+        vec4 bg = vec4(0.06, 0.06, 0.07, 1.0);
+        col = (a.x < 1.0) ? (outside(a) ? bg : fromC(a)) : (outside(a - vec2(1.0, 0.0)) ? bg : toC(a - vec2(1.0, 0.0)));
+        if (outside(s)) col = bg;
+    } else if (t == 90) {                      // swipe up with bounce
+        float b = 1.0 - bounceOut(q);
+        vec2 s = uv + vec2(0.0, b);
+        col = s.y <= 1.0 ? toC(s) : fromC(uv) * 0.8;
+    } else if (t == 91) {                      // pop (back-out scale)
+        float k = q - 1.0; float bo = k * k * (2.70158 * k + 1.70158) + 1.0;
+        vec2 s = c + (uv - c) / max(bo, 0.001);
+        col = (!outside(s) && q > 0.0) ? toC(s) : fromC(uv) * (1.0 - 0.3 * q);
+    } else if (t == 92) {                      // split 4: quarters fly in
+        vec2 quad = step(vec2(0.5), uv);
+        vec2 dir = quad * 2.0 - 1.0;
+        vec2 s = uv - dir * (1.0 - ease(q)) * 0.5;
+        bool same = all(equal(step(vec2(0.5), s), quad));
+        col = (same && !outside(s)) ? toC(s) : fromC(uv);
+    } else if (t == 93) {                      // 3D cube vertical
+        float a = q * 1.5708;
+        float split = cos(a) / (cos(a) + sin(a));
+        if (uv.y > 1.0 - split) {
+            float v = (uv.y - (1.0 - split)) / split;
+            float sx = 1.0 - 0.2 * sin(a) * (1.0 - v);
+            col = fromC(vec2((uv.x - 0.5) / sx + 0.5, v)) * (1.0 - 0.5 * sin(a));
+        } else {
+            float v = uv.y / (1.0 - split);
+            float sx = 1.0 - 0.2 * cos(a) * v;
+            col = toC(vec2((uv.x - 0.5) / sx + 0.5, v)) * (1.0 - 0.5 * cos(a));
+        }
+        if (abs((uv.x - 0.5) / (1.0 - 0.2 * sin(a))) > 0.5 && uv.y > 1.0 - split) col = vec4(0.03, 0.03, 0.04, 1.0);
+    } else if (t == 94) {                      // page curl
+        vec2 dir = normalize(vec2(-1.0, 0.4));
+        float e = dot(uv - vec2(1.0, 0.0), dir);
+        float pp = q * 1.45;
+        float R = 0.1;
+        if (e > pp) col = fromC(uv);
+        else {
+            float x = pp - e;
+            if (x > R) col = toC(uv) * (0.6 + 0.4 * smoothstep(R, R * 4.0, x));
+            else {
+                float s2 = R * (3.14159 - asin(x / R)); float s1 = R * asin(x / R);
+                vec2 top = uv + dir * ((pp - s2) - e);
+                vec2 und = uv + dir * ((pp - s1) - e);
+                if (!outside(top) && dot(top - vec2(1.0, 0.0), dir) >= 0.0) col = mix(fromC(top), vec4(1.0), 0.6) * (0.75 + 0.25 * x / R);
+                else col = outside(und) ? toC(uv) : fromC(und) * (0.6 + 0.4 * sqrt(1.0 - x / R));
+            }
+        }
+    } else if (t == 95) {                      // 3D fold (old clip folds in half)
+        float a = q * 1.5708;
+        float w = cos(a) * 0.5;
+        float d = abs(uv.x - 0.5);
+        if (d < w) {
+            float u = 0.5 + sign(uv.x - 0.5) * d / w * 0.5;
+            float persp = 1.0 + sin(a) * 0.25 * (d / max(w, 0.001));
+            col = fromC(vec2(u, (uv.y - 0.5) * persp + 0.5)) * (1.0 - 0.5 * sin(a) * d / max(w, 0.001));
+        } else col = toC(uv) * (0.6 + 0.4 * q);
+    } else if (t == 96) {                      // 3D carousel: panels turn around a ring
+        float k = ease(q);
+        col = vec4(0.03, 0.03, 0.04, 1.0);
+        for (int i = 0; i < 2; i++) {
+            float o = i == 0 ? -k * 1.05 : (1.0 - k) * 1.05;
+            float u = (uv.x - 0.5 - o * 0.85) / 0.85 + 0.5;
+            float h = 1.0 - 0.18 * abs(o);
+            float v = (uv.y - 0.5) / (h * (1.0 - 0.25 * o * (u - 0.5))) + 0.5;
+            vec2 sp = vec2(u, v);
+            if (!outside(sp)) col = (i == 0 ? fromC(sp) : toC(sp)) * (1.0 - 0.45 * abs(o));
+        }
+    } else if (t == 97) {                      // 3D zoom through (fly past the old clip into the new one)
+        float z = 1.0 + q * q * 6.0;
+        vec2 d = (uv - c) * asp;
+        vec2 sa = rot(d, q * 0.5) / z / asp + c;
+        vec4 a = getFrom(sa);
+        vec2 sb = c + (uv - c) * (0.6 + 0.4 * q);
+        col = mix(a, toC(sb), smoothstep(0.35, 0.7, q));
+    } else if (t == 98) {                      // 3D flip vertical
+        float a = q * 3.14159; float ca = cos(a);
+        float h = max(abs(ca), 0.001);
+        vec2 s = vec2((uv.x - 0.5) / (1.0 - 0.15 * sin(a) * (uv.y - 0.5) * 2.0 * sign(ca) + 0.0) + 0.5, (uv.y - 0.5) / h + 0.5);
+        col = outside(s) ? vec4(0.03, 0.03, 0.04, 1.0) : (ca > 0.0 ? fromC(s) : toC(s));
+        col.rgb *= 0.6 + 0.4 * h;
+    } else if (t == 99) {                      // 3D tiles flip
+        vec2 g = uv * vec2(uRatio, 1.0) * 4.0; vec2 id = floor(g); vec2 f = fract(g);
+        float st = clamp(q * 1.7 - (id.x + id.y) * 0.08, 0.0, 1.0);
+        float a = st * 3.14159; float ca = cos(a);
+        float w = max(abs(ca), 0.001);
+        float u = (f.x - 0.5) / w + 0.5;
+        vec2 s = (id + vec2(ca > 0.0 ? u : 1.0 - u, f.y)) / (vec2(uRatio, 1.0) * 4.0);
+        col = (u < 0.0 || u > 1.0) ? mix(fromC(uv), toC(uv), st) * 0.35 : (ca > 0.0 ? fromC(s) : toC(s));
+        col.rgb *= 0.65 + 0.35 * w;
+    } else if (t == 100) {                     // shake zoom
+        vec2 sh = (vec2(hash(vec2(floor(p * 30.0), 1.0)), hash(vec2(floor(p * 30.0), 2.0))) - 0.5) * 0.06 * r;
+        vec2 s = c + (uv - c) / (1.0 + 0.3 * r) + sh;
+        col = mix(fromC(s), toC(s), smoothstep(0.45, 0.55, p));
+    } else if (t == 101) {                     // mirror flip
+        vec2 s = uv;
+        float k = smoothstep(0.3, 0.7, p);
+        float w = abs(cos(k * 3.14159));
+        s.x = (uv.x - 0.5) / max(w, 0.001) + 0.5;
+        vec4 bg = vec4(0.03, 0.03, 0.04, 1.0);
+        col = outside(s) ? bg : (k < 0.5 ? fromC(s) : toC(vec2(1.0 - s.x, s.y)));
+        col.rgb += r * 0.15;
+    } else if (t == 102) {                     // velocity (speed ramp zoom blur)
+        vec2 d = uv - c;
+        vec4 acc = vec4(0.0);
+        float zA = 1.0 + ease(min(p * 2.0, 1.0)) * 0.6;
+        float zB = 1.0 + (1.0 - ease(max(p * 2.0 - 1.0, 0.0))) * 0.6;
+        for (int i = 0; i < 10; i++) {
+            float f = float(i) / 9.0 * 0.12 * r;
+            acc += p < 0.5 ? fromC(c + d / zA * (1.0 - f)) : toC(c + d / zB * (1.0 - f));
+        }
+        col = acc / 10.0 + r * r * 0.12;
+    } else if (t == 103) {                     // stomp drop: old frame falls away, new one lands with a thud
+        float k = clamp(q / 0.6, 0.0, 1.0); k = k * k;
+        float sh = q > 0.6 ? sin(q * 90.0) * 0.025 * (1.0 - smoothstep(0.6, 0.95, q)) : 0.0;
+        vec2 s = uv + vec2(0.0, k * 1.05);
+        vec2 sb = c + (uv - c) / (1.0 + 0.06 * (1.0 - smoothstep(0.6, 0.9, q))) + vec2(0.0, sh);
+        col = s.y <= 1.0 && q < 0.6 ? fromC(s) : toC(sb) * (0.55 + 0.45 * smoothstep(0.2, 0.6, q));
+    } else if (t == 104) {                     // object pass: a dark blurry shape sweeps across the lens
+        float x = q * 1.8 - 0.4;
+        vec2 d = (uv - vec2(x, 0.5 + 0.1 * sin(q * 3.0))) * vec2(uRatio, 1.0);
+        float blob = smoothstep(0.42, 0.16, length(d * vec2(1.0, 0.6)) + vnoise(uv * 5.0) * 0.1);
+        vec4 base = uv.x < x ? toC(uv) : fromC(uv);
+        col = mix(base, vec4(0.04, 0.035, 0.03, 1.0), blob);
     } else {
         col = p < 0.5 ? fromC(uv) : toC(uv);
     }

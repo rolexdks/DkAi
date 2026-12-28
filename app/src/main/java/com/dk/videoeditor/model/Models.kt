@@ -638,10 +638,80 @@ enum class TransitionType(val id: Int, val label: String) {
     FILM_ROLL(56, "Film roll"),
     PRISM(57, "Prism"),
     STRETCH(58, "Stretch"),
+    // ---- Phase 2: blur
+    LENS_WIPE(59, "Lens wipe"),
+    FLUTED_GLASS(60, "Fluted glass"),
+    FROST(61, "Frost blur"),
+    RADIAL_SLICE(62, "Radial blur slices"),
+    // ---- glitch
+    SLICE_GLITCH(63, "Slice glitch"),
+    SIGNAL(64, "TV static"),
+    DATAMOSH(65, "Datamosh"),
+    VHS_REWIND(66, "VHS rewind"),
+    PIXEL_MELT(67, "Pixel melt"),
+    DIGITAL_BLOCKS(68, "Digital blocks"),
+    // ---- light
+    FLASH_ZOOM(69, "Flash zoom"),
+    LIGHT_SWEEP(70, "Light sweep"),
+    NEON_WIPE(71, "Neon wipe"),
+    SPARKLE(72, "Sparkle burst"),
+    RAINBOW_LEAK(73, "Rainbow leak"),
+    STROBE(74, "Strobe cut"),
+    // ---- cartoon
+    CLOUD_PUFF(75, "Cloud puff"),
+    PAINT_SPLASH(76, "Paint splatter"),
+    BUBBLES(77, "Bubbles"),
+    ZIGZAG(78, "Zigzag wipe"),
+    WAVE_WIPE(79, "Wave wipe"),
+    COMIC_PANELS(80, "Comic panels"),
+    SPIRAL(81, "Spiral wipe"),
+    HEART_BURST(82, "Heart burst"),
+    HALFTONE(83, "Halftone dots"),
+    // ---- 2D
+    COVER(84, "Cover"),
+    UNCOVER(85, "Uncover"),
+    SQUARES(86, "Squares"),
+    STRIPES(87, "Stripes slide"),
+    TILES(88, "Tiles shrink"),
+    ZOOM_SLIDE(89, "Zoom & slide"),
+    SWIPE_BOUNCE(90, "Swipe up bounce"),
+    POP(91, "Pop"),
+    SPLIT_4(92, "Split 4"),
+    // ---- 3D
+    CUBE_V(93, "3D cube ↑"),
+    PAGE_CURL(94, "Page curl"),
+    FOLD_3D(95, "3D fold"),
+    CAROUSEL_3D(96, "3D carousel"),
+    FLY_THROUGH(97, "3D fly through"),
+    FLIP_V(98, "3D flip ↕"),
+    TILES_FLIP(99, "3D tiles flip"),
+    // ---- trending reels
+    SHAKE_ZOOM(100, "Shake zoom"),
+    MIRROR_FLIP(101, "Mirror flip"),
+    VELOCITY(102, "Velocity"),
+    STOMP(103, "Stomp drop"),
+    OBJECT_PASS(104, "Object pass"),
     ;
-    /** Hindi group for the picker chips. */
+    /** Main Hindi section for the picker chips. */
     val group: String get() = when (id) {
-        0 -> "सभी"; in 1..17 -> "बेसिक"; in 18..37 -> "कार्टून / 2D"; in 46..50 -> "3D"; else -> "सिनेमैटिक"
+        0 -> "सभी"
+        13, 42, 43, 44, 45, 54, in 59..62 -> "ब्लर"
+        14, 15, 51, in 63..68 -> "ग्लिच"
+        38, 40, 41, 55, in 69..74 -> "लाइट"
+        18, 19, 20, 21, 28, 29, 30, 33, 34, 35, 37, in 75..83 -> "कार्टून"
+        22, 23, 24, 25, 26, 27, 31, 32, 36, 58, in 84..92 -> "2D"
+        in 46..50, in 93..99 -> "3D"
+        in 100..104 -> "ट्रेंडिंग"
+        39, 52, 53, 56, 57 -> "सिनेमैटिक"
+        else -> "बेसिक"
+    }
+    /** Also shown under ट्रेंडिंग (most used in Reels / Shorts right now). */
+    val trending: Boolean get() = id in TRENDING_IDS
+    fun inGroup(g: String): Boolean = g == "सभी" || group == g || (g == "ट्रेंडिंग" && trending)
+
+    companion object {
+        val GROUPS = listOf("सभी", "ट्रेंडिंग", "बेसिक", "ब्लर", "ग्लिच", "लाइट", "कार्टून", "2D", "3D", "सिनेमैटिक")
+        private val TRENDING_IDS = setOf(3, 14, 38, 42, 43, 44, 54, 59, 63, 69, 70, 90, 97, 100, 101, 102, 103, 104)
     }
 }
 

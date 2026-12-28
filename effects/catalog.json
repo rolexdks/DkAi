@@ -129,1716 +129,6 @@
    "sha": "d209a044ec"
   },
   {
-   "id": "fade_in",
-   "name": "Fade In",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "da4a5586a6"
-  },
-  {
-   "id": "fade_out",
-   "name": "Fade Out",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d1c7ea382e"
-  },
-  {
-   "id": "open_blur",
-   "name": "Blur Open",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4ff75407fd"
-  },
-  {
-   "id": "defocus",
-   "name": "Defocus",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "677b5669ea"
-  },
-  {
-   "id": "vignette_dark",
-   "name": "Dark Vignette",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9f8fd74334"
-  },
-  {
-   "id": "open_iris",
-   "name": "Iris Open",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "46caeba6a0"
-  },
-  {
-   "id": "close_iris",
-   "name": "Iris Close",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "dd589d3bd0"
-  },
-  {
-   "id": "mono_fade",
-   "name": "B&W Fade",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "747dbd7594"
-  },
-  {
-   "id": "color_pop",
-   "name": "Color Pop",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "eb5dd3c279"
-  },
-  {
-   "id": "sharp_hd",
-   "name": "HD Sharp",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "39bfb8adf8"
-  },
-  {
-   "id": "mirror_h",
-   "name": "Mirror",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "da4bf0eb26"
-  },
-  {
-   "id": "mirror_v",
-   "name": "Mirror Up",
-   "category": "video",
-   "group": "Basic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "be0e7d2e08"
-  },
-  {
-   "id": "disco_lights",
-   "name": "Disco",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "64d4b1cbfb"
-  },
-  {
-   "id": "party_rgb",
-   "name": "Party RGB",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e6545b059d"
-  },
-  {
-   "id": "laser_show",
-   "name": "Laser Show",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2ca230a65b"
-  },
-  {
-   "id": "club_strobe",
-   "name": "Club Light",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2bc52649b6"
-  },
-  {
-   "id": "confetti",
-   "name": "Confetti",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5294623c96"
-  },
-  {
-   "id": "bokeh_party",
-   "name": "Party Bokeh",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2ae2d67b26"
-  },
-  {
-   "id": "music_wave",
-   "name": "Sound Wave",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e49fc0a1f5"
-  },
-  {
-   "id": "spotlight_sweep",
-   "name": "Spotlight",
-   "category": "video",
-   "group": "Party",
-   "mask": false,
-   "ms": 3000,
-   "sha": "533bb7886e"
-  },
-  {
-   "id": "glitch_digital",
-   "name": "Digital Glitch",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e12be9b77f"
-  },
-  {
-   "id": "glitch_blocks",
-   "name": "Block Glitch",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8b30cb2ec4"
-  },
-  {
-   "id": "chromatic",
-   "name": "Chromatic",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "3ca82ca7e3"
-  },
-  {
-   "id": "rgb_split_anim",
-   "name": "RGB Split",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "179f446134"
-  },
-  {
-   "id": "scan_glitch",
-   "name": "Scan Glitch",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2c598c79b1"
-  },
-  {
-   "id": "data_mosh",
-   "name": "Datamosh",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "099874b83e"
-  },
-  {
-   "id": "pixel_glitch",
-   "name": "Pixel Sort",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e8742abb7f"
-  },
-  {
-   "id": "glitch_noise",
-   "name": "Noise Glitch",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "875e2a6f7f"
-  },
-  {
-   "id": "hologram",
-   "name": "Hologram",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "572a282e5a"
-  },
-  {
-   "id": "cyber_glitch",
-   "name": "Cyberpunk",
-   "category": "video",
-   "group": "Glitch",
-   "mask": false,
-   "ms": 3000,
-   "sha": "ac14d17147"
-  },
-  {
-   "id": "vhs_tape",
-   "name": "VHS",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8a615b99e0"
-  },
-  {
-   "id": "old_film",
-   "name": "Old Film",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a709293f60"
-  },
-  {
-   "id": "film_grain",
-   "name": "Film Grain",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a573d7e276"
-  },
-  {
-   "id": "retro_80s",
-   "name": "80s Retro",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "cbe15eecf7"
-  },
-  {
-   "id": "polaroid_90s",
-   "name": "90s Camera",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5c71648fb5"
-  },
-  {
-   "id": "crt_tv",
-   "name": "CRT TV",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "b18e3bf00b"
-  },
-  {
-   "id": "pixel_8bit",
-   "name": "8-Bit",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "fc98655ff6"
-  },
-  {
-   "id": "sepia_tone",
-   "name": "Sepia",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "38a610bba7"
-  },
-  {
-   "id": "dv_cam",
-   "name": "DV Cam",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "12a2c1aa43"
-  },
-  {
-   "id": "lofi",
-   "name": "Lo-Fi",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a43a4bd67a"
-  },
-  {
-   "id": "film_burn",
-   "name": "Film Burn",
-   "category": "video",
-   "group": "Retro",
-   "mask": false,
-   "ms": 3000,
-   "sha": "be581f3432"
-  },
-  {
-   "id": "light_leak",
-   "name": "Light Leak",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0bc873e6f1"
-  },
-  {
-   "id": "lens_flare",
-   "name": "Lens Flare",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4b7e25bbb2"
-  },
-  {
-   "id": "god_rays",
-   "name": "Sun Rays",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0b3db42951"
-  },
-  {
-   "id": "glow_soft",
-   "name": "Soft Glow",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "477d9903df"
-  },
-  {
-   "id": "rainbow_light",
-   "name": "Rainbow Light",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "46446ff79d"
-  },
-  {
-   "id": "flicker_light",
-   "name": "Flicker",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a14157c7bd"
-  },
-  {
-   "id": "neon_glow",
-   "name": "Neon Glow",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "1ae224d713"
-  },
-  {
-   "id": "star_filter",
-   "name": "Star Filter",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "52b052a330"
-  },
-  {
-   "id": "golden_hour",
-   "name": "Golden Hour",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "23d2bbe11e"
-  },
-  {
-   "id": "bokeh_lights",
-   "name": "Bokeh",
-   "category": "video",
-   "group": "Light",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d4d2b14576"
-  },
-  {
-   "id": "fisheye",
-   "name": "Fisheye",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2c8597b135"
-  },
-  {
-   "id": "zoom_blur",
-   "name": "Zoom Blur",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "b521848afc"
-  },
-  {
-   "id": "motion_blur",
-   "name": "Motion Blur",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "cd58fba7f3"
-  },
-  {
-   "id": "tilt_shift",
-   "name": "Tilt Shift",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "bca1fff409"
-  },
-  {
-   "id": "radial_blur",
-   "name": "Spin Blur",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "3cf4ed2c4a"
-  },
-  {
-   "id": "lens_focus",
-   "name": "Focus Pull",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4ef4216d5d"
-  },
-  {
-   "id": "magnify",
-   "name": "Magnifier",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8387ca7a86"
-  },
-  {
-   "id": "kaleidoscope",
-   "name": "Kaleidoscope",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "1f31233ca8"
-  },
-  {
-   "id": "prism",
-   "name": "Prism",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8d3c53821d"
-  },
-  {
-   "id": "bg_blur_edges",
-   "name": "Edge Blur",
-   "category": "video",
-   "group": "Lens",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5da316eed5"
-  },
-  {
-   "id": "wave_distort",
-   "name": "Wave",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2ac0e5b2fc"
-  },
-  {
-   "id": "swirl",
-   "name": "Swirl",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0e447ad802"
-  },
-  {
-   "id": "ripple_water",
-   "name": "Ripple",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8928638441"
-  },
-  {
-   "id": "heat_haze",
-   "name": "Heat Haze",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "07e2f3b8c7"
-  },
-  {
-   "id": "bulge",
-   "name": "Bulge",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "1c2af07d6d"
-  },
-  {
-   "id": "pinch",
-   "name": "Pinch",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "dbb31d7e51"
-  },
-  {
-   "id": "jelly",
-   "name": "Jelly",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5dbaac289d"
-  },
-  {
-   "id": "stretch_pulse",
-   "name": "Stretch",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "030373e49e"
-  },
-  {
-   "id": "shatter",
-   "name": "Shatter",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4e903c2cb5"
-  },
-  {
-   "id": "liquid",
-   "name": "Liquid",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "95cf64825a"
-  },
-  {
-   "id": "tunnel",
-   "name": "Tunnel",
-   "category": "video",
-   "group": "Distort",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5ae2e3eff6"
-  },
-  {
-   "id": "dreamy_haze",
-   "name": "Dreamy",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "318d88b0d8"
-  },
-  {
-   "id": "pastel",
-   "name": "Pastel",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "62f5b31426"
-  },
-  {
-   "id": "fairy_dust",
-   "name": "Fairy Dust",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9545f1cbd0"
-  },
-  {
-   "id": "butterflies_glow",
-   "name": "Soft Bloom",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "75c27035a6"
-  },
-  {
-   "id": "cloud_dream",
-   "name": "Cloud Dream",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "821d5b7861"
-  },
-  {
-   "id": "double_vision",
-   "name": "Double Vision",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "46ab8d2bf7"
-  },
-  {
-   "id": "love_pink",
-   "name": "Pink Love",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4f0e08132a"
-  },
-  {
-   "id": "aurora",
-   "name": "Aurora",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "52fd0260f7"
-  },
-  {
-   "id": "teal_orange",
-   "name": "Teal & Orange",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "aab9c038a5"
-  },
-  {
-   "id": "film_look",
-   "name": "Film Look",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "77590fb3ee"
-  },
-  {
-   "id": "noir",
-   "name": "Noir",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0dac4ea8bf"
-  },
-  {
-   "id": "blockbuster",
-   "name": "Blockbuster",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a3700ceeaa"
-  },
-  {
-   "id": "cold_blue",
-   "name": "Cold Blue",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5c3eb5e0de"
-  },
-  {
-   "id": "horror_red",
-   "name": "Horror",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "b277cc3246"
-  },
-  {
-   "id": "dramatic_zoom",
-   "name": "Dramatic Zoom",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e7d41afec1"
-  },
-  {
-   "id": "letterbox_open",
-   "name": "Letterbox Open",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "45727451c3"
-  },
-  {
-   "id": "bleach",
-   "name": "Bleach Bypass",
-   "category": "video",
-   "group": "Cinematic",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d4da9443c2"
-  },
-  {
-   "id": "cartoon",
-   "name": "Cartoon",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0a275b75bc"
-  },
-  {
-   "id": "comic_halftone",
-   "name": "Comic Dots",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8d6887549f"
-  },
-  {
-   "id": "comic_burst_fx",
-   "name": "Comic Boom",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "37c2c0153c"
-  },
-  {
-   "id": "sketch_pencil",
-   "name": "Pencil Sketch",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "01ef91250e"
-  },
-  {
-   "id": "anime_look",
-   "name": "Anime",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "58cd124ae3"
-  },
-  {
-   "id": "speed_lines",
-   "name": "Speed Lines",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "ffc35fa715"
-  },
-  {
-   "id": "manga_bw",
-   "name": "Manga",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "25381a1823"
-  },
-  {
-   "id": "cel_shade",
-   "name": "Cel Shade",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a16aef9710"
-  },
-  {
-   "id": "story_book",
-   "name": "Storybook",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "95b48100a1"
-  },
-  {
-   "id": "toon_pop",
-   "name": "Pop Art",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8c4e3b4a58"
-  },
-  {
-   "id": "emoji_rain",
-   "name": "Star Rain",
-   "category": "video",
-   "group": "Cartoon",
-   "mask": false,
-   "ms": 3000,
-   "sha": "7cade1fd80"
-  },
-  {
-   "id": "rain",
-   "name": "Rain",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "f1c174d0d3"
-  },
-  {
-   "id": "snow",
-   "name": "Snow",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "ca92030041"
-  },
-  {
-   "id": "lightning",
-   "name": "Lightning",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "6eb5943018"
-  },
-  {
-   "id": "fireflies",
-   "name": "Fireflies",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "3dc37bb611"
-  },
-  {
-   "id": "fog",
-   "name": "Fog",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2554a4e548"
-  },
-  {
-   "id": "fire_edge",
-   "name": "Fire",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2b997b6797"
-  },
-  {
-   "id": "sakura",
-   "name": "Sakura Petals",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d929160586"
-  },
-  {
-   "id": "underwater",
-   "name": "Underwater",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "1eebad6a5c"
-  },
-  {
-   "id": "sunset",
-   "name": "Sunset Glow",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "56049a6d77"
-  },
-  {
-   "id": "bubbles",
-   "name": "Bubbles",
-   "category": "video",
-   "group": "Nature",
-   "mask": false,
-   "ms": 3000,
-   "sha": "28fdb03728"
-  },
-  {
-   "id": "frame_white",
-   "name": "White Frame",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9389ab1ec6"
-  },
-  {
-   "id": "frame_film",
-   "name": "Film Strip",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "ba02091fe4"
-  },
-  {
-   "id": "frame_rounded",
-   "name": "Rounded",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "02b9df12c9"
-  },
-  {
-   "id": "frame_neon",
-   "name": "Neon Frame",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "cdae4f25af"
-  },
-  {
-   "id": "frame_heart",
-   "name": "Heart Frame",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "fed1861057"
-  },
-  {
-   "id": "frame_circle",
-   "name": "Circle Frame",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "3ba40a9218"
-  },
-  {
-   "id": "frame_polaroid",
-   "name": "Polaroid",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "b23f737e0a"
-  },
-  {
-   "id": "frame_blur_bg",
-   "name": "Blur Frame",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5ea4f12742"
-  },
-  {
-   "id": "frame_rec",
-   "name": "Camera REC",
-   "category": "video",
-   "group": "Frame",
-   "mask": false,
-   "ms": 3000,
-   "sha": "f23c001ac4"
-  },
-  {
-   "id": "split_2",
-   "name": "Split 2",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0d640c15e3"
-  },
-  {
-   "id": "split_3",
-   "name": "Split 3",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "1c9d1e1060"
-  },
-  {
-   "id": "split_4",
-   "name": "Split 4",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9561445eb0"
-  },
-  {
-   "id": "split_9",
-   "name": "Split 9",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0525a2839e"
-  },
-  {
-   "id": "split_color4",
-   "name": "Color Grid",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9089058a6d"
-  },
-  {
-   "id": "split_mirror4",
-   "name": "Mirror Quad",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "29e524384f"
-  },
-  {
-   "id": "multi_screen",
-   "name": "Multi Screen",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a4e5877975"
-  },
-  {
-   "id": "clone_shift",
-   "name": "Clone Shift",
-   "category": "video",
-   "group": "Split",
-   "mask": false,
-   "ms": 3000,
-   "sha": "805949188d"
-  },
-  {
-   "id": "handheld",
-   "name": "Handheld",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "b69fdad6f3"
-  },
-  {
-   "id": "earthquake",
-   "name": "Earthquake",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a8fc7b6d48"
-  },
-  {
-   "id": "swing",
-   "name": "Swing",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2ed8abdfe7"
-  },
-  {
-   "id": "rotate_360",
-   "name": "Rotate 360",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9f05a1cc00"
-  },
-  {
-   "id": "bounce",
-   "name": "Bounce",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "71500c0155"
-  },
-  {
-   "id": "slide_loop",
-   "name": "Infinite Slide",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8d974383c1"
-  },
-  {
-   "id": "zoom_in_slow",
-   "name": "Slow Zoom In",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d17edae049"
-  },
-  {
-   "id": "zoom_out_slow",
-   "name": "Slow Zoom Out",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "229a94a088"
-  },
-  {
-   "id": "heartbeat",
-   "name": "Heartbeat",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "dc5d1b485f"
-  },
-  {
-   "id": "drunk",
-   "name": "Dizzy",
-   "category": "video",
-   "group": "Motion",
-   "mask": false,
-   "ms": 3000,
-   "sha": "71c40552e9"
-  },
-  {
-   "id": "d3_swing",
-   "name": "3D Swing",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5c1baa4e75"
-  },
-  {
-   "id": "d3_tilt",
-   "name": "3D Tilt",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "66dc811cd1"
-  },
-  {
-   "id": "d3_float",
-   "name": "3D Float",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4501e310ae"
-  },
-  {
-   "id": "d3_spin",
-   "name": "3D Spin",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "f1fd51e264"
-  },
-  {
-   "id": "d3_flip_card",
-   "name": "3D Card Flip",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d9ecc3c1ef"
-  },
-  {
-   "id": "d3_cube",
-   "name": "3D Cube",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "dd0e908a29"
-  },
-  {
-   "id": "d3_parallax",
-   "name": "3D Parallax",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a193b96b63"
-  },
-  {
-   "id": "d3_dolly",
-   "name": "Dolly Zoom (Vertigo)",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "984fc80e83"
-  },
-  {
-   "id": "d3_anaglyph",
-   "name": "3D Glasses (Red/Cyan)",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "abe2c2a495"
-  },
-  {
-   "id": "d3_tunnel",
-   "name": "3D Tunnel",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "71de62dcb4"
-  },
-  {
-   "id": "d3_globe",
-   "name": "3D Globe",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "bb7a9b4392"
-  },
-  {
-   "id": "d3_emboss_light",
-   "name": "3D Relief Light",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e62cd6480f"
-  },
-  {
-   "id": "d3_mirror_floor",
-   "name": "3D Mirror Floor",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "cfd9c7b669"
-  },
-  {
-   "id": "d3_split_panels",
-   "name": "3D Panels",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "36a91dcbd8"
-  },
-  {
-   "id": "d3_camera_shake",
-   "name": "3D Camera Shake",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9602353195"
-  },
-  {
-   "id": "d3_zoom_through",
-   "name": "3D Zoom Through",
-   "category": "video",
-   "group": "3D",
-   "mask": false,
-   "ms": 3000,
-   "sha": "195641f29f"
-  },
-  {
-   "id": "dslr_portrait",
-   "name": "DSLR Portrait",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4609278f2c"
-  },
-  {
-   "id": "dslr_bokeh",
-   "name": "DSLR Bokeh",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "6b3cbb812d"
-  },
-  {
-   "id": "lens_blur",
-   "name": "Lens Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "4b48227bf9"
-  },
-  {
-   "id": "bokeh_night",
-   "name": "Night Bokeh",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8cefd4938c"
-  },
-  {
-   "id": "bokeh_hex",
-   "name": "Hex Bokeh",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "7816ab3894"
-  },
-  {
-   "id": "anamorphic_bokeh",
-   "name": "Anamorphic Bokeh",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d8b7dbab88"
-  },
-  {
-   "id": "rack_focus",
-   "name": "Rack Focus",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "d686ae75ff"
-  },
-  {
-   "id": "focus_in",
-   "name": "Focus In",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 2000,
-   "sha": "ed1fc7bcb1"
-  },
-  {
-   "id": "focus_out",
-   "name": "Focus Out",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 2000,
-   "sha": "820d34bba4"
-  },
-  {
-   "id": "focus_pull_lr",
-   "name": "Focus Pull Sweep",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "a15f0c3722"
-  },
-  {
-   "id": "tilt_shift_dslr",
-   "name": "Tilt Shift DSLR",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "c2b185678b"
-  },
-  {
-   "id": "tilt_shift_v",
-   "name": "Tilt Shift Vertical",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "9ef4f745ed"
-  },
-  {
-   "id": "iris_blur",
-   "name": "Iris Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "dd047c06a8"
-  },
-  {
-   "id": "macro_focus",
-   "name": "Macro Focus",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0425666ac3"
-  },
-  {
-   "id": "depth_top",
-   "name": "Depth Blur Top",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "700f88ec51"
-  },
-  {
-   "id": "depth_bottom",
-   "name": "Depth Blur Bottom",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "476f52e85d"
-  },
-  {
-   "id": "edge_blur",
-   "name": "Edge Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "ab96156b5b"
-  },
-  {
-   "id": "soft_blur",
-   "name": "Soft Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "dffb1dea72"
-  },
-  {
-   "id": "heavy_blur",
-   "name": "Heavy Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "80b89c973e"
-  },
-  {
-   "id": "frosted_glass",
-   "name": "Frosted Glass",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "69f76812f8"
-  },
-  {
-   "id": "rain_glass",
-   "name": "Rain On Glass",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 4000,
-   "sha": "d473450f35"
-  },
-  {
-   "id": "motion_blur_h",
-   "name": "Motion Blur Horizontal",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "7e54544e27"
-  },
-  {
-   "id": "motion_blur_v",
-   "name": "Motion Blur Vertical",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "5c1fbfcaf5"
-  },
-  {
-   "id": "motion_blur_diag",
-   "name": "Motion Blur Diagonal",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "273d2d4953"
-  },
-  {
-   "id": "spin_blur_fx",
-   "name": "Spin Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e29a8dce7c"
-  },
-  {
-   "id": "zoom_blur_beat",
-   "name": "Zoom Blur Beat",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "ac013774d7"
-  },
-  {
-   "id": "chroma_blur",
-   "name": "Chroma Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "f0af526192"
-  },
-  {
-   "id": "shake_blur",
-   "name": "Shake Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "6cf94ac20e"
-  },
-  {
-   "id": "ghost_trail",
-   "name": "Ghost Trail",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "2b48ec4e5b"
-  },
-  {
-   "id": "swirl_blur",
-   "name": "Swirl Blur",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "e1409a36e8"
-  },
-  {
-   "id": "blur_reveal",
-   "name": "Blur Reveal",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 2000,
-   "sha": "c79e5ce9e5"
-  },
-  {
-   "id": "lens_breathing",
-   "name": "Lens Breathing",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "54bb7c096e"
-  },
-  {
-   "id": "cinema_dof",
-   "name": "Cinema Depth",
-   "category": "video",
-   "group": "Blur / DSLR",
-   "mask": false,
-   "ms": 3000,
-   "sha": "0ef21f9ce5"
-  },
-  {
-   "id": "pro_mist",
-   "name": "Pro Mist",
-   "category": "video",
-   "group": "Glow",
-   "mask": false,
-   "ms": 3000,
-   "sha": "004cd32725"
-  },
-  {
-   "id": "black_mist",
-   "name": "Black Mist",
-   "category": "video",
-   "group": "Glow",
-   "mask": false,
-   "ms": 3000,
-   "sha": "67d50cb9f9"
-  },
-  {
-   "id": "orton_glow",
-   "name": "Orton Glow",
-   "category": "video",
-   "group": "Glow",
-   "mask": false,
-   "ms": 3000,
-   "sha": "ef51bcaf1b"
-  },
-  {
-   "id": "dream_haze",
-   "name": "Dream Haze",
-   "category": "video",
-   "group": "Dreamy",
-   "mask": false,
-   "ms": 3000,
-   "sha": "8ca841c2af"
-  },
-  {
    "id": "heavy_hd",
    "name": "Heavy HD",
    "category": "video",
@@ -2091,6 +381,2625 @@
    "sha": "5ecbeb25e0"
   },
   {
+   "id": "open_blur",
+   "name": "Blur Open",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4ff75407fd"
+  },
+  {
+   "id": "dslr_portrait",
+   "name": "DSLR Portrait",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4609278f2c"
+  },
+  {
+   "id": "dslr_bokeh",
+   "name": "DSLR Bokeh",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6b3cbb812d"
+  },
+  {
+   "id": "lens_blur",
+   "name": "Lens Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4b48227bf9"
+  },
+  {
+   "id": "bokeh_night",
+   "name": "Night Bokeh",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8cefd4938c"
+  },
+  {
+   "id": "bokeh_hex",
+   "name": "Hex Bokeh",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7816ab3894"
+  },
+  {
+   "id": "anamorphic_bokeh",
+   "name": "Anamorphic Bokeh",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d8b7dbab88"
+  },
+  {
+   "id": "rack_focus",
+   "name": "Rack Focus",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d686ae75ff"
+  },
+  {
+   "id": "focus_in",
+   "name": "Focus In",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 2000,
+   "sha": "ed1fc7bcb1"
+  },
+  {
+   "id": "focus_out",
+   "name": "Focus Out",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 2000,
+   "sha": "820d34bba4"
+  },
+  {
+   "id": "focus_pull_lr",
+   "name": "Focus Pull Sweep",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a15f0c3722"
+  },
+  {
+   "id": "tilt_shift_dslr",
+   "name": "Tilt Shift DSLR",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c2b185678b"
+  },
+  {
+   "id": "tilt_shift_v",
+   "name": "Tilt Shift Vertical",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9ef4f745ed"
+  },
+  {
+   "id": "iris_blur",
+   "name": "Iris Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dd047c06a8"
+  },
+  {
+   "id": "macro_focus",
+   "name": "Macro Focus",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0425666ac3"
+  },
+  {
+   "id": "depth_top",
+   "name": "Depth Blur Top",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "700f88ec51"
+  },
+  {
+   "id": "depth_bottom",
+   "name": "Depth Blur Bottom",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "476f52e85d"
+  },
+  {
+   "id": "edge_blur",
+   "name": "Edge Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ab96156b5b"
+  },
+  {
+   "id": "soft_blur",
+   "name": "Soft Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dffb1dea72"
+  },
+  {
+   "id": "heavy_blur",
+   "name": "Heavy Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "80b89c973e"
+  },
+  {
+   "id": "frosted_glass",
+   "name": "Frosted Glass",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "69f76812f8"
+  },
+  {
+   "id": "rain_glass",
+   "name": "Rain On Glass",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 4000,
+   "sha": "d473450f35"
+  },
+  {
+   "id": "motion_blur_h",
+   "name": "Motion Blur Horizontal",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7e54544e27"
+  },
+  {
+   "id": "motion_blur_v",
+   "name": "Motion Blur Vertical",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c1fbfcaf5"
+  },
+  {
+   "id": "motion_blur_diag",
+   "name": "Motion Blur Diagonal",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "273d2d4953"
+  },
+  {
+   "id": "spin_blur_fx",
+   "name": "Spin Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e29a8dce7c"
+  },
+  {
+   "id": "zoom_blur_beat",
+   "name": "Zoom Blur Beat",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ac013774d7"
+  },
+  {
+   "id": "chroma_blur",
+   "name": "Chroma Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f0af526192"
+  },
+  {
+   "id": "shake_blur",
+   "name": "Shake Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6cf94ac20e"
+  },
+  {
+   "id": "ghost_trail",
+   "name": "Ghost Trail",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2b48ec4e5b"
+  },
+  {
+   "id": "swirl_blur",
+   "name": "Swirl Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e1409a36e8"
+  },
+  {
+   "id": "blur_reveal",
+   "name": "Blur Reveal",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 2000,
+   "sha": "c79e5ce9e5"
+  },
+  {
+   "id": "lens_breathing",
+   "name": "Lens Breathing",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "54bb7c096e"
+  },
+  {
+   "id": "cinema_dof",
+   "name": "Cinema Depth",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0ef21f9ce5"
+  },
+  {
+   "id": "box_blur",
+   "name": "Box Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a67ef79489"
+  },
+  {
+   "id": "mosaic_blur",
+   "name": "Mosaic Censor",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "11fc015c04"
+  },
+  {
+   "id": "channel_blur",
+   "name": "Channel Blur (Red Haze)",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6238221389"
+  },
+  {
+   "id": "radial_slices",
+   "name": "Radial Slices Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "98bca23cda",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "heart_bokeh",
+   "name": "Heart Bokeh",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "360bb2050a",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "star_bokeh",
+   "name": "Star Bokeh",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8dcfa79b7a"
+  },
+  {
+   "id": "swirly_bokeh",
+   "name": "Swirly Bokeh (Vintage Lens)",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1561d2d63e",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "fluted_glass",
+   "name": "Fluted Glass",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bd70fce368",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "glass_tiles",
+   "name": "Glass Tiles Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bd19986a49"
+  },
+  {
+   "id": "wave_blur",
+   "name": "Wave Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cb7b7acf13"
+  },
+  {
+   "id": "half_blur",
+   "name": "Split Blur (Half)",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "fa458fcd1b"
+  },
+  {
+   "id": "stripe_blur",
+   "name": "Stripe Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7888d79644"
+  },
+  {
+   "id": "long_exposure",
+   "name": "Long Exposure Trails",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "832f65c4ea"
+  },
+  {
+   "id": "mirror_blur",
+   "name": "Mirror Reflection Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ca12f292b0"
+  },
+  {
+   "id": "moving_focus",
+   "name": "Moving Focus Spot",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b774d72122"
+  },
+  {
+   "id": "sad_bw_blur",
+   "name": "Sad B&W Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dfedc0d472",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "memory_blur",
+   "name": "Memory Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b365db0a8e",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "lens_wipe",
+   "name": "Lens Wipe Reveal",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 2500,
+   "sha": "51404450a1",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "breath_fog",
+   "name": "Breath Fog",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bc42a3c9b5"
+  },
+  {
+   "id": "smudge_blur",
+   "name": "Smudge Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f79b872f60"
+  },
+  {
+   "id": "prism_blur",
+   "name": "Prism Edge Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c5a8df0c11"
+  },
+  {
+   "id": "blur_flash_hit",
+   "name": "Blur Flash Hit",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0e57a26e40",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "beat_defocus",
+   "name": "Beat Defocus",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "01ccf74c34"
+  },
+  {
+   "id": "spiral_blur",
+   "name": "Spiral Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "67ccaade5a"
+  },
+  {
+   "id": "pulse_blur_in",
+   "name": "Blur To Sharp Pulse",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2f39ab4102"
+  },
+  {
+   "id": "motion_blur",
+   "name": "Shutter Drag Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d8f3607f1c"
+  },
+  {
+   "id": "radial_blur",
+   "name": "Spin Wobble Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c5fe89ddd"
+  },
+  {
+   "id": "lens_focus",
+   "name": "Blur Breathing",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cbcf89a2b4"
+  },
+  {
+   "id": "bg_blur_edges",
+   "name": "Glow Edge Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4dd3f01506"
+  },
+  {
+   "id": "zoom_blur",
+   "name": "Zoom Blur",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d1d47bf8fd"
+  },
+  {
+   "id": "tilt_shift",
+   "name": "Miniature (Tilt Shift)",
+   "category": "video",
+   "group": "Blur",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2e2f3470ac"
+  },
+  {
+   "id": "glitch_digital",
+   "name": "Digital Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e12be9b77f"
+  },
+  {
+   "id": "glitch_blocks",
+   "name": "Block Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8b30cb2ec4"
+  },
+  {
+   "id": "chromatic",
+   "name": "Chromatic",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3ca82ca7e3"
+  },
+  {
+   "id": "rgb_split_anim",
+   "name": "RGB Split",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "179f446134"
+  },
+  {
+   "id": "scan_glitch",
+   "name": "Scan Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2c598c79b1"
+  },
+  {
+   "id": "data_mosh",
+   "name": "Datamosh",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "099874b83e"
+  },
+  {
+   "id": "pixel_glitch",
+   "name": "Pixel Sort",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e8742abb7f"
+  },
+  {
+   "id": "glitch_noise",
+   "name": "Noise Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "875e2a6f7f"
+  },
+  {
+   "id": "hologram",
+   "name": "Hologram",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "572a282e5a"
+  },
+  {
+   "id": "cyber_glitch",
+   "name": "Cyberpunk",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ac14d17147"
+  },
+  {
+   "id": "signal_lost",
+   "name": "Signal Lost",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bbffecbb20",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "bad_tv",
+   "name": "Bad TV",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "731c897191"
+  },
+  {
+   "id": "slice_shift",
+   "name": "Slice Shift",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "fdb9c465e5",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "wave_glitch",
+   "name": "Wave Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5ba0212439"
+  },
+  {
+   "id": "jpeg_glitch",
+   "name": "JPEG Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0e694e577d"
+  },
+  {
+   "id": "matrix_code",
+   "name": "Matrix Code",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 4000,
+   "sha": "14f81e4227"
+  },
+  {
+   "id": "pixel_melt",
+   "name": "Pixel Melt",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "59cd67b660"
+  },
+  {
+   "id": "interlace",
+   "name": "Interlace",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ab3f701588"
+  },
+  {
+   "id": "mirror_glitch",
+   "name": "Mirror Glitch",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8a6dae0c7a"
+  },
+  {
+   "id": "rgb_wave",
+   "name": "RGB Wave",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c01c67131e"
+  },
+  {
+   "id": "glitch_zoom_hit",
+   "name": "Glitch Zoom Hit",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f4a5e81ce9",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "cracked_screen",
+   "name": "Cracked Screen",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2703383726"
+  },
+  {
+   "id": "hacker_scan",
+   "name": "Hacker Scan",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ba479e092a"
+  },
+  {
+   "id": "vhs_tracking",
+   "name": "VHS Tracking",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a7ebb9f0fd"
+  },
+  {
+   "id": "lens_chromatic",
+   "name": "Lens Chromatic",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5b474af33e",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "bit_crush",
+   "name": "Bit Crush",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "fdc2865557"
+  },
+  {
+   "id": "glitch_flash",
+   "name": "Glitch Flash",
+   "category": "video",
+   "group": "Glitch",
+   "mask": false,
+   "ms": 3000,
+   "sha": "03823de707",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "light_leak",
+   "name": "Light Leak",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0bc873e6f1"
+  },
+  {
+   "id": "lens_flare",
+   "name": "Lens Flare",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4b7e25bbb2"
+  },
+  {
+   "id": "god_rays",
+   "name": "Sun Rays",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0b3db42951"
+  },
+  {
+   "id": "glow_soft",
+   "name": "Soft Glow",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "477d9903df"
+  },
+  {
+   "id": "rainbow_light",
+   "name": "Rainbow Light",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "46446ff79d"
+  },
+  {
+   "id": "flicker_light",
+   "name": "Flicker",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a14157c7bd"
+  },
+  {
+   "id": "neon_glow",
+   "name": "Neon Glow",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1ae224d713"
+  },
+  {
+   "id": "star_filter",
+   "name": "Star Filter",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "52b052a330"
+  },
+  {
+   "id": "golden_hour",
+   "name": "Golden Hour",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "23d2bbe11e"
+  },
+  {
+   "id": "bokeh_lights",
+   "name": "Bokeh",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d4d2b14576"
+  },
+  {
+   "id": "pro_mist",
+   "name": "Pro Mist",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "004cd32725"
+  },
+  {
+   "id": "black_mist",
+   "name": "Black Mist",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "67d50cb9f9"
+  },
+  {
+   "id": "orton_glow",
+   "name": "Orton Glow",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ef51bcaf1b"
+  },
+  {
+   "id": "police_lights",
+   "name": "Police Lights",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e18e96ffe3"
+  },
+  {
+   "id": "blinds_light",
+   "name": "Window Blinds Light",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ead7ef6dde",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "stage_beams",
+   "name": "Stage Beams",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "36b40e6fc9"
+  },
+  {
+   "id": "anamorphic_streak",
+   "name": "Anamorphic Streak",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8a9a753d8c"
+  },
+  {
+   "id": "halation",
+   "name": "Halation",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "de0dabb1c4"
+  },
+  {
+   "id": "candle_light",
+   "name": "Candle Light",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "17677bdf37"
+  },
+  {
+   "id": "backlight_haze",
+   "name": "Backlight Haze",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "16821fb5f3"
+  },
+  {
+   "id": "dual_neon",
+   "name": "Dual Neon Light",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "10dec7a64a",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "moonlight",
+   "name": "Moonlight",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1f39bb1c7f"
+  },
+  {
+   "id": "mirror_ball",
+   "name": "Mirror Ball",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8af1c921ec"
+  },
+  {
+   "id": "prism_leak",
+   "name": "Rainbow Prism Leak",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ff0dbc38bd"
+  },
+  {
+   "id": "volumetric_light",
+   "name": "Volumetric Light",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bd753b3e60"
+  },
+  {
+   "id": "fairy_lights",
+   "name": "Fairy Lights",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c985abd1ca",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "paparazzi_flash",
+   "name": "Paparazzi Flash",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "c6841111c9",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "wedding_glow",
+   "name": "Wedding Glow",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b28dfa7592"
+  },
+  {
+   "id": "ring_light",
+   "name": "Ring Light",
+   "category": "video",
+   "group": "Lighting",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cff641c206"
+  },
+  {
+   "id": "cartoon",
+   "name": "Cartoon",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0a275b75bc"
+  },
+  {
+   "id": "comic_halftone",
+   "name": "Comic Dots",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8d6887549f"
+  },
+  {
+   "id": "comic_burst_fx",
+   "name": "Comic Boom",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "37c2c0153c"
+  },
+  {
+   "id": "sketch_pencil",
+   "name": "Pencil Sketch",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "01ef91250e"
+  },
+  {
+   "id": "anime_look",
+   "name": "Anime",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "58cd124ae3"
+  },
+  {
+   "id": "speed_lines",
+   "name": "Speed Lines",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ffc35fa715"
+  },
+  {
+   "id": "manga_bw",
+   "name": "Manga",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "25381a1823"
+  },
+  {
+   "id": "cel_shade",
+   "name": "Cel Shade",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a16aef9710"
+  },
+  {
+   "id": "story_book",
+   "name": "Storybook",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "95b48100a1"
+  },
+  {
+   "id": "toon_pop",
+   "name": "Pop Art",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8c4e3b4a58"
+  },
+  {
+   "id": "emoji_rain",
+   "name": "Star Rain",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7cade1fd80"
+  },
+  {
+   "id": "toon_outline",
+   "name": "Toon Outline",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8e847a4774",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "crayon",
+   "name": "Crayon Drawing",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a321f0d65d"
+  },
+  {
+   "id": "cmyk_halftone",
+   "name": "CMYK Halftone",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cea80ebade"
+  },
+  {
+   "id": "comic_panel",
+   "name": "Comic Panels",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f15aabdcd7"
+  },
+  {
+   "id": "paper_cutout",
+   "name": "Paper Cutout",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "019fd36aa3"
+  },
+  {
+   "id": "dreamy_anime",
+   "name": "Dreamy Anime",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f55cf2a65d",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "clay_look",
+   "name": "Clay Look",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4a61c9e3df"
+  },
+  {
+   "id": "dizzy_stars",
+   "name": "Dizzy Stars",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "95f7e93861"
+  },
+  {
+   "id": "doodle_border",
+   "name": "Doodle Border",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bca74b41a6"
+  },
+  {
+   "id": "sketch_to_color",
+   "name": "Sketch To Color",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3cd578465b"
+  },
+  {
+   "id": "rainbow_toon",
+   "name": "Rainbow Toon",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cda67ba52f"
+  },
+  {
+   "id": "hand_drawn_boil",
+   "name": "Hand-drawn Boil",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "7f4fcce18f",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "squash_stretch",
+   "name": "Squash & Stretch",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 2000,
+   "sha": "0f0a9060cf"
+  },
+  {
+   "id": "pop_in",
+   "name": "Pop In",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 1500,
+   "sha": "b2994bd086",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "pop_out",
+   "name": "Pop Out",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 1500,
+   "sha": "3779069ca8"
+  },
+  {
+   "id": "slide_in_bounce",
+   "name": "Slide In Bounce",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 1500,
+   "sha": "339ea59b0d"
+  },
+  {
+   "id": "drop_bounce",
+   "name": "Drop Bounce",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 1500,
+   "sha": "2a27606e27"
+  },
+  {
+   "id": "spin_in",
+   "name": "Spin In",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 1500,
+   "sha": "28f22cf24c"
+  },
+  {
+   "id": "cartoon_shake",
+   "name": "Cartoon Shake",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 2000,
+   "sha": "b48fbb29a6"
+  },
+  {
+   "id": "flip_2d",
+   "name": "Flip Over 2D",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 2000,
+   "sha": "77bc4e58d9"
+  },
+  {
+   "id": "rubber_hose",
+   "name": "Rubber Hose Bend",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 2000,
+   "sha": "fe596b6e13"
+  },
+  {
+   "id": "wiggle_zoom",
+   "name": "Wiggle Zoom",
+   "category": "video",
+   "group": "2D Animation",
+   "mask": false,
+   "ms": 2000,
+   "sha": "63f5c14c8f"
+  },
+  {
+   "id": "d3_swing",
+   "name": "3D Swing",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c1baa4e75"
+  },
+  {
+   "id": "d3_tilt",
+   "name": "3D Tilt",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "66dc811cd1"
+  },
+  {
+   "id": "d3_float",
+   "name": "3D Float",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4501e310ae"
+  },
+  {
+   "id": "d3_spin",
+   "name": "3D Spin",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f1fd51e264"
+  },
+  {
+   "id": "d3_flip_card",
+   "name": "3D Card Flip",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d9ecc3c1ef"
+  },
+  {
+   "id": "d3_cube",
+   "name": "3D Cube",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dd0e908a29"
+  },
+  {
+   "id": "d3_parallax",
+   "name": "3D Parallax",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a193b96b63"
+  },
+  {
+   "id": "d3_dolly",
+   "name": "Dolly Zoom (Vertigo)",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "984fc80e83"
+  },
+  {
+   "id": "d3_anaglyph",
+   "name": "3D Glasses (Red/Cyan)",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "abe2c2a495"
+  },
+  {
+   "id": "d3_tunnel",
+   "name": "3D Tunnel",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "71de62dcb4"
+  },
+  {
+   "id": "d3_globe",
+   "name": "3D Globe",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "bb7a9b4392"
+  },
+  {
+   "id": "d3_emboss_light",
+   "name": "3D Relief Light",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e62cd6480f"
+  },
+  {
+   "id": "d3_mirror_floor",
+   "name": "3D Mirror Floor",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cfd9c7b669"
+  },
+  {
+   "id": "d3_split_panels",
+   "name": "3D Panels",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "36a91dcbd8"
+  },
+  {
+   "id": "d3_camera_shake",
+   "name": "3D Camera Shake",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9602353195"
+  },
+  {
+   "id": "d3_zoom_through",
+   "name": "3D Zoom Through",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "195641f29f"
+  },
+  {
+   "id": "d3_page_curl",
+   "name": "3D Page Curl",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "37c9879ac0"
+  },
+  {
+   "id": "d3_flag_wave",
+   "name": "3D Flag Wave",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "32b389d666"
+  },
+  {
+   "id": "d3_fold",
+   "name": "3D Accordion Fold",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ce6e57f02f"
+  },
+  {
+   "id": "d3_turntable",
+   "name": "3D Turntable",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "55830ad13e"
+  },
+  {
+   "id": "d3_cylinder",
+   "name": "3D Cylinder Spin",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c6208787a"
+  },
+  {
+   "id": "d3_ripple",
+   "name": "3D Water Ripple",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "224f67d3ad"
+  },
+  {
+   "id": "d3_twist",
+   "name": "3D Twist",
+   "category": "video",
+   "group": "3D Animation",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dcbe26b4cd"
+  },
+  {
+   "id": "teal_orange",
+   "name": "Teal & Orange",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "aab9c038a5"
+  },
+  {
+   "id": "film_look",
+   "name": "Film Look",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "77590fb3ee"
+  },
+  {
+   "id": "noir",
+   "name": "Noir",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0dac4ea8bf"
+  },
+  {
+   "id": "blockbuster",
+   "name": "Blockbuster",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a3700ceeaa"
+  },
+  {
+   "id": "cold_blue",
+   "name": "Cold Blue",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c3eb5e0de"
+  },
+  {
+   "id": "horror_red",
+   "name": "Horror",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b277cc3246"
+  },
+  {
+   "id": "dramatic_zoom",
+   "name": "Dramatic Zoom",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e7d41afec1"
+  },
+  {
+   "id": "letterbox_open",
+   "name": "Letterbox Open",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "45727451c3"
+  },
+  {
+   "id": "bleach",
+   "name": "Bleach Bypass",
+   "category": "video",
+   "group": "Cinematic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d4da9443c2"
+  },
+  {
+   "id": "vhs_tape",
+   "name": "VHS",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8a615b99e0"
+  },
+  {
+   "id": "old_film",
+   "name": "Old Film",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a709293f60"
+  },
+  {
+   "id": "film_grain",
+   "name": "Film Grain",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a573d7e276"
+  },
+  {
+   "id": "retro_80s",
+   "name": "80s Retro",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cbe15eecf7"
+  },
+  {
+   "id": "polaroid_90s",
+   "name": "90s Camera",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5c71648fb5"
+  },
+  {
+   "id": "crt_tv",
+   "name": "CRT TV",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b18e3bf00b"
+  },
+  {
+   "id": "pixel_8bit",
+   "name": "8-Bit",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "fc98655ff6"
+  },
+  {
+   "id": "sepia_tone",
+   "name": "Sepia",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "38a610bba7"
+  },
+  {
+   "id": "dv_cam",
+   "name": "DV Cam",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "12a2c1aa43"
+  },
+  {
+   "id": "lofi",
+   "name": "Lo-Fi",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a43a4bd67a"
+  },
+  {
+   "id": "film_burn",
+   "name": "Film Burn",
+   "category": "video",
+   "group": "Retro",
+   "mask": false,
+   "ms": 3000,
+   "sha": "be581f3432"
+  },
+  {
+   "id": "handheld",
+   "name": "Handheld",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b69fdad6f3"
+  },
+  {
+   "id": "earthquake",
+   "name": "Earthquake",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a8fc7b6d48"
+  },
+  {
+   "id": "swing",
+   "name": "Swing",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2ed8abdfe7"
+  },
+  {
+   "id": "rotate_360",
+   "name": "Rotate 360",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9f05a1cc00"
+  },
+  {
+   "id": "bounce",
+   "name": "Bounce",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "71500c0155"
+  },
+  {
+   "id": "slide_loop",
+   "name": "Infinite Slide",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8d974383c1"
+  },
+  {
+   "id": "zoom_in_slow",
+   "name": "Slow Zoom In",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d17edae049"
+  },
+  {
+   "id": "zoom_out_slow",
+   "name": "Slow Zoom Out",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "229a94a088"
+  },
+  {
+   "id": "heartbeat",
+   "name": "Heartbeat",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dc5d1b485f"
+  },
+  {
+   "id": "drunk",
+   "name": "Dizzy",
+   "category": "video",
+   "group": "Motion",
+   "mask": false,
+   "ms": 3000,
+   "sha": "71c40552e9"
+  },
+  {
+   "id": "fisheye",
+   "name": "Fisheye",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2c8597b135"
+  },
+  {
+   "id": "magnify",
+   "name": "Magnifier",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8387ca7a86"
+  },
+  {
+   "id": "kaleidoscope",
+   "name": "Kaleidoscope",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1f31233ca8"
+  },
+  {
+   "id": "prism",
+   "name": "Prism",
+   "category": "video",
+   "group": "Lens",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8d3c53821d"
+  },
+  {
+   "id": "wave_distort",
+   "name": "Wave",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2ac0e5b2fc"
+  },
+  {
+   "id": "swirl",
+   "name": "Swirl",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0e447ad802"
+  },
+  {
+   "id": "ripple_water",
+   "name": "Ripple",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8928638441"
+  },
+  {
+   "id": "heat_haze",
+   "name": "Heat Haze",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "07e2f3b8c7"
+  },
+  {
+   "id": "bulge",
+   "name": "Bulge",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1c2af07d6d"
+  },
+  {
+   "id": "pinch",
+   "name": "Pinch",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dbb31d7e51"
+  },
+  {
+   "id": "jelly",
+   "name": "Jelly",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5dbaac289d"
+  },
+  {
+   "id": "stretch_pulse",
+   "name": "Stretch",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "030373e49e"
+  },
+  {
+   "id": "shatter",
+   "name": "Shatter",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4e903c2cb5"
+  },
+  {
+   "id": "liquid",
+   "name": "Liquid",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "95cf64825a"
+  },
+  {
+   "id": "tunnel",
+   "name": "Tunnel",
+   "category": "video",
+   "group": "Distort",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5ae2e3eff6"
+  },
+  {
+   "id": "dreamy_haze",
+   "name": "Dreamy",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "318d88b0d8"
+  },
+  {
+   "id": "pastel",
+   "name": "Pastel",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "62f5b31426"
+  },
+  {
+   "id": "fairy_dust",
+   "name": "Fairy Dust",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9545f1cbd0"
+  },
+  {
+   "id": "butterflies_glow",
+   "name": "Soft Bloom",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "75c27035a6"
+  },
+  {
+   "id": "cloud_dream",
+   "name": "Cloud Dream",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "821d5b7861"
+  },
+  {
+   "id": "double_vision",
+   "name": "Double Vision",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "46ab8d2bf7"
+  },
+  {
+   "id": "love_pink",
+   "name": "Pink Love",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4f0e08132a"
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "52fd0260f7"
+  },
+  {
+   "id": "dream_haze",
+   "name": "Dream Haze",
+   "category": "video",
+   "group": "Dreamy",
+   "mask": false,
+   "ms": 3000,
+   "sha": "8ca841c2af"
+  },
+  {
+   "id": "rain",
+   "name": "Rain",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f1c174d0d3"
+  },
+  {
+   "id": "snow",
+   "name": "Snow",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ca92030041"
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6eb5943018"
+  },
+  {
+   "id": "fireflies",
+   "name": "Fireflies",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3dc37bb611"
+  },
+  {
+   "id": "fog",
+   "name": "Fog",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2554a4e548"
+  },
+  {
+   "id": "fire_edge",
+   "name": "Fire",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2b997b6797"
+  },
+  {
+   "id": "sakura",
+   "name": "Sakura Petals",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d929160586"
+  },
+  {
+   "id": "underwater",
+   "name": "Underwater",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1eebad6a5c"
+  },
+  {
+   "id": "sunset",
+   "name": "Sunset Glow",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "56049a6d77"
+  },
+  {
+   "id": "bubbles",
+   "name": "Bubbles",
+   "category": "video",
+   "group": "Nature",
+   "mask": false,
+   "ms": 3000,
+   "sha": "28fdb03728"
+  },
+  {
+   "id": "disco_lights",
+   "name": "Disco",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "64d4b1cbfb"
+  },
+  {
+   "id": "party_rgb",
+   "name": "Party RGB",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e6545b059d"
+  },
+  {
+   "id": "laser_show",
+   "name": "Laser Show",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2ca230a65b"
+  },
+  {
+   "id": "club_strobe",
+   "name": "Club Light",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2bc52649b6"
+  },
+  {
+   "id": "confetti",
+   "name": "Confetti",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5294623c96"
+  },
+  {
+   "id": "bokeh_party",
+   "name": "Party Bokeh",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "2ae2d67b26"
+  },
+  {
+   "id": "music_wave",
+   "name": "Sound Wave",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e49fc0a1f5"
+  },
+  {
+   "id": "spotlight_sweep",
+   "name": "Spotlight",
+   "category": "video",
+   "group": "Party",
+   "mask": false,
+   "ms": 3000,
+   "sha": "533bb7886e"
+  },
+  {
+   "id": "split_2",
+   "name": "Split 2",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0d640c15e3"
+  },
+  {
+   "id": "split_3",
+   "name": "Split 3",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "1c9d1e1060"
+  },
+  {
+   "id": "split_4",
+   "name": "Split 4",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9561445eb0"
+  },
+  {
+   "id": "split_9",
+   "name": "Split 9",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "0525a2839e"
+  },
+  {
+   "id": "split_color4",
+   "name": "Color Grid",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9089058a6d"
+  },
+  {
+   "id": "split_mirror4",
+   "name": "Mirror Quad",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "29e524384f"
+  },
+  {
+   "id": "multi_screen",
+   "name": "Multi Screen",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "a4e5877975"
+  },
+  {
+   "id": "clone_shift",
+   "name": "Clone Shift",
+   "category": "video",
+   "group": "Split",
+   "mask": false,
+   "ms": 3000,
+   "sha": "805949188d"
+  },
+  {
+   "id": "frame_white",
+   "name": "White Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9389ab1ec6"
+  },
+  {
+   "id": "frame_film",
+   "name": "Film Strip",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ba02091fe4"
+  },
+  {
+   "id": "frame_rounded",
+   "name": "Rounded",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "02b9df12c9"
+  },
+  {
+   "id": "frame_neon",
+   "name": "Neon Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cdae4f25af"
+  },
+  {
+   "id": "frame_heart",
+   "name": "Heart Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "fed1861057"
+  },
+  {
+   "id": "frame_circle",
+   "name": "Circle Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "3ba40a9218"
+  },
+  {
+   "id": "frame_polaroid",
+   "name": "Polaroid",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "b23f737e0a"
+  },
+  {
+   "id": "frame_blur_bg",
+   "name": "Blur Frame",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "5ea4f12742"
+  },
+  {
+   "id": "frame_rec",
+   "name": "Camera REC",
+   "category": "video",
+   "group": "Frame",
+   "mask": false,
+   "ms": 3000,
+   "sha": "f23c001ac4"
+  },
+  {
+   "id": "fade_in",
+   "name": "Fade In",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "da4a5586a6"
+  },
+  {
+   "id": "fade_out",
+   "name": "Fade Out",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "d1c7ea382e"
+  },
+  {
+   "id": "defocus",
+   "name": "Defocus",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "677b5669ea"
+  },
+  {
+   "id": "vignette_dark",
+   "name": "Dark Vignette",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "9f8fd74334"
+  },
+  {
+   "id": "open_iris",
+   "name": "Iris Open",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "46caeba6a0"
+  },
+  {
+   "id": "close_iris",
+   "name": "Iris Close",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "dd589d3bd0"
+  },
+  {
+   "id": "mono_fade",
+   "name": "B&W Fade",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "747dbd7594"
+  },
+  {
+   "id": "color_pop",
+   "name": "Color Pop",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "eb5dd3c279"
+  },
+  {
+   "id": "sharp_hd",
+   "name": "HD Sharp",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "39bfb8adf8"
+  },
+  {
+   "id": "mirror_h",
+   "name": "Mirror",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "da4bf0eb26"
+  },
+  {
+   "id": "mirror_v",
+   "name": "Mirror Up",
+   "category": "video",
+   "group": "Basic",
+   "mask": false,
+   "ms": 3000,
+   "sha": "be0e7d2e08"
+  },
+  {
+   "id": "body_glow",
+   "name": "Body Glow",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "af142a3041"
+  },
+  {
+   "id": "body_aura_fire",
+   "name": "Fire Aura",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "9b200f2ccf"
+  },
+  {
+   "id": "body_aura_blue",
+   "name": "Power Aura",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "05ab6f15a7"
+  },
+  {
+   "id": "body_aura_gold",
+   "name": "Golden Aura",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "33afe8bfc3"
+  },
+  {
+   "id": "body_lightning",
+   "name": "Electric Body",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "0421896e3c"
+  },
+  {
+   "id": "body_hearts",
+   "name": "Heart Aura",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "d0fb930b0c"
+  },
+  {
+   "id": "body_sparkle",
+   "name": "Sparkle Body",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "4d4c6e0bdb"
+  },
+  {
    "id": "body_outline_white",
    "name": "White Outline",
    "category": "body",
@@ -2152,69 +3061,6 @@
    "mask": true,
    "ms": 4000,
    "sha": "3d9d283397"
-  },
-  {
-   "id": "body_glow",
-   "name": "Body Glow",
-   "category": "body",
-   "group": "Glow",
-   "mask": true,
-   "ms": 4000,
-   "sha": "af142a3041"
-  },
-  {
-   "id": "body_aura_fire",
-   "name": "Fire Aura",
-   "category": "body",
-   "group": "Glow",
-   "mask": true,
-   "ms": 4000,
-   "sha": "9b200f2ccf"
-  },
-  {
-   "id": "body_aura_blue",
-   "name": "Power Aura",
-   "category": "body",
-   "group": "Glow",
-   "mask": true,
-   "ms": 4000,
-   "sha": "05ab6f15a7"
-  },
-  {
-   "id": "body_aura_gold",
-   "name": "Golden Aura",
-   "category": "body",
-   "group": "Glow",
-   "mask": true,
-   "ms": 4000,
-   "sha": "33afe8bfc3"
-  },
-  {
-   "id": "body_lightning",
-   "name": "Electric Body",
-   "category": "body",
-   "group": "Glow",
-   "mask": true,
-   "ms": 4000,
-   "sha": "0421896e3c"
-  },
-  {
-   "id": "body_hearts",
-   "name": "Heart Aura",
-   "category": "body",
-   "group": "Glow",
-   "mask": true,
-   "ms": 4000,
-   "sha": "d0fb930b0c"
-  },
-  {
-   "id": "body_sparkle",
-   "name": "Sparkle Body",
-   "category": "body",
-   "group": "Glow",
-   "mask": true,
-   "ms": 4000,
-   "sha": "4d4c6e0bdb"
   },
   {
    "id": "body_shadow_clone",
