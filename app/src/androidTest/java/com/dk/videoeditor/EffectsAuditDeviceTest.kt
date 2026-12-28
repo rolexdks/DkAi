@@ -21,6 +21,8 @@ import com.dk.videoeditor.engine.opengl.AutoGrade
 import com.dk.videoeditor.engine.opengl.DkGlRenderer
 import com.dk.videoeditor.engine.opengl.FilterPresets
 import com.dk.videoeditor.engine.opengl.FrameParams
+import com.dk.videoeditor.engine.opengl.FrameRef
+import com.dk.videoeditor.engine.opengl.TransitionInfo
 import com.dk.videoeditor.model.*
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -280,7 +282,40 @@ class EffectsAuditDeviceTest {
             android.opengl.GLES20.glDeleteShader(sh); ok[0] != 0
         }
         log("transitions=${TransitionType.values().size} compile_fail=${trFail.map { it.name }}")
+        // the real cut-transition path (cut -> transition -> still preview): every type must draw without crashing
+        // and really change the picture mid-way
+        val other = android.graphics.Bitmap.createScaledBitmap(frame, frame.width / 2, frame.height / 2, true).let { b ->
+            val m = android.graphics.Matrix().apply { preScale(-1f, 1f) }
+            android.graphics.Bitmap.createBitmap(b, 0, 0, b.width, b.height, m, true)
+        }
+        r.frames = { other }
+        val base0 = FrameParams.build(project, clip, 0, 1000)
+        val trDead = ArrayList<String>(); val trCrash = ArrayList<String>()
+        TransitionType.values().filter { it.id > 0 }.forEach { tt ->
+            listOf(0.1f, 0.5f, 0.9f).forEach { p ->
+                val fp = base0.copy(transition = TransitionInfo(tt, p, liveIsFrom = true, other = FrameRef("other", 0, other.width, other.height), otherParams = base0))
+                val img = try { render(fp) } catch (t: Throwable) { trCrash += "${tt.name}@$p: $t"; null }
+                if (img != null && p == 0.5f) {
+                    if (diff(orig, img) < 0.004) trDead += tt.name
+                    if (tt.id >= 105) save(img, "tr_${tt.id}_${tt.name.lowercase()}")
+                }
+            }
+        }
+        r.frames = null
+        log("transition render crash=$trCrash dead=$trDead")
+        // built-in background blur + effect opacity / area
+        val bgFx = AdjustmentLayer(startMs = 0, durationMs = 5000, effectId = com.dk.videoeditor.engine.effects.BuiltinEffects.BG_BLUR, effectCategory = "body", intensity = 1f, area = 1)
+        val withFx = { a: AdjustmentLayer -> project.copy(adjustments = listOf(a)) }
+        val blurImg = render(FrameParams.build(withFx(bgFx), clip, 0, 1000))
+        val zeroImg = render(FrameParams.build(withFx(bgFx.copy(opacity = 0f)), clip, 0, 1000))
+        val bodyOnly = render(FrameParams.build(withFx(bgFx.copy(area = 2)), clip, 0, 1000))
+        save(blurImg, "bg_blur_nomask")
+        log("bg blur: diff=%.4f opacity0 diff=%.4f bodyOnly-noMask diff=%.4f".format(diff(orig, blurImg), diff(orig, zeroImg), diff(orig, bodyOnly)))
         r.release()
+        assertTrue("transitions crashed: $trCrash", trCrash.isEmpty())
+        assertTrue("background blur did nothing", diff(orig, blurImg) > 0.004)
+        assertTrue("opacity 0 must keep the original", diff(orig, zeroImg) < 0.004)
+        assertTrue("body-only without a mask must keep the original", diff(orig, bodyOnly) < 0.004)
         assertTrue("transition shaders failed: $trFail", trFail.isEmpty())
         // colour looks must keep the detail, sliders must really change the picture
         val badFilters = blurryLooks.filter { it.startsWith("filter:") || it.startsWith("lut:") || it.startsWith("adjust:") || it.startsWith("auto:") }
