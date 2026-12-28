@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BlurCircular
+import androidx.compose.material.icons.filled.Camera
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.CircularProgressIndicator
@@ -45,7 +46,7 @@ private val TABS = listOf("video" to "Video effects", "body" to "Body effects", 
 
 /** CapCut-style effects library: Video / Body / Photo tabs, downloaded from the internet on tap. */
 @Composable
-fun EffectLibraryPanel(vm: EditorViewModel, onBgBlur: () -> Unit = {}, onDone: () -> Unit) {
+fun EffectLibraryPanel(vm: EditorViewModel, onBgBlur: () -> Unit = {}, onBokeh: () -> Unit = {}, onDone: () -> Unit) {
     val all by EffectLibrary.catalog.collectAsState()
     val installed by EffectLibrary.installed.collectAsState()
     val downloading by EffectLibrary.downloading.collectAsState()
@@ -70,6 +71,15 @@ fun EffectLibraryPanel(vm: EditorViewModel, onBgBlur: () -> Unit = {}, onDone: (
                     Box(Modifier.padding(top = 2.dp).width(28.dp).height(2.dp).background(if (tab == id) DkColors.Yellow else Color.Transparent))
                 }
             }
+        }
+        // DSLR bokeh engine (built in, offline): real lens blur with glowing shaped highlights
+        Row(
+            Modifier.padding(bottom = 4.dp).clip(RoundedCornerShape(14.dp)).background(DkColors.Panel3)
+                .border(1.dp, DkColors.Yellow, RoundedCornerShape(14.dp)).clickable { onBokeh() }.padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Default.Camera, null, tint = DkColors.Yellow, modifier = Modifier.size(16.dp))
+            Text(" DSLR बोके · असली लेंस (शेप, ग्लो, रोशनी के गोले)", color = DkColors.Text, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         }
         // one tap DSLR background blur (built in, works offline) + where new effects go
         Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -191,10 +201,36 @@ fun EffectEditPanel(vm: EditorViewModel, onDone: () -> Unit, onReplace: () -> Un
     if (fx == null) { ToolPanel("Effect", onDone) { Text("Select an effect on the timeline", color = DkColors.TextDim) }; return }
     ToolPanel(fx.name, onDone) {
         val bgBlur = fx.effectId == com.dk.videoeditor.engine.effects.BuiltinEffects.BG_BLUR
-        DkSlider(if (bgBlur) "ब्लर कितना" else "Intensity", fx.intensity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(intensity = v / 100f) } }, onEnd = { vm.endLive() })
+        val isBokeh = fx.effectId == com.dk.videoeditor.engine.effects.BuiltinEffects.BOKEH
+        if (isBokeh) BokehControls(vm, fx)
+        if (!isBokeh) DkSlider(if (bgBlur) "ब्लर कितना" else "Intensity", fx.intensity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(intensity = v / 100f) } }, onEnd = { vm.endLive() })
         DkSlider("Opacity", fx.opacity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(opacity = v / 100f) } }, onEnd = { vm.endLive() })
-        if (!bgBlur) DkSlider("Speed", fx.speed, 0.25f..3f, format = { "%.2fx".format(it) }, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(speed = v) } }, onEnd = { vm.endLive() })
-        if (!bgBlur && fx.effectCategory != "body") {
+        // how long the effect runs (also changes on the timeline; body effects are re-tracked on their own)
+        val maxDur = maxOf(fx.durationMs, (vm.project.durationMs - fx.startMs).coerceAtLeast(500), 1000L)
+        DkSlider(
+            "कितनी देर तक (Duration)", fx.durationMs.toFloat(), 500f..maxDur.toFloat(),
+            format = { "%.1f सेकंड".format(it / 1000f) },
+            onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(durationMs = v.toLong().coerceAtLeast(500)) } },
+            onEnd = { vm.endLive() },
+        )
+        Text(
+            "शुरू: ${"%.1f".format(fx.startMs / 1000f)} सेकंड · खत्म: ${"%.1f".format(fx.endMs / 1000f)} सेकंड",
+            color = DkColors.TextDim, fontSize = 11.sp,
+        )
+        ChipRow {
+            Chip("प्लेहेड से शुरू", false) {
+                val t = vm.playhead.coerceIn(0, maxOf(0, vm.project.durationMs - 500))
+                vm.updateAdjustment(fx.id) { it.copy(startMs = t, durationMs = it.durationMs.coerceAtMost(maxOf(500, vm.project.durationMs - t))) }
+            }
+            Chip("प्लेहेड तक", false) {
+                val e = vm.playhead
+                if (e - fx.startMs >= 500) vm.updateAdjustment(fx.id) { it.copy(durationMs = e - it.startMs) } else vm.toast("प्लेहेड को effect के शुरू से आगे ले जाएँ")
+            }
+            Chip("वीडियो के अंत तक", false) { vm.extendItem(vm.selection, full = false) }
+            Chip("पूरे वीडियो पर", false) { vm.extendItem(vm.selection, full = true) }
+        }
+        if (!bgBlur && (!isBokeh || fx.bokeh.mode == 2)) DkSlider(if (isBokeh) "गोलों की रफ़्तार" else "Speed", fx.speed, 0.25f..3f, format = { "%.2fx".format(it) }, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(speed = v) } }, onEnd = { vm.endLive() })
+        if (!bgBlur && !isBokeh && fx.effectCategory != "body") {
             Text("कहाँ लगाएँ", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
             ChipRow {
                 AREAS.forEachIndexed { i, label ->
@@ -207,9 +243,17 @@ fun EffectEditPanel(vm: EditorViewModel, onDone: () -> Unit, onReplace: () -> Un
         ChipRow {
             Chip("Replace effect", false) { vm.fxReplaceId = fx.id; onReplace() }
             if (fx.needsMask) Chip("Re-track body", false) { vm.retrackEffect(fx.id) }
-            Chip("Reset", false) { vm.updateAdjustment(fx.id) { it.copy(intensity = if (bgBlur) 0.55f else 0.8f, speed = 1f, opacity = 1f) } }
+            Chip("Reset", false) {
+                if (isBokeh) vm.updateBokeh(fx.id) { com.dk.videoeditor.model.BokehSettings(mode = it.mode) }
+                vm.updateAdjustment(fx.id) { it.copy(intensity = if (bgBlur) 0.55f else 0.8f, speed = 1f, opacity = 1f) }
+            }
         }
-        if (fx.needsMask) {
+        if (isBokeh) {
+            Text(
+                com.dk.videoeditor.engine.bokeh.BokehSegmentationHelper.status(fx, vm.fxTracking[fx.id]),
+                color = if (vm.fxTracking[fx.id] != null) DkColors.Yellow else DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp),
+            )
+        } else if (fx.needsMask) {
             val p = vm.fxTracking[fx.id]
             Text(
                 when {
@@ -231,3 +275,42 @@ private val GROUP_HI = mapOf("All" to "सभी", "Trending" to "ट्रे�
     "Distort" to "डिस्टॉर्ट", "Dreamy" to "ड्रीमी", "Nature" to "नेचर", "Party" to "पार्टी", "Split" to "स्प्लिट", "Frame" to "फ्रेम", "Basic" to "बेसिक",
     "Background" to "बैकग्राउंड", "Outline" to "आउटलाइन", "Clone" to "क्लोन", "Style" to "स्टाइल", "Wedding" to "शादी")
 private fun groupLabel(g: String, n: Int) = (GROUP_HI[g]?.let { "$it · $g" } ?: g) + " ($n)"
+
+
+/** DSLR bokeh engine controls (dark panel): mode, aperture, glow, shape, chromatic edge, floating orbs. */
+@Composable
+private fun BokehControls(vm: EditorViewModel, fx: com.dk.videoeditor.model.AdjustmentLayer) {
+    val b = fx.bokeh
+    val H = com.dk.videoeditor.engine.bokeh.BokehSegmentationHelper
+    val O = com.dk.videoeditor.engine.bokeh.BokehOverlayBlender
+    fun live(f: (com.dk.videoeditor.model.BokehSettings) -> com.dk.videoeditor.model.BokehSettings) = vm.updateBokeh(fx.id, liveOnly = true, f = f)
+    fun set(f: (com.dk.videoeditor.model.BokehSettings) -> com.dk.videoeditor.model.BokehSettings) = vm.updateBokeh(fx.id, f = f)
+    Text("मोड", color = DkColors.TextDim, fontSize = 12.sp)
+    ChipRow { H.modeHindi.forEachIndexed { i, n -> Chip(n, b.mode == i) { set { it.copy(mode = i) } } } }
+    if (b.mode != H.MODE_OVERLAY) {
+        // f/1.4 on the left = strongest blur, like a real lens ring
+        DkSlider(
+            "बोके ताकत · Aperture", 9.4f - b.aperture, 1.4f..8f, format = { "f/%.1f".format(9.4f - it) },
+            onChange = { v -> live { it.copy(aperture = (9.4f - v).coerceIn(1.4f, 8f)) } }, onEnd = { vm.endLive() },
+        )
+        DkSlider("रोशनी की चमक · Bloom", b.glow * 100f, 0f..100f, onChange = { v -> live { it.copy(glow = v / 100f) } }, onEnd = { vm.endLive() })
+        DkSlider(
+            "कितनी तेज़ रोशनी चमके · Threshold", b.threshold * 100f, 50f..95f, format = { "${it.toInt()}%" },
+            onChange = { v -> live { it.copy(threshold = v / 100f) } }, onEnd = { vm.endLive() },
+        )
+    } else {
+        DkSlider("गोलों की चमक", fx.intensity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(intensity = v / 100f) } }, onEnd = { vm.endLive() })
+        DkSlider("ओवरले Opacity", b.overlayOpacity * 100f, 0f..100f, format = { "${it.toInt()}%" }, onChange = { v -> live { it.copy(overlayOpacity = v / 100f) } }, onEnd = { vm.endLive() })
+        DkSlider("गोले कितने", b.density * 100f, 0f..100f, onChange = { v -> live { it.copy(density = v / 100f) } }, onEnd = { vm.endLive() })
+        Text("रंग", color = DkColors.TextDim, fontSize = 12.sp)
+        ChipRow { O.tintNames.forEachIndexed { i, n -> Chip(n, b.tint == i) { set { it.copy(tint = i) } } } }
+        Text("ब्लेंड", color = DkColors.TextDim, fontSize = 12.sp)
+        ChipRow { O.blendNames.forEachIndexed { i, n -> Chip(n, b.blend == i) { set { it.copy(blend = i) } } } }
+    }
+    Text("बोके का आकार · Shape", color = DkColors.TextDim, fontSize = 12.sp)
+    ChipRow { listOf("गोल", "षट्कोण", "दिल", "तारा").forEachIndexed { i, n -> Chip(n, b.shape == i) { set { it.copy(shape = i) } } } }
+    DkSlider(
+        "किनारे पर रंग · Chromatic", b.chromatic * 100f, 0f..30f, format = { "${it.toInt()}%" },
+        onChange = { v -> live { it.copy(chromatic = v / 100f) } }, onEnd = { vm.endLive() },
+    )
+}

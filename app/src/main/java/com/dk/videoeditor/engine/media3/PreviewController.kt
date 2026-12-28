@@ -12,6 +12,7 @@ import com.dk.videoeditor.engine.audio.TimelineMixer
 import com.dk.videoeditor.engine.opengl.DkCompositorEffect
 import com.dk.videoeditor.engine.opengl.FrameParams
 import com.dk.videoeditor.engine.opengl.FrameParamsProvider
+import com.dk.videoeditor.engine.opengl.FrameRef
 import com.dk.videoeditor.model.Project
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,7 +59,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private var stillSource = StillFrameSource(context, stillEdge(previewShortEdge))
     private val stillDispatcher = Dispatchers.IO.limitedParallelism(1)
     /** Frozen neighbour frames for cut transitions (prefetched, peeked on the GL thread). */
-    val transitionFrames = TransitionFrameCache(context, maxOf(720, previewShortEdge * 16 / 9))
+    val transitionFrames = TransitionFrameCache(context, maxOf(720, previewShortEdge * 16 / 9), seqEdge = 640)
     private var trKey: List<com.dk.videoeditor.engine.opengl.FrameRef> = emptyList()
     private var trJob: Job? = null
     private var stillJob: Job? = null
@@ -123,6 +124,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
 
     private fun onDroppedFrames(dropped: Int, elapsedMs: Long) {
         if (elapsedMs <= 0 || !_playing.value) return
+        // a transition draws 3 passes for a moment: a short dip there must not restart the player at a lower quality
+        if (params.transition != null || nearCut(_position.value)) return
         if (dropped * 1000f / elapsedMs < 4f) return // < 4 dropped frames per second is fine
         val now = android.os.SystemClock.elapsedRealtime()
         if (now - lastTune < 4000) return
@@ -229,16 +232,57 @@ class PreviewController(private val context: Context, private val scope: Corouti
         prefetchTransitions(p)
     }
 
+    /**
+     * Keeps the frames of the next transitions decoded ahead of the playhead: the end frames and the
+     * moving frames of the other clip. Runs on its own background thread and only ever fills the cache;
+     * the GL thread just peeks (a frame that is not ready yet falls back to the end frame, never waits).
+     */
     private fun prefetchTransitions(p: Project) {
-        val refs = FrameParams.transitionFrames(p)
-        if (refs == trKey) return
+        val refs = FrameParams.transitionFrames(p, moving = false)
+        if (refs == trKey && trJob?.isActive == true) return
         trKey = refs
         trJob?.cancel()
         if (refs.isEmpty()) return
-        trJob = scope.launch(Dispatchers.IO) {
-            refs.forEach { if (isActive) transitionFrames.load(it) }
-            withContext(Dispatchers.Main) { _paramsFlow.value = params.copy() ; updateParams() }
+        trJob = scope.launch(trDispatcher) {
+            var lastAt = -1L
+            while (isActive) {
+                val want = nearTransitionFrames(project, _position.value)
+                val next = want.firstOrNull { !transitionFrames.has(it) }
+                if (next == null) { delay(250); continue }
+                transitionFrames.load(next)
+                val pos = _position.value
+                // paused on a transition: redraw it with the new frame
+                if (!_playing.value && pos != lastAt) {
+                    lastAt = pos
+                    withContext(Dispatchers.Main) { _paramsFlow.value = params.copy(); updateParams() }
+                }
+                // while playing, leave the video decoder room (small pauses between decodes)
+                if (_playing.value) delay(12)
+            }
         }
+    }
+
+    private val trDispatcher = Dispatchers.IO.limitedParallelism(1)
+
+    /** End frames + moving frames of the transitions around / after [posMs], nearest first. */
+    private fun nearTransitionFrames(p: Project, posMs: Long): List<FrameRef> {
+        val cuts = ArrayList<Int>()
+        for (i in 0 until p.clips.size - 1) {
+            val d = FrameParams.transitionLength(p, i)
+            if (d == 0L) continue
+            val cut = p.clipStartMs(i + 1)
+            if (cut + d / 2 >= posMs) cuts += i
+            if (cuts.size >= 3) break
+        }
+        if (cuts.isEmpty()) return emptyList()
+        val out = ArrayList<FrameRef>()
+        val ends = FrameParams.transitionFrames(p, moving = false)
+        for (i in cuts) {
+            val a = p.clips[i]; val b = p.clips[i + 1]
+            ends.filter { it.uri == b.playUri || it.uri == a.playUri }.let { out += it }
+        }
+        for (i in cuts) out += FrameParams.movingFrames(p, i)
+        return out.distinctBy { it.key }
     }
 
     private fun rebuildItems(p: Project, posMs: Long) {
@@ -360,7 +404,9 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             val raw = exo.currentMediaItemIndex * 1_000_000_000L + exo.currentPosition
                             if (raw != lastPlayerPos) { lastPlayerPos = raw; posSince = now }
                             val clip = project.clipAt(t)?.let { project.clips[it.first] }
-                            val posFrozen = now - posSince > 600
+                            // right after a cut the decoder first decodes up to the clip's start (no picture yet):
+                            // give it a moment before the watchdog re-seeks (a re-seek there made it stop again)
+                            val posFrozen = now - posSince > (if (nearCut(t)) 1400 else 600)
                             // picture frozen while the clock (and the dialogue) keeps going
                             val picFrozen = !effectsOff && clip != null && !clip.isPhoto && now - playStart > 1500 &&
                                 now - com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt > 1200
@@ -405,6 +451,13 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 delay(16)
             }
         }
+    }
+
+    /** [t] is within 700 ms of a clip boundary (where the decoder switches clips). */
+    private fun nearCut(t: Long): Boolean {
+        val at = project.clipAt(t) ?: return false
+        val (idx, rel) = at
+        return (idx > 0 && rel < 700) || (idx < project.clips.lastIndex && project.clips[idx].durationMs - rel < 300)
     }
 
     /** Re-seeks the video to [timelineMs] (flushes a stuck decoder / effects pipeline) and keeps playing. */

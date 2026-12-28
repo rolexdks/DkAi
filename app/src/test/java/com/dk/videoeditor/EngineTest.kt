@@ -127,6 +127,71 @@ class EngineTest {
         assertEquals(0L, com.dk.videoeditor.engine.opengl.FrameParams.transitionLength(p, 1))
     }
 
+    @Test fun transitionOtherSideKeepsMoving() {
+        // two parts of one video (split): B has a hidden head, A has a hidden tail
+        val a = VideoClip(uri = "v", sourceDurationMs = 20_000, trimStartMs = 0, trimEndMs = 10_000, transition = TransitionType.DISSOLVE, transitionMs = 1000)
+        val b = VideoClip(uri = "v", sourceDurationMs = 20_000, trimStartMs = 12_000, trimEndMs = 20_000)
+        val p = Project(clips = listOf(a, b))
+        val FP = com.dk.videoeditor.engine.opengl.FrameParams
+        // outgoing half: B's frame moves towards its in-point (12 000)
+        val o1 = FP.transitionAt(p, 0, 9_500)!!; val o2 = FP.transitionAt(p, 0, 9_900)!!
+        assertEquals(11_520L, o1.other.srcMs); assertEquals(11_920L, o2.other.srcMs)
+        assertTrue(o1.other.seq && o1.fallback.srcMs == 12_000L)
+        // incoming half: A's frame moves on after its out-point
+        val i1 = FP.transitionAt(p, 1, 0)!!; val i2 = FP.transitionAt(p, 1, 400)!!
+        assertEquals(9_960L, i1.other.srcMs); assertEquals(10_360L, i2.other.srcMs)
+        assertEquals(9_960L, i2.fallback.srcMs)
+        // all moving frames are listed for the prefetch, 40 ms apart
+        val mv = FP.movingFrames(p, 0)
+        assertTrue(mv.size in 22..28 && mv.all { it.seq })
+        // no hidden part (B starts at 0 of its file): the frozen first frame is used, as before
+        val c = b.copy(uri = "w", trimStartMs = 0, trimEndMs = 8_000, sourceDurationMs = 8_000)
+        assertEquals(0L, FP.transitionAt(p.copy(clips = listOf(a, c)), 0, 9_700)!!.other.srcMs)
+        // the shader is warmed up before the cut, not at it
+        assertEquals(TransitionType.DISSOLVE.id, FP.buildAt(p, 0, 8_500).warmTransition)
+        assertEquals(0, FP.buildAt(p, 0, 5_000).warmTransition)
+        // export reads the original file, preview the light copy
+        val px = p.copy(clips = listOf(a.copy(proxyUri = "/proxy.mp4"), b))
+        assertEquals("/proxy.mp4", FP.transitionAt(px, 1, 100)!!.other.uri)
+        assertEquals("v", FP.transitionAt(px, 1, 100, export = true)!!.other.uri)
+    }
+
+    @Test fun stretchedEffectStaysVisible() {
+        val FP = com.dk.videoeditor.engine.opengl.FrameParams
+        val clip = VideoClip(uri = "a", sourceDurationMs = 20_000)
+        // body effect tracked for 0..3 s (12 fps -> 36 masks), then stretched on the timeline to 8 s
+        val fx = AdjustmentLayer(startMs = 0, durationMs = 8_000, effectId = "x", effectCategory = "body",
+            maskDir = "/m", maskFps = 12f, maskCount = 36, maskStartMs = 0)
+        val p = Project(clips = listOf(clip), adjustments = listOf(fx))
+        assertTrue(!fx.masksValid)
+        val late = FP.buildAt(p, 0, 6_500).effects.single()
+        assertEquals("/m", late.maskDir)
+        assertEquals(35, late.maskIndex)
+        assertEquals(10, FP.buildAt(p, 0, 900).effects.single().maskIndex)
+    }
+
+    @Test fun bokehSettingsReachTheRenderer() {
+        val FP = com.dk.videoeditor.engine.opengl.FrameParams
+        val id = com.dk.videoeditor.engine.effects.BuiltinEffects.BOKEH
+        val clip = VideoClip(uri = "a", sourceDurationMs = 10_000)
+        val b = BokehSettings(mode = 2, shape = 2, tint = 1, aperture = 1.4f)
+        val p = Project(clips = listOf(clip), adjustments = listOf(
+            AdjustmentLayer(startMs = 0, durationMs = 5_000, effectId = id, effectCategory = "video", bokeh = b),
+            AdjustmentLayer(startMs = 0, durationMs = 5_000, effectId = "other", lane = 1),
+        ))
+        val fx = FP.buildAt(p, 0, 1_000).effects
+        assertEquals(b, fx.first { it.id == id }.bokeh)
+        assertEquals(null, fx.first { it.id == "other" }.bokeh)
+        // f/1.4 blurs much more than f/8, and the radius only grows when opening the lens
+        val R = com.dk.videoeditor.engine.bokeh.BokehEffectShader
+        assertTrue(R.radiusFor(1.4f) > 5 * R.radiusFor(8f))
+        assertTrue(R.radiusFor(2f) > R.radiusFor(2.8f))
+        // old projects without bokeh settings still load
+        val old = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+            .decodeFromString(AdjustmentLayer.serializer(), "{\"startMs\":0,\"durationMs\":1000}")
+        assertEquals(BokehSettings(), old.bokeh)
+    }
+
     @Test fun cropResizeKeepsLockedRatio() {
         val k = (9f / 16f) * 1080f / 1920f   // Shorts 9:16 on a 16:9 source, normalized
         val r = com.dk.videoeditor.ui.sheets.cropResize(com.dk.videoeditor.model.CropRect(0.3f, 0f, 0.6164f, 1f), 3, -0.1f, -0.2f, k)
