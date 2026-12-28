@@ -30,6 +30,10 @@ import java.io.File
  *  - ExoPlayer plays the main track through the same DK OpenGL compositor used for export
  *    (so grading / transforms / effects are WYSIWYG, adjustable live).
  *  - A second ExoPlayer plays the DK audio-engine mix (ducking, fades, FX) in sync.
+ *  - Cut transitions never freeze the picture: the video renderer is pre-warmed (a second decoder
+ *    starts the next clip early), every shader is compiled when the pipeline starts, the first second
+ *    of each incoming clip is decoded ahead into [transitionFrames], and if the decoder still needs a
+ *    moment at the cut the master clock keeps running and the cut is drawn from those frames ([bridge]).
  */
 class PreviewController(private val context: Context, private val scope: CoroutineScope, private val previewShortEdge: Int) {
 
@@ -68,6 +72,15 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private val _paramsFlow = MutableStateFlow(FrameParams())
     /** Current compositor params, emitted on every change (drives the paused GL preview). */
     val paramsFlow: StateFlow<FrameParams> = _paramsFlow
+    /**
+     * Frame drawn over the video while the decoder catches up at a transition cut (null = the live
+     * video is shown). The clock, the transition animation, effects and audio keep running meanwhile.
+     */
+    private val _bridge = MutableStateFlow<BridgeFrame?>(null)
+    val bridge: StateFlow<BridgeFrame?> = _bridge
+    /** Playing close to a transition cut: the bridge view is created early so it is ready (GL + shaders). */
+    private val _bridgeArmed = MutableStateFlow(false)
+    val bridgeArmed: StateFlow<Boolean> = _bridgeArmed
     private val _buffering = MutableStateFlow(false)
     /** Play was pressed but the video is still loading (shows a spinner instead of a fake "playing"). */
     val buffering: StateFlow<Boolean> = _buffering
@@ -159,7 +172,11 @@ class PreviewController(private val context: Context, private val scope: Corouti
             .setBufferDurationsMs(15_000, 30_000, 250, 400)
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
-        val exo = ExoPlayer.Builder(context).setLoadControl(load).build()
+        // pre-warming: a secondary video decoder starts the next clip while the current one still plays,
+        // so the decoder does not have to begin (and decode up to the in-point) at the cut itself
+        val renderers = androidx.media3.exoplayer.DefaultRenderersFactory(context)
+            .experimentalSetEnableMediaCodecVideoRendererPrewarming(!prewarmOff && PlaybackPrefs.prewarm(context))
+        val exo = ExoPlayer.Builder(context, renderers).setLoadControl(load).build()
         if (!effectsOff) exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params }) { transitionFrames.peek(it) }))
         exo.addListener(object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { applySpeed() }
@@ -181,6 +198,9 @@ class PreviewController(private val context: Context, private val scope: Corouti
         _player.value = exo
         itemsKey = emptyList()
     }
+
+    /** A player error happened with the pre-warming decoder on: this session plays without it. */
+    private var prewarmOff = false
 
     private fun applySpeed() {
         val exo = _player.value ?: return
@@ -230,6 +250,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
         live.sync(p)
         scheduleAudioMix(p)
         prefetchTransitions(p)
+        // every transition / effect shader of the project is compiled ahead (never at the cut frame)
+        com.dk.videoeditor.engine.opengl.ShaderWarmup.set(com.dk.videoeditor.engine.opengl.ShaderWarmup.from(p))
     }
 
     /**
@@ -281,8 +303,63 @@ class PreviewController(private val context: Context, private val scope: Corouti
             val a = p.clips[i]; val b = p.clips[i + 1]
             ends.filter { it.uri == b.playUri || it.uri == a.playUri }.let { out += it }
         }
+        // the first part of the incoming clip, so the cut can be drawn while its decoder starts
+        out += bridgeFrames(p, cuts.first())
         for (i in cuts) out += FrameParams.movingFrames(p, i)
+        for (i in cuts.drop(1)) out += bridgeFrames(p, i)
         return out.distinctBy { it.key }
+    }
+
+    /** How long after the cut after clip [i] the bridge may draw from decoded frames. */
+    private fun bridgeMs(p: Project, i: Int): Long {
+        val d = FrameParams.transitionLength(p, i)
+        if (d == 0L) return 0
+        val b = p.clips.getOrNull(i + 1) ?: return 0
+        return minOf(maxOf(d / 2, 300L) + BRIDGE_EXTRA_MS, b.durationMs)
+    }
+
+    /** Frame of clip [idx] at [relMs] (timeline ms inside the clip), quantised like the transition frames. */
+    private fun clipFrameRef(p: Project, idx: Int, relMs: Long): FrameRef {
+        val c = p.clips[idx]
+        val src = c.playClipStartMs() + ((relMs * c.speed).toLong() / FrameParams.TR_STEP_MS * FrameParams.TR_STEP_MS)
+        return FrameRef(c.playUri, src.coerceAtMost(maxOf(c.playClipStartMs(), c.playClipEndMs() - 40)), c.width, c.height, seq = src != c.playClipStartMs())
+    }
+
+    /** Visible frames of the clip after cut [i], from its in-point over the bridge window. */
+    private fun bridgeFrames(p: Project, i: Int): List<FrameRef> {
+        val b = p.clips.getOrNull(i + 1) ?: return emptyList()
+        if (b.isPhoto) return emptyList()
+        val n = bridgeMs(p, i)
+        val out = ArrayList<FrameRef>()
+        var t = 0L
+        while (t <= n) { out += clipFrameRef(p, i + 1, t); t += FrameParams.TR_STEP_MS }
+        return out
+    }
+
+    /** Clip index when [t] is inside the bridge window right after a transition cut, else -1. */
+    private fun bridgeClipAt(t: Long): Int {
+        val (idx, rel) = project.clipAt(t) ?: return -1
+        if (idx == 0 || project.clips[idx].isPhoto) return -1
+        return if (rel <= bridgeMs(project, idx - 1)) idx else -1
+    }
+
+    /** Playing towards a transition cut (or just after it): keep the bridge view ready. */
+    private fun nearTransitionCut(t: Long): Boolean {
+        val (idx, rel) = project.clipAt(t) ?: return false
+        if (bridgeClipAt(t) >= 0) return true
+        if (idx >= project.clips.lastIndex || FrameParams.transitionLength(project, idx) == 0L) return false
+        return project.clips[idx].durationMs - rel < 2500
+    }
+
+    /** Newest decoded frame of the bridge window at or before [t] (falls back to the clip's first frame). */
+    private fun bridgeBitmap(t: Long): android.graphics.Bitmap? {
+        val (idx, rel) = project.clipAt(t) ?: return null
+        var r = rel
+        while (r >= 0) {
+            transitionFrames.peek(clipFrameRef(project, idx, r))?.takeIf { !it.isRecycled }?.let { return it }
+            r -= FrameParams.TR_STEP_MS
+        }
+        return null
     }
 
     private fun rebuildItems(p: Project, posMs: Long) {
@@ -365,6 +442,18 @@ class PreviewController(private val context: Context, private val scope: Corouti
             var stallStart = 0L; var level = 0; var lastFix = 0L
             val playStart = last
             val autoFix = PlaybackPrefs.autoFix(context)
+            // continuous master clock at transition cuts (see [bridge])
+            var bridgeSince = 0L; var bridgeSeeked = false
+            fun endBridge() { if (_bridge.value != null) _bridge.value = null; bridgeSince = 0L; bridgeSeeked = false }
+            /** The decoder is not showing frame [t] yet: keep the clock going and draw the cut ourselves. */
+            fun tryBridge(now: Long, t: Long): Boolean {
+                if (bridgeClipAt(t) < 0) return false
+                if (bridgeSince == 0L) bridgeSince = now
+                if (now - bridgeSince > BRIDGE_MAX_MS) return false
+                val bmp = bridgeBitmap(t) ?: return false
+                _bridge.value = BridgeFrame(bmp, params, t)
+                return true
+            }
             com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = last
             fun escalate(now: Long, t: Long) {
                 val stalled = now - stallStart
@@ -400,9 +489,25 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 if (inVideo && exo != null) {
                     when {
                         exo.isPlaying -> {
+                            val clockT = t
                             t = timelineFromPlayer(); holdSince = 0; _buffering.value = false
                             val raw = exo.currentMediaItemIndex * 1_000_000_000L + exo.currentPosition
                             if (raw != lastPlayerPos) { lastPlayerPos = raw; posSince = now }
+                            if (bridgeSince != 0L) {
+                                if (t >= clockT - BRIDGE_CATCH_UP_MS || now - bridgeSince > BRIDGE_MAX_MS) {
+                                    // decoder caught up: back to the live video (the clock never goes backwards)
+                                    if (t < clockT && t >= clockT - BRIDGE_CATCH_UP_MS) t = clockT
+                                    endBridge()
+                                } else {
+                                    // decoder runs again but behind the clock: one exact seek to the clock, keep bridging
+                                    t = clockT + dt
+                                    if (!bridgeSeeked) { bridgeSeeked = true; seekPlayerTo(t + 60) }
+                                    if (!tryBridge(now, t)) { t = timelineFromPlayer(); endBridge() }
+                                }
+                            } else if (now - posSince > BRIDGE_FROZEN_MS && tryBridge(now, clockT + dt)) {
+                                // decoder holds the position at the cut while "playing"
+                                t = clockT + dt
+                            }
                             val clip = project.clipAt(t)?.let { project.clips[it.first] }
                             // right after a cut the decoder first decodes up to the clip's start (no picture yet):
                             // give it a moment before the watchdog re-seeks (a re-seek there made it stop again)
@@ -410,7 +515,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             // picture frozen while the clock (and the dialogue) keeps going
                             val picFrozen = !effectsOff && clip != null && !clip.isPhoto && now - playStart > 1500 &&
                                 now - com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt > 1200
-                            if (posFrozen || picFrozen) {
+                            if (bridgeSince == 0L && (posFrozen || picFrozen)) {
                                 if (stallStart == 0L) stallStart = now - 600
                                 escalate(now, t)
                             } else if (stallStart != 0L && now - lastFix > 2500) {
@@ -420,7 +525,13 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             }
                         }
                         exo.playbackState == Player.STATE_ENDED -> t = project.videoDurationMs // continue on the clock (audio tail)
+                        tryBridge(now, t + dt) -> {
+                            // buffering at a transition cut: the clock, transition, effects and audio keep going
+                            if (!exo.playWhenReady) exo.play()
+                            t += dt; _buffering.value = false
+                        }
                         else -> {
+                            if (bridgeSince != 0L) endBridge()
                             if (exo.playbackState == Player.STATE_IDLE && exo.mediaItemCount > 0) exo.prepare()
                             if (!exo.playWhenReady) exo.play()
                             if (holdSince == 0L) holdSince = now
@@ -439,10 +550,13 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             }
                         }
                     }
-                } else { t += dt; _buffering.value = false }
-                if (t >= project.durationMs) { _position.value = project.durationMs; pause(); break }
+                } else { t += dt; _buffering.value = false; if (bridgeSince != 0L) endBridge() }
+                if (t >= project.durationMs) { _position.value = project.durationMs; endBridge(); pause(); break }
                 _position.value = t
                 updateParams()
+                _bridge.value?.let { _bridge.value = BridgeFrame(bridgeBitmap(t) ?: it.bitmap, params, t) }
+                val armed = nearTransitionCut(t)
+                if (_bridgeArmed.value != armed) _bridgeArmed.value = armed
                 if (run) {
                     if (!audioOn) { live.tick(t, true, forceSeek = true); if (mixReady && !nativeAudio) { audioPlayer.seekTo(t); audioPlayer.play() }; audioOn = true }
                     else live.tick(t, true)
@@ -450,6 +564,17 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 } else if (audioOn) { live.pause(); audioPlayer.pause(); audioOn = false }
                 delay(16)
             }
+            endBridge()
+        }
+    }
+
+    /** Seeks the video player (only) to timeline [timelineMs], exact frame. */
+    private fun seekPlayerTo(timelineMs: Long) {
+        val exo = _player.value ?: return
+        val (idx, rel) = project.clipAt(timelineMs.coerceIn(0, maxOf(0, project.videoDurationMs - 1))) ?: return
+        runCatching {
+            exo.setSeekParameters(SeekParameters.EXACT)
+            exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
         }
     }
 
@@ -489,7 +614,17 @@ class PreviewController(private val context: Context, private val scope: Corouti
     /** Live effects were switched off by the auto-fix (back on when the clips change, e.g. optimized copy). */
     private var autoEffectsOff = false
 
-    private companion object { const val FIXING = "Video was stuck - fixing playback automatically…" }
+    private companion object {
+        const val FIXING = "Video was stuck - fixing playback automatically…"
+        /** Decoded ahead after each transition cut, on top of the transition's second half. */
+        const val BRIDGE_EXTRA_MS = 700L
+        /** Longest the cut is drawn from decoded frames before the normal stall handling takes over. */
+        const val BRIDGE_MAX_MS = 2500L
+        /** Player position that has not moved for this long at a cut counts as a stall. */
+        const val BRIDGE_FROZEN_MS = 120L
+        /** The live video may take over when it is at most this far behind the clock. */
+        const val BRIDGE_CATCH_UP_MS = 90L
+    }
 
     private fun slowHint(stuck: Boolean): String {
         val c = project.clipAt(_position.value)?.let { project.clips[it.first] }
@@ -518,6 +653,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val fileProblem = code == androidx.media3.common.PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ||
             code == androidx.media3.common.PlaybackException.ERROR_CODE_IO_NO_PERMISSION ||
             code == androidx.media3.common.PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED
+        // first error: rule out the (experimental) pre-warming decoder before anything else
+        if (!prewarmOff && PlaybackPrefs.prewarm(context)) prewarmOff = true
         val decoderProblem = code in 4001..4005 // decoder init / query / decoding failed, format exceeds capabilities / unsupported
         val effectsProblem = code == 7000 || code == 7001 // video frame processing (GPU effects) failed
         scope.launch {
@@ -571,6 +708,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val was = wantPlay
         wantPlay = false
         tickJob?.cancel()
+        _bridge.value = null; _bridgeArmed.value = false
         _player.value?.pause(); audioPlayer.pause(); live.pause(); _buffering.value = false
         Thumbnails.playbackActive = false
         if (_playing.value) _playing.value = false
@@ -699,3 +837,6 @@ class PreviewController(private val context: Context, private val scope: Corouti
         runCatching { transitionFrames.release() }
     }
 }
+
+/** A decoded frame shown at a transition cut while the decoder starts the next clip. */
+class BridgeFrame(val bitmap: android.graphics.Bitmap, val params: FrameParams, val timelineMs: Long)

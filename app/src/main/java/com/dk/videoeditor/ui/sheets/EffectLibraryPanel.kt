@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BlurCircular
 import androidx.compose.material.icons.filled.Camera
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Refresh
@@ -42,96 +41,90 @@ import kotlinx.coroutines.launch
 /** Effect area labels: index = AdjustmentLayer.area */
 private val AREAS = listOf("पूरा", "बैकग्राउंड", "बॉडी")
 
-private val TABS = listOf("video" to "Video effects", "body" to "Body effects", "photo" to "Photo effects")
+private val TABS = listOf("video" to "Video", "body" to "Body", "photo" to "Photo")
 
-/** CapCut-style effects library: Video / Body / Photo tabs, downloaded from the internet on tap. */
+/** Built-in DSLR bokeh shows as a normal tile in the Blur section of video effects. */
+private const val BOKEH_GROUP = "Blur"
+
+/**
+ * CapCut-style effects library: Video / Body / Photo tabs, category pills, then the scrollable grid.
+ * Effects download from the internet on tap; the DSLR bokeh engine is built in (Blur section).
+ */
 @Composable
-fun EffectLibraryPanel(vm: EditorViewModel, onBgBlur: () -> Unit = {}, onBokeh: () -> Unit = {}, onDone: () -> Unit) {
+fun EffectLibraryPanel(vm: EditorViewModel, onBokeh: () -> Unit = {}, onDone: () -> Unit) {
     val all by EffectLibrary.catalog.collectAsState()
     val installed by EffectLibrary.installed.collectAsState()
     val downloading by EffectLibrary.downloading.collectAsState()
     val status by EffectLibrary.status.collectAsState()
     val loading by EffectLibrary.loading.collectAsState()
     val scope = rememberCoroutineScope()
+    val compact = isCompactWidth()
     var tab by rememberSaveable { mutableStateOf("video") }
     var group by rememberSaveable { mutableStateOf("All") }
     var bulk by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { EffectLibrary.refresh() }
+    LaunchedEffect(Unit) {
+        // the area picker moved to the effect's own settings: new effects cover the whole video
+        vm.fxArea = 0
+        EffectLibrary.refresh()
+    }
     val replacing = vm.fxReplaceId?.let { id -> vm.project.adjustments.firstOrNull { it.id == id && it.isEffect } }
-    val selectedId = vm.selectedEffect()?.effectId
+    val selected = vm.selectedEffect()
+    val selectedId = selected?.effectId
+    val bokehSelected = selectedId == com.dk.videoeditor.engine.effects.BuiltinEffects.BOKEH
 
     ToolPanel(if (replacing != null) "Effects · replace \"${replacing.name}\"" else "Effects", onDone, scroll = false) {
-        // tabs
+        // 1) tabs: Video | Body | Photo
         Row(Modifier.fillMaxWidth()) {
             TABS.forEach { (id, label) ->
-                val n = all.count { it.category == id }
-                Column(Modifier.weight(1f).clickable { tab = id; group = "All" }.padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(label, color = if (tab == id) DkColors.Text else DkColors.TextDim, fontSize = 13.sp, fontWeight = if (tab == id) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
-                    Text(if (n > 0) "$n" else " ", color = DkColors.TextDim, fontSize = 10.sp)
-                    Box(Modifier.padding(top = 2.dp).width(28.dp).height(2.dp).background(if (tab == id) DkColors.Yellow else Color.Transparent))
+                Column(
+                    Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable { tab = id; group = "All" }.padding(vertical = if (compact) 3.dp else 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(label, color = if (tab == id) DkColors.Text else DkColors.TextDim, fontSize = if (compact) 13.sp else 14.sp, fontWeight = if (tab == id) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
+                    Box(Modifier.padding(top = 2.dp).width(24.dp).height(2.dp).background(if (tab == id) DkColors.Yellow else Color.Transparent))
                 }
             }
         }
-        // DSLR bokeh engine (built in, offline): real lens blur with glowing shaped highlights
-        Row(
-            Modifier.padding(bottom = 4.dp).clip(RoundedCornerShape(14.dp)).background(DkColors.Panel3)
-                .border(1.dp, DkColors.Yellow, RoundedCornerShape(14.dp)).clickable { onBokeh() }.padding(horizontal = 10.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Default.Camera, null, tint = DkColors.Yellow, modifier = Modifier.size(16.dp))
-            Text(" DSLR बोके · असली लेंस (शेप, ग्लो, रोशनी के गोले)", color = DkColors.Text, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-        }
-        // one tap DSLR background blur (built in, works offline) + where new effects go
-        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Row(
-                Modifier.clip(RoundedCornerShape(14.dp)).background(DkColors.Yellow).clickable { onBgBlur() }.padding(horizontal = 10.dp, vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Default.BlurCircular, null, tint = Color.Black, modifier = Modifier.size(16.dp))
-                Text(" बैकग्राउंड ब्लर (DSLR)", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-            }
-            if (tab != "body") {
-                Text("  कहाँ:", color = DkColors.TextDim, fontSize = 11.sp)
-                AREAS.forEachIndexed { i, label ->
-                    Box(
-                        Modifier.padding(start = 4.dp).clip(RoundedCornerShape(12.dp)).background(if (vm.fxArea == i) DkColors.Panel3 else DkColors.Panel2)
-                            .border(1.dp, if (vm.fxArea == i) DkColors.Yellow else Color.Transparent, RoundedCornerShape(12.dp))
-                            .clickable { vm.fxArea = i }.padding(horizontal = 8.dp, vertical = 5.dp),
-                    ) { Text(label, color = DkColors.Text, fontSize = 11.sp, maxLines = 1) }
-                }
-            }
-        }
+        Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
+        // 2) category pills (the built-in bokeh tile counts in All / Blur of the video tab)
         val inTab = all.filter { it.category == tab }
-        val groups = listOf("All") + (inTab.flatMap { listOf(it.group) + it.also }).distinct().sortedBy { g -> GROUP_ORDER.indexOf(g).let { if (it < 0) 99 else it } }
-        ChipRow { groups.forEach { g -> Chip(groupLabel(g, inTab.count { it.inGroup(g) || g == "All" }), g == group) { group = g } } }
+        val withBokeh = tab == "video"
+        val groups = (listOf("All") + (inTab.flatMap { listOf(it.group) + it.also }) + (if (withBokeh) listOf(BOKEH_GROUP) else emptyList()))
+            .distinct().sortedBy { g -> GROUP_ORDER.indexOf(g).let { if (it < 0) 99 else it } }
         val shown = if (group == "All") inTab else inTab.filter { it.inGroup(group) }
+        val showBokeh = withBokeh && (group == "All" || group == BOKEH_GROUP)
         val missing = shown.count { it.id !in installed }
-        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                status ?: bulk ?: if (tab == "body") "Body effects find the person in your video automatically" else "Tap an effect to download and add it at the playhead",
-                color = if (status != null) DkColors.Danger else DkColors.TextDim, fontSize = 11.sp, lineHeight = 13.sp, modifier = Modifier.weight(1f),
-            )
-            if (status != null || (all.isEmpty() && !loading)) {
-                Row(Modifier.clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2).clickable { scope.launch { EffectLibrary.refresh(force = true) } }.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.Refresh, null, tint = DkColors.Text, modifier = Modifier.size(14.dp)); Text(" Retry", color = DkColors.Text, fontSize = 12.sp)
-                }
-            } else if (missing > 0 && bulk == null) {
+        ChipRow {
+            groups.forEach { g ->
+                val n = inTab.count { it.inGroup(g) || g == "All" } + if (withBokeh && (g == "All" || g == BOKEH_GROUP)) 1 else 0
+                Chip(groupLabel(g, n, compact), g == group, compact = compact) { group = g }
+            }
+            if (missing > 0 && bulk == null && status == null) {
                 Row(
-                    Modifier.clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2).clickable {
+                    Modifier.padding(bottom = 4.dp).clip(RoundedCornerShape(16.dp)).background(DkColors.Panel2).clickable {
                         scope.launch {
                             bulk = "Downloading 0/$missing"
                             EffectLibrary.downloadAll(shown.map { it.id }) { d, t -> bulk = "Downloading $d/$t" }
                             bulk = null
                         }
-                    }.padding(horizontal = 10.dp, vertical = 5.dp),
+                    }.padding(horizontal = 10.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Default.CloudDownload, null, tint = DkColors.Text, modifier = Modifier.size(14.dp))
-                    Text(" Download all ($missing)", color = DkColors.Text, fontSize = 12.sp)
+                    Icon(Icons.Default.CloudDownload, "Download all", tint = DkColors.Text, modifier = Modifier.size(14.dp))
+                    Text(" $missing", color = DkColors.Text, fontSize = 12.sp)
                 }
             }
         }
-        if (all.isEmpty()) {
+        // only when something needs attention (error / bulk download), no permanent help text
+        if (status != null || bulk != null) Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(status ?: bulk ?: "", color = if (status != null) DkColors.Danger else DkColors.TextDim, fontSize = 11.sp, lineHeight = 13.sp, modifier = Modifier.weight(1f))
+            if (status != null) Row(
+                Modifier.clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2).clickable { scope.launch { EffectLibrary.refresh(force = true) } }.padding(horizontal = 10.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) { Icon(Icons.Default.Refresh, null, tint = DkColors.Text, modifier = Modifier.size(14.dp)); Text(" Retry", color = DkColors.Text, fontSize = 12.sp) }
+        }
+        // 3) the scrollable grid
+        if (all.isEmpty() && !showBokeh) {
             Box(Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) {
                 if (loading) CircularProgressIndicator(color = DkColors.Yellow, strokeWidth = 2.dp, modifier = Modifier.size(28.dp))
                 else Text("Connect to the internet to load effects", color = DkColors.TextDim, fontSize = 13.sp)
@@ -139,14 +132,20 @@ fun EffectLibraryPanel(vm: EditorViewModel, onBgBlur: () -> Unit = {}, onBokeh: 
             return@ToolPanel
         }
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(76.dp),
+            columns = GridCells.Adaptive(if (compact) 64.dp else 76.dp),
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(bottom = 8.dp),
         ) {
+            if (showBokeh) item(key = "builtin_bokeh") { BokehTile(selected = bokehSelected, compact = compact, onClick = onBokeh) }
+            if (all.isEmpty() && loading) item(key = "loading") {
+                Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = DkColors.Yellow, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
+                }
+            }
             items(shown, key = { it.id }) { e ->
                 EffectTile(
                     e, installed = e.id in installed, downloading = e.id in downloading,
-                    selected = e.id == selectedId, broken = e.id in EffectLibrary.broken,
+                    selected = e.id == selectedId, broken = e.id in EffectLibrary.broken, compact = compact,
                 ) {
                     scope.launch {
                         if (EffectLibrary.download(e.id)) vm.addEffect(e) else vm.toast("Download failed. Check internet.")
@@ -157,8 +156,34 @@ fun EffectLibraryPanel(vm: EditorViewModel, onBgBlur: () -> Unit = {}, onBokeh: 
     }
 }
 
+/** The built-in DSLR bokeh engine as a regular grid tile (works offline, no download). */
 @Composable
-private fun EffectTile(e: EffectInfo, installed: Boolean, downloading: Boolean, selected: Boolean, broken: Boolean, onClick: () -> Unit) {
+private fun BokehTile(selected: Boolean, compact: Boolean, onClick: () -> Unit) {
+    Column(Modifier.padding(3.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(
+            Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(8.dp))
+                .background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(Color(0xFF6B5A2A), Color(0xFF1C1C1E))))
+                .border(if (selected) 2.dp else 0.dp, if (selected) DkColors.Yellow else Color.Transparent, RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.fillMaxSize()) {
+                // a few soft glowing discs, like real lens bokeh
+                val r = size.minDimension
+                listOf(Triple(0.28f, 0.30f, 0.16f), Triple(0.70f, 0.38f, 0.12f), Triple(0.50f, 0.70f, 0.18f), Triple(0.22f, 0.72f, 0.09f), Triple(0.80f, 0.76f, 0.10f))
+                    .forEach { (x, y, k) -> drawCircle(Color(0x99FFD27A), r * k, androidx.compose.ui.geometry.Offset(size.width * x, size.height * y)) }
+            }
+            Icon(Icons.Default.Camera, null, tint = Color.White, modifier = Modifier.size(if (compact) 18.dp else 22.dp))
+        }
+        Text(
+            "DSLR बोके", color = if (selected) DkColors.Yellow else DkColors.Text, fontSize = 11.sp, lineHeight = 12.sp, textAlign = TextAlign.Center,
+            maxLines = if (compact) 1 else 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 3.dp).then(if (compact) Modifier else Modifier.height(26.dp)),
+        )
+    }
+}
+
+@Composable
+private fun EffectTile(e: EffectInfo, installed: Boolean, downloading: Boolean, selected: Boolean, broken: Boolean, compact: Boolean = false, onClick: () -> Unit) {
     val sprite by produceState<Bitmap?>(null, e.id) { value = EffectLibrary.preview(e.id) }
     var frame by remember { mutableIntStateOf(1) }
     LaunchedEffect(sprite) {
@@ -190,7 +215,11 @@ private fun EffectTile(e: EffectInfo, installed: Boolean, downloading: Boolean, 
             }
             if (broken) Text("Not supported", color = DkColors.Danger, fontSize = 9.sp, modifier = Modifier.align(Alignment.TopCenter).background(Color(0xAA000000)))
         }
-        Text(e.name, color = if (selected) DkColors.Yellow else DkColors.Text, fontSize = 11.sp, lineHeight = 12.sp, maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp).height(26.dp))
+        Text(
+            e.name, color = if (selected) DkColors.Yellow else DkColors.Text, fontSize = 11.sp, lineHeight = 12.sp, maxLines = if (compact) 1 else 2, textAlign = TextAlign.Center,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 3.dp).then(if (compact) Modifier else Modifier.height(26.dp)),
+        )
     }
 }
 
@@ -274,7 +303,8 @@ private val GROUP_HI = mapOf("All" to "सभी", "Trending" to "ट्रे�
     "2D Animation" to "2D एनीमेशन", "3D Animation" to "3D एनीमेशन", "Cinematic" to "सिनेमैटिक", "Retro" to "रेट्रो", "Motion" to "मोशन", "Shake" to "शेक", "Stylize" to "आर्ट / स्टाइल", "Pro" to "प्रो टूल", "Lens" to "लेंस",
     "Distort" to "डिस्टॉर्ट", "Dreamy" to "ड्रीमी", "Nature" to "नेचर", "Party" to "पार्टी", "Split" to "स्प्लिट", "Frame" to "फ्रेम", "Basic" to "बेसिक",
     "Background" to "बैकग्राउंड", "Outline" to "आउटलाइन", "Clone" to "क्लोन", "Style" to "स्टाइल", "Wedding" to "शादी")
-private fun groupLabel(g: String, n: Int) = (GROUP_HI[g]?.let { "$it · $g" } ?: g) + " ($n)"
+private fun groupLabel(g: String, n: Int, compact: Boolean = false) =
+    if (compact) (GROUP_HI[g] ?: g) + " $n" else (GROUP_HI[g]?.let { "$it · $g" } ?: g) + " ($n)"
 
 
 /** DSLR bokeh engine controls (dark panel): mode, aperture, glow, shape, chromatic edge, floating orbs. */

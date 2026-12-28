@@ -15,7 +15,12 @@ import javax.microedition.khronos.opengles.GL10
  * curves, HSL, filters, transforms, masks and chroma key update instantly on every slider
  * move without re-seeking/decoding the video.
  */
-class StillPreviewView(context: Context) : GLSurfaceView(context) {
+class StillPreviewView(
+    context: Context,
+    /** Bridge mode (transition cuts while playing): transparent until a frame is set, shaders compiled at once. */
+    private val translucent: Boolean = false,
+) : GLSurfaceView(context) {
+    @Volatile private var clearRequested = false
     @Volatile private var pendingBitmap: Bitmap? = null
     @Volatile private var params: FrameParams = FrameParams()
     private val r = object : Renderer {
@@ -30,6 +35,8 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
         override fun onSurfaceCreated(g: GL10?, config: EGLConfig?) {
             tex = 0; hasFrame = false
             gl.resetContext()
+            // bridge view: compile the project's transition / effect shaders now, before any cut needs them
+            if (translucent) runCatching { gl.warmUp(all = true) }
             // a new context needs the frame uploaded again
             lastUploaded?.let { if (!it.isRecycled) pendingBitmap = it }
         }
@@ -37,6 +44,7 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
         override fun onSurfaceChanged(g: GL10?, width: Int, height: Int) { viewW = width; viewH = height }
 
         override fun onDrawFrame(g: GL10?) {
+            if (clearRequested) { clearRequested = false; hasFrame = false; pendingBitmap = null; lastUploaded = null }
             pendingBitmap?.let { b ->
                 pendingBitmap = null
                 if (!b.isRecycled) {
@@ -51,7 +59,7 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
             }
             GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0)
             GLES20.glViewport(0, 0, viewW, viewH)
-            GLES20.glClearColor(0f, 0f, 0f, 1f)
+            GLES20.glClearColor(0f, 0f, 0f, if (translucent && !hasFrame) 0f else 1f)
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT)
             // never let a GL error on this thread close the app (it would crash the whole process)
             if (hasFrame) try { gl.draw(tex, texW, texH, viewW, viewH, params) } catch (e: Throwable) {
@@ -67,6 +75,10 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
 
     init {
         setEGLContextClientVersion(2)
+        if (translucent) {
+            setEGLConfigChooser(8, 8, 8, 8, 0, 0)
+            holder.setFormat(android.graphics.PixelFormat.TRANSLUCENT)
+        }
         setZOrderMediaOverlay(true) // above the ExoPlayer surface, below the Compose overlays
         preserveEGLContextOnPause = true
         setRenderer(r)
@@ -74,8 +86,17 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
     }
 
     fun setFrame(b: Bitmap?) {
-        if (b == null || b === lastUploaded) return
+        if (b == null) return
+        if (clearRequested) { clearRequested = false; lastUploaded = null }
+        if (b === lastUploaded) return
         pendingBitmap = b
+        requestRender()
+    }
+
+    /** Back to transparent (bridge finished, the live video shows again). */
+    fun clearFrame() {
+        pendingBitmap = null
+        clearRequested = true
         requestRender()
     }
 

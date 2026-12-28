@@ -164,6 +164,18 @@ fun HomeScreen(vm: EditorViewModel, tvm: com.dk.videoeditor.thumb.ThumbViewModel
 @Composable
 private fun ProjectRow(vm: EditorViewModel, s: ProjectSummary, first: Boolean, onDelete: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
+    var renaming by remember { mutableStateOf(false) }
+    if (renaming) {
+        var name by remember(s.id) { mutableStateOf(s.title) }
+        AlertDialog(
+            onDismissRequest = { renaming = false },
+            title = { Text("Rename project") },
+            text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text("Name") }) },
+            confirmButton = { TextButton(onClick = { vm.renameProject(s.id, name); renaming = false }) { Text("Save", color = DkColors.Yellow) } },
+            dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } },
+            containerColor = DkColors.Panel,
+        )
+    }
     val thumb by produceState<ImageBitmap?>(null, s.thumbUri) {
         value = s.thumbUri?.let { vm.thumbs.get(it, 0, 160)?.asImageBitmap() }
     }
@@ -187,6 +199,7 @@ private fun ProjectRow(vm: EditorViewModel, s: ProjectSummary, first: Boolean, o
             IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, "More", tint = DkColors.Text) }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text("Open") }, onClick = { menu = false; vm.openProject(s.id) })
+                DropdownMenuItem(text = { Text("Rename") }, onClick = { menu = false; renaming = true })
                 DropdownMenuItem(text = { Text("Duplicate") }, onClick = { menu = false; vm.duplicateProject(s.id) })
                 DropdownMenuItem(text = { Text("Delete", color = DkColors.Danger) }, onClick = { menu = false; onDelete() })
             }

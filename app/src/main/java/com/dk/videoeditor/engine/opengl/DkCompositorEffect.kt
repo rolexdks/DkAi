@@ -40,6 +40,31 @@ object PreviewFrameClock {
     @Volatile var lastFrameAt = 0L
 }
 
+/**
+ * Every shader the current project can need (its transitions, its effects, the bokeh engine).
+ * The preview controller fills it on every project change; each GL renderer compiles the whole
+ * list when its pipeline starts ([DkGlRenderer.warmUp]) and picks up new entries right after an
+ * edit, so a program is never compiled on the frame where a cut / effect starts.
+ */
+object ShaderWarmup {
+    data class Wanted(val transitions: Set<Int> = emptySet(), val effects: Set<String> = emptySet(), val bokeh: Boolean = false)
+    @Volatile var wanted: Wanted = Wanted()
+        private set
+    @Volatile var version = 0
+        private set
+
+    fun set(w: Wanted) {
+        if (w == wanted) return
+        wanted = w; version++
+    }
+
+    fun from(p: com.dk.videoeditor.model.Project): Wanted = Wanted(
+        transitions = p.clips.dropLast(1).map { it.transition }.filter { it != TransitionType.NONE }.map { it.id }.toSet(),
+        effects = p.adjustments.mapNotNull { it.effectId }.filter { it != com.dk.videoeditor.engine.effects.BuiltinEffects.BOKEH }.toSet(),
+        bokeh = p.adjustments.any { it.effectId == com.dk.videoeditor.engine.effects.BuiltinEffects.BOKEH },
+    )
+}
+
 class DkGlRenderer {
 
     /** Neighbour-frame lookup for cut transitions. */
@@ -71,9 +96,44 @@ class DkGlRenderer {
 
     fun ensureProgram() { if (program == 0) program = buildProgram() }
 
+    private var warmedVersion = -1
+
+    /**
+     * Compiles every program in [ShaderWarmup] that is not compiled yet: the base grade shader, each
+     * transition of the project, each effect (e.g. Focus In) and the bokeh passes. With [all] = false only
+     * one program is compiled per call (spreads the cost over frames after an edit) and nothing is done
+     * while a transition is on screen. Returns true when everything is ready.
+     */
+    fun warmUp(all: Boolean = true, inTransition: Boolean = false): Boolean {
+        val v = ShaderWarmup.version
+        if (v == warmedVersion) return true
+        if (!all && inTransition) return false
+        ensureProgram()
+        val w = ShaderWarmup.wanted
+        var budget = if (all) Int.MAX_VALUE else 1
+        for (id in w.transitions) {
+            if (id in trPrograms) continue
+            if (budget-- <= 0) return false
+            transitionProgram(id)
+        }
+        for (id in w.effects) {
+            if (id in fxPrograms) continue
+            if (com.dk.videoeditor.engine.effects.EffectLibrary.code(id) == null) continue // not downloaded yet
+            if (budget-- <= 0) return false
+            fxProgram(id)
+        }
+        if (w.bokeh && !bokehFailed && (bokehPreProg == 0 || bokehBlurProg == 0 || bokehCompProg == 0)) {
+            if (budget-- <= 0) return false
+            bokehReady()
+        }
+        GLES20.glUseProgram(0)
+        warmedVersion = v
+        return true
+    }
+
     /** Forget GL handles after the EGL context was lost (GLSurfaceView recreation). */
     fun resetContext() {
-        program = 0; lutTex = 0; lutKey = null; locs.clear(); lut3Tex.clear()
+        program = 0; lutTex = 0; lutKey = null; locs.clear(); lut3Tex.clear(); warmedVersion = -1
         trProgram = 0; trLocs.clear(); trPrograms.clear(); trType = -1; fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
         otherTex = 0; otherKey = null; otherBmp = null
         fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
@@ -167,6 +227,8 @@ class DkGlRenderer {
     /** Draws [inputTexId] (GL y-up texture of size inW x inH) into the bound framebuffer of size outW x outH. */
     fun draw(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
         PreviewFrameClock.lastFrameAt = android.os.SystemClock.elapsedRealtime()
+        // a project edit added a transition / effect: compile it now (one per frame), long before its cut
+        if (ShaderWarmup.version != warmedVersion) runCatching { warmUp(all = false, inTransition = fp.transition != null) }
         val fx = if (fp.visible) fp.effects else emptyList()
         if (fx.isEmpty()) { drawBase(inputTexId, inW, inH, outW, outH, fp); return }
         // the bokeh engine has its own two passes (program id -1); falls back to the simple lens blur
@@ -666,6 +728,8 @@ class DkCompositorProgram(
         inW = inputWidth
         inH = inputHeight
         renderer.ensureProgram()
+        // pipeline start: compile every transition / effect shader of the project before the first frame
+        runCatching { renderer.warmUp(all = true) }
         return Size(outW, outH)
     }
 

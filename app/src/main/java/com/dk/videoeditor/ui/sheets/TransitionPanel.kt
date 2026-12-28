@@ -75,31 +75,71 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
     )
     val t = LocalTransitionThumbTime.current ?: animT
     val effective = FrameParams.transitionLength(p, i)
-    ToolPanel("Transition", onDone) {
-        val cuts = p.clips.size - 1
-        Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            androidx.compose.material3.IconButton(onClick = { vm.goToCut(i - 1) }, enabled = i > 0) {
+    val compact = com.dk.videoeditor.ui.isCompactWidth()
+    val cuts = p.clips.size - 1
+    ToolPanel(
+        "Transition", onDone,
+        // more than one cut: small previous / next arrows in the title bar (no extra text rows)
+        actions = {
+            if (cuts > 1) {
+            androidx.compose.material3.IconButton(onClick = { vm.goToCut(i - 1) }, enabled = i > 0, modifier = Modifier.size(36.dp)) {
                 androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.ChevronLeft, "Previous cut", tint = if (i > 0) DkColors.Text else DkColors.Panel3)
             }
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Cut ${i + 1} of $cuts  (clip ${i + 1} → ${i + 2})", color = DkColors.Text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                Text(
-                    if (c.transition == TransitionType.NONE) "No transition"
-                    else "${c.transition.label} · ${String.format("%.1fs", c.transitionMs / 1000f)} · ${c.transitionEasing.label}",
-                    color = DkColors.TextDim, fontSize = 11.sp,
-                )
-            }
-            androidx.compose.material3.IconButton(onClick = { vm.goToCut(i + 1) }, enabled = i < cuts - 1) {
+            androidx.compose.material3.IconButton(onClick = { vm.goToCut(i + 1) }, enabled = i < cuts - 1, modifier = Modifier.size(36.dp)) {
                 androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.ChevronRight, "Next cut", tint = if (i < cuts - 1) DkColors.Text else DkColors.Panel3)
             }
+            }
+        },
+    ) {
+        var group by remember { mutableStateOf("सभी") }
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        LaunchedEffect(Unit) { if (thumbAtlas == null) thumbAtlas = loadThumbAtlas(ctx) }
+        // 1) category pills right under the title
+        ChipRow {
+            TransitionType.GROUPS.forEach { g ->
+                val n = TransitionType.entries.count { it != TransitionType.NONE && it.inGroup(g) }
+                Chip(if (compact) "$g $n" else "$g ($n)", group == g, compact = compact) { group = g }
+            }
         }
+        // 2) the thumbnail grid
+        val shown = TransitionType.entries.filter { it == TransitionType.NONE || it.inGroup(group) }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val cols = (maxWidth / (if (compact) 72.dp else 84.dp)).toInt().coerceIn(3, 10)
+            Column {
+                shown.chunked(cols).forEach { row ->
+                    Row(Modifier.fillMaxWidth().padding(bottom = if (compact) 4.dp else 8.dp)) {
+                        row.forEach { type ->
+                            val sel = c.transition == type
+                            Column(
+                                Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable { vm.setTransition(i, type) }.padding(if (compact) 2.dp else 3.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Box(
+                                    Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(8.dp)).background(Color.Black)
+                                        .border(if (sel) 2.dp else 1.dp, if (sel) DkColors.Yellow else DkColors.Panel3, RoundedCornerShape(8.dp)),
+                                ) {
+                                    Canvas(Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp))) { drawTransitionThumb(type, c.transitionEasing.apply(t)) }
+                                }
+                                Text(
+                                    type.label, fontSize = if (compact) 10.sp else 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+                                    color = if (sel) DkColors.Yellow else DkColors.Text, fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Normal,
+                                    modifier = Modifier.padding(top = if (compact) 2.dp else 4.dp),
+                                )
+                            }
+                        }
+                        repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            }
+        }
+        // 3) settings of the chosen transition, below the grid (duration, easing, preview / apply to all)
         if (c.transition != TransitionType.NONE) {
             DkSlider(
                 "Duration", c.transitionMs / 1000f, 0.2f..2.0f, format = { String.format("%.1fs", it) },
                 onChange = { vm.setTransitionMs(i, (it * 1000).toLong(), live = true) },
                 onEnd = { vm.endLive(); vm.previewTransition(i) },
             )
-            Text("Easing (this cut only)", color = DkColors.Text, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp, bottom = 4.dp))
+            Text("Easing", color = DkColors.Text, fontSize = 13.sp, modifier = Modifier.padding(top = 2.dp, bottom = 4.dp))
             Row(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
                 com.dk.videoeditor.model.TransitionEasing.entries.forEach { e ->
                     val sel = c.transitionEasing == e
@@ -135,48 +175,6 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 Chip("Remove", false) { vm.setTransition(i, TransitionType.NONE, preview = false) }
             }
             TransitionSoundSuggest(vm, i, c.transition)
-        } else {
-            Text("Pick an animation to play at this cut.", color = DkColors.TextDim, fontSize = 11.sp)
-        }
-        var group by remember { mutableStateOf("सभी") }
-        HindiInfo("दो क्लिप के बीच का एनिमेशन चुनें। 'ट्रेंडिंग' में Reels/Shorts वाले (व्हिप, फ्लैश ज़ूम, वेलोसिटी, शेक ज़ूम, ग्लिच ज़ूम, एनीमे स्पीड लाइन्स); 'बेसिक' (डिसॉल्व / डिप), 'कैमरा' (क्रैश ज़ूम, पुल, स्पिन, पुश, इम्पैक्ट), 'ब्लर', 'ग्लिच', 'लाइट' (फ़ायर/पेपर बर्न, स्मोक), 'कार्टून', '2D' (वाइप, बार्न डोर, ब्रश, फटा कागज़, पर्दा), '3D' (ओरिगामी, शीशा टूटना), 'सोशल' (स्प्लिट स्क्रीन, स्लाइस, स्पीड रैम्प) अलग-अलग सेक्शन में हैं। ऊपर ↕ बटन से पूरी स्क्रीन पर खोलें। ट्रांज़िशन लगाने के बाद नीचे 'साउंड सुझाव' से मैचिंग साउंड / म्यूज़िक सुनें और + से जोड़ें।")
-        val ctx = androidx.compose.ui.platform.LocalContext.current
-        LaunchedEffect(Unit) { if (thumbAtlas == null) thumbAtlas = loadThumbAtlas(ctx) }
-        ChipRow {
-            TransitionType.GROUPS.forEach { g ->
-                val n = TransitionType.entries.count { it != TransitionType.NONE && it.inGroup(g) }
-                Chip("$g ($n)", group == g) { group = g }
-            }
-        }
-        val shown = TransitionType.entries.filter { it == TransitionType.NONE || it.inGroup(group) }
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val cols = (maxWidth / 84.dp).toInt().coerceIn(3, 10)
-            Column {
-                shown.chunked(cols).forEach { row ->
-                    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-                        row.forEach { type ->
-                            val sel = c.transition == type
-                            Column(
-                                Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable { vm.setTransition(i, type) }.padding(3.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                Box(
-                                    Modifier.fillMaxWidth().aspectRatio(16f / 10f).clip(RoundedCornerShape(8.dp)).background(Color.Black)
-                                        .border(if (sel) 2.dp else 1.dp, if (sel) DkColors.Yellow else DkColors.Panel3, RoundedCornerShape(8.dp)),
-                                ) {
-                                    Canvas(Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp))) { drawTransitionThumb(type, c.transitionEasing.apply(t)) }
-                                }
-                                Text(
-                                    type.label, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
-                                    color = if (sel) DkColors.Yellow else DkColors.Text, fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Normal,
-                                    modifier = Modifier.padding(top = 4.dp),
-                                )
-                            }
-                        }
-                        repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
-                    }
-                }
-            }
         }
     }
 }

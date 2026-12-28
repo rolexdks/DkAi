@@ -143,6 +143,15 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteProject(id: String) { viewModelScope.launch(Dispatchers.IO) { store.delete(id); projects = store.list() } }
     fun duplicateProject(id: String) { viewModelScope.launch(Dispatchers.IO) { store.duplicate(id); projects = store.list() } }
+    /** Rename from the Home / Projects screen (the editor top bar has no title any more). */
+    fun renameProject(id: String, title: String) {
+        val t = title.trim().take(60).ifBlank { "New project" }
+        if (project.id == id) project = project.copy(title = t)
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { store.load(id)?.let { store.save(it.copy(title = t)) } }
+            projects = store.list()
+        }
+    }
 
     fun saveNow() {
         val p = project

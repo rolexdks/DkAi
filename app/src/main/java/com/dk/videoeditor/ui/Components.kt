@@ -55,6 +55,10 @@ fun ToolRow(content: @Composable RowScope.() -> Unit) {
     )
 }
 
+/** Phone / compact width (tablets and landscape keep the roomy sizes). */
+@Composable
+fun isCompactWidth(): Boolean = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 600
+
 /** Panel that replaces the timeline area while a tool is open (preview stays visible). */
 /** (expanded, toggle) for the editor's bottom tool panel: big lists can open over the whole lower screen. */
 val LocalPanelExpand = androidx.compose.runtime.staticCompositionLocalOf<Pair<Boolean, () -> Unit>?> { null }
@@ -67,26 +71,35 @@ fun ToolPanel(
     leading: (@Composable () -> Unit)? = null,
     onClose: (() -> Unit)? = null,
     scroll: Boolean = true,
+    /** Small extra buttons in the title bar (before expand / done). */
+    actions: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // phones: a tight title bar so the panel content (grids of effects / transitions) gets the room
+    val compact = isCompactWidth()
+    val btn = if (compact) Modifier.size(36.dp) else Modifier
     // fills the whole area below the video (no half-empty black part)
     Column(modifier.fillMaxWidth().fillMaxHeight().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (onClose != null) IconButton(onClick = onClose) { Icon(Icons.Default.Close, "Close", tint = DkColors.Text) }
+        Row(Modifier.fillMaxWidth().padding(horizontal = if (compact) 4.dp else 8.dp, vertical = if (compact) 0.dp else 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (onClose != null) IconButton(onClick = onClose, modifier = btn) { Icon(Icons.Default.Close, "Close", tint = DkColors.Text) }
             leading?.invoke()
-            Text(title, color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, modifier = Modifier.weight(1f).padding(start = 6.dp))
+            Text(
+                title, color = DkColors.Text, fontWeight = FontWeight.SemiBold, fontSize = if (compact) 14.sp else 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(start = 6.dp),
+            )
+            actions?.invoke(this)
             LocalPanelExpand.current?.let { (expanded, toggle) ->
-                IconButton(onClick = toggle) {
+                IconButton(onClick = toggle, modifier = btn) {
                     Icon(if (expanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp, if (expanded) "छोटा करें" else "पूरा खोलें", tint = DkColors.Text)
                 }
             }
-            IconButton(onClick = onDone) { Icon(Icons.Default.Check, "Done", tint = DkColors.Yellow) }
+            IconButton(onClick = onDone, modifier = btn) { Icon(Icons.Default.Check, "Done", tint = DkColors.Yellow) }
         }
         // The panel area has a bounded height (it replaces the timeline), extra content scrolls.
         Column(
             Modifier.weight(1f).fillMaxWidth()
                 .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
-                .padding(horizontal = 14.dp).padding(bottom = 10.dp),
+                .padding(horizontal = if (compact) 8.dp else 14.dp).padding(bottom = if (compact) 4.dp else 10.dp),
             content = content,
         )
     }
@@ -127,15 +140,16 @@ fun DkSlider(
 }
 
 @Composable
-fun Chip(label: String, selected: Boolean, onClick: () -> Unit) {
+fun Chip(label: String, selected: Boolean, compact: Boolean = false, onClick: () -> Unit) {
+    // compact = category pills on phones (tight, so more of the grid below stays visible)
     Box(
         Modifier
-            .padding(end = 8.dp, bottom = 6.dp)
+            .padding(end = if (compact) 6.dp else 8.dp, bottom = if (compact) 4.dp else 6.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(if (selected) DkColors.Text else DkColors.Panel2)
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-    ) { Text(label, color = if (selected) Color.Black else DkColors.Text, fontSize = 13.sp) }
+            .padding(horizontal = if (compact) 10.dp else 14.dp, vertical = if (compact) 4.dp else 7.dp),
+    ) { Text(label, color = if (selected) Color.Black else DkColors.Text, fontSize = if (compact) 12.sp else 13.sp, maxLines = 1) }
 }
 
 @Composable
