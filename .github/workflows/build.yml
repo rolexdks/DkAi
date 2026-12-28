@@ -37,6 +37,9 @@ jobs:
             echo "::warning::DK_KEYSTORE_BASE64 secret is not set. APK is signed with a temporary debug key and in-app updates will NOT install over it."
           fi
 
+      - name: FFmpeg for Voice Studio
+        uses: ./.github/actions/dk-ffmpeg
+
       - name: Unit tests
         run: gradle :app:testDebugUnitTest --no-daemon
 

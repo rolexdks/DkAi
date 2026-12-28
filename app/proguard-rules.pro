@@ -23,3 +23,8 @@
 # ONNX Runtime (HD background remover) uses JNI
 -keep class ai.onnxruntime.** { *; }
 -dontwarn ai.onnxruntime.**
+
+# DK Voice Studio project JSON (kotlinx.serialization)
+-keep class com.dk.videoeditor.voice.VoiceProject { *; }
+-keep class com.dk.videoeditor.voice.VoiceSource { *; }
+-keep class com.dk.videoeditor.voice.VoiceClip { *; }

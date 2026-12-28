@@ -21,6 +21,10 @@ fun DkApp(vm: EditorViewModel, tvm: ThumbViewModel) {
         tvm.open -> ThumbScreen(tvm)
         vm.inEditor -> EditorScreen(vm)
         settings -> SettingsScreen(onBack = { settings = false })
+        com.dk.videoeditor.voice.VoiceNav.open -> {
+            val voice: com.dk.videoeditor.voice.VoiceStudioViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
+            VoiceStudioScreen(voice, onBack = { com.dk.videoeditor.voice.VoiceNav.open = false })
+        }
         DownloaderNav.open -> DownloaderScreen(onBack = { DownloaderNav.open = false }, onEdit = { vm.pendingShare = listOf(it) })
         else -> HomeScreen(vm, tvm, onSettings = { settings = true })
     }

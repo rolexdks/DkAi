@@ -1,0 +1,46 @@
+name: DK FFmpeg (audio only, LGPL)
+description: Builds (or restores from cache) the audio-only FFmpeg program for DK Voice Studio and puts it into the APK's jniLibs. Also gives a host build for the unit tests (DK_FFMPEG).
+runs:
+  using: composite
+  steps:
+    - name: Cache FFmpeg build
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ${{ runner.temp }}/dkff
+        key: dkff-${{ hashFiles('tools/ffmpeg/build_ffmpeg.sh') }}-v1
+
+    - name: Build FFmpeg (host + 3 Android ABIs)
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
+        WORK: ${{ runner.temp }}/dkff-work
+      run: |
+        set -euo pipefail
+        sudo apt-get install -y -qq nasm >/dev/null || true
+        OUT="$RUNNER_TEMP/dkff"
+        # host first (also downloads the sources once)
+        bash tools/ffmpeg/build_ffmpeg.sh host "$OUT/host"
+        pids=()
+        for abi in arm64-v8a armeabi-v7a x86_64; do
+          bash tools/ffmpeg/build_ffmpeg.sh "$abi" "$OUT/$abi" > "$RUNNER_TEMP/ff-$abi.log" 2>&1 & pids+=($!)
+        done
+        fail=0
+        for i in "${!pids[@]}"; do wait "${pids[$i]}" || fail=1; done
+        for abi in arm64-v8a armeabi-v7a x86_64; do echo "== $abi"; tail -5 "$RUNNER_TEMP/ff-$abi.log"; done
+        [ "$fail" = 0 ]
+
+    - name: Put FFmpeg into the APK
+      shell: bash
+      run: |
+        set -euo pipefail
+        OUT="$RUNNER_TEMP/dkff"
+        for abi in arm64-v8a armeabi-v7a x86_64; do
+          test -s "$OUT/$abi/libdkffmpeg.so"
+          mkdir -p "app/src/main/jniLibs/$abi"
+          cp "$OUT/$abi/libdkffmpeg.so" "app/src/main/jniLibs/$abi/"
+        done
+        ls -l app/src/main/jniLibs/*/libdkffmpeg.so
+        "$OUT/host/ffmpeg" -hide_banner -version | head -1
+        echo "DK_FFMPEG=$OUT/host/ffmpeg" >> "$GITHUB_ENV"

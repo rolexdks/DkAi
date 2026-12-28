@@ -22,6 +22,9 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: FFmpeg for Voice Studio
+        uses: ./.github/actions/dk-ffmpeg
+
       - name: Build test APKs
         run: gradle :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
       - name: Run on emulator (downloaded ONNX engine + selfie model)
