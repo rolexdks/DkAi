@@ -178,6 +178,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
     BoxWithConstraints(Modifier.fillMaxSize().background(DkColors.Bg).systemBarsPadding().imePadding()) {
         val landscape = maxWidth > maxHeight
         val h = maxHeight
+        val w = maxWidth
         when {
             fullscreen -> Column(Modifier.fillMaxSize()) {
                 preview(Modifier.weight(1f).fillMaxWidth())
@@ -203,7 +204,7 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
                 PlaybackRow(vm, onFullscreen = if (landscape) ({ fullscreen = true }) else null)
                 val big = panel == Panel.TRANSITION || panel == Panel.FX_LIBRARY || panel == Panel.TEXT || panel == Panel.FILTERS || panel == Panel.BACKGROUND || panel == Panel.EYE_CONTACT || panel == Panel.FACE_TRACK || panel == Panel.TEMPLATES || panel == Panel.LUT
                 // phones: the video keeps the exact same height when a tool opens; the tool takes the timeline's place
-                val phone = !landscape && maxWidth < 600.dp
+                val phone = !landscape && w < 600.dp
                 val bottomH = if (panelOpen && panelExpanded) h * 0.86f
                     else if (phone) h * 0.40f
                     else if (panelOpen) h * (if (landscape) 0.5f else if (big) 0.66f else if (panel == Panel.ADJUST || panel == Panel.CROP) 0.60f else 0.46f)

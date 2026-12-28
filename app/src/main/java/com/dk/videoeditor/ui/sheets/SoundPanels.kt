@@ -121,7 +121,7 @@ private fun SoundBrowser(vm: EditorViewModel, music: Boolean, onImport: () -> Un
         }
         Spacer(Modifier.height(6.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            item { Chip("+ Import", false, onImport) }
+            item { Chip("+ Import", false, onClick = onImport) }
             items(cats, key = { it }) { c -> Chip(if (c == ALL) "All · सभी" else "$c · ${SoundLibrary.label(c)}", cat == c) { cat = c } }
         }
         Spacer(Modifier.height(4.dp))
