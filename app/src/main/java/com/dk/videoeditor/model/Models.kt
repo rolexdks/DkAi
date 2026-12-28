@@ -290,6 +290,7 @@ enum class TextMotion(val label: String) {
     ZOOM_BLUR("Zoom blur"), WAVE_IN("Wave in"), SHUTTER("Shutter"),
     LIGHT_WIPE("Light wipe"), FLASH_IN("Flash"), FOCUS_PULL("Focus pull"), TRACK_IN("Tracking"), EPIC_RISE("Epic rise"),
     SLAM("Slam"), CHROMA("Chroma split"), CURTAIN("Curtain"), BLOOM("Bloom"),
+    RANDOM_LETTERS("Random letters"), WORDS("Word by word"), LETTER_BOUNCE("Letter bounce"), MASK_RISE("Mask rise"),
 }
 
 /** Light that plays on / around the text (cinematic lighting). [hi] = Hindi name for the UI. */
@@ -308,6 +309,7 @@ enum class TextLoop(val label: String) {
     NONE("None"), PULSE("Pulse"), HEARTBEAT("Heartbeat"), BREATHE("Breathe"), FLOAT("Float"),
     WIGGLE("Wiggle"), SWAY("Sway"), SHAKE("Shake"), BLINK("Blink"), WAVE("Wave"), SHIMMER("Shimmer"),
     ROTATE("Rotate"), JELLY("Jelly"), BOUNCE("Bounce"), SWING3D("3D swing"), GLITCH("Glitch"), ZOOM("Slow zoom"), TILT("Tilt"),
+    CREDITS("End credits roll"), TICKER("News ticker"), SPIN3D("3D spin"),
 }
 @Serializable
 enum class TextAlign(val label: String) { LEFT("Left"), CENTER("Center"), RIGHT("Right") }
