@@ -461,10 +461,14 @@ data class AdjustmentLayer(
     val maskFps: Float = 12f,
     val maskCount: Int = 0,
     val maskStartMs: Long = 0,
+    /** Where the effect shows: 0 = whole frame, 1 = only background (person kept clean), 2 = only on the body. */
+    val area: Int = 0,
+    /** Effect opacity 0..1 (mix with the original). */
+    val opacity: Float = 1f,
 ) {
     val endMs get() = startMs + durationMs
     val isEffect get() = effectId != null
-    val needsMask get() = effectCategory == "body"
+    val needsMask get() = effectCategory == "body" || area != 0
     /** Body masks cover the whole layer (false after it was moved / extended). */
     val masksValid get() = maskDir != null && maskCount > 0 && maskStartMs <= startMs + 50 && maskStartMs + (maskCount * 1000 / maskFps).toLong() >= endMs - 200
 }

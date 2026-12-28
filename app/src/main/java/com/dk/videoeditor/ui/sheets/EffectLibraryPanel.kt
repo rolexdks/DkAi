@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BlurCircular
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.CircularProgressIndicator
@@ -37,11 +38,14 @@ import com.dk.videoeditor.ui.theme.DkColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+/** Effect area labels: index = AdjustmentLayer.area */
+private val AREAS = listOf("पूरा", "बैकग्राउंड", "बॉडी")
+
 private val TABS = listOf("video" to "Video effects", "body" to "Body effects", "photo" to "Photo effects")
 
 /** CapCut-style effects library: Video / Body / Photo tabs, downloaded from the internet on tap. */
 @Composable
-fun EffectLibraryPanel(vm: EditorViewModel, onDone: () -> Unit) {
+fun EffectLibraryPanel(vm: EditorViewModel, onBgBlur: () -> Unit = {}, onDone: () -> Unit) {
     val all by EffectLibrary.catalog.collectAsState()
     val installed by EffectLibrary.installed.collectAsState()
     val downloading by EffectLibrary.downloading.collectAsState()
@@ -64,6 +68,26 @@ fun EffectLibraryPanel(vm: EditorViewModel, onDone: () -> Unit) {
                     Text(label, color = if (tab == id) DkColors.Text else DkColors.TextDim, fontSize = 13.sp, fontWeight = if (tab == id) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
                     Text(if (n > 0) "$n" else " ", color = DkColors.TextDim, fontSize = 10.sp)
                     Box(Modifier.padding(top = 2.dp).width(28.dp).height(2.dp).background(if (tab == id) DkColors.Yellow else Color.Transparent))
+                }
+            }
+        }
+        // one tap DSLR background blur (built in, works offline) + where new effects go
+        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier.clip(RoundedCornerShape(14.dp)).background(DkColors.Yellow).clickable { onBgBlur() }.padding(horizontal = 10.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Default.BlurCircular, null, tint = Color.Black, modifier = Modifier.size(16.dp))
+                Text(" बैकग्राउंड ब्लर (DSLR)", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            }
+            if (tab != "body") {
+                Text("  कहाँ:", color = DkColors.TextDim, fontSize = 11.sp)
+                AREAS.forEachIndexed { i, label ->
+                    Box(
+                        Modifier.padding(start = 4.dp).clip(RoundedCornerShape(12.dp)).background(if (vm.fxArea == i) DkColors.Panel3 else DkColors.Panel2)
+                            .border(1.dp, if (vm.fxArea == i) DkColors.Yellow else Color.Transparent, RoundedCornerShape(12.dp))
+                            .clickable { vm.fxArea = i }.padding(horizontal = 8.dp, vertical = 5.dp),
+                    ) { Text(label, color = DkColors.Text, fontSize = 11.sp, maxLines = 1) }
                 }
             }
         }
@@ -166,12 +190,24 @@ fun EffectEditPanel(vm: EditorViewModel, onDone: () -> Unit, onReplace: () -> Un
     val fx = vm.selectedEffect()
     if (fx == null) { ToolPanel("Effect", onDone) { Text("Select an effect on the timeline", color = DkColors.TextDim) }; return }
     ToolPanel(fx.name, onDone) {
-        DkSlider("Intensity", fx.intensity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(intensity = v / 100f) } }, onEnd = { vm.endLive() })
-        DkSlider("Speed", fx.speed, 0.25f..3f, format = { "%.2fx".format(it) }, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(speed = v) } }, onEnd = { vm.endLive() })
+        val bgBlur = fx.effectId == com.dk.videoeditor.engine.effects.BuiltinEffects.BG_BLUR
+        DkSlider(if (bgBlur) "ब्लर कितना" else "Intensity", fx.intensity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(intensity = v / 100f) } }, onEnd = { vm.endLive() })
+        DkSlider("Opacity", fx.opacity * 100f, 0f..100f, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(opacity = v / 100f) } }, onEnd = { vm.endLive() })
+        if (!bgBlur) DkSlider("Speed", fx.speed, 0.25f..3f, format = { "%.2fx".format(it) }, onChange = { v -> vm.updateAdjustment(fx.id, liveOnly = true) { it.copy(speed = v) } }, onEnd = { vm.endLive() })
+        if (!bgBlur && fx.effectCategory != "body") {
+            Text("कहाँ लगाएँ", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+            ChipRow {
+                AREAS.forEachIndexed { i, label ->
+                    Chip(when (i) { 0 -> "पूरा वीडियो"; 1 -> "सिर्फ़ बैकग्राउंड"; else -> "सिर्फ़ बॉडी" }, fx.area == i) {
+                        vm.updateAdjustment(fx.id) { it.copy(area = i) }
+                    }
+                }
+            }
+        }
         ChipRow {
             Chip("Replace effect", false) { vm.fxReplaceId = fx.id; onReplace() }
             if (fx.needsMask) Chip("Re-track body", false) { vm.retrackEffect(fx.id) }
-            Chip("Reset", false) { vm.updateAdjustment(fx.id) { it.copy(intensity = 0.8f, speed = 1f) } }
+            Chip("Reset", false) { vm.updateAdjustment(fx.id) { it.copy(intensity = if (bgBlur) 0.55f else 0.8f, speed = 1f, opacity = 1f) } }
         }
         if (fx.needsMask) {
             val p = vm.fxTracking[fx.id]

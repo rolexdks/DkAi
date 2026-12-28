@@ -199,7 +199,7 @@ class DkGlRenderer {
         fxPrograms[id]?.let { return if (it == 0) null else it }
         val code = com.dk.videoeditor.engine.effects.EffectLibrary.code(id) ?: return null
         val p = try {
-            link(com.dk.videoeditor.engine.effects.EffectPrelude.CODE + "\n" + code + "\nvoid main() { gl_FragColor = vec4(clamp(fx(vUv), 0.0, 1.0), 1.0); }\n")
+            link(com.dk.videoeditor.engine.effects.EffectPrelude.CODE + "\n" + code + FX_MAIN)
         } catch (t: Throwable) {
             com.dk.videoeditor.engine.effects.EffectLibrary.broken += id
             0
@@ -258,6 +258,8 @@ class DkGlRenderer {
         GLES20.glUniform1f(l("uTime"), a.timeSec)
         GLES20.glUniform1f(l("uK"), a.k)
         GLES20.glUniform1f(l("uProg"), a.progress)
+        GLES20.glUniform1f(l("uArea"), a.area.toFloat())
+        GLES20.glUniform1f(l("uMix"), a.mix)
         // clip geometry (same as drawCore) so body() maps output pixels to the source mask
         val c = fp.crop
         val cw = (inW * (c.right - c.left)).coerceAtLeast(1f)
@@ -307,7 +309,7 @@ class DkGlRenderer {
         GLES20.glViewport(vp[0], vp[1], vp[2], vp[3])
         val from = if (tr.liveIsFrom) fboTex[0] else fboTex[1]
         val to = if (tr.liveIsFrom) fboTex[1] else fboTex[0]
-        drawTransition(from, to, tr, outW, outH)
+        if (!drawTransition(from, to, tr, outW, outH)) drawCore(inputTexId, inW, inH, outW, outH, fp)
     }
 
     private fun ensureFbos(w: Int, h: Int) {
@@ -348,12 +350,19 @@ class DkGlRenderer {
         return otherTex
     }
 
-    private fun drawTransition(from: Int, to: Int, tr: TransitionInfo, outW: Int, outH: Int) {
+    private fun drawTransition(from: Int, to: Int, tr: TransitionInfo, outW: Int, outH: Int): Boolean {
         val id = tr.type.id
         if (trType != id || trProgram == 0) {
-            trProgram = trPrograms.getOrPut(id) { link(TransitionShader.forType(id)) }
+            // a shader the phone's GPU cannot compile must never crash the app: fall back to a plain dissolve
+            trProgram = trPrograms.getOrPut(id) {
+                runCatching { link(TransitionShader.forType(id)) }.getOrElse { e ->
+                    android.util.Log.w("DkTransition", "transition $id failed, using dissolve", e)
+                    runCatching { link(TransitionShader.forType(1)) }.getOrDefault(0)
+                }
+            }
             trType = id; trLocs.clear()
         }
+        if (trProgram == 0) return false
         fun l(n: String) = trLocs.getOrPut(n) { GLES20.glGetUniformLocation(trProgram, n) }
         GLES20.glUseProgram(trProgram)
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
@@ -372,6 +381,7 @@ class DkGlRenderer {
         GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
         GLES20.glDisableVertexAttribArray(aPos)
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+        return true
     }
 
     private fun drawCore(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
@@ -521,3 +531,25 @@ class DkCompositorProgram(
         renderer.release()
     }
 }
+
+/**
+ * Effect pass wrapper: [uMix] = opacity, [uArea] 0 whole / 1 background only / 2 body only (soft-edged body mask).
+ * Without a mask yet (still tracking) a background effect shows everywhere and a body effect not at all.
+ */
+private const val FX_MAIN = """
+uniform float uArea;
+uniform float uMix;
+float dkSoftBody(vec2 uv) {
+    vec2 d = 2.5 / uRes;
+    return (body(uv) * 2.0 + body(uv + vec2(d.x, 0.0)) + body(uv - vec2(d.x, 0.0)) + body(uv + vec2(0.0, d.y)) + body(uv - vec2(0.0, d.y))) / 6.0;
+}
+void main() {
+    vec3 f = clamp(fx(vUv), 0.0, 1.0);
+    float w = uMix;
+    if (uArea > 0.5) {
+        float m = uHasMask > 0.5 ? dkSoftBody(vUv) : 0.0;
+        w *= uArea < 1.5 ? 1.0 - m : m;
+    }
+    gl_FragColor = vec4(mix(tex(vUv), f, clamp(w, 0.0, 1.0)), 1.0);
+}
+"""

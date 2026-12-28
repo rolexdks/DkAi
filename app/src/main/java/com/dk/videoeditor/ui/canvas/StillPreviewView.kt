@@ -53,7 +53,11 @@ class StillPreviewView(context: Context) : GLSurfaceView(context) {
             GLES20.glViewport(0, 0, viewW, viewH)
             GLES20.glClearColor(0f, 0f, 0f, 1f)
             GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT)
-            if (hasFrame) gl.draw(tex, texW, texH, viewW, viewH, params)
+            // never let a GL error on this thread close the app (it would crash the whole process)
+            if (hasFrame) try { gl.draw(tex, texW, texH, viewW, viewH, params) } catch (e: Throwable) {
+                android.util.Log.w("DkStill", "still draw failed", e)
+                runCatching { gl.draw(tex, texW, texH, viewW, viewH, params.copy(transition = null)) }
+            }
         }
     }
     @Volatile private var lastUploaded: Bitmap? = null

@@ -134,6 +134,7 @@ data class FrameParams(
                         id, it.intensity.coerceIn(0f, 1f), local / 1000f * it.speed,
                         (local.toFloat() / it.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f),
                         if (maskIdx >= 0) it.maskDir else null, maskIdx,
+                        it.area, it.opacity.coerceIn(0f, 1f),
                     ))
                     return@forEach
                 }
@@ -171,6 +172,9 @@ data class ActiveFx(
     val progress: Float,
     val maskDir: String?,
     val maskIndex: Int,
+    /** 0 = whole frame, 1 = background only, 2 = body only. */
+    val area: Int = 0,
+    val mix: Float = 1f,
 )
 
 /** A single source frame (used as the frozen side of a transition). */

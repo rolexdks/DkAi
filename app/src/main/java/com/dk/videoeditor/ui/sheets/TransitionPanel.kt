@@ -134,6 +134,7 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 Chip("Apply this to all cuts", false) { vm.applyTransitionToAll(i) }
                 Chip("Remove", false) { vm.setTransition(i, TransitionType.NONE, preview = false) }
             }
+            TransitionSoundSuggest(vm, i, c.transition)
         } else {
             Text("Pick an animation to play at this cut.", color = DkColors.TextDim, fontSize = 11.sp)
         }
@@ -197,6 +198,11 @@ private fun DrawScope.frame(b: Boolean, alpha: Float = 1f) {
 
 /** Lightweight CPU approximation of each GLSL transition, used for the animated picker tiles. */
 internal fun DrawScope.drawTransitionThumb(type: TransitionType, p: Float) {
+    if (size.width < 2f || size.height < 2f) return
+    try { drawTransitionThumbImpl(type, p) } catch (t: Throwable) { android.util.Log.w("DkTransition", "thumb $type", t) }
+}
+
+private fun DrawScope.drawTransitionThumbImpl(type: TransitionType, p: Float) {
     val q = p   // p is already eased by the cut's easing curve
     val r = 1f - abs(p * 2f - 1f)
     val w = size.width

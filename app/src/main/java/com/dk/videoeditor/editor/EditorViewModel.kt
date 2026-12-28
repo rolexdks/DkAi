@@ -353,6 +353,32 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun selectedEffect(): AdjustmentLayer? = selectedAdjustment()?.takeIf { it.isEffect }
 
+    /** Where new video / photo effects go: 0 = whole frame, 1 = background only, 2 = body only. */
+    var fxArea by mutableStateOf(0)
+
+    /**
+     * One tap DSLR / portrait background blur: the person stays sharp, everything behind gets a smooth lens blur.
+     * Covers the selected clip, else the whole video. Body tracking starts on its own (commit -> autoRetrack).
+     */
+    fun addBackgroundBlur() {
+        if (project.clips.isEmpty()) { toast("Add a video first"); return }
+        val bg = com.dk.videoeditor.engine.effects.BuiltinEffects.BG_BLUR
+        project.adjustments.firstOrNull { it.effectId == bg && playhead >= it.startMs && playhead < it.endMs }?.let {
+            selection = Selection.Adjustment(it.id); return
+        }
+        val ci = selectedClip()?.let { c -> project.clips.indexOfFirst { it.id == c.id } } ?: -1
+        val start = if (ci >= 0) project.clipStartMs(ci) else 0L
+        val dur = if (ci >= 0) project.clips[ci].durationMs else project.durationMs
+        val a = AdjustmentLayer(
+            name = "बैकग्राउंड ब्लर", startMs = start, durationMs = dur.coerceAtLeast(500), effectId = bg,
+            effectCategory = "body", intensity = 0.55f, area = 1,
+        )
+        val a2 = a.copy(lane = adjustLane(a.startMs, a.endMs))
+        commit(project.copy(adjustments = project.adjustments + a2))
+        selection = Selection.Adjustment(a2.id)
+        toast("बैकग्राउंड ब्लर लगा: व्यक्ति ढूँढा जा रहा है…")
+    }
+
     /** Adds a downloaded effect at the playhead (or replaces the effect of [fxReplaceId]). */
     fun addEffect(e: com.dk.videoeditor.engine.effects.EffectInfo) {
         val body = e.mask || e.category == "body"
@@ -367,7 +393,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         // inside the video: do not run past the end of the project (min 0.5 s)
         val end = project.durationMs
         val dur = if (end - t >= 500) minOf(e.ms, end - t) else e.ms
-        val a = AdjustmentLayer(name = e.name, startMs = t, durationMs = dur.coerceAtLeast(500), effectId = e.id, effectCategory = cat)
+        val a = AdjustmentLayer(name = e.name, startMs = t, durationMs = dur.coerceAtLeast(500), effectId = e.id, effectCategory = cat, area = if (body) 0 else fxArea)
         val a2 = a.copy(lane = adjustLane(a.startMs, a.endMs))
         commit(project.copy(adjustments = project.adjustments + a2))
         selection = Selection.Adjustment(a2.id)
@@ -1385,14 +1411,22 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Adds a downloaded library sound (SFX or background music) at the playhead. */
-    fun addLibrarySound(path: String, name: String, isSfx: Boolean) {
+    /**
+     * Adds a library sound at the playhead, or at [atMs]. [centerOnAt]: the middle of a short SFX lands on [atMs]
+     * (a whoosh peaks right on the cut). [select] = false keeps the current panel / selection (Transition panel).
+     */
+    fun addLibrarySound(path: String, name: String, isSfx: Boolean, atMs: Long? = null, centerOnAt: Boolean = false, select: Boolean = true) {
         viewModelScope.launch {
             val d = withContext(Dispatchers.IO) { probe(path).durationMs.takeIf { it > 0 } ?: PcmDecoder.durationMs(ctx, path) }
             if (d <= 0) { toast("Could not read this sound, please try again"); return@launch }
-            val a = AudioClip(uri = path, name = name, startMs = playhead, sourceDurationMs = d, isSfx = isSfx)
-            val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
+            val at = atMs ?: playhead
+            val start = (if (centerOnAt) at - minOf(d, 1200L) / 2 else at).coerceAtLeast(0)
+            val a = AudioClip(uri = path, name = name, startMs = start, sourceDurationMs = d, isSfx = isSfx)
+            // background music: not longer than the video
+            val a1 = if (!isSfx && atMs != null && project.durationMs > 1000 && d > project.durationMs - start) a.copy(trimEndMs = project.durationMs - start) else a
+            val a2 = a1.copy(lane = audioLane(a1.startMs, a1.endMs))
             commit(project.copy(audio = project.audio + a2))
-            selection = Selection.Audio(a2.id)
+            if (select) selection = Selection.Audio(a2.id)
             ensureWaveform(a2)
             toast(if (isSfx) "Sound effect added: $name" else "Music added: $name")
         }

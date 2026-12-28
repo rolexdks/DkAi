@@ -127,6 +127,7 @@ object EffectLibrary {
 
     /** GLSL body of an installed effect (null = not downloaded). Safe to call from the GL thread. */
     fun code(id: String): String? {
+        BuiltinEffects.code(id)?.let { return it }
         codes[id]?.let { return it }
         val f = dir?.let { File(it, "glsl/$id.glsl") } ?: return null
         if (!f.exists()) return null
@@ -135,6 +136,7 @@ object EffectLibrary {
 
     /** Downloads one effect. Returns true when it is ready to use. */
     suspend fun download(id: String): Boolean {
+        if (id in BuiltinEffects.ids) return true
         if (id in _installed.value && code(id) != null) return true
         val d = dir ?: return false
         _downloading.value = _downloading.value + id
