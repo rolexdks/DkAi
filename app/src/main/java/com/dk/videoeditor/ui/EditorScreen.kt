@@ -465,17 +465,18 @@ private fun SidePanel(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Un
         Triple("Adjust", Icons.Default.Tune, Panel.ADJUST),
     )
     Column(modifier.padding(start = 6.dp, end = 2.dp).clip(RoundedCornerShape(12.dp)).background(DkColors.Panel)) {
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        // five equal tabs (icon over label): all of them always visible, nothing scrolls away
+        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             tabs.forEach { (label, icon, target) ->
                 val on = panel == target
-                Row(
-                    Modifier.clip(RoundedCornerShape(14.dp)).background(if (on) DkColors.Yellow else DkColors.Panel2)
+                Column(
+                    Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (on) DkColors.Yellow else DkColors.Panel2)
                         .clickable { if (target == Panel.TRANSITION && vm.transitionCut < 0) vm.transitionCut = 0; setPanel(target) }
-                        .padding(horizontal = 8.dp, vertical = 5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .padding(vertical = 5.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Icon(icon, null, tint = if (on) Color.Black else DkColors.TextDim, modifier = Modifier.size(14.dp))
-                    Text(" $label", color = if (on) Color.Black else DkColors.Text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                    Icon(icon, null, tint = if (on) Color.Black else DkColors.TextDim, modifier = Modifier.size(16.dp))
+                    Text(label, color = if (on) Color.Black else DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
                 }
             }
         }
