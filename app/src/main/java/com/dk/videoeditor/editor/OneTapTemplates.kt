@@ -6,7 +6,9 @@ import com.dk.videoeditor.model.ClipCombo
 import com.dk.videoeditor.model.ClipMotion
 import com.dk.videoeditor.model.Keyframe
 import com.dk.videoeditor.model.Project
+import com.dk.videoeditor.model.TextBg
 import com.dk.videoeditor.model.TextItem
+import com.dk.videoeditor.model.TextMotion
 import com.dk.videoeditor.model.TextStyle
 import com.dk.videoeditor.model.Transform
 import com.dk.videoeditor.model.TransitionEasing
@@ -80,6 +82,12 @@ class EditTemplate(
     val audioBlendMs: Long = 0,
     /** Cloud template (shows the "Pro" tag). */
     val pro: Boolean = false,
+    /** Strength of [wholeFx] over the whole video (cartoon looks run near full strength). */
+    val wholeK: Float = 0.7f,
+    /** Small "दृश्य 2", "दृश्य 3" .. label at the start of every shot (story templates), null = off. */
+    val sceneLabel: String? = null,
+    /** The template card shows the [wholeFx] preview (the real look) instead of the colour only. */
+    val cardFx: Boolean = false,
 ) {
     val tags: List<String> get() = buildList {
         if (pro) add("PRO")
@@ -619,7 +627,7 @@ object TemplateEngine {
             if (id == null || id !in okEffects || dur < 200) return
             adds += AdjustmentLayer(name = id, startMs = start.coerceAtLeast(0), durationMs = dur, effectId = id, effectCategory = "video", intensity = k, lane = lane)
         }
-        fx(t.wholeFx, 0, total, adjLane0, 0.7f)
+        fx(t.wholeFx, 0, total, adjLane0, t.wholeK.coerceIn(0.2f, 1f))
         // face retouch: 0.35 = full strength of the effect (smooth skin + small skin brightness lift)
         if (t.faceRetouch > 0f) fx(EditTemplate.FACE_FX, 0, total, adjLane0 + 4, (t.faceRetouch / 0.35f).coerceIn(0.2f, 1f))
         val edge = minOf(1600L, total / 3)
@@ -637,6 +645,22 @@ object TemplateEngine {
         titleStyle(t.title)?.let(::font)?.let { st ->
             val txt = (o.titleText ?: t.titleText).trim()
             if (txt.isNotEmpty()) texts += TextItem(text = txt, startMs = 0, durationMs = minOf(3200L, maxOf(1500L, total * 45 / 100)), style = st, transform = Transform(y = 0.5f), lane = txtLane0)
+        }
+        // story scene labels: "दृश्य 2" .. at the start of every shot after the first (not over the end card)
+        t.sceneLabel?.takeIf { it.isNotBlank() && withTr.size >= 3 }?.let { label ->
+            val st = TextStyle(
+                fontId = t.fontId ?: "notosansdevanagari", sizeSp = 15f, bold = true, color = t.accent.toInt(),
+                bg = TextBg.PILL, bgColor = 0xB3000000.toInt(),
+                animIn = TextMotion.POP, animOut = TextMotion.FADE, inMs = 350, outMs = 300,
+            )
+            val endFrom = total - minOf(2600L, total / 3)
+            cuts.forEachIndexed { k, at ->
+                val dur = minOf(1600L, withTr[k + 1].durationMs - 200)
+                if (dur >= 800 && at + dur < endFrom) texts += TextItem(
+                    text = "$label ${k + 2}", startMs = at + 150, durationMs = dur, style = st,
+                    transform = Transform(x = 0.5f, y = 0.16f), lane = txtLane0 + 1,
+                )
+            }
         }
         titleStyle(t.end)?.let(::font)?.let { st ->
             val txt = (o.endText ?: t.endText).trim()

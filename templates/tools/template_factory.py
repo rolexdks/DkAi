@@ -85,6 +85,7 @@ SKIN_SAFE_LUTS = {"film_portra", "film_400h", "film_eterna", "desi_romance", "we
 SKIN_SAFE_LUT_K = 0.70
 DUCK_LEVEL = 0.18
 MICRO_ZOOM_MAX = 0.06
+CLEAN_TOON_FX = {"toon_2d_clean", "toon_3d_soft", "anime_clean", "storybook_paint", "comic_ink_clean", "crayon_kids", "clay_soft", "paper_cut_clean"}
 SAFE_ZONE = {"9:16": {"top": 0.12, "bottom": 0.20, "side": 0.06}, "21:9": {"top": 0.14, "bottom": 0.14, "side": 0.08}}
 
 # --------------------------------------------------------------------------- the 10 categories
@@ -410,6 +411,106 @@ def make_template(c, n, rnd, A, used_sig):
     return t
 
 
+# --------------------------------------------------------------------------- cartoon story: curated looks
+# 10 hand-made style recipes x 5 variants = 50. Every part of a recipe belongs together (effect + colour +
+# transitions + title + sound + motion); variants only change the story text, accent and small timing.
+# The looks use the clean cartoon shaders (effects/tools/fx_video8.py): no black blotches on eyes / lips.
+CARTOON_RECIPES = [
+    dict(key="storybook", name="किताब वाली कहानी", fx="storybook_paint", k=0.95, filter="warm_honey", fk=0.55, lut=None,
+         tr=["PAGE_CURL", "INK_DROP", "BRUSH_STROKE"], ms=650, easing="QUART_IN_OUT", pace=3400, title="c4_2", end="c4_4",
+         intro=None, cut=None, outro=None, sfx="whoosh_soft", sfx_in=None, clip_in="FADE", combo="FLOAT",
+         accent=["#FFB300", "#FF8A65", "#FFD54F", "#A1887F", "#FFCC80"], light="daylight", tags=["story", "moral_story", "narration"]),
+    dict(key="comic", name="कॉमिक पन्ने", fx="comic_ink_clean", k=0.9, filter="viv_clean", fk=0.6, lut=None,
+         tr=["COMIC_PANELS", "COMIC_BURST", "HALFTONE"], ms=500, easing="EXPO_OUT", pace=2800, title="c23_2", end="c23_2",
+         intro="comic_burst_fx", cut=None, outro="pop_out", sfx="pop_subtle", sfx_in="pop_subtle", clip_in="POP", combo="NONE",
+         accent=["#FFEB3B", "#FF4081", "#00E5FF", "#FF6D00", "#76FF03"], light="bright_flat", tags=["animation", "fun", "story"]),
+    dict(key="anime", name="एनीमे सपना", fx="anime_clean", k=0.9, filter="soft_sky", fk=0.6, lut="cine_pastel",
+         tr=["WAVE_WIPE", "CLOUD_PUFF", "STAR_IRIS"], ms=600, easing="EXPO_OUT", pace=3000, title="c21_2", end="c21_2",
+         intro=None, cut=None, outro=None, sfx="whoosh_soft", sfx_in="riser_cinematic", clip_in="RISE" , combo="FLOAT",
+         accent=["#7C4DFF", "#00E5FF", "#FF80AB", "#B388FF", "#80D8FF"], light="daylight", tags=["animation", "story", "bedtime"]),
+    dict(key="clay", name="मिट्टी के खिलौने", fx="clay_soft", k=0.9, filter="viv_summer", fk=0.5, lut=None,
+         tr=["POP", "SWIPE_BOUNCE", "BUBBLES"], ms=550, easing="EXPO_OUT", pace=3000, title="c2_1", end="c4_4",
+         intro="drop_bounce", cut="squash_stretch", outro="pop_out", sfx="pop_subtle", sfx_in="pop_subtle", clip_in="BOUNCE", combo="WOBBLE",
+         accent=["#FF7043", "#66BB6A", "#FFCA28", "#42A5F5", "#EC407A"], light="studio", tags=["kids", "fun", "animation"]),
+    dict(key="paper", name="कागज़ की कटिंग", fx="paper_cut_clean", k=0.9, filter="pastel", fk=0.45, lut=None,
+         tr=["TORN_PAPER", "PAGE_CURL", "ZIGZAG"], ms=600, easing="QUART_IN_OUT", pace=3200, title="c4_2", end="c4_2",
+         intro="doodle_border", cut=None, outro=None, sfx="whoosh_soft", sfx_in="pop_subtle", clip_in="DROP", combo="SWAY",
+         accent=["#FF8A80", "#FFD180", "#A7FFEB", "#CCFF90", "#EA80FC"], light="bright_flat", tags=["kids", "story", "moral_story"]),
+    dict(key="crayon", name="रंगीन क्रेयॉन", fx="crayon_kids", k=0.95, filter="viv_candy", fk=0.45, lut=None,
+         tr=["PAINT_SPLASH", "POLKA_DOTS", "SPIRAL"], ms=550, easing="EXPO_OUT", pace=2800, title="c23_2", end="c4_4",
+         intro="doodle_border", cut="wiggle_zoom", outro="dizzy_stars", sfx="pop_subtle", sfx_in="pop_subtle", clip_in="ELASTIC", combo="WOBBLE",
+         accent=["#FF4081", "#FFEB3B", "#00E676", "#40C4FF", "#FF9100"], light="bright_flat", tags=["kids", "fun", "story"]),
+    dict(key="toon3d", name="3D कार्टून फ़िल्म", fx="toon_3d_soft", k=0.95, filter="viv_clean", fk=0.55, lut="tr_vivid",
+         tr=["CARTOON_IRIS", "CLOUD_PUFF", "SWIPE_BOUNCE"], ms=600, easing="EXPO_OUT", pace=3000, title="c2_1", end="c2_1",
+         intro="pop_in", cut=None, outro="pop_out", sfx="whoosh_soft", sfx_in="riser_cinematic", clip_in="POP", combo="FLOAT",
+         accent=["#00B0FF", "#FFC400", "#FF3D00", "#00E676", "#D500F9"], light="studio", tags=["animation", "kids", "fun"]),
+    dict(key="toon2d", name="2D कार्टून शो", fx="toon_2d_clean", k=0.95, filter="viv_pop", fk=0.4, lut=None,
+         tr=["CARTOON_SMEAR", "CARTOON_IRIS", "SPEED_LINES"], ms=500, easing="EXPO_OUT", pace=2700, title="c4_2", end="c4_4",
+         intro="pop_in", cut="squash_stretch", outro="dizzy_stars", sfx="pop_subtle", sfx_in="pop_subtle", clip_in="SWING", combo="SWAY",
+         accent=["#FFB300", "#00E5FF", "#FF4081", "#76FF03", "#7C4DFF"], light="bright_flat", tags=["animation", "fun", "kids"]),
+    dict(key="rainbow", name="इंद्रधनुष बच्चे", fx="crayon_kids", k=0.85, filter="lively", fk=0.55, lut="film_kodachrome",
+         tr=["BUBBLES", "STAR_IRIS", "WAVE_WIPE"], ms=600, easing="EXPO_OUT", pace=2900, title="c23_2", end="c23_2",
+         intro="pop_in", cut=None, outro="pop_out", sfx="pop_subtle", sfx_in="pop_subtle", clip_in="BOUNCE", combo="FLOAT",
+         accent=["#E040FB", "#FFEA00", "#00E5FF", "#FF6E40", "#69F0AE"], light="daylight", tags=["kids", "fun", "moral_story"]),
+    dict(key="bedtime", name="सोने से पहले", fx="storybook_paint", k=0.85, filter="soft_sky", fk=0.6, lut="cine_pastel",
+         tr=["CLOUD_PUFF", "INK_DROP", "STAR_IRIS"], ms=700, easing="QUART_IN_OUT", pace=3600, title="c21_2", end="c21_2",
+         intro=None, cut=None, outro=None, sfx="whoosh_soft", sfx_in=None, clip_in="FADE", combo="FLOAT",
+         accent=["#B388FF", "#80D8FF", "#FFE57F", "#CFD8DC", "#F8BBD0"], light="daylight", tags=["bedtime", "story", "narration"]),
+]
+TOON_HI = {"toon_2d_clean": "2D कार्टून", "toon_3d_soft": "3D कार्टून", "anime_clean": "एनीमे", "storybook_paint": "किताब पेंटिंग",
+           "comic_ink_clean": "कॉमिक इंक", "crayon_kids": "क्रेयॉन", "clay_soft": "क्ले", "paper_cut_clean": "पेपर कट"}
+# Hindi-first story lines per variant (title, end card = the moral)
+CARTOON_STORIES = [
+    ("एक बार की बात है", "कहानी की सीख: सच बोलो"),
+    ("जादुई जंगल की कहानी", "कहानी की सीख: मिलकर रहो"),
+    ("नन्हा खरगोश", "कहानी की सीख: हिम्मत रखो"),
+    ("दादी की कहानी", "कहानी की सीख: बड़ों की सुनो"),
+    ("चतुर लोमड़ी", "कहानी की सीख: लालच बुरी बला"),
+    ("रोबो दोस्त", "कहानी की सीख: दोस्ती सबसे बड़ी"),
+    ("चाँद की सैर", "कहानी की सीख: सपने देखो"),
+    ("प्यासा कौआ", "कहानी की सीख: मेहनत से जीत"),
+    ("शेर और चूहा", "कहानी की सीख: छोटे भी काम आते हैं"),
+    ("मीठा सपना", "शुभ रात्रि, फिर मिलेंगे"),
+]
+
+
+def make_cartoon(c, n, rnd, A):
+    """Cartoon story template [n] (1..50): recipe (n-1)//5, variant (n-1)%5."""
+    r = CARTOON_RECIPES[(n - 1) // 5]
+    v = (n - 1) % 5
+    title, moral = CARTOON_STORIES[(n - 1 + 3 * v) % len(CARTOON_STORIES)]
+    if r["key"] == "bedtime":
+        moral = "शुभ रात्रि, फिर मिलेंगे" if v % 2 == 0 else moral
+    t = make_template(c, n, rnd, A, set())
+    t.update({
+        "name": f"{r['name']} {v + 1}",
+        "filter": r["filter"], "filterK": round(r["fk"] + 0.03 * (v - 2), 2),
+        "lut": r["lut"], "lutK": round(0.6 + 0.03 * v, 2) if r["lut"] else 0.0,
+        "transitions": r["tr"][v % 3:] + r["tr"][:v % 3],
+        "trMs": r["ms"] + 25 * (v - 2), "easing": r["easing"],
+        "paceMs": r["pace"] + 100 * (v - 2), "beatSync": False,
+        "fx": {"intro": r["intro"], "outro": r["outro"], "whole": r["fx"], "cut": r["cut"]},
+        "wholeK": round(min(1.0, r["k"] - 0.02 * (v % 3)), 2),
+        "sceneLabel": "दृश्य",
+        "cardFx": True,
+        "sfx": {"transition": r["sfx"], "intro": r["sfx_in"], "lockedToTransitions": True},
+        "clipIn": r["clip_in"], "clipCombo": r["combo"], "clipInMs": 450 + 50 * (v % 3),
+        "microZoom": 0.04 if r["combo"] == "FLOAT" else 0.03,
+        "accent": r["accent"][v],
+        "lightingMatch": r["light"],
+        "sceneTags": sorted(r["tags"]),
+        "recipe": r["key"],
+    })
+    font = "notosansdevanagari"
+    t["title"] = {"preset": r["title"], "text": title, "font": font, "weights": [700, 400], "safeZone": SAFE_ZONE[c["aspect"]]}
+    t["end"] = {"preset": r["end"], "text": moral, "font": font, "weights": [700, 400], "safeZone": SAFE_ZONE[c["aspect"]]}
+    t["sfxApp"] = {"transition": SFX[r["sfx"]], "intro": SFX[r["sfx_in"]] if r["sfx_in"] else None}
+    tr0 = t["transitions"][0]
+    t["desc"] = ", ".join([TOON_HI[r["fx"]] + " लुक", f"{TR_HI.get(tr0, tr0.replace('_', ' ').title())} ट्रांज़िशन",
+                           "हिंदी कहानी टाइटल + सीख", "दृश्य नंबर", "बोलते समय म्यूज़िक धीमा"])
+    return t
+
+
 class ProQualityValidator:
     """Checks one template against the guardrails and the real app ids. errors = must fix, the build fails."""
 
@@ -487,6 +588,13 @@ class ProQualityValidator:
         need(0 <= t["audioBlendMs"] <= 600, "L/J cut audio blend")
         if c["key"] == "cinematic_mass_entry":
             need(t["aspect"] == "21:9" and t["fx"]["whole"] == "cinemascope", "mass entry must be 21:9 (cinemascope)")
+        if c["key"] == "cartoon_2d_story":
+            need(t["fx"]["whole"] in CLEAN_TOON_FX, f"cartoon look {t['fx']['whole']} is not a clean cartoon shader")
+            need(0.8 <= t.get("wholeK", 0) <= 1.0, "cartoon look strength must be 0.8..1.0")
+            need(t.get("cardFx") is True, "cartoon cards must show the look")
+            need(re.search(r"[\u0900-\u097F]", t["title"]["text"] + t["end"]["text"]) is not None, "cartoon story text must be Hindi")
+        if "wholeK" in t:
+            need(0.2 <= t["wholeK"] <= 1.0, "wholeK range")
         # index metadata
         need(len(t["sceneTags"]) >= 2 and t["lightingMatch"] and len(t["durationRangeSec"]) == 2, "index metadata")
         return e
@@ -510,8 +618,11 @@ def generate(A):
             raise SystemExit(f"{c['key']}: not enough names")
         sig, out = set(), []
         for n in range(1, need + 1):
-            t = make_template(c, n, rnd, A, sig)
-            t["name"] = names[n - 1]
+            if c["key"] == "cartoon_2d_story":
+                t = make_cartoon(c, n, rnd, A)
+            else:
+                t = make_template(c, n, rnd, A, sig)
+                t["name"] = names[n - 1]
             t["easingBezier"] = EASING[t["easing"]]
             assert t["id"] not in all_ids
             all_ids.add(t["id"])

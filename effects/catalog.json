@@ -2088,6 +2088,102 @@
    "sha": "cda67ba52f"
   },
   {
+   "id": "toon_2d_clean",
+   "name": "2D Cartoon Clean",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "cabfc38fb7",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "toon_3d_soft",
+   "name": "3D Toon (Pixar look)",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "6f10aa2405",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "anime_clean",
+   "name": "Anime Clean",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "337303530d",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "storybook_paint",
+   "name": "Storybook Watercolor",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "876f2aa646",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "comic_ink_clean",
+   "name": "Comic Ink Clean",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "ca1729f705",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "crayon_kids",
+   "name": "Crayon Kids",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "36a0daf9d7",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "clay_soft",
+   "name": "Clay Soft",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "e5dcd24b88",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
+   "id": "paper_cut_clean",
+   "name": "Paper Cut-out",
+   "category": "video",
+   "group": "Cartoon",
+   "mask": false,
+   "ms": 3000,
+   "sha": "4409cb92de",
+   "also": [
+    "Trending"
+   ]
+  },
+  {
    "id": "hand_drawn_boil",
    "name": "Hand-drawn Boil",
    "category": "video",

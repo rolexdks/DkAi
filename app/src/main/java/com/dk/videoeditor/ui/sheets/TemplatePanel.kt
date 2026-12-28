@@ -161,7 +161,17 @@ private fun TemplateCard(t: EditTemplate, frame: ImageBitmap?, selected: Boolean
                         runCatching { lut.applyTo(f.asAndroidBitmap()).asImageBitmap() }.getOrNull()
                     } } } }
             }
-            val shown = byLut ?: byFilter
+            // cartoon / art looks: the real effect preview (a frame of the effect's preview sprite)
+            val byFx by produceState<ImageBitmap?>(null, t.id) {
+                value = if (!t.cardFx || t.wholeFx == null) null else runCatching {
+                    com.dk.videoeditor.engine.effects.EffectLibrary.preview(t.wholeFx)?.let { b ->
+                        val fw = b.width / 4
+                        if (fw <= 0 || b.height <= 0) null
+                        else android.graphics.Bitmap.createBitmap(b, fw, 0, fw, minOf(fw, b.height)).asImageBitmap()
+                    }
+                }.getOrNull()
+            }
+            val shown = byFx ?: byLut ?: byFilter
             if (shown != null) Image(shown, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
             else if (frame != null) Image(frame, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = cf)
             else Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.45f), Color(0xFF0B0B0D)))))
