@@ -592,15 +592,16 @@ private fun TrimPanel(vm: VoiceStudioViewModel, p: VoiceProject, selectMode: Mut
     val sel = vm.selection
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importAudio(uri) }
     PanelTitle("काट-छाँट") { SmallAction("आवाज़ फ़ाइल लाएँ") { runCatching { importer.launch(arrayOf("audio/*", "video/*")) } } }
-    val wm = Modifier.weight(1f)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val wm = Modifier.weight(1f)
             StudioTool(Icons.Default.CallSplit, "बाँटें", has, modifier = wm) { vm.split() }
             StudioTool(Icons.Default.SelectAll, "हिस्सा चुनें", has, on = selectMode.value, modifier = wm) { selectMode.value = !selectMode.value; if (!selectMode.value) vm.clearSelection() }
             StudioTool(Icons.Default.ContentCut, "काटें", has && sel != null, modifier = wm) { vm.cutSelection() }
             StudioTool(Icons.Default.ContentCopy, "कॉपी", has && sel != null, modifier = wm) { vm.copySelection() }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val wm = Modifier.weight(1f)
             StudioTool(Icons.Default.ContentPaste, "चिपकाएँ", vm.clipboard.isNotEmpty(), modifier = wm) { vm.paste() }
             StudioTool(Icons.Default.Delete, "हटाएँ", has && sel != null, modifier = wm) { vm.deleteSelection() }
             StudioTool(Icons.Default.Link, "जोड़ें", has && vm.selectedClip in 0 until p.clips.lastIndex, modifier = wm) { vm.joinWithNext() }
