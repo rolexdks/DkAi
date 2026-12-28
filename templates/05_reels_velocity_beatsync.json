@@ -1,0 +1,2798 @@
+{
+ "version": 1,
+ "category": "reels_velocity_beatsync",
+ "label": "रील्स वेलोसिटी / बीट",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "t_reel_beat",
+  "t_velocity",
+  "t_glow_up",
+  "t_trend_flash",
+  "t_insta_clean",
+  "t_neon_night",
+  "sm_viral",
+  "sm_new_trend",
+  "t_insta_trend",
+  "t_4k_trend",
+  "t_five_clip",
+  "t_freeze_flash",
+  "t_neon_edge",
+  "t_shine",
+  "p_strobe",
+  "st_whatsapp",
+  "t_live_photo",
+  "t_stop_motion",
+  "t_handheld",
+  "sm_glow",
+  "sm_heavy_hd"
+ ],
+ "generated": 29,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_reels_velo_001",
+   "name": "हाइप रील",
+   "desc": "स्पीड रैंप ट्रांज़िशन",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.89,
+   "lut": "desi_punjabi",
+   "lutK": 0.72,
+   "transitions": [
+    "SPEED_RAMP",
+    "MOTION_BLUR_CUT",
+    "CRASH_ZOOM"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "MOOD",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": null,
+    "cut": "beat_zoom_blur"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "reels"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_002",
+   "name": "बीट रील",
+   "desc": "व्हिप ट्रांज़िशन, 4K Clarity लुक",
+   "filter": "viv_sharp",
+   "filterK": 0.77,
+   "lut": "film_cinestill",
+   "lutK": 0.74,
+   "transitions": [
+    "WHIP_RIGHT",
+    "WHIP_UP",
+    "SPEED_RAMP"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "स्वैग",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Part 2?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "hd_4k_clarity",
+    "cut": "beat_pulse"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 350,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_003",
+   "name": "पंच सिंक",
+   "desc": "Neon Flash ट्रांज़िशन, Neon Edge Beat लुक",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.79,
+   "lut": "cine_teal_orange",
+   "lutK": 0.71,
+   "transitions": [
+    "NEON_FLASH",
+    "GLITCH_ZOOM",
+    "RADIAL_BLUR"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 700,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "MOOD",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "velocity_flash",
+    "outro": "freeze_flash",
+    "whole": "edge_neon_beat",
+    "cut": "beat_zoom_blur"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_004",
+   "name": "स्पीड रील",
+   "desc": "व्हिप ट्रांज़िशन, Neon Edge Beat लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "viv_reel",
+   "filterK": 0.79,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "WHIP_LEFT",
+    "RGB_SPLIT",
+    "CROSS_ZOOM"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "MOOD",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Follow",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "edge_neon_beat",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 500,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "dance",
+    "fashion",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_005",
+   "name": "स्वैग एडिट",
+   "desc": "Zoom Blur ट्रांज़िशन, Heavy HD लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "viv_sharp",
+   "filterK": 0.75,
+   "lut": "tr_vivid",
+   "lutK": 0.7,
+   "transitions": [
+    "ZOOM_BLUR",
+    "WHIP_LEFT",
+    "RADIAL_BLUR"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 800,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "स्वैग",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "Follow",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": null,
+    "whole": "heavy_hd",
+    "cut": "beat_zoom_blur"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_006",
+   "name": "स्पीड रश",
+   "desc": "वेलोसिटी ट्रांज़िशन, Heavy HD लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "teal_orange",
+   "filterK": 0.79,
+   "lut": "ni_neon",
+   "lutK": 0.75,
+   "transitions": [
+    "VELOCITY",
+    "SPIN_BLUR",
+    "WHIP_LEFT"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "स्वैग",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "freeze_flash",
+    "whole": "heavy_hd",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 500,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "reels",
+    "transition_edit",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_007",
+   "name": "ग्लो सिंक",
+   "desc": "स्पीड रैंप ट्रांज़िशन, 4K Clarity लुक",
+   "filter": "teal_orange",
+   "filterK": 0.86,
+   "lut": "tr_vivid",
+   "lutK": 0.82,
+   "transitions": [
+    "SPEED_RAMP",
+    "RGB_SPLIT",
+    "SHAKE_ZOOM"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "स्वैग",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Follow",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "freeze_flash",
+    "whole": "hd_4k_clarity",
+    "cut": "beat_pulse"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "reels"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_008",
+   "name": "ड्रॉप रील",
+   "desc": "वेलोसिटी ट्रांज़िशन, Glow Flicker लुक",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.81,
+   "lut": "tr_vivid",
+   "lutK": 0.8,
+   "transitions": [
+    "VELOCITY",
+    "WHIP_LEFT",
+    "SHAKE_ZOOM"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "स्वैग",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": "freeze_flash",
+    "whole": "glow_flicker",
+    "cut": "shake_zoom"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_009",
+   "name": "हाइप सिंक",
+   "desc": "Zoom Blur ट्रांज़िशन, स्पीड रैंप 2x→0.4x",
+   "filter": "viv_reel",
+   "filterK": 0.81,
+   "lut": "cine_teal_orange",
+   "lutK": 0.81,
+   "transitions": [
+    "ZOOM_BLUR",
+    "RADIAL_BLUR",
+    "COLOR_FLASH"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_4",
+    "text": "MOOD",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": null,
+    "whole": null,
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_010",
+   "name": "फ़्लैश एडिट",
+   "desc": "Whip Up ट्रांज़िशन, Heavy HD लुक",
+   "filter": "viv_insta",
+   "filterK": 0.79,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "WHIP_UP",
+    "STOMP",
+    "VELOCITY"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "MOOD",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": null,
+    "whole": "heavy_hd",
+    "cut": "beat_zoom_blur"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 650,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_011",
+   "name": "नियॉन रश",
+   "desc": "वेलोसिटी ट्रांज़िशन, स्पीड रैंप 2x→0.4x",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.77,
+   "lut": "film_cinestill",
+   "lutK": 0.71,
+   "transitions": [
+    "VELOCITY",
+    "GLITCH_ZOOM",
+    "SHAKE_ZOOM"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 800,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "स्वैग",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "velocity_flash",
+    "outro": "freeze_flash",
+    "whole": null,
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 450,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "transition_edit",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_012",
+   "name": "स्वैग सिंक",
+   "desc": "वेलोसिटी ट्रांज़िशन, Glow Flicker लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.83,
+   "lut": "film_cinestill",
+   "lutK": 0.76,
+   "transitions": [
+    "VELOCITY",
+    "NEON_FLASH",
+    "FAST_SLIDE"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "NO CAP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Follow",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "velocity_flash",
+    "outro": null,
+    "whole": "glow_flicker",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "reels",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_013",
+   "name": "पंच रश",
+   "desc": "Spin Blur ट्रांज़िशन, 4K Clarity लुक",
+   "filter": "viv_insta",
+   "filterK": 0.89,
+   "lut": "desi_punjabi",
+   "lutK": 0.71,
+   "transitions": [
+    "SPIN_BLUR",
+    "WHIP_LEFT",
+    "FLASH_ZOOM"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "MOOD",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "freeze_flash",
+    "whole": "hd_4k_clarity",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 400,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_014",
+   "name": "ट्रेंड रील",
+   "desc": "स्पीड रैंप ट्रांज़िशन, Glow Flicker लुक",
+   "filter": "teal_orange",
+   "filterK": 0.81,
+   "lut": "film_ektachrome",
+   "lutK": 0.73,
+   "transitions": [
+    "SPEED_RAMP",
+    "WHIP_UP",
+    "CRASH_ZOOM"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "VIBES",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Part 2?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "glow_flicker",
+    "cut": "shake_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 650,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "dance",
+    "transition_edit",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_015",
+   "name": "नियॉन कट",
+   "desc": "Spin 360 ट्रांज़िशन, 4K Clarity लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "teal_orange",
+   "filterK": 0.88,
+   "lut": "film_cinestill",
+   "lutK": 0.84,
+   "transitions": [
+    "SPIN_360",
+    "CRASH_ZOOM",
+    "ZOOM_BLUR"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "VIBES",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Part 2?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "velocity_flash",
+    "outro": "freeze_flash",
+    "whole": "hd_4k_clarity",
+    "cut": "velocity_blur"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 650,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "reels"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_016",
+   "name": "फ़्लैश रील",
+   "desc": "Spin Blur ट्रांज़िशन, Neon Edge Beat लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "viv_sharp",
+   "filterK": 0.87,
+   "lut": "film_ektachrome",
+   "lutK": 0.79,
+   "transitions": [
+    "SPIN_BLUR",
+    "FLASH_ZOOM",
+    "SHAKE_ZOOM"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "NO CAP",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "edge_neon_beat",
+    "cut": "shake_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 600,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_017",
+   "name": "नियॉन एडिट",
+   "desc": "ग्लिच ज़ूम ट्रांज़िशन, Neon Edge Beat लुक",
+   "filter": "viv_punch",
+   "filterK": 0.81,
+   "lut": "film_ektachrome",
+   "lutK": 0.76,
+   "transitions": [
+    "GLITCH_ZOOM",
+    "VELOCITY",
+    "STOMP"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "ON BEAT",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Part 2?",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "edge_neon_beat",
+    "cut": "beat_zoom_blur"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_018",
+   "name": "स्वैग रील",
+   "desc": "Zoom Blur ट्रांज़िशन, HD Sharp लुक",
+   "filter": "teal_orange",
+   "filterK": 0.87,
+   "lut": "film_ektachrome",
+   "lutK": 0.73,
+   "transitions": [
+    "ZOOM_BLUR",
+    "CROSS_ZOOM",
+    "FAST_SLIDE"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_4",
+    "text": "VIBES",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Part 2?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "sharp_hd",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF3FA4",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "fashion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_019",
+   "name": "वेलोसिटी रील",
+   "desc": "Color Flash ट्रांज़िशन, Glow Flicker लुक",
+   "filter": "teal_orange",
+   "filterK": 0.76,
+   "lut": "ni_neon",
+   "lutK": 0.87,
+   "transitions": [
+    "COLOR_FLASH",
+    "CROSS_ZOOM",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_4",
+    "text": "रील टाइम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Part 2?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "freeze_flash",
+    "whole": "glow_flicker",
+    "cut": "beat_pulse"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_020",
+   "name": "फ़्लैश सिंक",
+   "desc": "Radial Blur ट्रांज़िशन, 4K Clarity लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "hd_4k_crisp",
+   "filterK": 0.88,
+   "lut": "film_cinestill",
+   "lutK": 0.74,
+   "transitions": [
+    "RADIAL_BLUR",
+    "RGB_SPLIT",
+    "FAST_SLIDE"
+   ],
+   "trMs": 325,
+   "easing": "EXPO_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "VIBES",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Part 2?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "freeze_flash",
+    "whole": "hd_4k_clarity",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "fashion",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_021",
+   "name": "स्पीड सिंक",
+   "desc": "Spin Blur ट्रांज़िशन, 4K Clarity लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "viv_hdr",
+   "filterK": 0.87,
+   "lut": "desi_punjabi",
+   "lutK": 0.87,
+   "transitions": [
+    "SPIN_BLUR",
+    "COLOR_FLASH",
+    "SPEED_RAMP"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "रील टाइम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "Part 2?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "hd_4k_clarity",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 450,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fashion",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_022",
+   "name": "ड्रॉप रश",
+   "desc": "Zoom Blur ट्रांज़िशन, स्पीड रैंप 2x→0.4x",
+   "filter": "viv_hdr",
+   "filterK": 0.79,
+   "lut": "film_ektachrome",
+   "lutK": 0.86,
+   "transitions": [
+    "ZOOM_BLUR",
+    "RADIAL_BLUR",
+    "CROSS_ZOOM"
+   ],
+   "trMs": 250,
+   "easing": "EXPO_OUT",
+   "paceMs": 700,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_4",
+    "text": "NO CAP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Part 2?",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": null,
+    "cut": "beat_zoom_blur"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "dance",
+    "transition_edit",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_023",
+   "name": "ग्लो कट",
+   "desc": "वेलोसिटी ट्रांज़िशन, Glow Flicker लुक",
+   "filter": "viv_hdr",
+   "filterK": 0.78,
+   "lut": "tr_vivid",
+   "lutK": 0.86,
+   "transitions": [
+    "VELOCITY",
+    "SPEED_RAMP",
+    "WHIP_UP"
+   ],
+   "trMs": 250,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "MOOD",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "Follow",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "freeze_flash",
+    "whole": "glow_flicker",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 600,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fashion",
+    "reels",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_024",
+   "name": "ट्रेंड सिंक",
+   "desc": "व्हिप ट्रांज़िशन, Neon Edge Beat लुक",
+   "filter": "viv_hdr",
+   "filterK": 0.77,
+   "lut": "ni_neon",
+   "lutK": 0.77,
+   "transitions": [
+    "WHIP_LEFT",
+    "SHAKE_ZOOM",
+    "MOTION_BLUR_CUT"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "रील टाइम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "Part 2?",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": null,
+    "whole": "edge_neon_beat",
+    "cut": "beat_pulse"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 600,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "reels",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_025",
+   "name": "हाइप रश",
+   "desc": "Spin 360 ट्रांज़िशन",
+   "filter": "viv_punch",
+   "filterK": 0.72,
+   "lut": "film_cinestill",
+   "lutK": 0.81,
+   "transitions": [
+    "SPIN_360",
+    "STOMP",
+    "SPIN_BLUR"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "MOOD",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "फ़ॉलो करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": null,
+    "whole": null,
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 300,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "beat_sync",
+    "dance",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_026",
+   "name": "ड्रॉप कट",
+   "desc": "व्हिप ट्रांज़िशन, Glow Flicker लुक",
+   "filter": "night_neon_pink",
+   "filterK": 0.8,
+   "lut": "ni_neon",
+   "lutK": 0.82,
+   "transitions": [
+    "WHIP_RIGHT",
+    "CRASH_ZOOM",
+    "STOMP"
+   ],
+   "trMs": 275,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "NO CAP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_4",
+    "text": "Follow",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flash_zoom_out",
+    "outro": "freeze_flash",
+    "whole": "glow_flicker",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 450,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "dance",
+    "fashion",
+    "trending"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_027",
+   "name": "हाइप एडिट",
+   "desc": "Color Flash ट्रांज़िशन, HD Sharp लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "teal_orange",
+   "filterK": 0.85,
+   "lut": "desi_punjabi",
+   "lutK": 0.81,
+   "transitions": [
+    "COLOR_FLASH",
+    "RADIAL_BLUR",
+    "SPIN_360"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c0_2",
+    "text": "VIBES",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c4_2",
+    "text": "Follow",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "freeze_flash",
+    "whole": "sharp_hd",
+    "cut": "shake_zoom"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 500,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FFD60A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "dance",
+    "fashion",
+    "transition_edit"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_028",
+   "name": "बीट कट",
+   "desc": "Whip Up ट्रांज़िशन, Neon Edge Beat लुक, स्पीड रैंप 2x→0.4x",
+   "filter": "viv_insta",
+   "filterK": 0.84,
+   "lut": "tr_vivid",
+   "lutK": 0.72,
+   "transitions": [
+    "WHIP_UP",
+    "RADIAL_BLUR",
+    "SPIN_360"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c4_2",
+    "text": "VIBES",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Part 2?",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "freeze_flash",
+    "whole": "edge_neon_beat",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": {
+    "fast": 2.0,
+    "slow": 0.4
+   },
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 300,
+   "clipCombo": "PULSE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "transition_edit",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_reels_velo_029",
+   "name": "ट्रेंड रश",
+   "desc": "स्पीड रैंप ट्रांज़िशन, Neon Edge Beat लुक",
+   "filter": "viv_insta",
+   "filterK": 0.87,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SPEED_RAMP",
+    "FAST_SLIDE",
+    "GLITCH_ZOOM"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "MOOD",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Follow",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "exposure_flash",
+    "outro": null,
+    "whole": "edge_neon_beat",
+    "cut": "flash_white"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF5252",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fashion",
+    "trending",
+    "velocity"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "daylight",
+   "durationRangeSec": [
+    10,
+    30
+   ],
+   "bgmCategory": "Trending",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  }
+ ]
+}

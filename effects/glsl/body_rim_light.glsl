@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float e = clamp(bodyDil(uv, 3.0) - bodyDil(uv + vec2(0.012, -0.006), 3.0), 0.0, 1.0); float inner = body(uv) * (1.0 - body(uv + vec2(0.02, -0.01))); return tex(uv) + vec3(1.0, 0.9, 0.75) * (inner * 0.8 + e * 0.4) * uK; }

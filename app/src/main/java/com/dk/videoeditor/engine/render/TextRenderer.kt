@@ -56,6 +56,8 @@ class TextRenderer(private val context: Context) {
         var wave = 0f; var shimmer = -1f; var lettersOut = false
         /** Bright edge of a light wipe (0..1 across the text, -1 = off), white flash 0..1, bloom glow 0..1. */
         var edge = -1f; var flash = 0f; var bloom = 0f
+        /** Random-order letters, word-by-word, springy letters (0..1, -1 = off); mask rise 0..1 (-1 = off). */
+        var randLetters = -1f; var words = -1f; var springLetters = -1f; var maskRise = -1f
     }
 
     private data class Key(val text: String, val font: String, val bold: Boolean, val size: Float, val spacing: Float,
@@ -201,6 +203,10 @@ class TextRenderer(private val context: Context) {
                 TextMotion.CHROMA -> { m.glitch = max(m.glitch, q * 3f); m.alpha *= e; m.sx *= 1f + 0.15f * q }
                 TextMotion.CURTAIN -> { m.revealFrom = max(m.revealFrom, 0.5f - 0.5f * e); m.revealTo = min(m.revealTo, 0.5f + 0.5f * e) }
                 TextMotion.BLOOM -> { m.bloom = max(m.bloom, q); m.alpha *= min(1f, k * 2f); m.blur += q * 0.5f }
+                TextMotion.RANDOM_LETTERS -> m.randLetters = k
+                TextMotion.WORDS -> m.words = k
+                TextMotion.LETTER_BOUNCE -> m.springLetters = k
+                TextMotion.MASK_RISE -> m.maskRise = if (m.maskRise < 0f) e else min(m.maskRise, e)
                 TextMotion.SHUTTER -> { m.sy *= (if (k < 0.5f) 0.04f + k * 0.6f else 0.34f + 0.66f * backOut((k - 0.5f) * 2f)).coerceAtLeast(0.01f); m.sx *= 1f + 0.3f * q; m.alpha *= min(1f, k * 4f) }
             }
         }
@@ -230,6 +236,11 @@ class TextRenderer(private val context: Context) {
                 TextLoop.GLITCH -> { val g = noise(rel / 90f); if (g > 0.82f) { m.glitch = max(m.glitch, (g - 0.82f) * 5f); m.dx += (noise(rel / 25f) - 0.5f) * w * 0.03f } }
                 TextLoop.ZOOM -> m.scale *= 1f + 0.08f * ((lt / 6f) % 1f)
                 TextLoop.TILT -> m.rot += sin(tau * lt * 0.35f) * 3f
+                // rolls up from the bottom of the frame, ~11% of the height per second
+                TextLoop.CREDITS -> m.dy += h * 0.62f - lt * h * 0.11f
+                // runs right-to-left across the frame and wraps around
+                TextLoop.TICKER -> m.dx += w * (0.75f - ((lt * 0.18f) % 1.5f))
+                TextLoop.SPIN3D -> { val cs = kotlin.math.cos(tau * lt * 0.4f); m.sx *= if (kotlin.math.abs(cs) < 0.04f) (if (cs < 0f) -0.04f else 0.04f) else cs }
             }
         }
 
@@ -268,10 +279,14 @@ class TextRenderer(private val context: Context) {
         val full = layoutFor(st, text, w, m.spacing)
         val size = st.sizeSp * (w / 360f)
         // per-letter effects need a spanned layout of the same width
-        val perLetter = m.chars >= 0f || m.letters >= 0f || m.wave > 0f
+        val perLetter = m.chars >= 0f || m.letters >= 0f || m.wave > 0f || m.randLetters >= 0f || m.words >= 0f || m.springLetters >= 0f
         val l = if (!perLetter) full else {
             val sp = SpannableString(text.ifEmpty { " " })
             val n = sp.length.coerceAtLeast(1)
+            // word index of every character (spaces belong to the word before them)
+            val wordIdx = IntArray(sp.length); var wc = 0
+            for (i in 0 until sp.length) { if (i > 0 && sp[i - 1].isWhitespace() && !sp[i].isWhitespace()) wc++; wordIdx[i] = wc }
+            val nWords = wc + 1
             for (i in 0 until sp.length) {
                 var a = 1f; var lift = 0f
                 if (m.chars >= 0f) a *= if (i < (m.chars * n).roundToInt()) 1f else 0f
@@ -279,6 +294,20 @@ class TextRenderer(private val context: Context) {
                     val start = i.toFloat() / n * 0.7f
                     val loc = ((m.letters - start) / 0.3f).coerceIn(0f, 1f)
                     a *= easeOut(loc); lift += (1f - easeOut(loc)) * size * (if (m.lettersOut) -0.35f else 0.35f)
+                }
+                if (m.randLetters >= 0f) {
+                    val start = noise(i.toFloat() + 7f) * 0.75f
+                    a *= easeOut(((m.randLetters - start) / 0.25f).coerceIn(0f, 1f))
+                }
+                if (m.words >= 0f) {
+                    val wi = wordIdx[i]; val start = wi.toFloat() / nWords * 0.8f
+                    val loc = ((m.words - start) / (0.8f / nWords + 0.12f)).coerceIn(0f, 1f)
+                    a *= min(1f, loc * 3f); lift += (1f - backOut(loc)) * size * 0.3f
+                }
+                if (m.springLetters >= 0f) {
+                    val start = i.toFloat() / n * 0.6f
+                    val loc = ((m.springLetters - start) / 0.4f).coerceIn(0f, 1f)
+                    a *= min(1f, loc * 4f); lift += (1f - elasticOut(loc)) * size * 0.6f
                 }
                 if (m.wave > 0f) lift += sin((m.wave * 2.2f - i * 0.18f) * 2f * PI.toFloat()) * size * 0.12f
                 if (a < 1f || lift != 0f) sp.setSpan(LetterSpan(a, lift.roundToInt()), i, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -292,11 +321,15 @@ class TextRenderer(private val context: Context) {
         c.rotate(tr.rotation + m.rot)
         c.scale(tr.scale * m.scale * m.sx, tr.scale * m.scale * m.sy)
         c.translate(-full.width / 2f, -full.height / 2f)
-        val clipped = m.revealFrom > 0f || m.revealTo < 1f
+        val clipped = m.revealFrom > 0f || m.revealTo < 1f || (m.maskRise in 0f..0.999f)
         if (clipped) {
             c.save()
             val span = full.width + pad * 2
-            c.clipRect(-pad + span * m.revealFrom, -size * 2, -pad + span * m.revealTo, full.height + size * 2)
+            if (m.maskRise in 0f..0.999f) {
+                // text slides up from behind an invisible line under it
+                c.clipRect(-pad + span * m.revealFrom, -size * 0.4f, -pad + span * m.revealTo, full.height + size * 0.15f)
+                c.translate(0f, (1f - m.maskRise) * (full.height + size * 0.4f))
+            } else c.clipRect(-pad + span * m.revealFrom, -size * 2, -pad + span * m.revealTo, full.height + size * 2)
         }
         val blur = if (m.blur > 0.01f) BlurMaskFilter(m.blur * size * 0.25f + 0.5f, BlurMaskFilter.Blur.NORMAL) else null
 

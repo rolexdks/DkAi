@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float b = body(uv); vec2 w = vec2(sin(uv.y * 40.0 + uTime * 3.0), cos(uv.x * 40.0 + uTime * 2.0)) * 0.008; float e = bodyEdge(uv, 3.0); return mix(tex(uv), tex(uv + w * 1.5) * 1.05 + e * 0.25, b * uK); }

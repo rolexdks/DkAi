@@ -1,0 +1,3968 @@
+{
+ "version": 1,
+ "category": "emotional_lyrical_status",
+ "label": "इमोशनल / लिरिकल स्टेटस",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "st_lyrical",
+  "st_sad_lyric",
+  "st_love_lyric",
+  "m_sad",
+  "m_bw",
+  "sm_sad",
+  "c_romance_film",
+  "st_devotional"
+ ],
+ "generated": 42,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_emotional_lyri_001",
+   "name": "पहला प्यार पल",
+   "desc": "Additive Dissolve ट्रांज़िशन, Love Bokeh लुक, फ़ेस स्मूद",
+   "filter": "bw_soft",
+   "filterK": 0.75,
+   "lut": "desi_romance",
+   "lutK": 0.58,
+   "transitions": [
+    "ADDITIVE_DISSOLVE",
+    "SPARKLE",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Tum Ho",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "sad_bw_blur",
+    "whole": "love_bokeh",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lyrical",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_002",
+   "name": "इश्क़ मेलोडी",
+   "desc": "बोके ट्रांज़िशन, Fairy Dust लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "mo_sad",
+   "filterK": 0.77,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "BOKEH",
+    "EXPOSURE_FADE",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2900,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "बारिश और तुम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "sad_bw_blur",
+    "whole": "fairy_dust",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 500,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_003",
+   "name": "सफ़र मेलोडी",
+   "desc": "Additive Dissolve ट्रांज़िशन, Dream Haze लुक, फ़ेस स्मूद",
+   "filter": "mo_sad",
+   "filterK": 0.82,
+   "lut": "wed_pastel",
+   "lutK": 0.6,
+   "transitions": [
+    "ADDITIVE_DISSOLVE",
+    "RAINBOW_LEAK",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 825,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_1",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "sad_bw_blur",
+    "whole": "dream_haze",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 350,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_004",
+   "name": "दोस्ती स्टेटस",
+   "desc": "Dip White ट्रांज़िशन, Dreamy लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "bw_soft",
+   "filterK": 0.76,
+   "lut": "bw_soft",
+   "lutK": 0.69,
+   "transitions": [
+    "DIP_WHITE",
+    "RAINBOW_LEAK",
+    "BOKEH"
+   ],
+   "trMs": 750,
+   "easing": "EXPO_OUT",
+   "paceMs": 3400,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "dreamy_haze",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 550,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 350,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_005",
+   "name": "दिल शायरी",
+   "desc": "Fade Black ट्रांज़िशन, Soft Bloom लुक, फ़ेस स्मूद",
+   "filter": "mo_sad",
+   "filterK": 0.74,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "FADE_BLACK",
+    "BOKEH",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "माँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "butterflies_glow",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 400,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lyrical",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_006",
+   "name": "माँ शायरी",
+   "desc": "Dream ट्रांज़िशन, Black Mist लुक, फ़ेस स्मूद",
+   "filter": "bw_soft",
+   "filterK": 0.75,
+   "lut": "wed_pastel",
+   "lutK": 0.56,
+   "transitions": [
+    "DREAM",
+    "RAINBOW_LEAK",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 625,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3200,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "Yaariyan",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "sad_bw_blur",
+    "whole": "black_mist",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_007",
+   "name": "तन्हा लिरिकल",
+   "desc": "Additive Dissolve ट्रांज़िशन, Black Mist लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "por_glow",
+   "filterK": 0.81,
+   "lut": "cine_pastel",
+   "lutK": 0.62,
+   "transitions": [
+    "ADDITIVE_DISSOLVE",
+    "DISSOLVE",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 850,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "Yaariyan",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "black_mist",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_008",
+   "name": "बारिश मेलोडी",
+   "desc": "Optical Blur ट्रांज़िशन, Fairy Dust लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "soft_blush",
+   "filterK": 0.75,
+   "lut": "film_cinestill",
+   "lutK": 0.66,
+   "transitions": [
+    "OPTICAL_BLUR",
+    "DREAM",
+    "SPARKLE"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 3000,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Yaariyan",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "Forever",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "fairy_dust",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 350,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_009",
+   "name": "इश्क़ स्टेटस",
+   "desc": "Fade Black ट्रांज़िशन, Heart Bokeh लुक, फ़ेस स्मूद",
+   "filter": "por_glow",
+   "filterK": 0.76,
+   "lut": "cine_pastel",
+   "lutK": 0.66,
+   "transitions": [
+    "FADE_BLACK",
+    "FILM_DISSOLVE",
+    "RAINBOW_LEAK"
+   ],
+   "trMs": 725,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3400,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "heart_bokeh",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "sad",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_010",
+   "name": "माँ स्टेटस",
+   "desc": "हार्ट ट्रांज़िशन, Floating Dust लुक, फ़ेस स्मूद",
+   "filter": "soft_cream",
+   "filterK": 0.84,
+   "lut": "mo_sad",
+   "lutK": 0.64,
+   "transitions": [
+    "HEART",
+    "SOFT_FADE",
+    "SPARKLE"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_0",
+    "text": "Yaariyan",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_1",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "floating_dust",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.22,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_011",
+   "name": "यादें लिरिकल",
+   "desc": "Optical Blur ट्रांज़िशन, Soft Bloom लुक, फ़ेस स्मूद",
+   "filter": "warm_candle",
+   "filterK": 0.84,
+   "lut": "bw_soft",
+   "lutK": 0.7,
+   "transitions": [
+    "OPTICAL_BLUR",
+    "DREAM",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 800,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "माँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "Forever",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "sad_bw_blur",
+    "whole": "butterflies_glow",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_012",
+   "name": "बारिश स्टेटस",
+   "desc": "बोके ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "wed_pastel",
+   "filterK": 0.75,
+   "lut": "mo_sad",
+   "lutK": 0.56,
+   "transitions": [
+    "BOKEH",
+    "RAINBOW_LEAK",
+    "DIP_WHITE"
+   ],
+   "trMs": 900,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "माँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "leak_warm",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_013",
+   "name": "चाँद लिरिकल",
+   "desc": "Rainbow Leak ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "wed_pastel",
+   "filterK": 0.87,
+   "lut": "cine_pastel",
+   "lutK": 0.7,
+   "transitions": [
+    "RAINBOW_LEAK",
+    "LIGHT_LEAK",
+    "ADDITIVE_DISSOLVE"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3400,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_1",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "leak_warm",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.22,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 400,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_014",
+   "name": "दिल स्टेटस",
+   "desc": "Dip White ट्रांज़िशन, Rose Petals Falling लुक, फ़ेस स्मूद",
+   "filter": "wed_pastel",
+   "filterK": 0.76,
+   "lut": "desi_romance",
+   "lutK": 0.69,
+   "transitions": [
+    "DIP_WHITE",
+    "LIGHT_LEAK",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 675,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3300,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "sad_bw_blur",
+    "whole": "rose_petals_fall",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lyrical",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_015",
+   "name": "यादें स्टेटस",
+   "desc": "Dream ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "soft_dream",
+   "filterK": 0.79,
+   "lut": "desi_romance",
+   "lutK": 0.63,
+   "transitions": [
+    "DREAM",
+    "LIGHT_LEAK",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 725,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c18_0",
+    "text": "माँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "sad_bw_blur",
+    "whole": "gold_bokeh_rain",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 350,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 350,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_016",
+   "name": "सफ़र स्टेटस",
+   "desc": "Fade Black ट्रांज़िशन, Light Rain लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "warm_candle",
+   "filterK": 0.84,
+   "lut": "desi_romance",
+   "lutK": 0.62,
+   "transitions": [
+    "FADE_BLACK",
+    "DIP_WHITE",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 750,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "माँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "Forever",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "rain_light",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lyrical",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_017",
+   "name": "माँ लिरिकल",
+   "desc": "Sparkle ट्रांज़िशन, Rose Petals Falling लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "bw_soft",
+   "filterK": 0.83,
+   "lut": "film_cinestill",
+   "lutK": 0.66,
+   "transitions": [
+    "SPARKLE",
+    "BOKEH",
+    "DEFOCUS"
+   ],
+   "trMs": 850,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2900,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "Forever",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "sad_bw_blur",
+    "whole": "rose_petals_fall",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "sad",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_018",
+   "name": "माँ पल",
+   "desc": "Additive Dissolve ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "soft_blush",
+   "filterK": 0.75,
+   "lut": "cine_pastel",
+   "lutK": 0.67,
+   "transitions": [
+    "ADDITIVE_DISSOLVE",
+    "DISSOLVE",
+    "DEFOCUS"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "बारिश और तुम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "sad_bw_blur",
+    "whole": "leak_warm",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_019",
+   "name": "दिल लिरिकल",
+   "desc": "लाइट लीक ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "wed_pastel",
+   "filterK": 0.89,
+   "lut": "wed_pastel",
+   "lutK": 0.6,
+   "transitions": [
+    "LIGHT_LEAK",
+    "DIP_WHITE",
+    "DREAM"
+   ],
+   "trMs": 875,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "Forever",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "leak_warm",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_020",
+   "name": "यादें पल",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, Light Rain लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "mo_sad",
+   "filterK": 0.76,
+   "lut": "desi_romance",
+   "lutK": 0.57,
+   "transitions": [
+    "SOFT_FADE",
+    "ADDITIVE_DISSOLVE",
+    "BOKEH"
+   ],
+   "trMs": 775,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "rain_light",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 350,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_021",
+   "name": "इश्क़ लिरिकल",
+   "desc": "Additive Dissolve ट्रांज़िशन, Snow लुक, फ़ेस स्मूद",
+   "filter": "mo_sad",
+   "filterK": 0.74,
+   "lut": "bw_soft",
+   "lutK": 0.57,
+   "transitions": [
+    "ADDITIVE_DISSOLVE",
+    "LIGHT_LEAK",
+    "DREAM"
+   ],
+   "trMs": 825,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Tum Ho",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "Forever",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "snow",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_022",
+   "name": "दोस्ती मेलोडी",
+   "desc": "लाइट लीक ट्रांज़िशन, Heart Bokeh लुक, फ़ेस स्मूद",
+   "filter": "mo_sad",
+   "filterK": 0.9,
+   "lut": "wed_pastel",
+   "lutK": 0.66,
+   "transitions": [
+    "LIGHT_LEAK",
+    "SPARKLE",
+    "RAINBOW_LEAK"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2700,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "heart_bokeh",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 350,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_023",
+   "name": "चाँद पल",
+   "desc": "बोके ट्रांज़िशन, Heart Bokeh लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "mo_sad",
+   "filterK": 0.74,
+   "lut": "bw_soft",
+   "lutK": 0.68,
+   "transitions": [
+    "BOKEH",
+    "DREAM",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 900,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2700,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "बारिश और तुम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "heart_bokeh",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_024",
+   "name": "तन्हा स्टेटस",
+   "desc": "Fade Black ट्रांज़िशन, Dream Haze लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "warm_candle",
+   "filterK": 0.9,
+   "lut": "film_cinestill",
+   "lutK": 0.68,
+   "transitions": [
+    "FADE_BLACK",
+    "EXPOSURE_FADE",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "dream_haze",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_025",
+   "name": "पहला प्यार स्टेटस",
+   "desc": "Additive Dissolve ट्रांज़िशन, Dream Haze लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "soft_blush",
+   "filterK": 0.86,
+   "lut": "desi_romance",
+   "lutK": 0.69,
+   "transitions": [
+    "ADDITIVE_DISSOLVE",
+    "RAINBOW_LEAK",
+    "DREAM"
+   ],
+   "trMs": 775,
+   "easing": "EXPO_OUT",
+   "paceMs": 3300,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "dream_haze",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.22,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_026",
+   "name": "तन्हा शायरी",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Soft Bloom लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "mo_sad",
+   "filterK": 0.81,
+   "lut": "mo_sad",
+   "lutK": 0.6,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "BOKEH",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 725,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "Yaariyan",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "sad_bw_blur",
+    "whole": "butterflies_glow",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 400,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_027",
+   "name": "यादें मेलोडी",
+   "desc": "Fade Black ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "soft_dream",
+   "filterK": 0.85,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "FADE_BLACK",
+    "LIGHT_LEAK",
+    "OPTICAL_BLUR"
+   ],
+   "trMs": 675,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "leak_warm",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 650,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 400,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_028",
+   "name": "इश्क़ पल",
+   "desc": "Dip White ट्रांज़िशन, Warm Light Leak लुक, फ़ेस स्मूद",
+   "filter": "soft_blush",
+   "filterK": 0.82,
+   "lut": "mo_sad",
+   "lutK": 0.65,
+   "transitions": [
+    "DIP_WHITE",
+    "SOFT_FADE",
+    "ADDITIVE_DISSOLVE"
+   ],
+   "trMs": 875,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3000,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "Tum Ho",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_1",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "sad_bw_blur",
+    "whole": "leak_warm",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 400,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_029",
+   "name": "सफ़र लिरिकल",
+   "desc": "Exposure Fade ट्रांज़िशन, Dream Haze लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "por_glow",
+   "filterK": 0.88,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "EXPOSURE_FADE",
+    "OPTICAL_BLUR",
+    "SPARKLE"
+   ],
+   "trMs": 725,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "Forever",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "sad_bw_blur",
+    "whole": "dream_haze",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 350,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_030",
+   "name": "पहला प्यार शायरी",
+   "desc": "Defocus ट्रांज़िशन, Fairy Dust लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "por_glow",
+   "filterK": 0.73,
+   "lut": "cine_pastel",
+   "lutK": 0.57,
+   "transitions": [
+    "DEFOCUS",
+    "DIP_WHITE",
+    "HEART"
+   ],
+   "trMs": 800,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "sad_bw_blur",
+    "whole": "fairy_dust",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "lyrical"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_031",
+   "name": "चाँद शायरी",
+   "desc": "Fade Black ट्रांज़िशन, Dreamy लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "wed_pastel",
+   "filterK": 0.84,
+   "lut": "cine_pastel",
+   "lutK": 0.65,
+   "transitions": [
+    "FADE_BLACK",
+    "SPARKLE",
+    "BOKEH"
+   ],
+   "trMs": 875,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3200,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "sad_bw_blur",
+    "whole": "dreamy_haze",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 350,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_032",
+   "name": "दिल मेलोडी",
+   "desc": "लाइट लीक ट्रांज़िशन, Sad Vibe लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "warm_candle",
+   "filterK": 0.88,
+   "lut": "film_cinestill",
+   "lutK": 0.58,
+   "transitions": [
+    "LIGHT_LEAK",
+    "DIP_WHITE",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 3100,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "बारिश और तुम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "sad_vibe",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_033",
+   "name": "ख़्वाब मेलोडी",
+   "desc": "Fade Black ट्रांज़िशन, Sad Vibe लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "soft_blush",
+   "filterK": 0.75,
+   "lut": "cine_pastel",
+   "lutK": 0.56,
+   "transitions": [
+    "FADE_BLACK",
+    "DISSOLVE",
+    "DREAM"
+   ],
+   "trMs": 850,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2900,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "sad_vibe",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 400,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_034",
+   "name": "ख़्वाब स्टेटस",
+   "desc": "Dip White ट्रांज़िशन, Snow लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "warm_candle",
+   "filterK": 0.83,
+   "lut": "cine_pastel",
+   "lutK": 0.67,
+   "transitions": [
+    "DIP_WHITE",
+    "DEFOCUS",
+    "ADDITIVE_DISSOLVE"
+   ],
+   "trMs": 750,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "Yaariyan",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "sad_bw_blur",
+    "whole": "snow",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 350,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 400,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "love",
+    "lyrical"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "overcast",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_035",
+   "name": "बारिश पल",
+   "desc": "Dream ट्रांज़िशन, Love Bokeh लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "mo_sad",
+   "filterK": 0.77,
+   "lut": "film_cinestill",
+   "lutK": 0.59,
+   "transitions": [
+    "DREAM",
+    "FADE_BLACK",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 700,
+   "easing": "EXPO_OUT",
+   "paceMs": 3500,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "बारिश और तुम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "Forever",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "love_bokeh",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_036",
+   "name": "माँ मेलोडी",
+   "desc": "बोके ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "bw_soft",
+   "filterK": 0.77,
+   "lut": "film_cinestill",
+   "lutK": 0.57,
+   "transitions": [
+    "BOKEH",
+    "RAINBOW_LEAK",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 800,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "Yaariyan",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "sad_bw_blur",
+    "whole": "gold_bokeh_rain",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_037",
+   "name": "बारिश लिरिकल",
+   "desc": "Fade Black ट्रांज़िशन, Fairy Dust लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "soft_blush",
+   "filterK": 0.81,
+   "lut": "film_cinestill",
+   "lutK": 0.56,
+   "transitions": [
+    "FADE_BLACK",
+    "EXPOSURE_FADE",
+    "DISSOLVE"
+   ],
+   "trMs": 725,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "बारिश और तुम",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "हमेशा",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "fairy_dust",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 500,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 350,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "lyrical",
+    "sad"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_038",
+   "name": "चाँद मेलोडी",
+   "desc": "बोके ट्रांज़िशन, Pro Mist लुक, फ़ेस स्मूद",
+   "filter": "soft_blush",
+   "filterK": 0.81,
+   "lut": "mo_noir_warm",
+   "lutK": 0.64,
+   "transitions": [
+    "BOKEH",
+    "SPARKLE",
+    "EXPOSURE_FADE"
+   ],
+   "trMs": 825,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3100,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "Tum Ho",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "sad_bw_blur",
+    "whole": "pro_mist",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lyrical",
+    "shayari",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_039",
+   "name": "चाँद स्टेटस",
+   "desc": "Rainbow Leak ट्रांज़िशन, Heart Bokeh लुक, फ़ेस स्मूद",
+   "filter": "soft_dream",
+   "filterK": 0.86,
+   "lut": "mo_sad",
+   "lutK": 0.64,
+   "transitions": [
+    "RAINBOW_LEAK",
+    "HEART",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 725,
+   "easing": "EXPO_OUT",
+   "paceMs": 2900,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_0",
+    "text": "माँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "heart_bokeh",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF6FA5",
+   "aspect": "9:16",
+   "sceneTags": [
+    "lyrical",
+    "status",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_040",
+   "name": "दोस्ती शायरी",
+   "desc": "बोके ट्रांज़िशन, Dream Haze लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "bw_soft",
+   "filterK": 0.79,
+   "lut": "desi_romance",
+   "lutK": 0.66,
+   "transitions": [
+    "BOKEH",
+    "OPTICAL_BLUR",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 725,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Yaariyan",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "Forever",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "dream_haze",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.22,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 300,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#FFB6D9",
+   "aspect": "9:16",
+   "sceneTags": [
+    "emotional",
+    "sad",
+    "whatsapp"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_041",
+   "name": "दोस्ती लिरिकल",
+   "desc": "Rainbow Leak ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "por_glow",
+   "filterK": 0.82,
+   "lut": "mo_sad",
+   "lutK": 0.61,
+   "transitions": [
+    "RAINBOW_LEAK",
+    "LIGHT_LEAK",
+    "FADE_BLACK"
+   ],
+   "trMs": 675,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_1",
+    "text": "Yaariyan",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "gold_bokeh_rain",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 350,
+   "accent": "#FFD54F",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "shayari",
+    "status"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_emotional_lyri_042",
+   "name": "ख़्वाब पल",
+   "desc": "बोके ट्रांज़िशन, Dream Haze लुक, फ़ेस स्मूद, स्लो-मो",
+   "filter": "warm_candle",
+   "filterK": 0.74,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "BOKEH",
+    "HEART",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 700,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2800,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "तेरी याद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_0",
+    "text": "दिल से",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "dream_haze",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "film_click",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.8,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#90A4AE",
+   "aspect": "9:16",
+   "sceneTags": [
+    "love",
+    "sad",
+    "shayari"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    15,
+    30
+   ],
+   "bgmCategory": "Sad & Emotional",
+   "sfxApp": {
+    "transition": "dk_camera_shutter",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  }
+ ]
+}

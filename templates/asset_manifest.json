@@ -1,0 +1,1339 @@
+{
+ "version": 1,
+ "sfx": {
+  "whoosh_soft": {
+   "appId": "dk_whoosh_airy",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/sounds/sfx/dk_whoosh_airy.m4a",
+   "format": "m4a (AAC)",
+   "durMs": 800,
+   "size": 11093,
+   "license": "CC0 - DK original"
+  },
+  "riser_cinematic": {
+   "appId": "dk_riser_long",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/sounds/sfx/dk_riser_long.m4a",
+   "format": "m4a (AAC)",
+   "durMs": 4000,
+   "size": 50967,
+   "license": "CC0 - DK original"
+  },
+  "bass_drop": {
+   "appId": "dk_sub_drop",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/sounds/sfx/dk_sub_drop.m4a",
+   "format": "m4a (AAC)",
+   "durMs": 2200,
+   "size": 28056,
+   "license": "CC0 - DK original"
+  },
+  "pop_subtle": {
+   "appId": "dk_pop_small",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/sounds/sfx/dk_pop_small.m4a",
+   "format": "m4a (AAC)",
+   "durMs": 150,
+   "size": 3176,
+   "license": "CC0 - DK original"
+  },
+  "film_click": {
+   "appId": "dk_camera_shutter",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/sounds/sfx/dk_camera_shutter.m4a",
+   "format": "m4a (AAC)",
+   "durMs": 219,
+   "size": 4096,
+   "license": "CC0 - DK original"
+  }
+ },
+ "bgm": {
+  "cartoon_2d_story": [
+   {
+    "id": "fpd_comedy_alls_fair_in_love",
+    "name": "Alls Fair In Love",
+    "url": "https://archive.org/download/freepd/comedy/Alls%20Fair%20In%20Love.mp3",
+    "format": "mp3",
+    "durMs": 239450,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_comedy_attic_secrets",
+    "name": "Attic Secrets",
+    "url": "https://archive.org/download/freepd/comedy/Attic%20Secrets.mp3",
+    "format": "mp3",
+    "durMs": 66350,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_comedy_baltic_levity",
+    "name": "Baltic Levity",
+    "url": "https://archive.org/download/freepd/comedy/Baltic%20Levity.mp3",
+    "format": "mp3",
+    "durMs": 48050,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_comedy_barnville",
+    "name": "Barnville",
+    "url": "https://archive.org/download/freepd/comedy/Barnville.mp3",
+    "format": "mp3",
+    "durMs": 101750,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_comedy_barroom_ballet",
+    "name": "Barroom Ballet",
+    "url": "https://archive.org/download/freepd/comedy/Barroom%20Ballet.mp3",
+    "format": "mp3",
+    "durMs": 56470,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_comedy_bebop_for_joey",
+    "name": "BeBop for Joey",
+    "url": "https://archive.org/download/freepd/comedy/BeBop%20for%20Joey.mp3",
+    "format": "mp3",
+    "durMs": 139390,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "facts_mystery_shorts": [
+   {
+    "id": "fpd_scoring_action_strike",
+    "name": "Action Strike",
+    "url": "https://archive.org/download/freepd/scoring/Action%20Strike.mp3",
+    "format": "mp3",
+    "durMs": 134440,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_ancient_rite",
+    "name": "Ancient Rite",
+    "url": "https://archive.org/download/freepd/epic/Ancient%20Rite.mp3",
+    "format": "mp3",
+    "durMs": 113210,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_scoring_beginning_of_conflict",
+    "name": "Beginning of Conflict",
+    "url": "https://archive.org/download/freepd/scoring/Beginning%20of%20Conflict.mp3",
+    "format": "mp3",
+    "durMs": 99370,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_scoring_city_run",
+    "name": "City Run",
+    "url": "https://archive.org/download/freepd/scoring/City%20Run.mp3",
+    "format": "mp3",
+    "durMs": 37120,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_scoring_desert_fox",
+    "name": "Desert Fox",
+    "url": "https://archive.org/download/freepd/scoring/Desert%20Fox.mp3",
+    "format": "mp3",
+    "durMs": 133220,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_scoring_desert_fox_underscore",
+    "name": "Desert Fox Underscore",
+    "url": "https://archive.org/download/freepd/scoring/Desert%20Fox%20Underscore.mp3",
+    "format": "mp3",
+    "durMs": 133220,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "vlog_travel": [
+   {
+    "id": "fpd_upbeat_advertime",
+    "name": "Advertime",
+    "url": "https://archive.org/download/freepd/upbeat/Advertime.mp3",
+    "format": "mp3",
+    "durMs": 134020,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_and_just_like_that",
+    "name": "And Just Like That",
+    "url": "https://archive.org/download/freepd/upbeat/And%20Just%20Like%20That.mp3",
+    "format": "mp3",
+    "durMs": 114260,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_bar_brawl",
+    "name": "Bar Brawl",
+    "url": "https://archive.org/download/freepd/upbeat/Bar%20Brawl.mp3",
+    "format": "mp3",
+    "durMs": 122590,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_city_sunshine",
+    "name": "City Sunshine",
+    "url": "https://archive.org/download/freepd/upbeat/City%20Sunshine.mp3",
+    "format": "mp3",
+    "durMs": 185000,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_funshine",
+    "name": "Funshine",
+    "url": "https://archive.org/download/freepd/upbeat/Funshine.mp3",
+    "format": "mp3",
+    "durMs": 165070,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_happy_whistling_ukulele",
+    "name": "Happy Whistling Ukulele",
+    "url": "https://archive.org/download/freepd/upbeat/Happy%20Whistling%20Ukulele.mp3",
+    "format": "mp3",
+    "durMs": 123220,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "talking_head_creator": [
+   {
+    "id": "fpd_misc_a_good_bass_for_gambling",
+    "name": "A Good Bass for Gambling",
+    "url": "https://archive.org/download/freepd/misc/A%20Good%20Bass%20for%20Gambling.mp3",
+    "format": "mp3",
+    "durMs": 155980,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_a_waltz_for_naseem",
+    "name": "A Waltz For Naseem",
+    "url": "https://archive.org/download/freepd/misc/A%20Waltz%20For%20Naseem.mp3",
+    "format": "mp3",
+    "durMs": 216760,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_abstract_anxiety",
+    "name": "Abstract Anxiety",
+    "url": "https://archive.org/download/freepd/misc/Abstract%20Anxiety.mp3",
+    "format": "mp3",
+    "durMs": 268830,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_adding_the_sun",
+    "name": "Adding the Sun",
+    "url": "https://archive.org/download/freepd/misc/Adding%20the%20Sun.mp3",
+    "format": "mp3",
+    "durMs": 176040,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_aquarium",
+    "name": "Aquarium",
+    "url": "https://archive.org/download/freepd/misc/Aquarium.mp3",
+    "format": "mp3",
+    "durMs": 144010,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_awkward_apocalyptic_pickup",
+    "name": "Awkward Apocalyptic Pickup",
+    "url": "https://archive.org/download/freepd/misc/Awkward%20Apocalyptic%20Pickup.mp3",
+    "format": "mp3",
+    "durMs": 44040,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "reels_velocity_beatsync": [
+   {
+    "id": "fpd_upbeat_advertime",
+    "name": "Advertime",
+    "url": "https://archive.org/download/freepd/upbeat/Advertime.mp3",
+    "format": "mp3",
+    "durMs": 134020,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_city_sunshine",
+    "name": "City Sunshine",
+    "url": "https://archive.org/download/freepd/upbeat/City%20Sunshine.mp3",
+    "format": "mp3",
+    "durMs": 185000,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_funshine",
+    "name": "Funshine",
+    "url": "https://archive.org/download/freepd/upbeat/Funshine.mp3",
+    "format": "mp3",
+    "durMs": 165070,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_happy_whistling_ukulele",
+    "name": "Happy Whistling Ukulele",
+    "url": "https://archive.org/download/freepd/upbeat/Happy%20Whistling%20Ukulele.mp3",
+    "format": "mp3",
+    "durMs": 123220,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_inspiration",
+    "name": "Inspiration",
+    "url": "https://archive.org/download/freepd/upbeat/Inspiration.mp3",
+    "format": "mp3",
+    "durMs": 138250,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_motions",
+    "name": "Motions",
+    "url": "https://archive.org/download/freepd/upbeat/Motions.mp3",
+    "format": "mp3",
+    "durMs": 116930,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "cinematic_mass_entry": [
+   {
+    "id": "fpd_epic_adventure",
+    "name": "Adventure",
+    "url": "https://archive.org/download/freepd/epic/Adventure.mp3",
+    "format": "mp3",
+    "durMs": 84720,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_assassin",
+    "name": "Assassin",
+    "url": "https://archive.org/download/freepd/epic/Assassin.mp3",
+    "format": "mp3",
+    "durMs": 185910,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_battle_ready",
+    "name": "Battle Ready",
+    "url": "https://archive.org/download/freepd/epic/Battle%20Ready.mp3",
+    "format": "mp3",
+    "durMs": 77710,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_behind_enemy_lines",
+    "name": "Behind Enemy Lines",
+    "url": "https://archive.org/download/freepd/epic/Behind%20Enemy%20Lines.mp3",
+    "format": "mp3",
+    "durMs": 114910,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_big_eyes",
+    "name": "Big Eyes",
+    "url": "https://archive.org/download/freepd/epic/Big%20Eyes.mp3",
+    "format": "mp3",
+    "durMs": 149080,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_black_knight",
+    "name": "Black Knight",
+    "url": "https://archive.org/download/freepd/epic/Black%20Knight.mp3",
+    "format": "mp3",
+    "durMs": 142110,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "business_ecommerce": [
+   {
+    "id": "fpd_upbeat_advertime",
+    "name": "Advertime",
+    "url": "https://archive.org/download/freepd/upbeat/Advertime.mp3",
+    "format": "mp3",
+    "durMs": 134020,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_and_just_like_that",
+    "name": "And Just Like That",
+    "url": "https://archive.org/download/freepd/upbeat/And%20Just%20Like%20That.mp3",
+    "format": "mp3",
+    "durMs": 114260,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_bar_brawl",
+    "name": "Bar Brawl",
+    "url": "https://archive.org/download/freepd/upbeat/Bar%20Brawl.mp3",
+    "format": "mp3",
+    "durMs": 122590,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_city_sunshine",
+    "name": "City Sunshine",
+    "url": "https://archive.org/download/freepd/upbeat/City%20Sunshine.mp3",
+    "format": "mp3",
+    "durMs": 185000,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_funshine",
+    "name": "Funshine",
+    "url": "https://archive.org/download/freepd/upbeat/Funshine.mp3",
+    "format": "mp3",
+    "durMs": 165070,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_upbeat_happy_whistling_ukulele",
+    "name": "Happy Whistling Ukulele",
+    "url": "https://archive.org/download/freepd/upbeat/Happy%20Whistling%20Ukulele.mp3",
+    "format": "mp3",
+    "durMs": 123220,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "emotional_lyrical_status": [
+   {
+    "id": "fpd_scoring_after_the_end",
+    "name": "After the End",
+    "url": "https://archive.org/download/freepd/scoring/After%20the%20End.mp3",
+    "format": "mp3",
+    "durMs": 97800,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_scoring_dreams_of_vain",
+    "name": "Dreams of Vain",
+    "url": "https://archive.org/download/freepd/scoring/Dreams%20of%20Vain.mp3",
+    "format": "mp3",
+    "durMs": 96810,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_emotional_blockbuster_2",
+    "name": "Emotional Blockbuster 2",
+    "url": "https://archive.org/download/freepd/epic/Emotional%20Blockbuster%202.mp3",
+    "format": "mp3",
+    "durMs": 131750,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_epic_go_on_without_me",
+    "name": "Go On Without Me",
+    "url": "https://archive.org/download/freepd/epic/Go%20On%20Without%20Me.mp3",
+    "format": "mp3",
+    "durMs": 195050,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_icicles_melting",
+    "name": "Icicles Melting",
+    "url": "https://archive.org/download/freepd/misc/Icicles%20Melting.mp3",
+    "format": "mp3",
+    "durMs": 178080,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_infinite_peace",
+    "name": "Infinite Peace",
+    "url": "https://archive.org/download/freepd/misc/Infinite%20Peace.mp3",
+    "format": "mp3",
+    "durMs": 76070,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "gaming_action_montage": [
+   {
+    "id": "fpd_electronic_3_am_west_end",
+    "name": "3 am West End",
+    "url": "https://archive.org/download/freepd/electronic/3%20am%20West%20End.mp3",
+    "format": "mp3",
+    "durMs": 291160,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_electronic_arpent",
+    "name": "Arpent",
+    "url": "https://archive.org/download/freepd/electronic/Arpent.mp3",
+    "format": "mp3",
+    "durMs": 162060,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_electronic_backbeat",
+    "name": "Backbeat",
+    "url": "https://archive.org/download/freepd/electronic/Backbeat.mp3",
+    "format": "mp3",
+    "durMs": 46210,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_electronic_beat_one",
+    "name": "Beat One",
+    "url": "https://archive.org/download/freepd/electronic/Beat%20One.mp3",
+    "format": "mp3",
+    "durMs": 179980,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_electronic_bit_bit_loop",
+    "name": "Bit Bit Loop",
+    "url": "https://archive.org/download/freepd/electronic/Bit%20Bit%20Loop.mp3",
+    "format": "mp3",
+    "durMs": 76850,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_electronic_goodnightmare",
+    "name": "Goodnightmare",
+    "url": "https://archive.org/download/freepd/electronic/Goodnightmare.mp3",
+    "format": "mp3",
+    "durMs": 240070,
+    "license": "Public domain (FreePD)"
+   }
+  ],
+  "festivals_wedding_events": [
+   {
+    "id": "fpd_misc_dancing_at_the_inn",
+    "name": "Dancing at the Inn",
+    "url": "https://archive.org/download/freepd/misc/Dancing%20at%20the%20Inn.mp3",
+    "format": "mp3",
+    "durMs": 158220,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_deck_the_halls",
+    "name": "Deck the Halls",
+    "url": "https://archive.org/download/freepd/misc/Deck%20the%20Halls.mp3",
+    "format": "mp3",
+    "durMs": 106570,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_comedy_holiday_weasel",
+    "name": "Holiday Weasel",
+    "url": "https://archive.org/download/freepd/comedy/Holiday%20Weasel.mp3",
+    "format": "mp3",
+    "durMs": 85000,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_comedy_krampus_s_workshop",
+    "name": "Krampus's Workshop",
+    "url": "https://archive.org/download/freepd/comedy/Krampus%27s%20Workshop.mp3",
+    "format": "mp3",
+    "durMs": 91430,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_world_village_tarantella",
+    "name": "Village Tarantella",
+    "url": "https://archive.org/download/freepd/world/Village%20Tarantella.mp3",
+    "format": "mp3",
+    "durMs": 53030,
+    "license": "Public domain (FreePD)"
+   },
+   {
+    "id": "fpd_misc_we_wish_you_a_merry_christmas",
+    "name": "We Wish You a Merry Christmas",
+    "url": "https://archive.org/download/freepd/misc/We%20Wish%20You%20a%20Merry%20Christmas.mp3",
+    "format": "mp3",
+    "durMs": 87150,
+    "license": "Public domain (FreePD)"
+   }
+  ]
+ },
+ "luts": [
+  {
+   "id": "bw_noir",
+   "name": "नॉयर हाई कॉन्ट्रास्ट",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/bw_noir.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/bw_noir.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "bw_soft",
+   "name": "सॉफ्ट फ़िल्म B&W",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/bw_soft.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/bw_soft.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "cine_bladerunner",
+   "name": "नियॉन फ्यूचर",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_bladerunner.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_bladerunner.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_bleach",
+   "name": "ब्लीच बायपास",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_bleach.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_bleach.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_blockbuster",
+   "name": "ब्लॉकबस्टर एक्शन",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_blockbuster.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_blockbuster.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_dune",
+   "name": "ड्यून अंबर",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_dune.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_dune.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_fincher",
+   "name": "थ्रिलर ग्रीन-येलो",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_fincher.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_fincher.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_golden",
+   "name": "गोल्डन आवर",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_golden.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_golden.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "cine_joker",
+   "name": "जोकर",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_joker.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_joker.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_madmax",
+   "name": "मैड मैक्स",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_madmax.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_madmax.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_matrix",
+   "name": "मैट्रिक्स ग्रीन",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_matrix.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_matrix.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_nolan",
+   "name": "डार्क नाइट",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_nolan.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_nolan.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_pastel",
+   "name": "वेस पेस्टल",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_pastel.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_pastel.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "cine_space",
+   "name": "स्पेस ड्रामा",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_space.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_space.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "cine_teal_orange",
+   "name": "हॉलीवुड टील-ऑरेंज",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/cine_teal_orange.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/cine_teal_orange.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "desi_bhakti",
+   "name": "भक्ति केसरिया",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/desi_bhakti.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/desi_bhakti.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "desi_punjabi",
+   "name": "पंजाबी गोल्ड",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/desi_punjabi.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/desi_punjabi.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "desi_romance",
+   "name": "बॉलीवुड रोमांस",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/desi_romance.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/desi_romance.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "desi_south",
+   "name": "साउथ मसाला",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/desi_south.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/desi_south.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "film_400h",
+   "name": "फ़ूजी 400H",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/film_400h.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/film_400h.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "film_cinestill",
+   "name": "सिनेस्टिल 800T",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/film_cinestill.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/film_cinestill.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "film_ektachrome",
+   "name": "एक्टाक्रोम",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/film_ektachrome.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/film_ektachrome.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "film_eterna",
+   "name": "फ़ूजी इटर्ना",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/film_eterna.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/film_eterna.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "film_kodachrome",
+   "name": "कोडाक्रोम",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/film_kodachrome.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/film_kodachrome.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "film_portra",
+   "name": "पोर्ट्रा 400",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/film_portra.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/film_portra.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "mo_forest",
+   "name": "डार्क फ़ॉरेस्ट",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/mo_forest.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/mo_forest.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "mo_noir_warm",
+   "name": "वॉर्म नॉयर",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/mo_noir_warm.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/mo_noir_warm.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "mo_sad",
+   "name": "अकेलापन",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/mo_sad.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/mo_sad.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "mo_teal",
+   "name": "मूडी टील",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/mo_teal.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/mo_teal.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "ni_cyber",
+   "name": "साइबरपंक",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/ni_cyber.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/ni_cyber.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "ni_neon",
+   "name": "नियॉन सिटी",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/ni_neon.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/ni_neon.cube",
+   "skinSafe": false
+  },
+  {
+   "id": "tr_sunset",
+   "name": "सनसेट ग्लो",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/tr_sunset.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/tr_sunset.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "tr_vivid",
+   "name": "नेचर विविड",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/tr_vivid.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/tr_vivid.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "wed_ivory",
+   "name": "आइवरी फ़िल्म",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/wed_ivory.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/wed_ivory.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "wed_pastel",
+   "name": "पेस्टल वेडिंग",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/wed_pastel.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/wed_pastel.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "wed_royal",
+   "name": "रॉयल गोल्ड वेडिंग",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/wed_royal.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/wed_royal.cube",
+   "skinSafe": true
+  },
+  {
+   "id": "wed_sangeet",
+   "name": "संगीत नाइट",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/luts/files/wed_sangeet.png",
+   "format": "png 33^3 strip (x = b*33 + r, y = g)",
+   "cube": "python3 templates/tools/template_factory.py --export-cube OUT  ->  OUT/wed_sangeet.cube",
+   "skinSafe": true
+  }
+ ],
+ "effects": [
+  {
+   "id": "anamorphic_streak",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/anamorphic_streak.glsl"
+  },
+  {
+   "id": "anime_look",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/anime_look.glsl"
+  },
+  {
+   "id": "ash_cinders",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/ash_cinders.glsl"
+  },
+  {
+   "id": "beat_defocus",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/beat_defocus.glsl"
+  },
+  {
+   "id": "beat_pulse",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/beat_pulse.glsl"
+  },
+  {
+   "id": "beat_zoom_blur",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/beat_zoom_blur.glsl"
+  },
+  {
+   "id": "black_flash",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/black_flash.glsl"
+  },
+  {
+   "id": "black_mist",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/black_mist.glsl"
+  },
+  {
+   "id": "blur_flash_hit",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/blur_flash_hit.glsl"
+  },
+  {
+   "id": "bokeh_lights",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/bokeh_lights.glsl"
+  },
+  {
+   "id": "butterflies_glow",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/butterflies_glow.glsl"
+  },
+  {
+   "id": "candle_light",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/candle_light.glsl"
+  },
+  {
+   "id": "cartoon",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/cartoon.glsl"
+  },
+  {
+   "id": "cel_shade",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/cel_shade.glsl"
+  },
+  {
+   "id": "cinemascope",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/cinemascope.glsl"
+  },
+  {
+   "id": "clarity_boost",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/clarity_boost.glsl"
+  },
+  {
+   "id": "clay_look",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/clay_look.glsl"
+  },
+  {
+   "id": "close_iris",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/close_iris.glsl"
+  },
+  {
+   "id": "cold_blue",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/cold_blue.glsl"
+  },
+  {
+   "id": "comic_burst_fx",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/comic_burst_fx.glsl"
+  },
+  {
+   "id": "comic_halftone",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/comic_halftone.glsl"
+  },
+  {
+   "id": "confetti",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/confetti.glsl"
+  },
+  {
+   "id": "crayon",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/crayon.glsl"
+  },
+  {
+   "id": "denoise",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/denoise.glsl"
+  },
+  {
+   "id": "dizzy_stars",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dizzy_stars.glsl"
+  },
+  {
+   "id": "doodle_border",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/doodle_border.glsl"
+  },
+  {
+   "id": "dramatic_zoom",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dramatic_zoom.glsl"
+  },
+  {
+   "id": "dream_haze",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dream_haze.glsl"
+  },
+  {
+   "id": "dreamy_anime",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dreamy_anime.glsl"
+  },
+  {
+   "id": "dreamy_haze",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dreamy_haze.glsl"
+  },
+  {
+   "id": "drop_bounce",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/drop_bounce.glsl"
+  },
+  {
+   "id": "dust_scratches",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/dust_scratches.glsl"
+  },
+  {
+   "id": "edge_neon",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/edge_neon.glsl"
+  },
+  {
+   "id": "edge_neon_beat",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/edge_neon_beat.glsl"
+  },
+  {
+   "id": "explosion",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/explosion.glsl"
+  },
+  {
+   "id": "exposure_flash",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/exposure_flash.glsl"
+  },
+  {
+   "id": "face_retouch",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/face_retouch.glsl"
+  },
+  {
+   "id": "fade_in",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/fade_in.glsl"
+  },
+  {
+   "id": "fade_out",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/fade_out.glsl"
+  },
+  {
+   "id": "fairy_dust",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/fairy_dust.glsl"
+  },
+  {
+   "id": "fairy_lights",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/fairy_lights.glsl"
+  },
+  {
+   "id": "film_flash",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/film_flash.glsl"
+  },
+  {
+   "id": "film_grain",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/film_grain.glsl"
+  },
+  {
+   "id": "fire_embers",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/fire_embers.glsl"
+  },
+  {
+   "id": "flare_blue",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/flare_blue.glsl"
+  },
+  {
+   "id": "flare_sun",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/flare_sun.glsl"
+  },
+  {
+   "id": "flash_white",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/flash_white.glsl"
+  },
+  {
+   "id": "flash_zoom_out",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/flash_zoom_out.glsl"
+  },
+  {
+   "id": "floating_dust",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/floating_dust.glsl"
+  },
+  {
+   "id": "floor_fog",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/floor_fog.glsl"
+  },
+  {
+   "id": "focus_in",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/focus_in.glsl"
+  },
+  {
+   "id": "fog",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/fog.glsl"
+  },
+  {
+   "id": "freeze_flash",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/freeze_flash.glsl"
+  },
+  {
+   "id": "fuji_look",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/fuji_look.glsl"
+  },
+  {
+   "id": "glitch_flash",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/glitch_flash.glsl"
+  },
+  {
+   "id": "glitch_zoom_hit",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/glitch_zoom_hit.glsl"
+  },
+  {
+   "id": "glitter",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/glitter.glsl"
+  },
+  {
+   "id": "glow_flicker",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/glow_flicker.glsl"
+  },
+  {
+   "id": "glow_portrait",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/glow_portrait.glsl"
+  },
+  {
+   "id": "glow_soft",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/glow_soft.glsl"
+  },
+  {
+   "id": "god_rays",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/god_rays.glsl"
+  },
+  {
+   "id": "gold_bokeh_rain",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/gold_bokeh_rain.glsl"
+  },
+  {
+   "id": "golden_hour",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/golden_hour.glsl"
+  },
+  {
+   "id": "halation",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/halation.glsl"
+  },
+  {
+   "id": "hand_drawn_boil",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/hand_drawn_boil.glsl"
+  },
+  {
+   "id": "hd_4k_clarity",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/hd_4k_clarity.glsl"
+  },
+  {
+   "id": "heart_bokeh",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/heart_bokeh.glsl"
+  },
+  {
+   "id": "heavy_hd",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/heavy_hd.glsl"
+  },
+  {
+   "id": "hologram",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/hologram.glsl"
+  },
+  {
+   "id": "kodak_look",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/kodak_look.glsl"
+  },
+  {
+   "id": "laser_beams",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/laser_beams.glsl"
+  },
+  {
+   "id": "leak_flash",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/leak_flash.glsl"
+  },
+  {
+   "id": "leak_warm",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/leak_warm.glsl"
+  },
+  {
+   "id": "love_bokeh",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/love_bokeh.glsl"
+  },
+  {
+   "id": "low_light_fix",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/low_light_fix.glsl"
+  },
+  {
+   "id": "mist",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/mist.glsl"
+  },
+  {
+   "id": "neon_glow",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/neon_glow.glsl"
+  },
+  {
+   "id": "night_scope",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/night_scope.glsl"
+  },
+  {
+   "id": "noir",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/noir.glsl"
+  },
+  {
+   "id": "open_iris",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/open_iris.glsl"
+  },
+  {
+   "id": "paper_cutout",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/paper_cutout.glsl"
+  },
+  {
+   "id": "pixel_shake",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/pixel_shake.glsl"
+  },
+  {
+   "id": "pop_in",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/pop_in.glsl"
+  },
+  {
+   "id": "pop_out",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/pop_out.glsl"
+  },
+  {
+   "id": "pro_mist",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/pro_mist.glsl"
+  },
+  {
+   "id": "rain_light",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/rain_light.glsl"
+  },
+  {
+   "id": "rainbow_toon",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/rainbow_toon.glsl"
+  },
+  {
+   "id": "rgb_beat_shake",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/rgb_beat_shake.glsl"
+  },
+  {
+   "id": "rose_petals_fall",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/rose_petals_fall.glsl"
+  },
+  {
+   "id": "sad_bw_blur",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/sad_bw_blur.glsl"
+  },
+  {
+   "id": "sad_vibe",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/sad_vibe.glsl"
+  },
+  {
+   "id": "scanlines",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/scanlines.glsl"
+  },
+  {
+   "id": "shake_rgb_hit",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/shake_rgb_hit.glsl"
+  },
+  {
+   "id": "shake_zoom",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/shake_zoom.glsl"
+  },
+  {
+   "id": "sharp_hd",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/sharp_hd.glsl"
+  },
+  {
+   "id": "shine_sweep",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/shine_sweep.glsl"
+  },
+  {
+   "id": "signal_freeze",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/signal_freeze.glsl"
+  },
+  {
+   "id": "signal_lost",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/signal_lost.glsl"
+  },
+  {
+   "id": "smoke_white",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/smoke_white.glsl"
+  },
+  {
+   "id": "snow",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/snow.glsl"
+  },
+  {
+   "id": "sparkle_stars",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/sparkle_stars.glsl"
+  },
+  {
+   "id": "squash_stretch",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/squash_stretch.glsl"
+  },
+  {
+   "id": "star_twinkle",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/star_twinkle.glsl"
+  },
+  {
+   "id": "story_book",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/story_book.glsl"
+  },
+  {
+   "id": "sun_flare_sweep",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/sun_flare_sweep.glsl"
+  },
+  {
+   "id": "the_end",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/the_end.glsl"
+  },
+  {
+   "id": "thunder_strike",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/thunder_strike.glsl"
+  },
+  {
+   "id": "toon_outline",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/toon_outline.glsl"
+  },
+  {
+   "id": "toon_pop",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/toon_pop.glsl"
+  },
+  {
+   "id": "velocity_blur",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/velocity_blur.glsl"
+  },
+  {
+   "id": "velocity_flash",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/velocity_flash.glsl"
+  },
+  {
+   "id": "vignette_dark",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/vignette_dark.glsl"
+  },
+  {
+   "id": "vignette_soft",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/vignette_soft.glsl"
+  },
+  {
+   "id": "wedding_glow",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/wedding_glow.glsl"
+  },
+  {
+   "id": "wiggle_zoom",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/wiggle_zoom.glsl"
+  },
+  {
+   "id": "zoom_punch",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/effects/files/zoom_punch.glsl"
+  }
+ ],
+ "fonts": [
+  {
+   "id": "montserrat",
+   "family": "Montserrat",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/fonts/files/montserrat.ttf"
+  },
+  {
+   "id": "poppins",
+   "family": "Poppins",
+   "url": "bundled in the APK"
+  },
+  {
+   "id": "inter",
+   "family": "Inter",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/fonts/files/inter.ttf"
+  },
+  {
+   "id": "playfair",
+   "family": "Playfair Display",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/fonts/files/playfair.ttf"
+  },
+  {
+   "id": "notosansdevanagari",
+   "family": "Noto Sans Devanagari",
+   "url": "https://raw.githubusercontent.com/rolexdks/DkAi/main/fonts/files/notosansdevanagari.ttf"
+  }
+ ],
+ "note": "Everything here is downloaded on first use by the app (nothing extra in the APK)."
+}

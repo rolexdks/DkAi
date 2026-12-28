@@ -1,0 +1,3782 @@
+{
+ "version": 1,
+ "category": "talking_head_creator",
+ "label": "टॉकिंग हेड क्रिएटर",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "yt_podcast",
+  "ed_tutorial",
+  "yt_subscribe",
+  "yt_outro",
+  "yt_vlog_chapter",
+  "ed_listicle",
+  "ed_reaction",
+  "ed_before_after",
+  "yt_intro",
+  "yt_shorts_hook"
+ ],
+ "generated": 40,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_talking_head_001",
+   "name": "मोटिवेशन एक्सप्लेनर",
+   "desc": "मॉर्फ कट ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.77,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "MORPH_CUT",
+    "DIP_WHITE",
+    "SOFT_FADE"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 4000,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_002",
+   "name": "टेक शो",
+   "desc": "Cross Zoom ट्रांज़िशन, Soft Vignette लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_soft",
+   "filterK": 0.84,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CROSS_ZOOM",
+    "MORPH_CUT",
+    "PULL_IN"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 4000,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "आज का टॉपिक",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "vignette_soft",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_003",
+   "name": "फ़ाइनेंस क्लिप",
+   "desc": "डिज़ॉल्व ट्रांज़िशन, DeNoise लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_mobile_fix",
+   "filterK": 0.8,
+   "lut": "film_400h",
+   "lutK": 0.65,
+   "transitions": [
+    "DISSOLVE",
+    "PUSH",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 475,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4500,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "Podcast",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "Follow for more",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "denoise",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_004",
+   "name": "टेक क्लिप",
+   "desc": "Offset Slide ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_studio",
+   "filterK": 0.82,
+   "lut": "film_eterna",
+   "lutK": 0.6,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "PULL_IN",
+    "DIP_WHITE"
+   ],
+   "trMs": 425,
+   "easing": "EXPO_OUT",
+   "paceMs": 4800,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "podcast",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_005",
+   "name": "रिव्यू शो",
+   "desc": "Light Sweep ट्रांज़िशन, DeNoise लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_studio",
+   "filterK": 0.84,
+   "lut": "film_400h",
+   "lutK": 0.68,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "SOFT_FADE",
+    "PUSH"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4200,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "denoise",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 400,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "education",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_006",
+   "name": "रिव्यू क्लिप",
+   "desc": "Light Sweep ट्रांज़िशन, HD Sharp लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.76,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "ZOOM_SLIDE",
+    "DIP_WHITE"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4000,
+   "beatSync": false,
+   "title": {
+    "preset": "c18_3",
+    "text": "Episode 01",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "education",
+    "face_cam"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_007",
+   "name": "पॉडकास्ट टॉक",
+   "desc": "Cross Zoom ट्रांज़िशन, HD Sharp लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_mobile_fix",
+   "filterK": 0.75,
+   "lut": "film_400h",
+   "lutK": 0.69,
+   "transitions": [
+    "CROSS_ZOOM",
+    "ZOOM_SLIDE",
+    "PULL_IN"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 4500,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "Quick Tip",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for more",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "interview",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_008",
+   "name": "पॉडकास्ट एक्सप्लेनर",
+   "desc": "Zoom In ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_mobile_fix",
+   "filterK": 0.81,
+   "lut": "film_400h",
+   "lutK": 0.57,
+   "transitions": [
+    "ZOOM_IN",
+    "MORPH_CUT",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 425,
+   "easing": "EXPO_OUT",
+   "paceMs": 4400,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "आज का टॉपिक",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "Follow for more",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_009",
+   "name": "करियर ब्रीफ़",
+   "desc": "Zoom In ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_soft",
+   "filterK": 0.86,
+   "lut": "film_eterna",
+   "lutK": 0.63,
+   "transitions": [
+    "ZOOM_IN",
+    "PUSH",
+    "PULL_IN"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 4900,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "सच्ची बात",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Follow for more",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 350,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_010",
+   "name": "कोचिंग ब्रीफ़",
+   "desc": "Light Sweep ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_soft",
+   "filterK": 0.79,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "MORPH_CUT",
+    "PULL_IN"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "face_cam",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_011",
+   "name": "हेल्थ क्लिप",
+   "desc": "मॉर्फ कट ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_studio",
+   "filterK": 0.89,
+   "lut": "cine_pastel",
+   "lutK": 0.59,
+   "transitions": [
+    "MORPH_CUT",
+    "DISSOLVE",
+    "PUSH"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3700,
+   "beatSync": false,
+   "title": {
+    "preset": "c18_3",
+    "text": "आज का टॉपिक",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_012",
+   "name": "मोटिवेशन क्लिप",
+   "desc": "पुश ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.89,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "PUSH",
+    "OFFSET_SLIDE",
+    "DIP_WHITE"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 5000,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_013",
+   "name": "टिप्स शो",
+   "desc": "मॉर्फ कट ट्रांज़िशन, Soft Vignette लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.87,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "MORPH_CUT",
+    "DIP_WHITE",
+    "CROSS_ZOOM"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4900,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "आज का टॉपिक",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 400,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "podcast",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_014",
+   "name": "न्यूज़ एक्सप्लेनर",
+   "desc": "Pull In ट्रांज़िशन, Glow Portrait लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_studio",
+   "filterK": 0.84,
+   "lut": "film_eterna",
+   "lutK": 0.62,
+   "transitions": [
+    "PULL_IN",
+    "DISSOLVE",
+    "ZOOM_IN"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 4300,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "Episode 01",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "glow_portrait",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "face_cam",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_015",
+   "name": "करियर क्लिप",
+   "desc": "डिज़ॉल्व ट्रांज़िशन, DeNoise लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.8,
+   "lut": "film_400h",
+   "lutK": 0.69,
+   "transitions": [
+    "DISSOLVE",
+    "OFFSET_SLIDE",
+    "PULL_IN"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4000,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "3 टिप्स",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "denoise",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.32,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_016",
+   "name": "रिव्यू ब्रीफ़",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, DeNoise लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_soft",
+   "filterK": 0.88,
+   "lut": "film_400h",
+   "lutK": 0.57,
+   "transitions": [
+    "SOFT_FADE",
+    "CROSS_ZOOM",
+    "DIP_WHITE"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4800,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "denoise",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FF9100",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "face_cam",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_017",
+   "name": "न्यूज़ शो",
+   "desc": "पुश ट्रांज़िशन, Soft Vignette लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.77,
+   "lut": "film_400h",
+   "lutK": 0.55,
+   "transitions": [
+    "PUSH",
+    "LIGHT_SWEEP",
+    "OFFSET_SLIDE"
+   ],
+   "trMs": 475,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 5000,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "Quick Tip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#FF9100",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "education",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_018",
+   "name": "टेक एक्सप्लेनर",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, DeNoise लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.77,
+   "lut": "film_400h",
+   "lutK": 0.66,
+   "transitions": [
+    "SOFT_FADE",
+    "CROSS_ZOOM",
+    "ZOOM_IN"
+   ],
+   "trMs": 325,
+   "easing": "EXPO_OUT",
+   "paceMs": 4100,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Episode 01",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for more",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "denoise",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "face_cam",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_019",
+   "name": "करियर टॉक",
+   "desc": "Zoom In ट्रांज़िशन, Glow Portrait लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.75,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "ZOOM_IN",
+    "ZOOM_SLIDE",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4200,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "3 टिप्स",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "Follow for more",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "glow_portrait",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_020",
+   "name": "करियर एक्सप्लेनर",
+   "desc": "Dip White ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.85,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "DIP_WHITE",
+    "PUSH",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 4000,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "Quick Tip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "face_cam",
+    "interview",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_021",
+   "name": "न्यूज़ क्लिप",
+   "desc": "मॉर्फ कट ट्रांज़िशन, Soft Vignette लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.77,
+   "lut": "film_400h",
+   "lutK": 0.65,
+   "transitions": [
+    "MORPH_CUT",
+    "FAST_SLIDE",
+    "DIP_WHITE"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 5000,
+   "beatSync": false,
+   "title": {
+    "preset": "c18_3",
+    "text": "3 टिप्स",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Follow for more",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "face_cam",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_022",
+   "name": "करियर शो",
+   "desc": "Cross Zoom ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_mobile_fix",
+   "filterK": 0.83,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CROSS_ZOOM",
+    "FAST_SLIDE",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 4100,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "Quick Tip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "face_cam",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_023",
+   "name": "टेक टॉक",
+   "desc": "Dip White ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_mobile_fix",
+   "filterK": 0.76,
+   "lut": "film_eterna",
+   "lutK": 0.65,
+   "transitions": [
+    "DIP_WHITE",
+    "MORPH_CUT",
+    "FAST_SLIDE"
+   ],
+   "trMs": 450,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4600,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "आज का टॉपिक",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Follow for more",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_024",
+   "name": "रिव्यू एक्सप्लेनर",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, Low Light Fix लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_skin",
+   "filterK": 0.89,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SOFT_FADE",
+    "PUSH",
+    "PULL_IN"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 3800,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "3 टिप्स",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "low_light_fix",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "interview",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_025",
+   "name": "फ़ाइनेंस शो",
+   "desc": "Fast Slide ट्रांज़िशन, HD Sharp लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_skin",
+   "filterK": 0.73,
+   "lut": "film_400h",
+   "lutK": 0.64,
+   "transitions": [
+    "FAST_SLIDE",
+    "DIP_WHITE",
+    "SOFT_FADE"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 3800,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Quick Tip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "talking_head",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_026",
+   "name": "हेल्थ शो",
+   "desc": "Light Sweep ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_studio",
+   "filterK": 0.85,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "PULL_IN",
+    "DISSOLVE"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 4400,
+   "beatSync": false,
+   "title": {
+    "preset": "c18_3",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_027",
+   "name": "पॉडकास्ट ब्रीफ़",
+   "desc": "Dip White ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_skin",
+   "filterK": 0.83,
+   "lut": "film_400h",
+   "lutK": 0.61,
+   "transitions": [
+    "DIP_WHITE",
+    "DISSOLVE",
+    "FAST_SLIDE"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4600,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "Episode 01",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "Follow for more",
+    "font": "inter",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": "fade_out",
+    "whole": null,
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#FF9100",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "education",
+    "interview"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_028",
+   "name": "स्टडी शो",
+   "desc": "Cross Zoom ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_skin",
+   "filterK": 0.84,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "CROSS_ZOOM",
+    "SOFT_FADE",
+    "MORPH_CUT"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 4900,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "Episode 01",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "Follow for more",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": null,
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_029",
+   "name": "पॉडकास्ट क्लिप",
+   "desc": "Cross Zoom ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_soft",
+   "filterK": 0.83,
+   "lut": "film_400h",
+   "lutK": 0.58,
+   "transitions": [
+    "CROSS_ZOOM",
+    "SOFT_FADE",
+    "OFFSET_SLIDE"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 4800,
+   "beatSync": false,
+   "title": {
+    "preset": "c18_3",
+    "text": "Episode 01",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Follow for more",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "clarity_boost",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 350,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "education",
+    "interview"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_030",
+   "name": "कोचिंग टॉक",
+   "desc": "मॉर्फ कट ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_studio",
+   "filterK": 0.74,
+   "lut": "cine_pastel",
+   "lutK": 0.59,
+   "transitions": [
+    "MORPH_CUT",
+    "LIGHT_SWEEP",
+    "FAST_SLIDE"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3600,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "सच्ची बात",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "Follow for more",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": null,
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_031",
+   "name": "हेल्थ ब्रीफ़",
+   "desc": "Zoom In ट्रांज़िशन, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_mobile_fix",
+   "filterK": 0.81,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "ZOOM_IN",
+    "MORPH_CUT",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4300,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "आज का टॉपिक",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": null,
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_032",
+   "name": "पॉडकास्ट शो",
+   "desc": "Zoom Slide ट्रांज़िशन, Soft Vignette लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_natural",
+   "filterK": 0.87,
+   "lut": "film_eterna",
+   "lutK": 0.68,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "SOFT_FADE",
+    "DISSOLVE"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 3700,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "Episode 01",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_2",
+    "text": "Follow for more",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_033",
+   "name": "न्यूज़ ब्रीफ़",
+   "desc": "Pull In ट्रांज़िशन, Soft Vignette लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.84,
+   "lut": "film_400h",
+   "lutK": 0.58,
+   "transitions": [
+    "PULL_IN",
+    "LIGHT_SWEEP",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 325,
+   "easing": "EXPO_OUT",
+   "paceMs": 3800,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Episode 01",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "vignette_soft",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_034",
+   "name": "कोचिंग शो",
+   "desc": "Offset Slide ट्रांज़िशन, DeNoise लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_studio",
+   "filterK": 0.78,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "ZOOM_IN",
+    "PULL_IN"
+   ],
+   "trMs": 475,
+   "easing": "EXPO_OUT",
+   "paceMs": 5000,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_2",
+    "text": "3 टिप्स",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "denoise",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 350,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "education",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_035",
+   "name": "फ़ाइनेंस एक्सप्लेनर",
+   "desc": "Zoom In ट्रांज़िशन, HD Sharp लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "vlog_natural",
+   "filterK": 0.89,
+   "lut": "film_400h",
+   "lutK": 0.56,
+   "transitions": [
+    "ZOOM_IN",
+    "MORPH_CUT",
+    "OFFSET_SLIDE"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4400,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "सच्ची बात",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c18_3",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "sharp_hd",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.31,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "face_cam",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_036",
+   "name": "टिप्स ब्रीफ़",
+   "desc": "Fast Slide ट्रांज़िशन, HD Sharp लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "hd_skin",
+   "filterK": 0.86,
+   "lut": "cine_pastel",
+   "lutK": 0.6,
+   "transitions": [
+    "FAST_SLIDE",
+    "SOFT_FADE",
+    "ZOOM_IN"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 4900,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "आज का टॉपिक",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c0_1",
+    "text": "Follow for more",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": "fade_out",
+    "whole": "sharp_hd",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 350,
+   "clipCombo": "NONE",
+   "audioBlendMs": 250,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "interview",
+    "podcast",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_037",
+   "name": "फ़ाइनेंस ब्रीफ़",
+   "desc": "Zoom Slide ट्रांज़िशन, HD Sharp लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.83,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "MORPH_CUT",
+    "CROSS_ZOOM"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 4700,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_2",
+    "text": "Quick Tip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "sharp_hd",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 400,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "voice"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_038",
+   "name": "टिप्स टॉक",
+   "desc": "सॉफ्ट फेड ट्रांज़िशन, Low Light Fix लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.83,
+   "lut": "film_portra",
+   "lutK": 0.68,
+   "transitions": [
+    "SOFT_FADE",
+    "ZOOM_IN",
+    "FAST_SLIDE"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 4400,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "Quick Tip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_2",
+    "text": "Subscribe करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "low_light_fix",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "NONE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 300,
+   "accent": "#7C4DFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "studio",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_039",
+   "name": "टिप्स एक्सप्लेनर",
+   "desc": "Pull In ट्रांज़िशन, Clarity Boost लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_soft",
+   "filterK": 0.86,
+   "lut": "film_eterna",
+   "lutK": 0.56,
+   "transitions": [
+    "PULL_IN",
+    "DISSOLVE",
+    "ZOOM_IN"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 3700,
+   "beatSync": false,
+   "title": {
+    "preset": "c3_1",
+    "text": "Quick Tip",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "fade_in",
+    "outro": null,
+    "whole": "clarity_boost",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 550,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 400,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "creator",
+    "education",
+    "talking_head"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "window_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_talking_head_040",
+   "name": "न्यूज़ टॉक",
+   "desc": "Offset Slide ट्रांज़िशन, DeNoise लुक, फ़ेस स्मूद, बोलते समय म्यूज़िक धीमा",
+   "filter": "por_clear",
+   "filterK": 0.72,
+   "lut": "film_portra",
+   "lutK": 0.69,
+   "transitions": [
+    "OFFSET_SLIDE",
+    "ZOOM_SLIDE",
+    "CROSS_ZOOM"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 4500,
+   "beatSync": false,
+   "title": {
+    "preset": "c0_1",
+    "text": "Podcast",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c3_1",
+    "text": "कमेंट करें",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "focus_in",
+    "outro": null,
+    "whole": "denoise",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": true,
+    "bgmLevel": 0.18
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 400,
+   "accent": "#448AFF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "education",
+    "interview",
+    "podcast"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "ring_light",
+   "durationRangeSec": [
+    15,
+    120
+   ],
+   "bgmCategory": "Calm & Background",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  }
+ ]
+}

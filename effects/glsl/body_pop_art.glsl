@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float b = body(uv); vec3 c = tex(uv); float l = luma(c); vec3 pa = l > 0.6 ? vec3(1.0, 0.9, 0.2) : (l > 0.35 ? vec3(1.0, 0.25, 0.5) : vec3(0.1, 0.2, 0.6)); vec2 g = fract(uv * vec2(asp(), 1.0) * 90.0) - 0.5; pa *= 0.8 + 0.2 * step(length(g), 0.3); return mix(c, pa, b * uK); }

@@ -51,7 +51,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND, EYE_CONTACT, FACE_TRACK, TEMPLATES, LUT, MUSIC,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND, EYE_CONTACT, FACE_TRACK, TEMPLATES, LUT, MUSIC, CLIP_ANIM,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -314,6 +314,7 @@ private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> 
         ToolButton(Icons.Default.ClosedCaption, "Captions") { open(Panel.CAPTIONS) }
         ToolButton(Icons.Default.Draw, "Doodle") { open(Panel.DOODLE) }
         ToolButton(Icons.Default.AutoAwesome, "Effects") { vm.fxReplaceId = null; open(Panel.FX_LIBRARY) }
+        ToolButton(Icons.Default.BlurCircular, "BG ब्लर") { vm.addBackgroundBlur(); if (vm.selectedEffect() != null) open(Panel.FX_EDIT) }
         ToolButton(Icons.Default.Tune, "Adjust") { vm.addAdjustmentLayer(); open(Panel.ADJUST) }
         ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
         ToolButton(Icons.Default.PictureInPicture, "Overlay") { pickers.overlay() }
@@ -356,6 +357,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Speed, "Speed") { open(Panel.SPEED) }
                 ToolButton(Icons.Default.ZoomIn, "Auto motion", active = c.keyframes.isNotEmpty()) { open(Panel.AUTO_MOTION) }
                 ToolButton(Icons.Default.AutoAwesome, "Effects") { vm.fxReplaceId = null; open(Panel.FX_LIBRARY) }
+                ToolButton(Icons.Default.BlurCircular, "BG ब्लर") { vm.addBackgroundBlur(); if (vm.selectedEffect() != null) open(Panel.FX_EDIT) }
                 ToolButton(Icons.Default.BlurOn, "Quick FX") { open(Panel.EFFECTS) }
                 ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
                 ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
@@ -374,6 +376,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.Flip, "Mirror", active = c.mirror) { vm.updateClip(c.id) { it.copy(mirror = !it.mirror) } }
                 ToolButton(Icons.Default.PictureInPicture, "Overlay") { pickers.overlay() }
                 ToolButton(Icons.Default.Gradient, "Mask") { open(Panel.MASK) }
+                ToolButton(Icons.Default.Animation, "Animation") { open(Panel.CLIP_ANIM) }
                 ToolButton(Icons.Default.Opacity, "Opacity") { open(Panel.OPACITY) }
                 ToolButton(Icons.Default.SwapHoriz, "Replace") { pickers.replaceClip() }
                 ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }
@@ -464,6 +467,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 if (o.kind == OverlayKind.CUTOUT_SEQUENCE || o.kind == OverlayKind.STICKER_IMAGE || o.bgFor != null) ToolButton(Icons.Default.Landscape, "बैकग्राउंड") { open(Panel.BACKGROUND) }
                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.STICKER_IMAGE) ToolButton(Icons.Default.PersonOutline, "Cutout") { open(Panel.CUTOUT_MENU) }
                 ToolButton(Icons.Default.Flip, "Mirror", active = o.mirror) { vm.updateOverlay(o.id) { it.copy(mirror = !it.mirror) } }
+                ToolButton(Icons.Default.Animation, "Animation") { open(Panel.CLIP_ANIM) }
                 ToolButton(Icons.Default.Opacity, "Opacity") { open(Panel.OPACITY) }
                 if (o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.VIDEO) ToolButton(Icons.Default.Wallpaper, "Chroma key") { open(Panel.GREEN_SCREEN) }
                 ToolButton(Icons.Default.ContentCopy, "Copy") { vm.copySelected() }

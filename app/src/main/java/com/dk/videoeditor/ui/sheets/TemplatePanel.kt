@@ -60,6 +60,9 @@ fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
     val ctx = LocalContext.current
     val renderer = remember { TextRenderer(ctx.applicationContext) }
     LaunchedEffect(Unit) { FontLibrary.init(ctx) }
+    LaunchedEffect(Unit) { com.dk.videoeditor.editor.CloudTemplates.init(ctx.applicationContext) }
+    val cloud by com.dk.videoeditor.editor.CloudTemplates.templates.collectAsState()
+    val cloudCats by com.dk.videoeditor.editor.CloudTemplates.categories.collectAsState()
     DisposableEffect(Unit) { onDispose { vm.endTemplateSession() } }
     val startCat = LocalTemplateCategory.current
     var cat by remember { mutableStateOf(startCat ?: TEMPLATE_CATEGORIES.first()) }
@@ -85,8 +88,13 @@ fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
         }
         ChipRow {
             TEMPLATE_CATEGORIES.forEach { c -> Chip(c, cat == c) { cat = c } }
+            // Pro Template Factory (downloaded from the DK repo, 500 templates in 10 sections)
+            cloudCats.forEach { c -> Chip(c, cat == c) { cat = c } }
         }
-        val list = remember(cat) { if (cat == "सभी") EDIT_TEMPLATES else EDIT_TEMPLATES.filter { it.category == cat } }
+        val list = remember(cat, cloud) {
+            val all = EDIT_TEMPLATES + cloud
+            if (cat == "सभी") all else all.filter { it.category == cat }
+        }
         Text("${list.size} टेम्पलेट" + if (current != null) "  ·  लगा है: ${current.name}" else "", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(bottom = 4.dp))
         LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.fillMaxWidth().weight(1f)) {
             items(list, key = { it.id }) { t ->
@@ -131,7 +139,7 @@ private fun TitleRow(t: EditTemplate, text: String, onSet: (String) -> Unit) {
 /** Card: the user's own frame with the template colour + the live animated title. */
 @Composable
 private fun TemplateCard(t: EditTemplate, frame: ImageBitmap?, selected: Boolean, clock: State<Float>, renderer: TextRenderer, onClick: () -> Unit) {
-    val style = remember(t.id) { TemplateEngine.titleStyle(t.title) }
+    val style = remember(t.id) { TemplateEngine.titleStyle(t.title)?.let { st -> t.fontId?.let { st.copy(fontId = it) } ?: st } }
     val installed by FontLibrary.installed.collectAsState()
     LaunchedEffect(style?.fontId) { style?.fontId?.let { FontLibrary.ensure(listOf(it)) } }
     val item = remember(t.id, installed.contains(style?.fontId)) {
@@ -158,7 +166,7 @@ private fun TemplateCard(t: EditTemplate, frame: ImageBitmap?, selected: Boolean
             else if (frame != null) Image(frame, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, colorFilter = cf)
             else Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(accent.copy(alpha = 0.45f), Color(0xFF0B0B0D)))))
             // cinematic bars for the letterbox templates
-            if (t.wholeFx == "cinematic_bars") {
+            if (t.wholeFx == "cinematic_bars" || t.wholeFx == "cinemascope") {
                 Box(Modifier.fillMaxWidth().height(10.dp).background(Color.Black).align(Alignment.TopCenter))
                 Box(Modifier.fillMaxWidth().height(10.dp).background(Color.Black).align(Alignment.BottomCenter))
             }

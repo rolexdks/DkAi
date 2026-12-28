@@ -1,0 +1,3410 @@
+{
+ "version": 1,
+ "category": "cinematic_mass_entry",
+ "label": "सिनेमैटिक मास एंट्री",
+ "aspect": "21:9",
+ "builtinRefs": [
+  "c_blockbuster",
+  "c_hollywood",
+  "c_nolan",
+  "c_dune",
+  "c_scifi",
+  "c_thriller",
+  "c_dslr_cinema",
+  "c_pro_mist",
+  "c_rack_focus",
+  "t_gangster",
+  "t_the_end",
+  "st_attitude",
+  "sm_slowmo",
+  "sm_dslr"
+ ],
+ "generated": 36,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_cinematic_mass_001",
+   "name": "हीरो एंट्री",
+   "desc": "Shatter ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_moody_dark",
+   "filterK": 0.8,
+   "lut": "cine_bleach",
+   "lutK": 0.74,
+   "transitions": [
+    "SHATTER",
+    "LIGHTNING",
+    "FILM_BURN"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "THE KING",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_2",
+    "text": "Coming Soon",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "thunder_strike",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "RISE",
+   "clipInMs": 600,
+   "clipCombo": "TILT",
+   "audioBlendMs": 150,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_002",
+   "name": "किंग एंट्री",
+   "desc": "कैमरा इम्पैक्ट ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "dramatic",
+   "filterK": 0.82,
+   "lut": "desi_south",
+   "lutK": 0.74,
+   "transitions": [
+    "CAMERA_IMPACT",
+    "FADE_BLACK",
+    "LIGHTNING"
+   ],
+   "trMs": 425,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_1",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "TO BE CONTINUED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "ash_cinders",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 50,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "mass_entry",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_003",
+   "name": "बादशाह स्वैग",
+   "desc": "Spotlight ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_hollywood",
+   "filterK": 0.81,
+   "lut": "cine_blockbuster",
+   "lutK": 0.72,
+   "transitions": [
+    "SPOTLIGHT",
+    "ZOOM_BLUR",
+    "LIGHTNING"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "बादशाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 300,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_004",
+   "name": "बादशाह राज",
+   "desc": "Lightning ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_blockbuster",
+   "filterK": 0.87,
+   "lut": "cine_blockbuster",
+   "lutK": 0.73,
+   "transitions": [
+    "LIGHTNING",
+    "CRASH_ZOOM",
+    "MOTION_BLUR_CUT"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_2",
+    "text": "LEGEND",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "TO BE CONTINUED",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "dramatic_zoom",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 600,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_005",
+   "name": "किंग स्वैग",
+   "desc": "Stomp ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "bolly_south",
+   "filterK": 0.89,
+   "lut": "cine_teal_orange",
+   "lutK": 0.8,
+   "transitions": [
+    "STOMP",
+    "SMOKE_WIPE",
+    "ANAMORPHIC"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "ROYAL",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "explosion",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 100,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "hero",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_006",
+   "name": "बाहुबली राज",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_war",
+   "filterK": 0.88,
+   "lut": "cine_blockbuster",
+   "lutK": 0.73,
+   "transitions": [
+    "CRASH_ZOOM",
+    "CAMERA_IMPACT",
+    "MOTION_BLUR_CUT"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 350,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_007",
+   "name": "रॉयल टीज़र",
+   "desc": "Fade Black ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "dramatic",
+   "filterK": 0.88,
+   "lut": "cine_bleach",
+   "lutK": 0.8,
+   "transitions": [
+    "FADE_BLACK",
+    "ANAMORPHIC",
+    "SUN_BURST"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "LEGEND",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "Coming Soon",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "anamorphic_streak",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "black_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "RISE",
+   "clipInMs": 400,
+   "clipCombo": "TILT",
+   "audioBlendMs": 0,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_008",
+   "name": "डॉन राज",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "bolly_south",
+   "filterK": 0.81,
+   "lut": "cine_nolan",
+   "lutK": 0.76,
+   "transitions": [
+    "CRASH_ZOOM",
+    "MOTION_BLUR_CUT",
+    "FILM_BURN"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1700,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_2",
+    "text": "बादशाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "Coming Soon",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "thunder_strike",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 650,
+   "clipCombo": "TILT",
+   "audioBlendMs": 150,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "mass_entry",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_009",
+   "name": "डॉन एंट्री",
+   "desc": "Fire Burn ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "teal_orange",
+   "filterK": 0.8,
+   "lut": "cine_nolan",
+   "lutK": 0.78,
+   "transitions": [
+    "FIRE_BURN",
+    "ANAMORPHIC",
+    "SHATTER"
+   ],
+   "trMs": 625,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1700,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "THE KING",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 100,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_010",
+   "name": "बाहुबली टीज़र",
+   "desc": "कैमरा इम्पैक्ट ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "dramatic",
+   "filterK": 0.88,
+   "lut": "cine_dune",
+   "lutK": 0.77,
+   "transitions": [
+    "CAMERA_IMPACT",
+    "MOTION_BLUR_CUT",
+    "SUN_BURST"
+   ],
+   "trMs": 500,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_1",
+    "text": "ROYAL",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "Coming Soon",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "anamorphic_streak",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "FADE",
+   "clipInMs": 400,
+   "clipCombo": "TILT",
+   "audioBlendMs": 0,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_011",
+   "name": "शेर राज",
+   "desc": "Fire Burn ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_moody_dark",
+   "filterK": 0.84,
+   "lut": "cine_teal_orange",
+   "lutK": 0.77,
+   "transitions": [
+    "FIRE_BURN",
+    "ZOOM_BLUR",
+    "FILM_BURN"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "ROYAL",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "TO BE CONTINUED",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_012",
+   "name": "टाइगर टीज़र",
+   "desc": "Stomp ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_war",
+   "filterK": 0.78,
+   "lut": "cine_madmax",
+   "lutK": 0.78,
+   "transitions": [
+    "STOMP",
+    "SUN_BURST",
+    "SMOKE_WIPE"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 1500,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "बादशाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_2",
+    "text": "Coming Soon",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "anamorphic_streak",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 100,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_013",
+   "name": "शेर एंट्री",
+   "desc": "Lightning ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "bolly_south",
+   "filterK": 0.89,
+   "lut": "cine_bladerunner",
+   "lutK": 0.84,
+   "transitions": [
+    "LIGHTNING",
+    "FLASH_ZOOM",
+    "CAMERA_IMPACT"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 1500,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "LEGEND",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "Coming Soon",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_014",
+   "name": "हीरो स्वैग",
+   "desc": "Film Burn ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "bolly_south",
+   "filterK": 0.9,
+   "lut": "cine_blockbuster",
+   "lutK": 0.72,
+   "transitions": [
+    "FILM_BURN",
+    "ZOOM_BLUR",
+    "MOTION_BLUR_CUT"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1500,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "LEGEND",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_2",
+    "text": "Coming Soon",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "flare_blue",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 50,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_015",
+   "name": "वॉरियर स्लो-मो",
+   "desc": "कैमरा इम्पैक्ट ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_epic",
+   "filterK": 0.78,
+   "lut": "cine_teal_orange",
+   "lutK": 0.83,
+   "transitions": [
+    "CAMERA_IMPACT",
+    "ANAMORPHIC",
+    "MOTION_BLUR_CUT"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "बादशाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "TO BE CONTINUED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "PUNCH",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_016",
+   "name": "हीरो टीज़र",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_epic",
+   "filterK": 0.73,
+   "lut": "cine_nolan",
+   "lutK": 0.77,
+   "transitions": [
+    "CRASH_ZOOM",
+    "ANAMORPHIC",
+    "FILM_BURN"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1500,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "बादशाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_2",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "dramatic_zoom",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "black_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_017",
+   "name": "बाहुबली स्लो-मो",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "dramatic",
+   "filterK": 0.74,
+   "lut": "cine_teal_orange",
+   "lutK": 0.78,
+   "transitions": [
+    "CRASH_ZOOM",
+    "SMOKE_WIPE",
+    "DIP_WHITE"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_2",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "TO BE CONTINUED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "dramatic_zoom",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 600,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_018",
+   "name": "शेर स्वैग",
+   "desc": "Glare ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "dramatic",
+   "filterK": 0.77,
+   "lut": "cine_joker",
+   "lutK": 0.78,
+   "transitions": [
+    "GLARE",
+    "MOTION_BLUR_CUT",
+    "FILM_BURN"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "explosion",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "black_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_019",
+   "name": "हीरो स्लो-मो",
+   "desc": "Dip White ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "dramatic",
+   "filterK": 0.76,
+   "lut": "desi_south",
+   "lutK": 0.81,
+   "transitions": [
+    "DIP_WHITE",
+    "LIGHTNING",
+    "FILM_BURN"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_2",
+    "text": "THE KING",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "TO BE CONTINUED",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "flare_blue",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "hero"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_020",
+   "name": "वॉरियर टीज़र",
+   "desc": "Motion Blur Cut ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_hollywood",
+   "filterK": 0.85,
+   "lut": "cine_blockbuster",
+   "lutK": 0.75,
+   "transitions": [
+    "MOTION_BLUR_CUT",
+    "SHATTER",
+    "CAMERA_IMPACT"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "TO BE CONTINUED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "ash_cinders",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "black_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 600,
+   "clipCombo": "TILT",
+   "audioBlendMs": 150,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "slow_motion",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_021",
+   "name": "लीजेंड टीज़र",
+   "desc": "Fire Burn ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_epic",
+   "filterK": 0.73,
+   "lut": "cine_joker",
+   "lutK": 0.76,
+   "transitions": [
+    "FIRE_BURN",
+    "FADE_BLACK",
+    "SHATTER"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "LEGEND",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "explosion",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "TILT",
+   "audioBlendMs": 50,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_022",
+   "name": "बाहुबली एंट्री",
+   "desc": "Stomp ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_war",
+   "filterK": 0.82,
+   "lut": "cine_nolan",
+   "lutK": 0.79,
+   "transitions": [
+    "STOMP",
+    "SPOTLIGHT",
+    "FIRE_BURN"
+   ],
+   "trMs": 525,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_1",
+    "text": "LEGEND",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "TO BE CONTINUED",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "explosion",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 100,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "mass_entry",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_023",
+   "name": "मास एंट्री",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_blockbuster",
+   "filterK": 0.85,
+   "lut": "cine_nolan",
+   "lutK": 0.74,
+   "transitions": [
+    "CRASH_ZOOM",
+    "SMOKE_WIPE",
+    "ZOOM_BLUR"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_1",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "dramatic_zoom",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "TILT",
+   "audioBlendMs": 50,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "mass_entry",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_024",
+   "name": "लीजेंड स्लो-मो",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "dramatic",
+   "filterK": 0.75,
+   "lut": "cine_nolan",
+   "lutK": 0.83,
+   "transitions": [
+    "CRASH_ZOOM",
+    "FADE_BLACK",
+    "CAMERA_IMPACT"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 1500,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "ash_cinders",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 100,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "hero",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_025",
+   "name": "टाइगर स्वैग",
+   "desc": "Fire Burn ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_blockbuster",
+   "filterK": 0.83,
+   "lut": "cine_nolan",
+   "lutK": 0.82,
+   "transitions": [
+    "FIRE_BURN",
+    "FLASH_ZOOM",
+    "DIP_WHITE"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "flare_blue",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 50,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_026",
+   "name": "मास स्वैग",
+   "desc": "कैमरा इम्पैक्ट ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_hollywood",
+   "filterK": 0.79,
+   "lut": "cine_nolan",
+   "lutK": 0.77,
+   "transitions": [
+    "CAMERA_IMPACT",
+    "GLARE",
+    "FLASH_ZOOM"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "LEGEND",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "mass_entry",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_027",
+   "name": "डॉन टीज़र",
+   "desc": "Shatter ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_moody_dark",
+   "filterK": 0.82,
+   "lut": "cine_joker",
+   "lutK": 0.71,
+   "transitions": [
+    "SHATTER",
+    "GLARE",
+    "MOTION_BLUR_CUT"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_2",
+    "text": "ROYAL",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "thunder_strike",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "black_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "PUNCH",
+   "clipInMs": 300,
+   "clipCombo": "NONE",
+   "audioBlendMs": 50,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "hero",
+    "mass_entry",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_028",
+   "name": "हीरो राज",
+   "desc": "Glare ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_war",
+   "filterK": 0.8,
+   "lut": "cine_teal_orange",
+   "lutK": 0.77,
+   "transitions": [
+    "GLARE",
+    "SMOKE_WIPE",
+    "SPOTLIGHT"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1500,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "बादशाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "TO BE CONTINUED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "anamorphic_streak",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_029",
+   "name": "किंग टीज़र",
+   "desc": "Motion Blur Cut ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_blockbuster",
+   "filterK": 0.89,
+   "lut": "cine_blockbuster",
+   "lutK": 0.72,
+   "transitions": [
+    "MOTION_BLUR_CUT",
+    "LIGHTNING",
+    "ZOOM_BLUR"
+   ],
+   "trMs": 475,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "शेर आया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "TO BE CONTINUED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "thunder_strike",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.6,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "slow_motion",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_030",
+   "name": "टाइगर राज",
+   "desc": "Zoom Blur ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "bolly_south",
+   "filterK": 0.74,
+   "lut": "cine_bladerunner",
+   "lutK": 0.71,
+   "transitions": [
+    "ZOOM_BLUR",
+    "FIRE_BURN",
+    "LIGHTNING"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1600,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "बादशाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "TO BE CONTINUED",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "ash_cinders",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "blur_flash_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "RISE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 150,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_031",
+   "name": "डॉन स्लो-मो",
+   "desc": "Glare ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "teal_orange",
+   "filterK": 0.73,
+   "lut": "cine_teal_orange",
+   "lutK": 0.87,
+   "transitions": [
+    "GLARE",
+    "FADE_BLACK",
+    "CAMERA_IMPACT"
+   ],
+   "trMs": 425,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_2",
+    "text": "ROYAL",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "TO BE CONTINUED",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "god_rays",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 650,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#FF6D00",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "slow_motion",
+    "south_style"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_032",
+   "name": "लीजेंड स्वैग",
+   "desc": "Fire Burn ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_epic",
+   "filterK": 0.73,
+   "lut": "desi_south",
+   "lutK": 0.84,
+   "transitions": [
+    "FIRE_BURN",
+    "ZOOM_BLUR",
+    "GLARE"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c5_0",
+    "text": "ROYAL",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "TO BE CONTINUED",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "flare_blue",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "black_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "TILT",
+   "audioBlendMs": 150,
+   "accent": "#E0E0E0",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "hero",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "harsh_sun",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_033",
+   "name": "वॉरियर एंट्री",
+   "desc": "Zoom Blur ट्रांज़िशन, 21:9 सिनेमा बार, स्लो-मो",
+   "filter": "cine_hollywood",
+   "filterK": 0.79,
+   "lut": "cine_joker",
+   "lutK": 0.73,
+   "transitions": [
+    "ZOOM_BLUR",
+    "FADE_BLACK",
+    "FILM_BURN"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "MASS ENTRY",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "ash_cinders",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 0.5,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "TILT",
+   "audioBlendMs": 50,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "mass_entry",
+    "south_style",
+    "trailer"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_034",
+   "name": "बादशाह स्लो-मो",
+   "desc": "Flash Zoom ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_blockbuster",
+   "filterK": 0.74,
+   "lut": "cine_dune",
+   "lutK": 0.72,
+   "transitions": [
+    "FLASH_ZOOM",
+    "STOMP",
+    "SHATTER"
+   ],
+   "trMs": 450,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_2",
+    "text": "MASS ENTRY",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c5_0",
+    "text": "TO BE CONTINUED",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "thunder_strike",
+    "outro": "the_end",
+    "whole": "cinemascope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "RISE",
+   "clipInMs": 400,
+   "clipCombo": "TILT",
+   "audioBlendMs": 100,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "hero",
+    "mass_entry",
+    "slow_motion"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_035",
+   "name": "लीजेंड राज",
+   "desc": "Flash Zoom ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_war",
+   "filterK": 0.79,
+   "lut": "cine_bleach",
+   "lutK": 0.72,
+   "transitions": [
+    "FLASH_ZOOM",
+    "GLARE",
+    "SHATTER"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_1",
+    "text": "LEGEND",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_1",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "explosion",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 650,
+   "clipCombo": "TILT",
+   "audioBlendMs": 50,
+   "accent": "#FF3B30",
+   "aspect": "21:9",
+   "sceneTags": [
+    "attitude",
+    "cinematic",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_cinematic_mass_036",
+   "name": "बादशाह एंट्री",
+   "desc": "Sun Burst ट्रांज़िशन, 21:9 सिनेमा बार",
+   "filter": "cine_epic",
+   "filterK": 0.75,
+   "lut": "cine_bleach",
+   "lutK": 0.81,
+   "transitions": [
+    "SUN_BURST",
+    "FLASH_ZOOM",
+    "SPOTLIGHT"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_1",
+    "text": "LEGEND",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "end": {
+    "preset": "c8_2",
+    "text": "पिक्चर अभी बाक़ी है",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.14,
+     "bottom": 0.14,
+     "side": 0.08
+    }
+   },
+   "fx": {
+    "intro": "anamorphic_streak",
+    "outro": "fade_out",
+    "whole": "cinemascope",
+    "cut": "exposure_flash"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 100,
+   "accent": "#FFB300",
+   "aspect": "21:9",
+   "sceneTags": [
+    "cinematic",
+    "hero",
+    "mass_entry"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_cool",
+   "durationRangeSec": [
+    15,
+    45
+   ],
+   "bgmCategory": "Cinematic & Epic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  }
+ ]
+}

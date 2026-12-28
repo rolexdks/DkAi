@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float b = body(uv); vec3 c = tex(uv); vec3 soft = mix(c, blur(uv, 3.0), 0.5) * 1.08 + vec3(0.04, 0.02, 0.0); float g = bodyEdge(uv, 16.0); return mix(c, soft, b * uK) + vec3(1.0, 0.85, 0.6) * g * g * 0.3 * uK; }

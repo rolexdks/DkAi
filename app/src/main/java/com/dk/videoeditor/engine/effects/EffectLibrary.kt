@@ -34,7 +34,11 @@ data class EffectInfo(
     val sha: String = "",
     /** minimum app prelude version */
     val min: Int = 1,
-)
+    /** extra sections the effect is also shown in (e.g. "Trending") */
+    val also: List<String> = emptyList(),
+) {
+    fun inGroup(g: String) = group == g || g in also
+}
 
 @Serializable
 data class EffectCatalog(val version: Int = 1, val prelude: Int = 1, val effects: List<EffectInfo> = emptyList())
@@ -51,6 +55,9 @@ object EffectLibrary {
     )
     /** Preview sprite: [PREVIEW_FRAMES] square frames side by side. */
     const val PREVIEW_FRAMES = 4
+    /** Bump when the preview images are re-rendered, so phones fetch the new ones instead of the cached copies. */
+    const val PREVIEW_VERSION = 3
+    private const val PREVIEW_DIR = "preview_v$PREVIEW_VERSION"
 
     private val json = Json { ignoreUnknownKeys = true }
     private var dir: File? = null
@@ -76,7 +83,9 @@ object EffectLibrary {
     fun init(context: Context) {
         if (dir != null) return
         val d = File(context.filesDir, "effects").apply { mkdirs() }
-        File(d, "glsl").mkdirs(); File(d, "preview").mkdirs()
+        File(d, "glsl").mkdirs(); File(d, PREVIEW_DIR).mkdirs()
+        File(d, "preview").takeIf { it.isDirectory }?.deleteRecursively()   // old previews (busy photo) are replaced
+        for (v in 1 until PREVIEW_VERSION) File(d, "preview_v$v").takeIf { it.isDirectory }?.deleteRecursively()
         dir = d
         runCatching {
             val f = File(d, "catalog.json")
@@ -116,13 +125,14 @@ object EffectLibrary {
 
     private fun remove(id: String) {
         codes.remove(id)
-        dir?.let { File(it, "glsl/$id.glsl").delete(); File(it, "preview/$id.jpg").delete() }
+        dir?.let { File(it, "glsl/$id.glsl").delete(); File(it, "$PREVIEW_DIR/$id.jpg").delete() }
         previews.remove(id)
         _installed.value = _installed.value - id
     }
 
     /** GLSL body of an installed effect (null = not downloaded). Safe to call from the GL thread. */
     fun code(id: String): String? {
+        BuiltinEffects.code(id)?.let { return it }
         codes[id]?.let { return it }
         val f = dir?.let { File(it, "glsl/$id.glsl") } ?: return null
         if (!f.exists()) return null
@@ -131,6 +141,7 @@ object EffectLibrary {
 
     /** Downloads one effect. Returns true when it is ready to use. */
     suspend fun download(id: String): Boolean {
+        if (id in BuiltinEffects.ids) return true
         if (id in _installed.value && code(id) != null) return true
         val d = dir ?: return false
         _downloading.value = _downloading.value + id
@@ -162,9 +173,9 @@ object EffectLibrary {
         previews.get(id)?.let { return it }
         val d = dir ?: return null
         return withContext(Dispatchers.IO) {
-            val f = File(d, "preview/$id.jpg")
+            val f = File(d, "$PREVIEW_DIR/$id.jpg")
             if (!f.exists()) {
-                val bytes = getBytes("preview/$id.jpg") ?: return@withContext null
+                val bytes = getBytes("preview/$id.jpg?v=$PREVIEW_VERSION") ?: return@withContext null
                 runCatching { f.writeBytes(bytes) }
             }
             val b = runCatching { BitmapFactory.decodeFile(f.absolutePath) }.getOrNull()

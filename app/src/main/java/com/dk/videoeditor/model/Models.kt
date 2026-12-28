@@ -190,6 +190,8 @@ data class VideoClip(
     val eyeContact: Float = 0f,
     /** Saved face/eye track of this clip (see FaceTracker), null = not tracked yet. */
     val faceTrackPath: String? = null,
+    /** In / Out / Combo animation of the whole clip (see ClipAnimator). */
+    val anim: ClipAnimation = ClipAnimation(),
 ) {
     val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
     /** What the live preview plays: the light editing copy when optimized (same timing). */
@@ -288,6 +290,7 @@ enum class TextMotion(val label: String) {
     ZOOM_BLUR("Zoom blur"), WAVE_IN("Wave in"), SHUTTER("Shutter"),
     LIGHT_WIPE("Light wipe"), FLASH_IN("Flash"), FOCUS_PULL("Focus pull"), TRACK_IN("Tracking"), EPIC_RISE("Epic rise"),
     SLAM("Slam"), CHROMA("Chroma split"), CURTAIN("Curtain"), BLOOM("Bloom"),
+    RANDOM_LETTERS("Random letters"), WORDS("Word by word"), LETTER_BOUNCE("Letter bounce"), MASK_RISE("Mask rise"),
 }
 
 /** Light that plays on / around the text (cinematic lighting). [hi] = Hindi name for the UI. */
@@ -306,6 +309,7 @@ enum class TextLoop(val label: String) {
     NONE("None"), PULSE("Pulse"), HEARTBEAT("Heartbeat"), BREATHE("Breathe"), FLOAT("Float"),
     WIGGLE("Wiggle"), SWAY("Sway"), SHAKE("Shake"), BLINK("Blink"), WAVE("Wave"), SHIMMER("Shimmer"),
     ROTATE("Rotate"), JELLY("Jelly"), BOUNCE("Bounce"), SWING3D("3D swing"), GLITCH("Glitch"), ZOOM("Slow zoom"), TILT("Tilt"),
+    CREDITS("End credits roll"), TICKER("News ticker"), SPIN3D("3D spin"),
 }
 @Serializable
 enum class TextAlign(val label: String) { LEFT("Left"), CENTER("Center"), RIGHT("Right") }
@@ -438,6 +442,8 @@ data class OverlayItem(
     /** Video overlay repeats when shorter than its time on the timeline (animated backgrounds). */
     val loop: Boolean = false,
     val bgFor: String? = null,
+    /** In / Out / Combo animation (see ClipAnimator). */
+    val anim: ClipAnimation = ClipAnimation(),
 ) {
     val endMs get() = startMs + durationMs
 }
@@ -461,10 +467,14 @@ data class AdjustmentLayer(
     val maskFps: Float = 12f,
     val maskCount: Int = 0,
     val maskStartMs: Long = 0,
+    /** Where the effect shows: 0 = whole frame, 1 = only background (person kept clean), 2 = only on the body. */
+    val area: Int = 0,
+    /** Effect opacity 0..1 (mix with the original). */
+    val opacity: Float = 1f,
 ) {
     val endMs get() = startMs + durationMs
     val isEffect get() = effectId != null
-    val needsMask get() = effectCategory == "body"
+    val needsMask get() = effectCategory == "body" || area != 0
     /** Body masks cover the whole layer (false after it was moved / extended). */
     val masksValid get() = maskDir != null && maskCount > 0 && maskStartMs <= startMs + 50 && maskStartMs + (maskCount * 1000 / maskFps).toLong() >= endMs - 200
 }
@@ -638,10 +648,159 @@ enum class TransitionType(val id: Int, val label: String) {
     FILM_ROLL(56, "Film roll"),
     PRISM(57, "Prism"),
     STRETCH(58, "Stretch"),
+    // ---- Phase 2: blur
+    LENS_WIPE(59, "Lens wipe"),
+    FLUTED_GLASS(60, "Fluted glass"),
+    FROST(61, "Frost blur"),
+    RADIAL_SLICE(62, "Radial blur slices"),
+    // ---- glitch
+    SLICE_GLITCH(63, "Slice glitch"),
+    SIGNAL(64, "TV static"),
+    DATAMOSH(65, "Datamosh"),
+    VHS_REWIND(66, "VHS rewind"),
+    PIXEL_MELT(67, "Pixel melt"),
+    DIGITAL_BLOCKS(68, "Digital blocks"),
+    // ---- light
+    FLASH_ZOOM(69, "Flash zoom"),
+    LIGHT_SWEEP(70, "Light sweep"),
+    NEON_WIPE(71, "Neon wipe"),
+    SPARKLE(72, "Sparkle burst"),
+    RAINBOW_LEAK(73, "Rainbow leak"),
+    STROBE(74, "Strobe cut"),
+    // ---- cartoon
+    CLOUD_PUFF(75, "Cloud puff"),
+    PAINT_SPLASH(76, "Paint splatter"),
+    BUBBLES(77, "Bubbles"),
+    ZIGZAG(78, "Zigzag wipe"),
+    WAVE_WIPE(79, "Wave wipe"),
+    COMIC_PANELS(80, "Comic panels"),
+    SPIRAL(81, "Spiral wipe"),
+    HEART_BURST(82, "Heart burst"),
+    HALFTONE(83, "Halftone dots"),
+    // ---- 2D
+    COVER(84, "Cover"),
+    UNCOVER(85, "Uncover"),
+    SQUARES(86, "Squares"),
+    STRIPES(87, "Stripes slide"),
+    TILES(88, "Tiles shrink"),
+    ZOOM_SLIDE(89, "Zoom & slide"),
+    SWIPE_BOUNCE(90, "Swipe up bounce"),
+    POP(91, "Pop"),
+    SPLIT_4(92, "Split 4"),
+    // ---- 3D
+    CUBE_V(93, "3D cube ↑"),
+    PAGE_CURL(94, "Page curl"),
+    FOLD_3D(95, "3D fold"),
+    CAROUSEL_3D(96, "3D carousel"),
+    FLY_THROUGH(97, "3D fly through"),
+    FLIP_V(98, "3D flip ↕"),
+    TILES_FLIP(99, "3D tiles flip"),
+    // ---- trending reels
+    SHAKE_ZOOM(100, "Shake zoom"),
+    MIRROR_FLIP(101, "Mirror flip"),
+    VELOCITY(102, "Velocity"),
+    STOMP(103, "Stomp drop"),
+    OBJECT_PASS(104, "Object pass"),
+    STAR_IRIS(105, "Star iris"),
+    SPEED_LINES(106, "Anime speed lines"),
+    POLKA_DOTS(107, "Polka dots"),
+    CARTOON_SMEAR(108, "Cartoon smear"),
+    LIGHTNING(109, "Lightning split"),
+    ROLL_3D(110, "3D roll"),
+    PANELS_3D(111, "3D panels"),
+    POP_OUT_3D(112, "3D pop out"),
+    ANAMORPHIC(113, "Anamorphic flare"),
+    SUN_BURST(114, "Sun burst"),
+    SPOTLIGHT(115, "Spotlight"),
+    FIREWORK(116, "Firework flash"),
+    RGB_SHAKE(117, "RGB shake"),
+    CRT_OFF(118, "TV switch off"),
+    SCANLINE_GLITCH(119, "Scanline glitch"),
+    GLITCH_ZOOM(120, "Glitch zoom"),
+    ADDITIVE_DISSOLVE(121, "Additive dissolve"),
+    NON_ADDITIVE_DISSOLVE(122, "Non-additive dissolve"),
+    DIP_WHITE(123, "Dip to white"),
+    DIP_COLOR(124, "Dip to color"),
+    FILM_DISSOLVE(125, "Film dissolve"),
+    MORPH_CUT(126, "Morph cut"),
+    SOFT_FADE(127, "Soft fade"),
+    EXPOSURE_FADE(128, "Exposure fade"),
+    CRASH_ZOOM(129, "Crash zoom"),
+    INFINITE_ZOOM(130, "Infinite zoom"),
+    PULL_IN(131, "Pull in"),
+    PULL_OUT(132, "Pull out"),
+    SPIN_CCW(133, "Spin ↺"),
+    SPIN_180(134, "Spin 180°"),
+    SPIN_360(135, "Spin 360°"),
+    WHIP_DOWN(136, "Whip pan ↓"),
+    FAST_SLIDE(137, "Fast slide"),
+    PUSH(138, "Push up"),
+    CAMERA_SHAKE(139, "Camera shake"),
+    CAMERA_IMPACT(140, "Camera impact"),
+    OFFSET_SLIDE(141, "Offset slide"),
+    PERSPECTIVE_ZOOM(142, "Perspective zoom"),
+    MOTION_BLUR_CUT(143, "Motion blur cut"),
+    RADIAL_BLUR(144, "Radial blur"),
+    ZOOM_BLUR(145, "Zoom blur"),
+    DIRECTIONAL_BLUR(146, "Directional blur"),
+    OPTICAL_BLUR(147, "Optical blur"),
+    DEFOCUS(148, "Defocus"),
+    COLOR_FLASH(149, "Color flash"),
+    GLARE(150, "Glare"),
+    FIRE_BURN(151, "Fire burn"),
+    PAPER_BURN(152, "Paper burn"),
+    INK_DROP(153, "Ink drop"),
+    SMOKE_WIPE(154, "Smoke wipe"),
+    SUN_FLARE_CUT(155, "Sun flare cut"),
+    NEON_FLASH(156, "Neon flash"),
+    RGB_SPLIT(157, "RGB split"),
+    VHS_DISTORT(158, "VHS distortion"),
+    CHROMATIC_SHIFT(159, "Chromatic shift"),
+    WIPE_LEFT(160, "Wipe ←"),
+    WIPE_UP(161, "Wipe ↑"),
+    WIPE_DOWN(162, "Wipe ↓"),
+    BARN_DOOR_V(163, "Barn doors ⇿"),
+    BARN_DOOR_H(164, "Barn doors ↕"),
+    RADIAL_WIPE(165, "Radial wipe"),
+    WEDGE_WIPE(166, "Wedge wipe"),
+    TRIANGLE(167, "Triangle"),
+    BRUSH_STROKE(168, "Brush stroke"),
+    TORN_PAPER(169, "Torn paper"),
+    CURTAIN(170, "Curtain open"),
+    ORIGAMI(171, "Origami fold"),
+    SWING_IN(172, "Swing in"),
+    SWING_OUT(173, "Swing out"),
+    SHATTER(174, "Glass shatter"),
+    KALEIDOSCOPE(175, "Kaleidoscope"),
+    SPLIT_OPEN(176, "Split screen open"),
+    SPLIT_CLOSE(177, "Split screen close"),
+    V_SLICE(178, "Vertical slices"),
+    H_SLICE(179, "Horizontal slices"),
+    MULTI_PANEL(180, "Multi-panel slide"),
+    SPEED_RAMP(181, "Speed ramp"),
     ;
-    /** Hindi group for the picker chips. */
+    /** Main Hindi section for the picker chips. */
     val group: String get() = when (id) {
-        0 -> "सभी"; in 1..17 -> "बेसिक"; in 18..37 -> "कार्टून / 2D"; in 46..50 -> "3D"; else -> "सिनेमैटिक"
+        0 -> "सभी"
+        13, 42, 43, 44, 45, 54, in 59..62, in 143..148 -> "ब्लर"
+        14, 15, 51, in 63..68, in 117..120, in 157..159 -> "ग्लिच"
+        38, 40, 41, 55, in 69..74, in 113..116, in 149..156 -> "लाइट"
+        18, 19, 20, 21, 28, 29, 30, 33, 34, 35, 37, in 75..83, in 105..109 -> "कार्टून"
+        22, 23, 24, 25, 26, 27, 31, 32, 36, 58, in 84..92, in 160..170 -> "2D"
+        in 46..50, in 93..99, in 110..112, in 171..175 -> "3D"
+        in 100..104 -> "ट्रेंडिंग"
+        in 129..142 -> "कैमरा"
+        in 176..181 -> "सोशल"
+        39, 52, 53, 56, 57 -> "सिनेमैटिक"
+        else -> "बेसिक"
+    }
+    /** Also shown under ट्रेंडिंग (most used in Reels / Shorts right now). */
+    val trending: Boolean get() = id in TRENDING_IDS
+    fun inGroup(g: String): Boolean = g == "सभी" || group == g || (g == "ट्रेंडिंग" && trending)
+
+    companion object {
+        val GROUPS = listOf("सभी", "ट्रेंडिंग", "बेसिक", "कैमरा", "ब्लर", "ग्लिच", "लाइट", "कार्टून", "2D", "3D", "सोशल", "सिनेमैटिक")
+        private val TRENDING_IDS = setOf(3, 14, 38, 42, 43, 44, 54, 59, 63, 69, 70, 90, 97, 100, 101, 102, 103, 104, 106, 113, 117, 120, 129, 140, 151, 157, 174, 176, 181)
     }
 }
 
@@ -652,7 +811,11 @@ enum class TransitionEasing(val label: String) {
     SMOOTH("Smooth"),
     EASE_IN("Ease in"),
     EASE_OUT("Ease out"),
-    STRONG("Strong");
+    STRONG("Strong"),
+    /** cubic-bezier(0.16, 1, 0.3, 1): fast start, long soft landing (pro templates). */
+    EXPO_OUT("Expo out"),
+    /** cubic-bezier(0.76, 0, 0.24, 1): slow - fast - slow, very smooth (pro templates). */
+    QUART_IN_OUT("Quart in-out");
 
     fun apply(x: Float): Float {
         val t = x.coerceIn(0f, 1f)
@@ -662,6 +825,8 @@ enum class TransitionEasing(val label: String) {
             EASE_IN -> t * t * t
             EASE_OUT -> 1 - (1 - t) * (1 - t) * (1 - t)
             STRONG -> if (t < 0.5f) 16 * t * t * t * t * t else 1 - 16 * (1 - t) * (1 - t) * (1 - t) * (1 - t) * (1 - t)
+            EXPO_OUT -> CubicBezier.EXPO_OUT.y(t)
+            QUART_IN_OUT -> CubicBezier.QUART_IN_OUT.y(t)
         }
     }
 }
@@ -673,4 +838,32 @@ enum class PreviewQuality(val label: String, val edge: Int, val hint: String) {
     MEDIUM("Medium", 540, "540p · स्मूद और साफ़"),
     HIGH("High", 720, "720p · HD, शार्प"),
     ULTRA("Ultra", 1080, "1080p · फ़ुल HD, सबसे शार्प (तेज़ फ़ोन चाहिए)"),
+}
+
+/** CSS-style cubic-bezier(x1, y1, x2, y2) easing curve (x solved with Newton + bisection). */
+class CubicBezier(private val x1: Float, private val y1: Float, private val x2: Float, private val y2: Float) {
+    private fun bez(t: Float, a: Float, b: Float): Float { val u = 1 - t; return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t }
+    private fun dBez(t: Float, a: Float, b: Float): Float { val u = 1 - t; return 3 * u * u * a + 6 * u * t * (b - a) + 3 * t * t * (1 - b) }
+
+    fun y(x: Float): Float {
+        val xx = x.coerceIn(0f, 1f)
+        if (xx <= 0f) return 0f
+        if (xx >= 1f) return 1f
+        var t = xx
+        repeat(6) {
+            val e = bez(t, x1, x2) - xx
+            val d = dBez(t, x1, x2)
+            if (kotlin.math.abs(e) < 1e-5f) return bez(t, y1, y2)
+            if (kotlin.math.abs(d) < 1e-6f) return@repeat
+            t = (t - e / d).coerceIn(0f, 1f)
+        }
+        var lo = 0f; var hi = 1f
+        repeat(20) { val m = (lo + hi) / 2; if (bez(m, x1, x2) < xx) lo = m else hi = m; t = m }
+        return bez(t, y1, y2)
+    }
+
+    companion object {
+        val EXPO_OUT = CubicBezier(0.16f, 1f, 0.3f, 1f)
+        val QUART_IN_OUT = CubicBezier(0.76f, 0f, 0.24f, 1f)
+    }
 }

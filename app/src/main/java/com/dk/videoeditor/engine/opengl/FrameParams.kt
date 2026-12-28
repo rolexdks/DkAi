@@ -109,7 +109,8 @@ data class FrameParams(
         /** Builds params for [clip] at [relMs] (relative to clip start) on the timeline. */
         fun build(project: Project, clip: VideoClip, clipStartMs: Long, relMs: Long): FrameParams {
             val timelineMs = clipStartMs + relMs
-            val (tr, op) = interpolate(clip.keyframes, clip.transform, clip.opacity, relMs)
+            val (tr0, op0) = interpolate(clip.keyframes, clip.transform, clip.opacity, relMs)
+            val (tr, op) = com.dk.videoeditor.model.ClipAnimator.apply(clip.anim, tr0, op0, relMs, clip.durationMs)
             var grade = clip.grade
             clip.autoGrade?.let { if (clip.autoK > 0.001f) grade = grade.combine(it, clip.autoK.coerceIn(0f, 1f)) }
             val curveSets = ArrayList<Curves>(3)
@@ -134,6 +135,7 @@ data class FrameParams(
                         id, it.intensity.coerceIn(0f, 1f), local / 1000f * it.speed,
                         (local.toFloat() / it.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f),
                         if (maskIdx >= 0) it.maskDir else null, maskIdx,
+                        it.area, it.opacity.coerceIn(0f, 1f),
                     ))
                     return@forEach
                 }
@@ -171,6 +173,9 @@ data class ActiveFx(
     val progress: Float,
     val maskDir: String?,
     val maskIndex: Int,
+    /** 0 = whole frame, 1 = background only, 2 = body only. */
+    val area: Int = 0,
+    val mix: Float = 1f,
 )
 
 /** A single source frame (used as the frozen side of a transition). */

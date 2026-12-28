@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float b = body(uv); vec3 c = tex(uv); vec3 g = mix(c, vec3(luma(c)) * vec3(0.55, 0.75, 0.85), 0.6 * uK) * (1.0 - 0.35 * uK * length(uv - 0.5)); return mix(g, c * (1.0 + 0.08 * uK) + vec3(0.03, 0.015, 0.0) * uK, b); }

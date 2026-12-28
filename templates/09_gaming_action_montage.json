@@ -1,0 +1,4061 @@
+{
+ "version": 1,
+ "category": "gaming_action_montage",
+ "label": "गेमिंग / एक्शन मोंटाज",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "a_gaming",
+  "a_gaming_montage",
+  "a_esports",
+  "a_action",
+  "a_gym",
+  "a_cricket",
+  "a_bike"
+ ],
+ "generated": 43,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_gaming_acti_001",
+   "name": "स्नाइपर प्ले",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, Night Vision Scope लुक",
+   "filter": "viv_punch",
+   "filterK": 0.88,
+   "lut": "cine_matrix",
+   "lutK": 0.82,
+   "transitions": [
+    "CRASH_ZOOM",
+    "SLICE_GLITCH",
+    "RGB_SPLIT"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "GG",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "GG WP",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "signal_freeze",
+    "whole": "night_scope",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 300,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_002",
+   "name": "बूयाह किल्स",
+   "desc": "स्पीड रैंप ट्रांज़िशन, Scanlines लुक",
+   "filter": "night_neon_blue",
+   "filterK": 0.86,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SPEED_RAMP",
+    "DIGITAL_BLOCKS",
+    "CRASH_ZOOM"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "CLUTCH",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "glitch_flash",
+    "whole": "scanlines",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 650,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "gaming"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_003",
+   "name": "विक्ट्री प्ले",
+   "desc": "Neon Flash ट्रांज़िशन, Hologram लुक",
+   "filter": "viv_punch",
+   "filterK": 0.89,
+   "lut": "cine_matrix",
+   "lutK": 0.81,
+   "transitions": [
+    "NEON_FLASH",
+    "DIGITAL_BLOCKS",
+    "CAMERA_IMPACT"
+   ],
+   "trMs": 250,
+   "easing": "EXPO_OUT",
+   "paceMs": 800,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "GG",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "signal_freeze",
+    "whole": "hologram",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 650,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_004",
+   "name": "स्क्वाड रश",
+   "desc": "स्पीड रैंप ट्रांज़िशन",
+   "filter": "night_cyber",
+   "filterK": 0.78,
+   "lut": "ni_cyber",
+   "lutK": 0.84,
+   "transitions": [
+    "SPEED_RAMP",
+    "DATAMOSH",
+    "LIGHTNING"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "VICTORY",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "glitch_flash",
+    "whole": null,
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_005",
+   "name": "क्लच हाईलाइट",
+   "desc": "Pixel Melt ट्रांज़िशन",
+   "filter": "cine_matrix",
+   "filterK": 0.78,
+   "lut": "ni_cyber",
+   "lutK": 0.77,
+   "transitions": [
+    "PIXEL_MELT",
+    "CAMERA_IMPACT",
+    "SLICE_GLITCH"
+   ],
+   "trMs": 350,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c23_2",
+    "text": "HEADSHOT",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "Next Match",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "signal_freeze",
+    "whole": null,
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 650,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_006",
+   "name": "बूयाह मोंटाज",
+   "desc": "Datamosh ट्रांज़िशन, Neon Edges लुक",
+   "filter": "hd_hdr_drama",
+   "filterK": 0.86,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "DATAMOSH",
+    "GLITCH_ZOOM",
+    "VHS_DISTORT"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_1",
+    "text": "HEADSHOT",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "signal_freeze",
+    "whole": "edge_neon",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 600,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_007",
+   "name": "स्क्वाड किल्स",
+   "desc": "Speed Lines ट्रांज़िशन, Neon Glow लुक",
+   "filter": "hd_hdr_drama",
+   "filterK": 0.9,
+   "lut": "ni_neon",
+   "lutK": 0.75,
+   "transitions": [
+    "SPEED_LINES",
+    "GLITCH_ZOOM",
+    "SPEED_RAMP"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_1",
+    "text": "BOOYAH",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": null,
+    "whole": "neon_glow",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 650,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_008",
+   "name": "हेडशॉट हाईलाइट",
+   "desc": "Digital Blocks ट्रांज़िशन, Night Vision Scope लुक",
+   "filter": "viv_punch",
+   "filterK": 0.89,
+   "lut": "ni_neon",
+   "lutK": 0.77,
+   "transitions": [
+    "DIGITAL_BLOCKS",
+    "PIXEL_MELT",
+    "LIGHTNING"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "BOOYAH",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "Next Match",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "signal_freeze",
+    "whole": "night_scope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_009",
+   "name": "कॉम्बो किल्स",
+   "desc": "Neon Flash ट्रांज़िशन, Neon Glow लुक",
+   "filter": "night_cyber",
+   "filterK": 0.84,
+   "lut": "ni_neon",
+   "lutK": 0.84,
+   "transitions": [
+    "NEON_FLASH",
+    "VELOCITY",
+    "DIGITAL_BLOCKS"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "GG",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": null,
+    "whole": "neon_glow",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 300,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "fps",
+    "gaming"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_010",
+   "name": "हेडशॉट किल्स",
+   "desc": "स्पीड रैंप ट्रांज़िशन, Hologram लुक",
+   "filter": "viv_punch",
+   "filterK": 0.78,
+   "lut": "ni_cyber",
+   "lutK": 0.87,
+   "transitions": [
+    "SPEED_RAMP",
+    "RGB_SHAKE",
+    "GLITCH_ZOOM"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "BOOYAH",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "signal_freeze",
+    "whole": "hologram",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 300,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "fps",
+    "gaming"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_011",
+   "name": "रैंक-अप प्ले",
+   "desc": "Neon Flash ट्रांज़िशन",
+   "filter": "viv_punch",
+   "filterK": 0.82,
+   "lut": "ni_neon",
+   "lutK": 0.82,
+   "transitions": [
+    "NEON_FLASH",
+    "RGB_SPLIT",
+    "LIGHTNING"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c23_2",
+    "text": "GG",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "Next Match",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": "signal_freeze",
+    "whole": null,
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 350,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_012",
+   "name": "रैंक-अप रश",
+   "desc": "Datamosh ट्रांज़िशन, Neon Edges लुक",
+   "filter": "night_purple",
+   "filterK": 0.9,
+   "lut": "ni_neon",
+   "lutK": 0.71,
+   "transitions": [
+    "DATAMOSH",
+    "GLITCH_ZOOM",
+    "RGB_SPLIT"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_1",
+    "text": "HEADSHOT",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "GG WP",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "glitch_flash",
+    "whole": "edge_neon",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "fps"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_013",
+   "name": "बॉस मोंटाज",
+   "desc": "वेलोसिटी ट्रांज़िशन, Hologram लुक",
+   "filter": "cine_matrix",
+   "filterK": 0.82,
+   "lut": "cine_matrix",
+   "lutK": 0.84,
+   "transitions": [
+    "VELOCITY",
+    "RGB_SPLIT",
+    "SHAKE_ZOOM"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "BOOYAH",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": "glitch_flash",
+    "whole": "hologram",
+    "cut": "glitch_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 500,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fps",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_014",
+   "name": "बॉस रश",
+   "desc": "Vhs Distort ट्रांज़िशन, Hologram लुक",
+   "filter": "night_cyber",
+   "filterK": 0.88,
+   "lut": "cine_matrix",
+   "lutK": 0.74,
+   "transitions": [
+    "VHS_DISTORT",
+    "PIXEL_MELT",
+    "DIGITAL_BLOCKS"
+   ],
+   "trMs": 250,
+   "easing": "EXPO_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "BOOYAH",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "glitch_flash",
+    "whole": "hologram",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "gaming",
+    "highlight",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_015",
+   "name": "रश हाईलाइट",
+   "desc": "Neon Flash ट्रांज़िशन, Neon Edges लुक",
+   "filter": "cine_matrix",
+   "filterK": 0.72,
+   "lut": "cine_bladerunner",
+   "lutK": 0.75,
+   "transitions": [
+    "NEON_FLASH",
+    "CAMERA_IMPACT",
+    "LIGHTNING"
+   ],
+   "trMs": 325,
+   "easing": "EXPO_OUT",
+   "paceMs": 800,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_1",
+    "text": "VICTORY",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "Next Match",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "signal_freeze",
+    "whole": "edge_neon",
+    "cut": "glitch_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 500,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "gaming",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_016",
+   "name": "कॉम्बो प्ले",
+   "desc": "Rgb Shake ट्रांज़िशन, Neon Glow लुक",
+   "filter": "night_cyber",
+   "filterK": 0.81,
+   "lut": "cine_bladerunner",
+   "lutK": 0.71,
+   "transitions": [
+    "RGB_SHAKE",
+    "RGB_SPLIT",
+    "NEON_FLASH"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "GG",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "glitch_flash",
+    "whole": "neon_glow",
+    "cut": "glitch_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 350,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_017",
+   "name": "स्क्वाड हाईलाइट",
+   "desc": "वेलोसिटी ट्रांज़िशन, Neon Glow लुक",
+   "filter": "viv_punch",
+   "filterK": 0.87,
+   "lut": "ni_cyber",
+   "lutK": 0.79,
+   "transitions": [
+    "VELOCITY",
+    "RGB_SHAKE",
+    "SCANLINE_GLITCH"
+   ],
+   "trMs": 250,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 800,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "VICTORY",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": null,
+    "whole": "neon_glow",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_018",
+   "name": "बूयाह हाईलाइट",
+   "desc": "Scanline Glitch ट्रांज़िशन",
+   "filter": "cine_matrix",
+   "filterK": 0.77,
+   "lut": "cine_matrix",
+   "lutK": 0.78,
+   "transitions": [
+    "SCANLINE_GLITCH",
+    "RGB_SPLIT",
+    "RGB_SHAKE"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "HEADSHOT",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "Subscribe",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "glitch_flash",
+    "whole": null,
+    "cut": "glitch_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 600,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_019",
+   "name": "कॉम्बो हाईलाइट",
+   "desc": "Digital Blocks ट्रांज़िशन, Neon Glow लुक",
+   "filter": "viv_punch",
+   "filterK": 0.84,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "DIGITAL_BLOCKS",
+    "NEON_FLASH",
+    "CAMERA_IMPACT"
+   ],
+   "trMs": 250,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "VICTORY",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Next Match",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "signal_freeze",
+    "whole": "neon_glow",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_020",
+   "name": "बॉस किल्स",
+   "desc": "Chromatic Shift ट्रांज़िशन, Scanlines लुक",
+   "filter": "cine_matrix",
+   "filterK": 0.87,
+   "lut": "cine_bladerunner",
+   "lutK": 0.82,
+   "transitions": [
+    "CHROMATIC_SHIFT",
+    "SPEED_LINES",
+    "VHS_DISTORT"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "HEADSHOT",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Subscribe",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "glitch_flash",
+    "whole": "scanlines",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 350,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "fps"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_021",
+   "name": "बॉस हाईलाइट",
+   "desc": "ग्लिच ज़ूम ट्रांज़िशन, Hologram लुक",
+   "filter": "cine_matrix",
+   "filterK": 0.9,
+   "lut": "ni_cyber",
+   "lutK": 0.76,
+   "transitions": [
+    "GLITCH_ZOOM",
+    "DIGITAL_BLOCKS",
+    "SPEED_LINES"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c23_2",
+    "text": "HEADSHOT",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": null,
+    "whole": "hologram",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 350,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_022",
+   "name": "हेडशॉट मोंटाज",
+   "desc": "Digital Blocks ट्रांज़िशन, Scanlines लुक",
+   "filter": "cine_matrix",
+   "filterK": 0.79,
+   "lut": "ni_neon",
+   "lutK": 0.86,
+   "transitions": [
+    "DIGITAL_BLOCKS",
+    "SPEED_RAMP",
+    "NEON_FLASH"
+   ],
+   "trMs": 375,
+   "easing": "EXPO_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_1",
+    "text": "स्क्वाड",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "GG WP",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": null,
+    "whole": "scanlines",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 650,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_023",
+   "name": "पेंटा किल्स",
+   "desc": "ग्लिच ज़ूम ट्रांज़िशन, Night Vision Scope लुक",
+   "filter": "night_cyber",
+   "filterK": 0.79,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "GLITCH_ZOOM",
+    "DATAMOSH",
+    "NEON_FLASH"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "VICTORY",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Next Match",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": null,
+    "whole": "night_scope",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 600,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_024",
+   "name": "हेडशॉट प्ले",
+   "desc": "Pixel Melt ट्रांज़िशन, Hologram लुक",
+   "filter": "viv_punch",
+   "filterK": 0.83,
+   "lut": "cine_matrix",
+   "lutK": 0.81,
+   "transitions": [
+    "PIXEL_MELT",
+    "RGB_SPLIT",
+    "SPEED_LINES"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c23_2",
+    "text": "VICTORY",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Subscribe",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "glitch_flash",
+    "whole": "hologram",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "highlight",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_025",
+   "name": "रश प्ले",
+   "desc": "क्रैश ज़ूम ट्रांज़िशन, Scanlines लुक",
+   "filter": "night_neon_blue",
+   "filterK": 0.88,
+   "lut": "cine_madmax",
+   "lutK": 0.73,
+   "transitions": [
+    "CRASH_ZOOM",
+    "SHAKE_ZOOM",
+    "CHROMATIC_SHIFT"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 800,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "VICTORY",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "Next Match",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "signal_freeze",
+    "whole": "scanlines",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 300,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "fps",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_026",
+   "name": "विक्ट्री हाईलाइट",
+   "desc": "Vhs Distort ट्रांज़िशन, Hologram लुक",
+   "filter": "hd_hdr_drama",
+   "filterK": 0.8,
+   "lut": "ni_cyber",
+   "lutK": 0.82,
+   "transitions": [
+    "VHS_DISTORT",
+    "GLITCH_ZOOM",
+    "CRASH_ZOOM"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "स्क्वाड",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "Subscribe",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": null,
+    "whole": "hologram",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_027",
+   "name": "पेंटा रश",
+   "desc": "Digital Blocks ट्रांज़िशन",
+   "filter": "night_neon_pink",
+   "filterK": 0.82,
+   "lut": "cine_madmax",
+   "lutK": 0.82,
+   "transitions": [
+    "DIGITAL_BLOCKS",
+    "LIGHTNING",
+    "GLITCH_ZOOM"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "BOOYAH",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "glitch_flash",
+    "whole": null,
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 400,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fps",
+    "highlight",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_028",
+   "name": "बूयाह रश",
+   "desc": "Speed Lines ट्रांज़िशन, Night Vision Scope लुक",
+   "filter": "night_cyber",
+   "filterK": 0.84,
+   "lut": "cine_matrix",
+   "lutK": 0.71,
+   "transitions": [
+    "SPEED_LINES",
+    "DATAMOSH",
+    "SLICE_GLITCH"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "CLUTCH",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": "signal_freeze",
+    "whole": "night_scope",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 350,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "fps"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_029",
+   "name": "रैंक-अप हाईलाइट",
+   "desc": "Datamosh ट्रांज़िशन, Hologram लुक",
+   "filter": "hd_hdr_drama",
+   "filterK": 0.82,
+   "lut": "ni_neon",
+   "lutK": 0.72,
+   "transitions": [
+    "DATAMOSH",
+    "GLITCH_ZOOM",
+    "NEON_FLASH"
+   ],
+   "trMs": 300,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "GG",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "GG WP",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "glitch_flash",
+    "whole": "hologram",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 650,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_030",
+   "name": "रश मोंटाज",
+   "desc": "Speed Lines ट्रांज़िशन, Hologram लुक",
+   "filter": "cine_matrix",
+   "filterK": 0.79,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "SPEED_LINES",
+    "SPEED_RAMP",
+    "VHS_DISTORT"
+   ],
+   "trMs": 275,
+   "easing": "EXPO_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "VICTORY",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "Subscribe",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "hologram",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 650,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_031",
+   "name": "रश रश",
+   "desc": "Rgb Shake ट्रांज़िशन, Neon Edges लुक",
+   "filter": "viv_punch",
+   "filterK": 0.77,
+   "lut": "cine_matrix",
+   "lutK": 0.74,
+   "transitions": [
+    "RGB_SHAKE",
+    "SHAKE_ZOOM",
+    "LIGHTNING"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "HEADSHOT",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "Next Match",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": "glitch_flash",
+    "whole": "edge_neon",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_032",
+   "name": "रश किल्स",
+   "desc": "Rgb Shake ट्रांज़िशन",
+   "filter": "hd_hdr_drama",
+   "filterK": 0.86,
+   "lut": "ni_cyber",
+   "lutK": 0.76,
+   "transitions": [
+    "RGB_SHAKE",
+    "SHAKE_ZOOM",
+    "RGB_SPLIT"
+   ],
+   "trMs": 325,
+   "easing": "EXPO_OUT",
+   "paceMs": 1100,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_1",
+    "text": "VICTORY",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "Next Match",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": "signal_freeze",
+    "whole": null,
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 550,
+   "clipCombo": "SHAKE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_033",
+   "name": "विक्ट्री रश",
+   "desc": "Rgb Shake ट्रांज़िशन, Scanlines लुक",
+   "filter": "night_neon_blue",
+   "filterK": 0.89,
+   "lut": "cine_madmax",
+   "lutK": 0.82,
+   "transitions": [
+    "RGB_SHAKE",
+    "DIGITAL_BLOCKS",
+    "VHS_DISTORT"
+   ],
+   "trMs": 350,
+   "easing": "EXPO_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "HEADSHOT",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_2",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "signal_freeze",
+    "whole": "scanlines",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 650,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_034",
+   "name": "विक्ट्री मोंटाज",
+   "desc": "Speed Lines ट्रांज़िशन, Hologram लुक",
+   "filter": "night_neon_blue",
+   "filterK": 0.83,
+   "lut": "ni_cyber",
+   "lutK": 0.86,
+   "transitions": [
+    "SPEED_LINES",
+    "VELOCITY",
+    "GLITCH_ZOOM"
+   ],
+   "trMs": 300,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "स्क्वाड",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Subscribe",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": null,
+    "whole": "hologram",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 350,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "fps",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_035",
+   "name": "स्नाइपर किल्स",
+   "desc": "Slice Glitch ट्रांज़िशन, Hologram लुक",
+   "filter": "night_purple",
+   "filterK": 0.86,
+   "lut": "cine_madmax",
+   "lutK": 0.8,
+   "transitions": [
+    "SLICE_GLITCH",
+    "LIGHTNING",
+    "CHROMATIC_SHIFT"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "VICTORY",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "glitch_flash",
+    "whole": "hologram",
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 500,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "fps",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_036",
+   "name": "क्लच मोंटाज",
+   "desc": "Neon Flash ट्रांज़िशन, Neon Edges लुक",
+   "filter": "night_purple",
+   "filterK": 0.86,
+   "lut": "cine_madmax",
+   "lutK": 0.77,
+   "transitions": [
+    "NEON_FLASH",
+    "LIGHTNING",
+    "SPEED_RAMP"
+   ],
+   "trMs": 375,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1300,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "स्क्वाड",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "Subscribe",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "signal_lost",
+    "outro": "signal_freeze",
+    "whole": "edge_neon",
+    "cut": "glitch_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "WHIP",
+   "clipInMs": 550,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_037",
+   "name": "कॉम्बो मोंटाज",
+   "desc": "Digital Blocks ट्रांज़िशन, Hologram लुक",
+   "filter": "night_cyber",
+   "filterK": 0.85,
+   "lut": "cine_bladerunner",
+   "lutK": 0.84,
+   "transitions": [
+    "DIGITAL_BLOCKS",
+    "CRASH_ZOOM",
+    "VHS_DISTORT"
+   ],
+   "trMs": 250,
+   "easing": "EXPO_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "BOOYAH",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "Next Match",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "hologram",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 300,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "fps",
+    "gaming",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_038",
+   "name": "हेडशॉट रश",
+   "desc": "Slice Glitch ट्रांज़िशन, Scanlines लुक",
+   "filter": "cine_matrix",
+   "filterK": 0.9,
+   "lut": "cine_matrix",
+   "lutK": 0.74,
+   "transitions": [
+    "SLICE_GLITCH",
+    "SPEED_LINES",
+    "DATAMOSH"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c8_0",
+    "text": "GG",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "Subscribe",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": null,
+    "whole": "scanlines",
+    "cut": "shake_rgb_hit"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_OUT",
+   "clipInMs": 550,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E5FF",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "fps",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_039",
+   "name": "क्लच रश",
+   "desc": "RGB स्प्लिट ट्रांज़िशन, Neon Glow लुक",
+   "filter": "night_purple",
+   "filterK": 0.74,
+   "lut": null,
+   "lutK": 0.0,
+   "transitions": [
+    "RGB_SPLIT",
+    "LIGHTNING",
+    "DIGITAL_BLOCKS"
+   ],
+   "trMs": 275,
+   "easing": "EXPO_OUT",
+   "paceMs": 1000,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "स्क्वाड",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c8_0",
+    "text": "GG WP",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": "glitch_flash",
+    "whole": "neon_glow",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#E040FB",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "fps",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_040",
+   "name": "पेंटा प्ले",
+   "desc": "ग्लिच ज़ूम ट्रांज़िशन, Hologram लुक",
+   "filter": "hd_hdr_drama",
+   "filterK": 0.82,
+   "lut": "cine_madmax",
+   "lutK": 0.88,
+   "transitions": [
+    "GLITCH_ZOOM",
+    "RGB_SHAKE",
+    "NEON_FLASH"
+   ],
+   "trMs": 400,
+   "easing": "EXPO_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_2",
+    "text": "VICTORY",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "glitch_zoom_hit",
+    "outro": "glitch_flash",
+    "whole": "hologram",
+    "cut": "pixel_shake"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "bass_drop",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 300,
+   "clipCombo": "BEAT_BOUNCE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "esports",
+    "gaming",
+    "montage"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "night_neon",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_sub_drop"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_041",
+   "name": "पेंटा हाईलाइट",
+   "desc": "वेलोसिटी ट्रांज़िशन, Neon Edges लुक",
+   "filter": "night_neon_pink",
+   "filterK": 0.89,
+   "lut": "cine_madmax",
+   "lutK": 0.73,
+   "transitions": [
+    "VELOCITY",
+    "GLITCH_ZOOM",
+    "PIXEL_MELT"
+   ],
+   "trMs": 325,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1400,
+   "beatSync": true,
+   "title": {
+    "preset": "c21_1",
+    "text": "VICTORY",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c20_1",
+    "text": "GG WP",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "signal_freeze",
+    "whole": "edge_neon",
+    "cut": "rgb_beat_shake"
+   },
+   "sfx": {
+    "transition": "bass_drop",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "gaming",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "screen_glow",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_sub_drop",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_042",
+   "name": "स्नाइपर रश",
+   "desc": "Rgb Shake ट्रांज़िशन",
+   "filter": "hd_hdr_drama",
+   "filterK": 0.8,
+   "lut": "ni_neon",
+   "lutK": 0.88,
+   "transitions": [
+    "RGB_SHAKE",
+    "SPEED_LINES",
+    "RGB_SPLIT"
+   ],
+   "trMs": 250,
+   "easing": "EXPO_OUT",
+   "paceMs": 1200,
+   "beatSync": true,
+   "title": {
+    "preset": "c23_2",
+    "text": "HEADSHOT",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c21_1",
+    "text": "Next Match",
+    "font": "poppins",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": null,
+    "whole": null,
+    "cut": "zoom_punch"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "PUNCH",
+   "clipInMs": 400,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#00E676",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "montage",
+    "sports"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_gaming_acti_043",
+   "name": "कॉम्बो रश",
+   "desc": "Shake Zoom ट्रांज़िशन, Neon Glow लुक",
+   "filter": "night_cyber",
+   "filterK": 0.73,
+   "lut": "cine_bladerunner",
+   "lutK": 0.74,
+   "transitions": [
+    "SHAKE_ZOOM",
+    "LIGHTNING",
+    "CHROMATIC_SHIFT"
+   ],
+   "trMs": 400,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 900,
+   "beatSync": true,
+   "title": {
+    "preset": "c20_1",
+    "text": "BOOYAH",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c23_2",
+    "text": "GG WP",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "laser_beams",
+    "outro": "glitch_flash",
+    "whole": "neon_glow",
+    "cut": "glitch_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.0,
+   "brightness": 0.0,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "SHAKE_IN",
+   "clipInMs": 450,
+   "clipCombo": "NONE",
+   "audioBlendMs": 0,
+   "accent": "#FF1744",
+   "aspect": "9:16",
+   "sceneTags": [
+    "action",
+    "esports",
+    "highlight"
+   ],
+   "hasFacePriority": false,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    15,
+    60
+   ],
+   "bgmCategory": "Lo-fi & Electronic",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  }
+ ]
+}

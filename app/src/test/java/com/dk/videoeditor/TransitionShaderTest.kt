@@ -21,4 +21,13 @@ class TransitionShaderTest {
         // a type with its own branch keeps that branch's code
         assertTrue(TransitionShader.forType(1).contains("mix(fromC(uv), toC(uv), q)"))
     }
+
+    @Test fun everyTypeSitsInANamedSection() {
+        TransitionType.values().filter { it.id > 0 }.forEach { tt ->
+            assertTrue("${tt.name} group ${tt.group}", tt.group in TransitionType.GROUPS && tt.group != "सभी")
+        }
+        TransitionType.GROUPS.forEach { g -> assertTrue("$g is empty", TransitionType.values().count { it.id > 0 && it.inGroup(g) } >= 5) }
+        assertEquals("ids are unique", TransitionType.values().size, TransitionType.values().map { it.id }.toSet().size)
+        assertEquals("labels are unique", TransitionType.values().size, TransitionType.values().map { it.label }.toSet().size)
+    }
 }

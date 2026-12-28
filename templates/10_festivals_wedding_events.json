@@ -1,0 +1,2759 @@
+{
+ "version": 1,
+ "category": "festivals_wedding_events",
+ "label": "त्योहार / शादी / इवेंट",
+ "aspect": "9:16",
+ "builtinRefs": [
+  "w_royal",
+  "w_haldi",
+  "w_mehndi",
+  "w_sangeet",
+  "w_love",
+  "w_prewed",
+  "w_dslr_wedding",
+  "w_love_bokeh",
+  "w_anniversary",
+  "w_save_date",
+  "f_diwali",
+  "f_holi",
+  "f_bhakti",
+  "f_festival",
+  "f_eid",
+  "f_independence",
+  "f_navratri",
+  "b_birthday",
+  "b_party",
+  "b_kids",
+  "b_friends"
+ ],
+ "generated": 29,
+ "total": 50,
+ "templates": [
+  {
+   "id": "pro_festivals_wedd_001",
+   "name": "बर्थडे धमाका",
+   "desc": "Spin 360 ट्रांज़िशन, Candle Light लुक, फ़ेस स्मूद",
+   "filter": "wed_pastel",
+   "filterK": 0.82,
+   "lut": "desi_punjabi",
+   "lutK": 0.69,
+   "transitions": [
+    "SPIN_360",
+    "KALEIDOSCOPE",
+    "RAINBOW_LEAK"
+   ],
+   "trMs": 650,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Happy Holi",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": null,
+    "whole": "candle_light",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_002",
+   "name": "शादी सेलिब्रेशन",
+   "desc": "God Rays ट्रांज़िशन, Love Bokeh लुक, फ़ेस स्मूद",
+   "filter": "warm_candle",
+   "filterK": 0.89,
+   "lut": "film_kodachrome",
+   "lutK": 0.63,
+   "transitions": [
+    "GOD_RAYS",
+    "RAINBOW_LEAK",
+    "FLASH_ZOOM"
+   ],
+   "trMs": 775,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1700,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_2",
+    "text": "Happy Holi",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "With Love",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "fade_out",
+    "whole": "love_bokeh",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "festival",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_003",
+   "name": "हल्दी यादें",
+   "desc": "आतिशबाज़ी ट्रांज़िशन, Wedding Glow लुक, फ़ेस स्मूद",
+   "filter": "bolly_festival",
+   "filterK": 0.85,
+   "lut": "desi_punjabi",
+   "lutK": 0.58,
+   "transitions": [
+    "FIREWORK",
+    "SPARKLE",
+    "RAINBOW_LEAK"
+   ],
+   "trMs": 675,
+   "easing": "EXPO_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "Save The Date",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": null,
+    "whole": "wedding_glow",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 400,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 200,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "traditional"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_004",
+   "name": "करवा चौथ शुभ",
+   "desc": "Flash Zoom ट्रांज़िशन, Wedding Glow लुक, फ़ेस स्मूद",
+   "filter": "wed_haldi",
+   "filterK": 0.88,
+   "lut": "wed_royal",
+   "lutK": 0.68,
+   "transitions": [
+    "FLASH_ZOOM",
+    "SPIN_360",
+    "BOKEH"
+   ],
+   "trMs": 775,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "Happy Holi",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "wedding_glow",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 650,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "party",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_005",
+   "name": "न्यू ईयर शुभ",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Bokeh लुक, फ़ेस स्मूद",
+   "filter": "wed_pastel",
+   "filterK": 0.78,
+   "lut": "wed_royal",
+   "lutK": 0.65,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "KALEIDOSCOPE",
+    "SPARKLE"
+   ],
+   "trMs": 775,
+   "easing": "EXPO_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "गणपति बप्पा मोरया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "bokeh_lights",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "festival",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_006",
+   "name": "संगीत हाईलाइट",
+   "desc": "Kaleidoscope ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद",
+   "filter": "wed_haldi",
+   "filterK": 0.85,
+   "lut": "cine_golden",
+   "lutK": 0.57,
+   "transitions": [
+    "KALEIDOSCOPE",
+    "GOD_RAYS",
+    "RAINBOW_LEAK"
+   ],
+   "trMs": 775,
+   "easing": "EXPO_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "Save The Date",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "With Love",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": "fade_out",
+    "whole": "gold_bokeh_rain",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 500,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "family",
+    "party",
+    "traditional"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_007",
+   "name": "बर्थडे यादें",
+   "desc": "Zoom Slide ट्रांज़िशन, Fire Embers लुक, फ़ेस स्मूद",
+   "filter": "wed_golden",
+   "filterK": 0.82,
+   "lut": "wed_sangeet",
+   "lutK": 0.64,
+   "transitions": [
+    "ZOOM_SLIDE",
+    "DISSOLVE",
+    "SUN_BURST"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "Save The Date",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": null,
+    "whole": "fire_embers",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 500,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "mixed",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_008",
+   "name": "दिवाली यादें",
+   "desc": "Sparkle ट्रांज़िशन, Bokeh लुक, फ़ेस स्मूद",
+   "filter": "wed_haldi",
+   "filterK": 0.84,
+   "lut": "film_kodachrome",
+   "lutK": 0.68,
+   "transitions": [
+    "SPARKLE",
+    "DIP_WHITE",
+    "BOKEH"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2300,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "शुभ दीपावली",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "bokeh_lights",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.27,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 450,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_009",
+   "name": "दिवाली शुभ",
+   "desc": "Dip White ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद",
+   "filter": "wed_mehndi",
+   "filterK": 0.84,
+   "lut": "film_kodachrome",
+   "lutK": 0.7,
+   "transitions": [
+    "DIP_WHITE",
+    "DISSOLVE",
+    "HEART"
+   ],
+   "trMs": 575,
+   "easing": "EXPO_OUT",
+   "paceMs": 2000,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "Happy Birthday",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "With Love",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": null,
+    "whole": "gold_bokeh_rain",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 450,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 300,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_010",
+   "name": "न्यू ईयर हाईलाइट",
+   "desc": "Kaleidoscope ट्रांज़िशन, Rose Petals Falling लुक, फ़ेस स्मूद",
+   "filter": "wed_haldi",
+   "filterK": 0.8,
+   "lut": "desi_bhakti",
+   "lutK": 0.61,
+   "transitions": [
+    "KALEIDOSCOPE",
+    "ZOOM_SLIDE",
+    "SUN_BURST"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "शुभ दीपावली",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "With Love",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": null,
+    "whole": "rose_petals_fall",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 600,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_011",
+   "name": "करवा चौथ हाईलाइट",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद",
+   "filter": "wed_pastel",
+   "filterK": 0.9,
+   "lut": "wed_sangeet",
+   "lutK": 0.57,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "RAINBOW_LEAK",
+    "SPARKLE"
+   ],
+   "trMs": 575,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "Happy Holi",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "gold_bokeh_rain",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "party",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_012",
+   "name": "करवा चौथ यादें",
+   "desc": "Light Sweep ट्रांज़िशन, Fairy Lights लुक, फ़ेस स्मूद",
+   "filter": "bolly_festival",
+   "filterK": 0.76,
+   "lut": "cine_golden",
+   "lutK": 0.59,
+   "transitions": [
+    "LIGHT_SWEEP",
+    "ORIGAMI",
+    "SUN_BURST"
+   ],
+   "trMs": 675,
+   "easing": "EXPO_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Save The Date",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": "fade_out",
+    "whole": "fairy_lights",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 450,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_013",
+   "name": "शादी धमाका",
+   "desc": "फ़िल्म डिज़ॉल्व ट्रांज़िशन, Star Twinkle लुक, फ़ेस स्मूद",
+   "filter": "golden",
+   "filterK": 0.73,
+   "lut": "wed_ivory",
+   "lutK": 0.63,
+   "transitions": [
+    "FILM_DISSOLVE",
+    "FIREWORK",
+    "ZOOM_SLIDE"
+   ],
+   "trMs": 625,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1600,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "गणपति बप्पा मोरया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "star_twinkle",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_014",
+   "name": "बर्थडे हाईलाइट",
+   "desc": "Curtain ट्रांज़िशन, Fire Embers लुक, फ़ेस स्मूद",
+   "filter": "wed_golden",
+   "filterK": 0.85,
+   "lut": "film_kodachrome",
+   "lutK": 0.7,
+   "transitions": [
+    "CURTAIN",
+    "ZOOM_SLIDE",
+    "FLASH_ZOOM"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 1600,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Happy Holi",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "fire_embers",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 650,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "family",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_015",
+   "name": "दिवाली धमाका",
+   "desc": "हार्ट ट्रांज़िशन, Star Twinkle लुक, फ़ेस स्मूद",
+   "filter": "wed_haldi",
+   "filterK": 0.76,
+   "lut": "desi_bhakti",
+   "lutK": 0.64,
+   "transitions": [
+    "HEART",
+    "FLASH_ZOOM",
+    "KALEIDOSCOPE"
+   ],
+   "trMs": 550,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "गणपति बप्पा मोरया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "star_twinkle",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 650,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_016",
+   "name": "रक्षाबंधन धमाका",
+   "desc": "हार्ट ट्रांज़िशन, Confetti लुक, फ़ेस स्मूद",
+   "filter": "bolly_festival",
+   "filterK": 0.87,
+   "lut": "wed_royal",
+   "lutK": 0.64,
+   "transitions": [
+    "HEART",
+    "SPARKLE",
+    "FIREWORK"
+   ],
+   "trMs": 650,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_2",
+    "text": "गणपति बप्पा मोरया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": null,
+    "whole": "confetti",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.29,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 400,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 200,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "festival",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_017",
+   "name": "करवा चौथ धमाका",
+   "desc": "Rainbow Leak ट्रांज़िशन, Fairy Lights लुक, फ़ेस स्मूद",
+   "filter": "wed_royal",
+   "filterK": 0.75,
+   "lut": "desi_bhakti",
+   "lutK": 0.67,
+   "transitions": [
+    "RAINBOW_LEAK",
+    "ZOOM_SLIDE",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 725,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1700,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_2",
+    "text": "Save The Date",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c14_3",
+    "text": "With Love",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": "fade_out",
+    "whole": "fairy_lights",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.22,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "festival",
+    "traditional"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_018",
+   "name": "दिवाली सेलिब्रेशन",
+   "desc": "आतिशबाज़ी ट्रांज़िशन, Fire Embers लुक, फ़ेस स्मूद",
+   "filter": "warm_candle",
+   "filterK": 0.77,
+   "lut": "desi_punjabi",
+   "lutK": 0.61,
+   "transitions": [
+    "FIREWORK",
+    "RAINBOW_LEAK",
+    "LIGHT_SWEEP"
+   ],
+   "trMs": 600,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Happy Birthday",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_1",
+    "text": "With Love",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": null,
+    "whole": "fire_embers",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 300,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_019",
+   "name": "हल्दी शुभ",
+   "desc": "Flash Zoom ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद",
+   "filter": "golden",
+   "filterK": 0.8,
+   "lut": "cine_golden",
+   "lutK": 0.58,
+   "transitions": [
+    "FLASH_ZOOM",
+    "ZOOM_SLIDE",
+    "SUN_BURST"
+   ],
+   "trMs": 700,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 2600,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "शुभ विवाह",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "gold_bokeh_rain",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "party",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_020",
+   "name": "न्यू ईयर सेलिब्रेशन",
+   "desc": "Dip White ट्रांज़िशन, Glitter Kirakira लुक, फ़ेस स्मूद",
+   "filter": "bolly_festival",
+   "filterK": 0.84,
+   "lut": "desi_bhakti",
+   "lutK": 0.7,
+   "transitions": [
+    "DIP_WHITE",
+    "CURTAIN",
+    "BOKEH"
+   ],
+   "trMs": 775,
+   "easing": "QUART_IN_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "Save The Date",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": null,
+    "whole": "glitter",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.28,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FADE",
+   "clipInMs": 300,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.76,
+    0,
+    0.24,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_021",
+   "name": "हल्दी धमाका",
+   "desc": "God Rays ट्रांज़िशन, Love Bokeh लुक, फ़ेस स्मूद",
+   "filter": "warm_candle",
+   "filterK": 0.72,
+   "lut": "desi_punjabi",
+   "lutK": 0.67,
+   "transitions": [
+    "GOD_RAYS",
+    "SPARKLE",
+    "FILM_DISSOLVE"
+   ],
+   "trMs": 675,
+   "easing": "EXPO_OUT",
+   "paceMs": 2400,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "गणपति बप्पा मोरया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": null,
+    "outro": null,
+    "whole": "love_bokeh",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.03,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 300,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_022",
+   "name": "शादी यादें",
+   "desc": "Dip White ट्रांज़िशन, Gold Bokeh Rain लुक, फ़ेस स्मूद",
+   "filter": "wed_golden",
+   "filterK": 0.75,
+   "lut": "wed_sangeet",
+   "lutK": 0.66,
+   "transitions": [
+    "DIP_WHITE",
+    "ZOOM_SLIDE",
+    "GOD_RAYS"
+   ],
+   "trMs": 500,
+   "easing": "EXPO_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "Happy Holi",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": "fade_out",
+    "whole": "gold_bokeh_rain",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.24,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 400,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "event",
+    "family",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_023",
+   "name": "संगीत यादें",
+   "desc": "Sparkle ट्रांज़िशन, Candle Light लुक, फ़ेस स्मूद",
+   "filter": "wed_golden",
+   "filterK": 0.8,
+   "lut": "wed_sangeet",
+   "lutK": 0.61,
+   "transitions": [
+    "SPARKLE",
+    "KALEIDOSCOPE",
+    "FLASH_ZOOM"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "Save The Date",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_1",
+    "text": "With Love",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": null,
+    "whole": "candle_light",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.04,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 600,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "family",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_024",
+   "name": "करवा चौथ सेलिब्रेशन",
+   "desc": "Spin 360 ट्रांज़िशन, Fire Embers लुक, फ़ेस स्मूद",
+   "filter": "warm_candle",
+   "filterK": 0.81,
+   "lut": "desi_punjabi",
+   "lutK": 0.65,
+   "transitions": [
+    "SPIN_360",
+    "DISSOLVE",
+    "HEART"
+   ],
+   "trMs": 600,
+   "easing": "EXPO_OUT",
+   "paceMs": 1800,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_0",
+    "text": "Happy Holi",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "With Love",
+    "font": "montserrat",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "fire_embers",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.3,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 350,
+   "clipCombo": "FLOAT",
+   "audioBlendMs": 250,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_025",
+   "name": "मेहंदी यादें",
+   "desc": "बोके ट्रांज़िशन, Fairy Lights लुक, फ़ेस स्मूद",
+   "filter": "bolly_festival",
+   "filterK": 0.87,
+   "lut": "desi_punjabi",
+   "lutK": 0.56,
+   "transitions": [
+    "BOKEH",
+    "LIGHT_LEAK",
+    "KALEIDOSCOPE"
+   ],
+   "trMs": 550,
+   "easing": "EXPO_OUT",
+   "paceMs": 2100,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "गणपति बप्पा मोरया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_1",
+    "text": "धन्यवाद",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": null,
+    "whole": "fairy_lights",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "POP",
+   "clipInMs": 550,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 250,
+   "accent": "#E8C66A",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "family",
+    "festival"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_026",
+   "name": "गणपति धमाका",
+   "desc": "Flash Zoom ट्रांज़िशन, Love Bokeh लुक, फ़ेस स्मूद",
+   "filter": "warm_candle",
+   "filterK": 0.77,
+   "lut": "desi_bhakti",
+   "lutK": 0.58,
+   "transitions": [
+    "FLASH_ZOOM",
+    "GOD_RAYS",
+    "DISSOLVE"
+   ],
+   "trMs": 750,
+   "easing": "EXPO_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "Happy Holi",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "With Love",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": null,
+    "whole": "love_bokeh",
+    "cut": "shine_sweep"
+   },
+   "sfx": {
+    "transition": "pop_subtle",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.06,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 500,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 300,
+   "accent": "#FF6D00",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "event",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "indoor_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_pop_small",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_027",
+   "name": "होली यादें",
+   "desc": "Sparkle ट्रांज़िशन, Fire Embers लुक, फ़ेस स्मूद",
+   "filter": "wed_golden",
+   "filterK": 0.73,
+   "lut": "film_kodachrome",
+   "lutK": 0.56,
+   "transitions": [
+    "SPARKLE",
+    "DISSOLVE",
+    "SUN_BURST"
+   ],
+   "trMs": 625,
+   "easing": "EXPO_OUT",
+   "paceMs": 2500,
+   "beatSync": true,
+   "title": {
+    "preset": "c25_1",
+    "text": "गणपति बप्पा मोरया",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_2",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "leak_flash",
+    "outro": null,
+    "whole": "fire_embers",
+    "cut": null
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "riser_cinematic",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.26,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 600,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "celebration",
+    "traditional",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_riser_long"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_028",
+   "name": "रक्षाबंधन सेलिब्रेशन",
+   "desc": "Rainbow Leak ट्रांज़िशन, Bokeh लुक, फ़ेस स्मूद",
+   "filter": "bolly_festival",
+   "filterK": 0.85,
+   "lut": "desi_punjabi",
+   "lutK": 0.65,
+   "transitions": [
+    "RAINBOW_LEAK",
+    "LIGHT_LEAK",
+    "SUN_BURST"
+   ],
+   "trMs": 725,
+   "easing": "EXPO_OUT",
+   "paceMs": 1900,
+   "beatSync": true,
+   "title": {
+    "preset": "c7_0",
+    "text": "Save The Date",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c25_0",
+    "text": "With Love",
+    "font": "playfair",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "sparkle_stars",
+    "outro": null,
+    "whole": "bokeh_lights",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": null,
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.25,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "FLOAT_IN",
+   "clipInMs": 300,
+   "clipCombo": "DRIFT",
+   "audioBlendMs": 250,
+   "accent": "#FFB300",
+   "aspect": "9:16",
+   "sceneTags": [
+    "family",
+    "festival",
+    "wedding"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "golden_hour",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": null
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  },
+  {
+   "id": "pro_festivals_wedd_029",
+   "name": "रक्षाबंधन यादें",
+   "desc": "Origami ट्रांज़िशन, Confetti लुक, फ़ेस स्मूद",
+   "filter": "wed_pastel",
+   "filterK": 0.81,
+   "lut": "desi_bhakti",
+   "lutK": 0.6,
+   "transitions": [
+    "ORIGAMI",
+    "KALEIDOSCOPE",
+    "LIGHT_LEAK"
+   ],
+   "trMs": 775,
+   "easing": "EXPO_OUT",
+   "paceMs": 2200,
+   "beatSync": true,
+   "title": {
+    "preset": "c14_3",
+    "text": "Happy Holi",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "end": {
+    "preset": "c7_0",
+    "text": "शुभकामनाएँ",
+    "font": "notosansdevanagari",
+    "weights": [
+     700,
+     400
+    ],
+    "safeZone": {
+     "top": 0.12,
+     "bottom": 0.2,
+     "side": 0.06
+    }
+   },
+   "fx": {
+    "intro": "flare_sun",
+    "outro": "fade_out",
+    "whole": "confetti",
+    "cut": "film_flash"
+   },
+   "sfx": {
+    "transition": "whoosh_soft",
+    "intro": "pop_subtle",
+    "lockedToTransitions": true
+   },
+   "faceRetouch": 0.23,
+   "brightness": 0.08,
+   "autoAudioDucking": {
+    "enabled": false,
+    "bgmLevel": 1.0
+   },
+   "microZoom": 0.05,
+   "speedRamp": null,
+   "speed": 1.0,
+   "clipIn": "ZOOM_IN",
+   "clipInMs": 300,
+   "clipCombo": "KEN_BURNS",
+   "audioBlendMs": 200,
+   "accent": "#FF4081",
+   "aspect": "9:16",
+   "sceneTags": [
+    "family",
+    "festival",
+    "party"
+   ],
+   "hasFacePriority": true,
+   "lightingMatch": "night_warm",
+   "durationRangeSec": [
+    20,
+    90
+   ],
+   "bgmCategory": "Festival",
+   "sfxApp": {
+    "transition": "dk_whoosh_airy",
+    "intro": "dk_pop_small"
+   },
+   "easingBezier": [
+    0.16,
+    1,
+    0.3,
+    1
+   ]
+  }
+ ]
+}

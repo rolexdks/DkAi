@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float b = body(uv); float e = bodyEdge(uv, 6.0); float g = bodyEdge(uv, 24.0); vec3 n = hue(uTime * 0.2 + uv.y * 0.3); vec3 bg = tex(uv) * mix(1.0, 0.35, uK); return mix(bg, vec3(0.02), b * uK) + n * (e * 1.6 + g * 0.6) * uK; }

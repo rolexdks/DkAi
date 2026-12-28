@@ -2,6 +2,8 @@ package com.dk.videoeditor.editor
 
 import com.dk.videoeditor.model.AdjustmentLayer
 import com.dk.videoeditor.model.AudioClip
+import com.dk.videoeditor.model.ClipCombo
+import com.dk.videoeditor.model.ClipMotion
 import com.dk.videoeditor.model.Keyframe
 import com.dk.videoeditor.model.Project
 import com.dk.videoeditor.model.TextItem
@@ -54,8 +56,35 @@ class EditTemplate(
     val accent: Long = 0xFFFFD60A,
     /** Playback speed for video shots (0.5 = slow motion like the viral SlowMo edits), photos stay as they are. */
     val speed: Float = 1f,
+    /** Clip "In" animation on every shot (see ClipAnimator), NONE = off. */
+    val clipIn: ClipMotion = ClipMotion.NONE,
+    val clipInMs: Long = 450,
+    /** Loop animation over every shot, NONE = off. */
+    val clipCombo: ClipCombo = ClipCombo.NONE,
+    // ---- Pro Template Factory (cloud templates, see templates/ in the repo)
+    /** Skin smoothing on faces (face_retouch effect), 0 = off, pro range 0.22..0.35. */
+    val faceRetouch: Float = 0f,
+    /** Added to every shot's brightness (e.g. +0.08 for portrait / vlog / talking head). */
+    val brightness: Float = 0f,
+    /** Auto audio ducking: the music drops to this level while people talk (0.18 = 18 %), 0 = off. */
+    val duckBgm: Float = 0f,
+    /** Speed ramp: shots alternate between [rampFast] and [rampSlow] (e.g. 2.0x -> 0.4x), 0 = off. */
+    val rampFast: Float = 0f,
+    val rampSlow: Float = 0f,
+    /** Film LUT id (luts/catalog.json) and strength; null = [TEMPLATE_LUTS] / filter only. */
+    val lutId: String? = null,
+    val lutK: Float = 0.85f,
+    /** Title / end card font (FontLibrary id) instead of the preset font. */
+    val fontId: String? = null,
+    /** L / J cut feel: clip sound fades in / out over this time at every cut (0 = hard audio cut). */
+    val audioBlendMs: Long = 0,
+    /** Cloud template (shows the "Pro" tag). */
+    val pro: Boolean = false,
 ) {
     val tags: List<String> get() = buildList {
+        if (pro) add("PRO")
+        if (faceRetouch > 0f) add("फ़ेस स्मूद")
+        if (rampFast > 0f) add("स्पीड रैंप")
         if (speed < 0.99f) add("स्लो-मो")
         if (beatSync) add("बीट-सिंक")
         if (transitions.any { it in THREE_D }) add("3D")
@@ -65,13 +94,14 @@ class EditTemplate(
     }
 
     /** Cinematic 3D LUT used instead of [filter] when it is on the phone (see LutLibrary), null = filter only. */
-    val lut: String? get() = TEMPLATE_LUTS[id]
+    val lut: String? get() = lutId ?: TEMPLATE_LUTS[id]
 
-    val effectIds: List<String> get() = listOfNotNull(introFx, outroFx, wholeFx, cutFx).distinct()
+    val effectIds: List<String> get() = listOfNotNull(introFx, outroFx, wholeFx, cutFx, if (faceRetouch > 0f) FACE_FX else null).distinct()
     val sfxIds: List<String> get() = listOfNotNull(cutSfx, introSfx).distinct()
 
     companion object {
         val THREE_D = setOf(CUBE, FLIP_3D, DOOR_3D, SWING_3D, TILT_ZOOM, FLIP)
+        const val FACE_FX = "face_retouch"
     }
 }
 
@@ -96,6 +126,7 @@ data class TemplateOptions(
 val TEMPLATE_CATEGORIES = listOf(
     "सभी", "ट्रेंडिंग", "स्लो-मो", "सिनेमैटिक", "व्लॉग / ट्रैवल", "शादी / प्यार", "त्योहार / भक्ति", "बर्थडे / पार्टी",
     "एक्शन / स्पोर्ट्स", "3D", "विंटेज / रेट्रो", "मूडी / सैड", "नेचर", "बिज़नेस / न्यूज़",
+    "स्टेटस / लिरिकल", "यूट्यूब", "एजुकेशन",
 )
 
 private val S = TransitionEasing.SMOOTH
@@ -382,13 +413,117 @@ val EDIT_TEMPLATES: List<EditTemplate> = listOf(
     EditTemplate("p_strobe", "स्ट्रोब पार्टी", "बर्थडे / पार्टी", "बीट पर ब्लैक-एंड-व्हाइट स्ट्रोब और तेज़ कट",
         "night_party", 0.85f, listOf(FLASH, GLITCH, ZOOM_IN), 300, STRONG, 1200,
         title = "c21_2", titleText = "PARTY", cutFx = "strobe_bw", cutSfx = "impact", accent = 0xFFFF2D95),
+
+    // ---------------- स्टेटस / लिरिकल (WhatsApp / Insta status, 30 s)
+    EditTemplate("st_lyrical", "लिरिकल स्टेटस", "स्टेटस / लिरिकल", "गाने के बोल के लिए: सॉफ्ट रंग, धीमी ज़ूम और शब्द-दर-शब्द टाइटल",
+        "soft_dream", 0.85f, listOf(DISSOLVE, SOFT_FADE, BOKEH), 800, S, 3000,
+        title = "c14_0", titleText = "तेरी याद", wholeFx = "leak_warm", clipCombo = ClipCombo.FLOAT, videoPush = 0.04f, accent = 0xFFFFB6D9),
+    EditTemplate("st_whatsapp", "व्हाट्सऐप स्टेटस", "स्टेटस / लिरिकल", "30 सेकंड का स्टेटस: बीट पर कट, ग्लो और पॉप एंट्री",
+        "viv_glow", 0.85f, listOf(FLASH_ZOOM, LIGHT_SWEEP, ZOOM_SLIDE), 400, STRONG, 1800,
+        title = "c4_2", titleText = "Status", cutFx = "zoom_punch", cutSfx = "swoosh", clipIn = ClipMotion.POP, clipInMs = 350, accent = 0xFF25D366),
+    EditTemplate("st_sad_lyric", "सैड लिरिक्स", "स्टेटस / लिरिकल", "दर्द भरे गाने: बारिश, ठंडा रंग और धीरे-धीरे फेड",
+        "mo_sad", 0.9f, listOf(FILM_DISSOLVE, FADE_BLACK, DEFOCUS), 1100, S, 3600,
+        title = "c18_0", titleText = "टूटा दिल", wholeFx = "rain_light", clipIn = ClipMotion.FADE, clipInMs = 700, speed = 0.8f, accent = 0xFF90A4AE),
+    EditTemplate("st_love_lyric", "लव लिरिक्स", "स्टेटस / लिरिकल", "रोमांटिक बोल: गुलाब की पंखुड़ियाँ और हार्ट ट्रांज़िशन",
+        "wed_pastel", 0.85f, listOf(HEART, DISSOLVE, HEART_BURST), 800, S, 3000,
+        title = "c14_3", titleText = "Tum Ho", wholeFx = "rose_petals_fall", clipCombo = ClipCombo.DRIFT, accent = 0xFFFF6FA5),
+    EditTemplate("st_attitude", "एटीट्यूड स्टेटस", "स्टेटस / लिरिकल", "स्वैग वाला लुक: डार्क रंग, स्लैम कट और बास",
+        "cine_moody_dark", 0.85f, listOf(CAMERA_IMPACT, CRASH_ZOOM, RGB_SPLIT), 350, STRONG, 1500,
+        title = "c8_0", titleText = "ATTITUDE", cutFx = "shake_rgb_hit", cutSfx = "impact", clipIn = ClipMotion.PUNCH, clipInMs = 400, accent = 0xFFFF3B30),
+    EditTemplate("st_devotional", "भक्ति स्टेटस", "स्टेटस / लिरिकल", "भजन / आरती: सुनहरी रोशनी, दिव्य किरणें और धीमी चाल",
+        "warm_candle", 0.85f, listOf(GOD_RAYS, DISSOLVE, LIGHT_LEAK), 900, S, 3200,
+        title = "c25_2", titleText = "जय श्री राम", wholeFx = "floating_dust", introSfx = "ding", clipCombo = ClipCombo.KEN_BURNS, accent = 0xFFFFB300),
+
+    // ---------------- यूट्यूब
+    EditTemplate("yt_intro", "यूट्यूब इंट्रो", "यूट्यूब", "चैनल इंट्रो: तेज़ ज़ूम, ग्लिच टाइटल और राइज़र साउंड",
+        "viv_sharp", 0.85f, listOf(CRASH_ZOOM, GLITCH_ZOOM, LIGHT_SWEEP), 400, STRONG, 1200,
+        title = "c20_1", titleText = "MY CHANNEL", introFx = "flare_sun", introSfx = "riser", cutSfx = "whoosh_fast", clipIn = ClipMotion.ZOOM_OUT, clipInMs = 350, accent = 0xFFFF0000),
+    EditTemplate("yt_subscribe", "सब्सक्राइब एंड", "यूट्यूब", "आख़िर में Subscribe कार्ड, क्लीन कट और पॉप साउंड",
+        "vlog_bright", 0.8f, listOf(PUSH, FAST_SLIDE, DIP_WHITE), 450, S, 2600,
+        title = "c18_3", titleText = "Welcome", end = "c19_1", endText = "SUBSCRIBE करें", cutSfx = "swipe", introSfx = "pop", accent = 0xFFFF0000),
+    EditTemplate("yt_outro", "यूट्यूब आउट्रो", "यूट्यूब", "वीडियो का अंत: फेड, लाइक-शेयर टेक्स्ट और सॉफ्ट म्यूज़िक कट",
+        "vlog_natural", 0.75f, listOf(SOFT_FADE, DISSOLVE, PULL_OUT), 700, S, 3000,
+        end = "c19_2", endText = "Like • Share • Subscribe", outroFx = "vignette_soft", clipIn = ClipMotion.FADE, accent = 0xFFFFFFFF),
+    EditTemplate("yt_podcast", "पॉडकास्ट क्लिप", "यूट्यूब", "बातचीत वाली क्लिप: साफ़ चेहरा, धीमे कट, कोई झटका नहीं",
+        "por_natural", 0.7f, listOf(MORPH_CUT, SOFT_FADE, DISSOLVE), 350, S, 4500, beatSync = false,
+        title = "c0_1", titleText = "Podcast", wholeFx = "clarity_boost", clipCombo = ClipCombo.KEN_BURNS, accent = 0xFF7C4DFF),
+    EditTemplate("yt_shorts_hook", "शॉर्ट्स हुक", "यूट्यूब", "पहले 2 सेकंड में ध्यान खींचे: क्रैश ज़ूम, फ्लैश और तेज़ कट",
+        "viv_punch", 0.9f, listOf(CRASH_ZOOM, COLOR_FLASH, WHIP_DOWN), 300, STRONG, 1100,
+        title = "c4_4", titleText = "रुको! ये देखो", introFx = "exposure_flash", cutSfx = "whoosh_fast", clipIn = ClipMotion.PUNCH, clipInMs = 300, accent = 0xFFFFD60A),
+    EditTemplate("yt_vlog_chapter", "व्लॉग चैप्टर", "यूट्यूब", "हर हिस्से का नाम: लोअर-थर्ड जैसे टाइटल, स्मूद पुश",
+        "vlog_golden", 0.8f, listOf(PUSH, OFFSET_SLIDE, ZOOM_SLIDE), 450, S, 3200,
+        title = "c3_1", titleText = "Chapter 1", cutSfx = "swoosh", clipIn = ClipMotion.SLIDE_LEFT, clipInMs = 400, accent = 0xFF00B0FF),
+
+    // ---------------- एजुकेशन
+    EditTemplate("ed_listicle", "टॉप 5 लिस्ट", "एजुकेशन", "Top 5 / फ़ैक्ट्स वीडियो: नंबर टाइटल, साफ़ कट और टिक साउंड",
+        "viv_clean", 0.8f, listOf(PUSH, SLIDE_UP, WIPE_LEFT), 400, S, 3000,
+        title = "c2_1", titleText = "TOP 5", cutSfx = "click", clipIn = ClipMotion.RISE, clipInMs = 400, accent = 0xFF00E5FF),
+    EditTemplate("ed_before_after", "पहले / बाद में", "एजुकेशन", "Before / After: स्प्लिट ट्रांज़िशन और फ्लैश तुलना",
+        "hd_4k_crisp", 0.75f, listOf(SPLIT_OPEN, WIPE, BARN_DOOR_V), 600, S, 3000, beatSync = false,
+        title = "c2_2", titleText = "BEFORE → AFTER", cutFx = "flash_white", cutSfx = "shutter", accent = 0xFF76FF03),
+    EditTemplate("ed_reaction", "रिएक्शन वीडियो", "एजुकेशन", "रिएक्शन / रिव्यू: पंच ज़ूम, कैमरा शेक और पॉप साउंड",
+        "viv_pop", 0.85f, listOf(CAMERA_SHAKE, CRASH_ZOOM, POP), 350, STRONG, 2000,
+        title = "c23_2", titleText = "OMG", cutSfx = "pop", clipIn = ClipMotion.PUNCH, clipInMs = 300, accent = 0xFFFF9100),
+    EditTemplate("ed_tutorial", "ट्यूटोरियल", "एजुकेशन", "स्टेप-बाय-स्टेप: साफ़ HD रंग, धीमे कट, कोई तेज़ इफेक्ट नहीं",
+        "hd_mobile_fix", 0.7f, listOf(SOFT_FADE, PUSH, DISSOLVE), 400, S, 4500, beatSync = false,
+        title = "c0_2", titleText = "Step 1", wholeFx = "clarity_boost", clipIn = ClipMotion.FADE, accent = 0xFF448AFF),
+    EditTemplate("ed_facts", "रोचक तथ्य", "एजुकेशन", "Facts / Mystery: डार्क रंग, धीमा ज़ूम और रहस्य वाला ड्रोन",
+        "cine_cold_blue", 0.85f, listOf(DEFOCUS, FILM_DISSOLVE, ZOOM_BLUR), 700, S, 3200,
+        title = "c9_4", titleText = "क्या आप जानते हैं?", wholeFx = "vignette_soft", introSfx = "drone", clipCombo = ClipCombo.KEN_BURNS, accent = 0xFF18FFFF),
+
+    // ---------------- बिज़नेस
+    EditTemplate("x_flash_sale", "फ़्लैश सेल", "बिज़नेस / न्यूज़", "ऑफ़र / सेल: तेज़ कट, कलर फ्लैश और बड़ा टाइटल",
+        "viv_punch", 0.9f, listOf(COLOR_FLASH, CRASH_ZOOM, SPLIT_CLOSE), 300, STRONG, 1200,
+        title = "c4_2", titleText = "50% OFF", end = "c0_3", endText = "आज ही ख़रीदें", cutSfx = "swipe", introSfx = "braam", clipIn = ClipMotion.POP, clipInMs = 300, accent = 0xFFFF1744),
+    EditTemplate("x_price_tag", "प्राइस टैग", "बिज़नेस / न्यूज़", "प्रोडक्ट + दाम: साफ़ रंग, स्लाइड एंट्री और डिंग",
+        "viv_clean", 0.8f, listOf(PUSH, SLIDE_LEFT, ZOOM_SLIDE), 400, S, 2400,
+        title = "c3_2", titleText = "₹ 999 only", cutSfx = "ding", clipIn = ClipMotion.SLIDE_RIGHT, clipInMs = 400, accent = 0xFFFFC400),
+    EditTemplate("x_real_estate", "रियल एस्टेट", "बिज़नेस / न्यूज़", "घर / फ़्लैट टूर: चौड़ा क्लीन लुक, धीमा पुश, प्रीमियम फील",
+        "hd_hdr_natural", 0.8f, listOf(DISSOLVE, PUSH, PERSPECTIVE_ZOOM), 800, S, 3600, beatSync = false,
+        title = "c5_0", titleText = "Dream Home", end = "c3_0", endText = "Call Now", outroFx = "vignette_soft", videoPush = 0.05f, accent = 0xFF00C853),
+    EditTemplate("x_restaurant", "रेस्टोरेंट / फ़ूड", "बिज़नेस / न्यूज़", "खाने का प्रोमो: स्वादिष्ट गर्म रंग, क्लोज़-अप ज़ूम",
+        "food_delicious", 0.9f, listOf(ZOOM_BLUR, PUSH, DISSOLVE), 450, S, 2200,
+        title = "c6_1", titleText = "Taste It", cutSfx = "swoosh", clipCombo = ClipCombo.ZOOM_IN_OUT, accent = 0xFFFF6D00),
+
+    // ---------------- त्योहार / परिवार
+    EditTemplate("f_navratri", "नवरात्रि / गरबा", "त्योहार / भक्ति", "डांडिया की धुन: रंगीन रोशनी, बीट पर कट और घूमते ट्रांज़िशन",
+        "bolly_festival", 0.9f, listOf(SPIN_360, KALEIDOSCOPE, FLASH_ZOOM), 400, STRONG, 1500,
+        title = "c25_2", titleText = "शुभ नवरात्रि", wholeFx = "glitter", cutSfx = "swoosh", clipCombo = ClipCombo.BEAT_BOUNCE, accent = 0xFFFF4081),
+    EditTemplate("w_anniversary", "सालगिरह", "शादी / प्यार", "Anniversary: पुरानी यादें, सुनहरा रंग और दिल वाले ट्रांज़िशन",
+        "wed_golden", 0.85f, listOf(FILM_DISSOLVE, HEART, LIGHT_LEAK), 900, S, 3000,
+        title = "c14_3", titleText = "Happy Anniversary", end = "c25_0", endText = "हमेशा साथ", wholeFx = "leak_vintage", clipCombo = ClipCombo.KEN_BURNS, accent = 0xFFFFD54F),
+    EditTemplate("w_save_date", "सेव द डेट", "शादी / प्यार", "शादी का न्योता: सफ़ेद-सुनहरा लुक, कर्टेन एंट्री और तारीख़",
+        "wed_ivory", 0.85f, listOf(CURTAIN, DISSOLVE, DIP_WHITE), 900, S, 3200,
+        title = "c7_0", titleText = "Save The Date", end = "c25_1", endText = "12 • 02 • 2027", wholeFx = "floating_dust", introSfx = "ding", clipIn = ClipMotion.FLOAT_IN, clipInMs = 700, accent = 0xFFE8C66A),
+
+    // ---------------- व्लॉग
+    EditTemplate("v_photo_dump", "फ़ोटो डंप", "व्लॉग / ट्रैवल", "बहुत सारी फ़ोटो: तेज़ स्लाइड, शटर साउंड और पोलरॉइड फ़्रेम जैसा फील",
+        "film_portra", 0.85f, listOf(FAST_SLIDE, PUSH, WHIP_LEFT, DIP_WHITE), 250, STRONG, 800,
+        title = "c31_4", titleText = "photo dump", cutSfx = "shutter", clipIn = ClipMotion.DROP, clipInMs = 300, accent = 0xFFFFFFFF),
+    EditTemplate("v_date_stamp", "डेट स्टैम्प व्लॉग", "व्लॉग / ट्रैवल", "पुराने कैमरे जैसा: कोडक रंग, फ़िल्म दाने और तारीख़ टाइटल",
+        "film_kodak", 0.85f, listOf(FILM_ROLL, FILM_DISSOLVE, LIGHT_LEAK), 500, S, 2600,
+        title = "c31_4", titleText = "'26 12 28", wholeFx = "kodak_look", cutSfx = "click", accent = 0xFFFF9100),
+    EditTemplate("v_map_travel", "ट्रैवल मैप", "व्लॉग / ट्रैवल", "शहर से शहर: ज़ूम-थ्रू ट्रांज़िशन, जगह का नाम और व्हूश",
+        "vlog_clear_sky", 0.85f, listOf(INFINITE_ZOOM, FLY_THROUGH, PULL_IN), 600, S, 2800,
+        title = "c26_1", titleText = "GOA → MANALI", cutSfx = "whoosh_long", clipIn = ClipMotion.ZOOM_IN, accent = 0xFF00B8D4),
+    EditTemplate("v_summer_vlog", "समर व्लॉग", "व्लॉग / ट्रैवल", "गर्मी की छुट्टी: चमकीले रंग, सन फ्लेयर और स्लाइड",
+        "vlog_summer", 0.85f, listOf(SUN_FLARE_CUT, OFFSET_SLIDE, ZOOM_SLIDE), 450, S, 2200,
+        title = "c26_2", titleText = "Summer", cutSfx = "swoosh", clipCombo = ClipCombo.DRIFT, accent = 0xFFFFC107),
+
+    // ---------------- गेमिंग
+    EditTemplate("a_gaming_montage", "गेमिंग मोंटाज", "एक्शन / स्पोर्ट्स", "किल-मोंटाज: स्पीड रैंप, RGB स्प्लिट, बास और शेक",
+        "night_neon_blue", 0.9f, listOf(SPEED_RAMP, RGB_SPLIT, CAMERA_IMPACT, GLITCH_ZOOM), 300, STRONG, 1000,
+        title = "c20_1", titleText = "CLUTCH", cutFx = "shake_rgb_hit", cutSfx = "impact", clipIn = ClipMotion.SHAKE_IN, clipInMs = 300, accent = 0xFF00E676),
+    EditTemplate("a_esports", "ईस्पोर्ट्स हाईलाइट", "एक्शन / स्पोर्ट्स", "टूर्नामेंट हाईलाइट: नियॉन फ्लैश, लेज़र और तेज़ कट",
+        "night_neon_pink", 0.9f, listOf(NEON_FLASH, VHS_DISTORT, CRASH_ZOOM), 300, STRONG, 1200,
+        title = "c21_1", titleText = "VICTORY", wholeFx = "laser_beams", cutSfx = "glitch", accent = 0xFFE040FB),
 )
 
 /** Pure builder (unit-tested): applies [t] to [base]. */
 object TemplateEngine {
     private const val MIN_SHOT = 700L
 
-    fun byId(id: String) = EDIT_TEMPLATES.firstOrNull { it.id == id }
+    fun byId(id: String) = EDIT_TEMPLATES.firstOrNull { it.id == id } ?: CloudTemplates.templates.value.firstOrNull { it.id == id }
 
     fun titleStyle(presetId: String?): TextStyle? {
         val p = CINEMATIC_PRESETS.firstOrNull { it.id == presetId } ?: return null
@@ -412,9 +547,17 @@ object TemplateEngine {
         // ---- shots (cut pace / beat sync)
         var cursor = 0L
         val clips = base.clips.mapIndexed { i, c0 ->
-            var c = if (t.lut != null && lutPath != null) c0.copy(filterId = "none", lutId = t.lut, lutPath = lutPath, lutIntensity = 0.85f)
+            var c = if (t.lut != null && lutPath != null) c0.copy(filterId = "none", lutId = t.lut, lutPath = lutPath, lutIntensity = t.lutK)
             else c0.copy(filterId = t.filter, filterIntensity = t.filterK, lutId = null, lutPath = null)
             if (!c.isPhoto && t.speed in 0.2f..0.99f && kotlin.math.abs(c.speed - 1f) < 0.01f) c = c.copy(speed = t.speed)
+            // speed ramp: fast shot -> slow hero shot -> fast ... (only shots the user left at 1x)
+            if (!c.isPhoto && t.rampFast > 0f && t.rampSlow > 0f && kotlin.math.abs(c0.speed - 1f) < 0.01f) {
+                val sp = if (i % 2 == 0) t.rampFast else t.rampSlow
+                // a slow hero shot needs enough source; a fast one needs 2x the length
+                if (c.sourceDurationMs >= 900) c = c.copy(speed = sp.coerceIn(0.25f, 4f))
+            }
+            if (t.brightness != 0f) c = c.copy(grade = c.grade.copy(brightness = (c0.grade.brightness + t.brightness).coerceIn(-1f, 1f)))
+            if (t.audioBlendMs > 0 && c.hasAudio && !c.isPhoto) c = c.copy(fadeInMs = maxOf(c0.fadeInMs, if (i > 0) t.audioBlendMs else 0), fadeOutMs = maxOf(c0.fadeOutMs, if (i < base.clips.lastIndex) t.audioBlendMs else 0))
             var want: Long? = null
             if (o.autoCut && t.paceMs > 0) want = t.paceMs
             if (c.isPhoto && want == null) want = if (t.paceMs > 0) t.paceMs else c.durationMs
@@ -452,6 +595,8 @@ object TemplateEngine {
                     c = c.copy(keyframes = listOf(Keyframe(0, b, c.opacity), Keyframe(d, b.copy(scale = b.scale * (1f + t.videoPush)), c.opacity)))
                 }
             }
+            if (t.clipIn != ClipMotion.NONE || t.clipCombo != ClipCombo.NONE)
+                c = c.copy(anim = c.anim.copy(inMotion = t.clipIn, inMs = minOf(t.clipInMs, c.durationMs / 3), combo = t.clipCombo, comboK = 0.5f))
             cursor += c.durationMs
             c
         }
@@ -475,6 +620,8 @@ object TemplateEngine {
             adds += AdjustmentLayer(name = id, startMs = start.coerceAtLeast(0), durationMs = dur, effectId = id, effectCategory = "video", intensity = k, lane = lane)
         }
         fx(t.wholeFx, 0, total, adjLane0, 0.7f)
+        // face retouch: 0.35 = full strength of the effect (smooth skin + small skin brightness lift)
+        if (t.faceRetouch > 0f) fx(EditTemplate.FACE_FX, 0, total, adjLane0 + 4, (t.faceRetouch / 0.35f).coerceIn(0.2f, 1f))
         val edge = minOf(1600L, total / 3)
         fx(t.introFx, 0, edge, adjLane0 + 1)
         fx(t.outroFx, total - edge, edge, adjLane0 + 1)
@@ -486,11 +633,12 @@ object TemplateEngine {
         // ---- titles
         val txtLane0 = (base.texts.maxOfOrNull { it.lane } ?: -1) + 1
         val texts = ArrayList<TextItem>()
-        titleStyle(t.title)?.let { st ->
+        fun font(st: TextStyle) = if (t.fontId != null) st.copy(fontId = t.fontId) else st
+        titleStyle(t.title)?.let(::font)?.let { st ->
             val txt = (o.titleText ?: t.titleText).trim()
             if (txt.isNotEmpty()) texts += TextItem(text = txt, startMs = 0, durationMs = minOf(3200L, maxOf(1500L, total * 45 / 100)), style = st, transform = Transform(y = 0.5f), lane = txtLane0)
         }
-        titleStyle(t.end)?.let { st ->
+        titleStyle(t.end)?.let(::font)?.let { st ->
             val txt = (o.endText ?: t.endText).trim()
             val d = minOf(2600L, total / 3)
             if (txt.isNotEmpty() && total >= 6000) texts += TextItem(text = txt, startMs = total - d, durationMs = d, style = st, transform = Transform(y = 0.5f), lane = txtLane0)
@@ -512,16 +660,22 @@ object TemplateEngine {
             }
         }
 
+        // auto ducking: mark the music, the VM measures the speech and writes the volume keys
+        val m0 = music(base)
+        val audio = if (t.duckBgm > 0f && m0 != null) base.audio.map { if (it.id == m0.id) it.copy(duckOn = true, duckLevel = t.duckBgm) else it } else base.audio
         return base.copy(
             clips = withTr,
             adjustments = base.adjustments + adds,
             texts = base.texts + texts,
-            audio = base.audio + sounds,
+            audio = audio + sounds,
         )
     }
 
     private fun sfxClip(id: String, path: String, at: Long, lane: Int, vol: Float): AudioClip? {
-        val s = com.dk.videoeditor.engine.audio.SfxLibrary.all.firstOrNull { it.id == id } ?: return null
-        return AudioClip(uri = path, name = s.name, startMs = at, sourceDurationMs = s.durationMs, isSfx = true, volume = vol, lane = lane)
+        val s = com.dk.videoeditor.engine.audio.SfxLibrary.all.firstOrNull { it.id == id }
+        if (s != null) return AudioClip(uri = path, name = s.name, startMs = at, sourceDurationMs = s.durationMs, isSfx = true, volume = vol, lane = lane)
+        // cloud sound (sounds/catalog.json, downloaded by the VM)
+        val c = com.dk.videoeditor.engine.audio.SoundLibrary.catalog.value.sfx.firstOrNull { it.id == id } ?: return null
+        return AudioClip(uri = path, name = c.name, startMs = at, sourceDurationMs = c.durMs.toLong().coerceAtLeast(100), isSfx = true, volume = vol, lane = lane)
     }
 }

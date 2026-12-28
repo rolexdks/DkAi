@@ -1,12 +1,24 @@
 import json, os, subprocess, sys, hashlib
 sys.path.insert(0, os.path.dirname(__file__))
-import fx_video1, fx_video2, fx_video3, fx_video4, fx_video5
+import fx_video1, fx_video2, fx_video3, fx_video4, fx_video5, fx_video6, fx_video7
 from fx_video1 import E
 from fx_body import B
 from fx_photo import P
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 prelude = open(os.path.join(ROOT, "tools", "prelude.glsl")).read()
 items = [dict(e, category="video", mask=False) for e in E] + [dict(e, category="body", mask=True) for e in B] + [dict(e, category="photo", mask=False) for e in P]
+# one section per kind of effect (blur in Blur, glitch in Glitch, light in Lighting ...)
+RENAME = {"Blur / DSLR": "Blur", "Light": "Lighting", "Glow": "Lighting", "3D": "3D Animation"}
+ORDER = ["Trending", "Blur", "Glitch", "Lighting", "Cartoon", "2D Animation", "3D Animation", "Cinematic", "Retro", "Motion", "Shake",
+         "Lens", "Distort", "Dreamy", "Nature", "Party", "Split", "Frame", "Stylize", "Pro", "Basic"]
+for i in items:
+    i["group"] = RENAME.get(i["group"], i["group"])
+    if i["category"] == "video" and "blur" in i["name"].lower() and i["group"] not in ("Blur", "Trending", "Frame"):
+        i["group"] = "Blur"
+items.sort(key=lambda i: (["video", "body", "photo"].index(i["category"]), ORDER.index(i["group"]) if i["group"] in ORDER else 99))
+names = [(i["category"], i["name"].lower()) for i in items]
+dupn = {n for n in names if names.count(n) > 1}
+assert not dupn, dupn
 ids = [i["id"] for i in items]
 dup = {x for x in ids if ids.count(x) > 1}
 assert not dup, dup
@@ -22,7 +34,7 @@ for it in items:
     it["sha"] = hashlib.sha1(code.encode()).hexdigest()[:10]
 for b in bad: print("BAD", b[0], b[1])
 cat = {"version": 1, "prelude": 1, "effects": [
-    {"id": i["id"], "name": i["name"], "category": i["category"], "group": i["group"], "mask": i["mask"], "ms": i["ms"], "sha": i["sha"]} for i in items]}
+    {"id": i["id"], "name": i["name"], "category": i["category"], "group": i["group"], "mask": i["mask"], "ms": i["ms"], "sha": i["sha"], **({"also": i["also"]} if i.get("also") else {})} for i in items]}
 json.dump(cat, open(os.path.join(ROOT, "catalog.json"), "w"), indent=1)
 print(len(items), "effects;", sum(1 for i in items if i["category"]=="video"), "video,", len(B), "body,", len(P), "photo;", len(bad), "bad")
 # prelude is part of the app engine: write it as a Kotlin constant + keep a copy next to the catalog
