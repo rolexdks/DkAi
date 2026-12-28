@@ -66,8 +66,11 @@ object StreamMerger {
                 // pick extractor with the smallest next sample time
                 var best: MediaExtractor? = null; var bestT = Long.MAX_VALUE
                 for ((ex, _) in byEx) {
+                    // AAC audio usually starts slightly before 0 s (encoder priming, e.g. -21 ms). The old
+                    // check "t >= 0" never picked such an audio file, so the video was saved WITHOUT sound.
+                    if (ex.sampleTrackIndex < 0) continue // this file is finished
                     val t = ex.sampleTime
-                    if (t >= 0 && t < bestT) { bestT = t; best = ex }
+                    if (t < bestT) { bestT = t; best = ex }
                 }
                 val ex = best ?: break
                 val trackIdx = ex.sampleTrackIndex
@@ -85,7 +88,7 @@ object StreamMerger {
                 info.set(0, n, ex.sampleTime.coerceAtLeast(0), flags)
                 muxer.writeSampleData(src.outTrack, buf, info)
                 ex.advance()
-                if (bestT - lastReport > 500_000) { lastReport = bestT; progress((bestT.toFloat() / total).coerceIn(0f, 1f)) }
+                if (bestT > 0 && bestT - lastReport > 500_000) { lastReport = bestT; progress((bestT.toFloat() / total).coerceIn(0f, 1f)) }
             }
             muxer.stop()
             progress(1f)

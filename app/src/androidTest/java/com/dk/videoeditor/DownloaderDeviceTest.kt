@@ -132,6 +132,8 @@ class DownloaderDeviceTest {
             assertEquals(cs.name, "video/avc", p.videoMime)
             assertEquals("${cs.name}: no sound", "audio/mp4a-latm", p.audioMime)
             assertTrue("${cs.name}: duration ${p.durationUs}", p.durationUs > 4_000_000)
+            // H.264 + AAC must be joined directly (no re-encoding: fast and the same quality)
+            if (!cs.convert) assertTrue("${cs.name}: was re-encoded (${tmp.length()} bytes)", tmp.length() < 900_000)
             // gallery entry: MP4 type, dated now (shows at the top of the gallery)
             ctx.contentResolver.query(android.net.Uri.parse(done.outUri!!), arrayOf(android.provider.MediaStore.MediaColumns.MIME_TYPE, android.provider.MediaStore.MediaColumns.DISPLAY_NAME, "datetaken"), null, null, null)?.use { cur ->
                 assertTrue(cur.moveToFirst())
