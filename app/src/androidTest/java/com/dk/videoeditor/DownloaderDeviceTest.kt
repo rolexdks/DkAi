@@ -81,4 +81,66 @@ class DownloaderDeviceTest {
             assertTrue("player state $st", st == androidx.media3.common.Player.STATE_READY || st == androidx.media3.common.Player.STATE_ENDED)
         }
     }
+
+    /**
+     * Instagram / Facebook / YouTube give the picture and the sound as separate files (DASH).
+     * Both kinds are checked: H.264 + AAC (Instagram, Facebook, YouTube up to 1080p) and VP9 + Opus
+     * (YouTube 2K/4K). The saved gallery file must be an MP4 with H.264 video AND AAC sound,
+     * so the gallery shows it, it plays with sound and Instagram accepts it.
+     */
+    @Test fun separateVideoAndAudioBecomeOneMp4WithSound() = runBlocking {
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val base = InstrumentationRegistry.getArguments().getString("dkBase") ?: "https://raw.githubusercontent.com/rolexdks/DkAi/main/"
+        YtDlp.pyBases.add(0, "${base}models/ytdlp-python-${YtDlp.PY_VERSION}/")
+        assertTrue("engine: ${YtDlp.lastError}", YtDlp.ensure(ctx))
+        Downloads.load(ctx)
+        data class Case(val name: String, val v: com.dk.videoeditor.downloader.Fmt, val a: com.dk.videoeditor.downloader.Fmt, val convert: Boolean)
+        val m = "${base}test-media/"
+        val cases = listOf(
+            Case("instagram-like h264+aac",
+                com.dk.videoeditor.downloader.Fmt("dash-v", "mp4", vcodec = "avc1.4d401f", acodec = "none", width = 720, height = 1280, tbr = 800.0, url = m + "dash_video_h264.mp4"),
+                com.dk.videoeditor.downloader.Fmt("dash-a", "m4a", vcodec = "none", acodec = "mp4a.40.2", abr = 96.0, url = m + "dash_audio_aac.m4a"), false),
+            Case("youtube-4k-like vp9+opus",
+                com.dk.videoeditor.downloader.Fmt("313", "webm", vcodec = "vp9", acodec = "none", width = 640, height = 360, tbr = 300.0, url = m + "vp9_video.webm"),
+                com.dk.videoeditor.downloader.Fmt("251", "webm", vcodec = "none", acodec = "opus", abr = 64.0, url = m + "opus_audio.webm"), true),
+        )
+        for (cs in cases) {
+            val info = com.dk.videoeditor.downloader.MediaInfo(url = m + cs.name, title = cs.name, durationSec = 6.0, formats = listOf(cs.v, cs.a))
+            val choices = MediaParser.choices(info, android.os.Build.VERSION.SDK_INT)
+            val ch = choices.first { !it.audioOnly }
+            android.util.Log.i("DKTEST", "merge case=${cs.name} choices=${choices.map { it.label + "|" + it.ext + "|" + it.parts + "|conv=" + it.convert }}")
+            assertEquals(cs.name, "mp4", ch.ext)
+            assertEquals(cs.name, cs.convert, ch.convert)
+            assertEquals(cs.name, 2, ch.parts.size)
+            val t = System.currentTimeMillis()
+            val job = Downloads.enqueue(ctx, info, ch)
+            val done = withTimeout(240_000) {
+                while (true) {
+                    val j = Downloads.jobs.value.first { it.id == job.id }
+                    if (!j.active) return@withTimeout j
+                    delay(300)
+                }
+                @Suppress("UNREACHABLE_CODE") job
+            }
+            android.util.Log.i("DKTEST", "merge case=${cs.name} ${System.currentTimeMillis() - t} ms state=${done.state} err=${done.error} uri=${done.outUri}")
+            assertEquals("${cs.name}: ${done.error}", DlJob.State.DONE, done.state)
+            val tmp = java.io.File(ctx.cacheDir, "check.mp4")
+            ctx.contentResolver.openInputStream(android.net.Uri.parse(done.outUri!!))!!.use { i -> tmp.outputStream().use { i.copyTo(it) } }
+            val p = com.dk.videoeditor.downloader.MediaCompat.probe(tmp)
+            android.util.Log.i("DKTEST", "merge case=${cs.name} result container=${p.container} video=${p.videoMime} audio=${p.audioMime} dur=${p.durationUs / 1000} ms size=${tmp.length()}")
+            assertEquals(cs.name, "mp4", p.container)
+            assertEquals(cs.name, "video/avc", p.videoMime)
+            assertEquals("${cs.name}: no sound", "audio/mp4a-latm", p.audioMime)
+            assertTrue("${cs.name}: duration ${p.durationUs}", p.durationUs > 4_000_000)
+            // gallery entry: MP4 type, dated now (shows at the top of the gallery)
+            ctx.contentResolver.query(android.net.Uri.parse(done.outUri!!), arrayOf(android.provider.MediaStore.MediaColumns.MIME_TYPE, android.provider.MediaStore.MediaColumns.DISPLAY_NAME, "datetaken"), null, null, null)?.use { cur ->
+                assertTrue(cur.moveToFirst())
+                android.util.Log.i("DKTEST", "merge case=${cs.name} gallery mime=${cur.getString(0)} name=${cur.getString(1)} taken=${cur.getLong(2)}")
+                assertEquals("video/mp4", cur.getString(0))
+                assertTrue(cur.getString(1).endsWith(".mp4"))
+                assertTrue("date taken", System.currentTimeMillis() - cur.getLong(2) < 10 * 60_000)
+            }
+            tmp.delete()
+        }
+    }
 }

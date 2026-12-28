@@ -153,7 +153,9 @@ class BrowserActivity : ComponentActivity() {
                                 overScrollMode = android.view.View.OVER_SCROLL_IF_CONTENT_SCROLLS
                                 setDownloadListener { dUrl, dUa, _, mime, length ->
                                     val ext = dUrl.substringBefore('?').substringAfterLast('.', "").lowercase()
-                                    if (mime?.startsWith("video/") == true || ext in setOf("mp4", "webm", "mkv", "mov", "m4v", "3gp")) {
+                                    if ((mime?.startsWith("video/") == true || ext in setOf("mp4", "webm", "mkv", "mov", "m4v", "3gp")) && openPickerIfSite(url)) {
+                                        // Instagram / Facebook / YouTube…: the full downloader (video + sound, every quality)
+                                    } else if (mime?.startsWith("video/") == true || ext in setOf("mp4", "webm", "mkv", "mov", "m4v", "3gp")) {
                                         val h = hashMapOf("User-Agent" to (dUa ?: settings.userAgentString), "Referer" to (url ?: dUrl))
                                         CookieManager.getInstance().getCookie(dUrl)?.let { h["Cookie"] = it }
                                         Downloads.enqueueDirect(this@BrowserActivity, (title ?: "video").ifBlank { "video" }, url ?: dUrl,
@@ -316,6 +318,8 @@ class BrowserActivity : ComponentActivity() {
                 }, modifier = Modifier.weight(1f)) { Text("देखें", color = DkColors.Text) }
                 if (m.kind != FoundMedia.Kind.DASH) Button(
                     onClick = {
+                        // on Instagram / Facebook / YouTube the page only plays a silent video piece: use the full downloader
+                        if (openPickerIfSite(web?.url)) return@Button
                         val protocol = if (m.kind == FoundMedia.Kind.HLS) "m3u8_native" else if (m.url.startsWith("http:")) "http" else "https"
                         val ext = if (m.kind == FoundMedia.Kind.HLS) "mp4" else m.url.substringBefore('?').substringAfterLast('.', "mp4").lowercase().takeIf { it.length in 2..4 } ?: "mp4"
                         Downloads.enqueueDirect(ctx, (pageTitle.ifBlank { m.pageTitle }).ifBlank { "video" }, web?.url ?: m.url, Src(m.url, m.headers, protocol, ext, size.coerceAtLeast(0)))
@@ -325,6 +329,17 @@ class BrowserActivity : ComponentActivity() {
                 ) { Text("डाउनलोड शुरू करें", fontWeight = FontWeight.Bold) }
             }
         }
+    }
+
+    /**
+     * Instagram / Facebook / YouTube / X… play video and sound as separate pieces (DASH), so the link the
+     * page requests has no sound and is often only a part of the file. For these sites the page link
+     * goes to the normal DK downloader popup, which gets the full video with sound.
+     */
+    private fun openPickerIfSite(page: String?): Boolean {
+        if (page == null || !MediaParser.isVideoSite(page)) return false
+        startActivity(Intent(this, DownloadActivity::class.java).putExtra(Intent.EXTRA_TEXT, page).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        return true
     }
 
     override fun onPause() { super.onPause(); web?.onPause() }

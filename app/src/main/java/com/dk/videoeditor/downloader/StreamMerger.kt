@@ -76,6 +76,10 @@ object StreamMerger {
                 buf.clear()
                 val n = ex.readSampleData(buf, 0)
                 if (n < 0) { ex.advance(); continue }
+                val st = ex.sampleTime
+                // encoder "priming" audio before 0 s: players skip it, and writing it at 0 broke the
+                // audio track on some phones (no sound in the gallery)
+                if (st < 0) { ex.advance(); continue }
                 var flags = 0
                 if (ex.sampleFlags and MediaExtractor.SAMPLE_FLAG_SYNC != 0) flags = flags or MediaCodec.BUFFER_FLAG_KEY_FRAME
                 info.set(0, n, ex.sampleTime.coerceAtLeast(0), flags)
