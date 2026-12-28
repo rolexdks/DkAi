@@ -54,7 +54,8 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
     val close = { setPanel(Panel.NONE) }
     when (panel) {
         Panel.NONE -> {}
-        Panel.AUDIO_ADD -> AudioAddPanel(pickers, close)
+        Panel.AUDIO_ADD -> AudioAddPanel(pickers, setPanel, close)
+        Panel.MUSIC -> MusicPanel(vm, pickers, setPanel, close)
         Panel.TEXT -> TextPanel(vm) { onEditText(null); vm.removeEmptyTexts(); close() }
         Panel.VOICE -> VoicePanel(vm, close)
         Panel.CAPTIONS -> CaptionsPanel(vm, close) { setPanel(Panel.CAPTION_EDIT) }
@@ -62,7 +63,7 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.DOODLE -> DoodlePanel(vm, doodle, close)
         Panel.ADJUST -> AdjustPanel(vm, close)
         Panel.FILTERS -> FiltersPanel(vm, close)
-        Panel.SFX -> SfxPanel(vm, pickers, close)
+        Panel.SFX -> SfxPanel(vm, pickers, setPanel, close)
         Panel.CUTOUT_MENU -> CutoutMenu(vm, close, onBackground = { setPanel(Panel.BACKGROUND) }) { setPanel(Panel.CUTOUT_BRUSH) }
         Panel.BACKGROUND -> CutoutBackgroundPanel(vm, pickers, close)
         Panel.CUTOUT_BRUSH -> CutoutBrush(vm, close)

@@ -19,7 +19,7 @@ import kotlin.math.abs
  */
 class LiveAudioTracks(private val context: Context) {
 
-    private class Track(val player: ExoPlayer, var key: Any, var clip: AudioClip)
+    private class Track(val player: ExoPlayer, var key: Any, var clip: AudioClip, var retries: Int = 0)
 
     private val tracks = LinkedHashMap<String, Track>()
     /** Muted while a full DK mix (audio FX) is playing instead. */
@@ -34,13 +34,22 @@ class LiveAudioTracks(private val context: Context) {
             val key = Triple(a.uri, a.trimStartMs, a.trimEndMs)
             val tr = tracks[a.id]
             if (tr == null) {
-                val pl = ExoPlayer.Builder(context).build()
+                // sound-only player: never opens a video decoder, even for "audio from a video"
+                val pl = AudioOnlyPlayer.create(context)
+                pl.addListener(object : androidx.media3.common.Player.Listener {
+                    override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                        // one broken track must not stop the preview: retry quietly, then give up on this track only
+                        val tr = tracks.values.firstOrNull { it.player === pl } ?: return
+                        if (tr.retries++ < 2) { pl.setMediaItem(item(tr.clip)); pl.prepare() }
+                        else android.util.Log.w("LiveAudio", "track ${tr.clip.name} can't play: ${error.errorCodeName}")
+                    }
+                })
                 pl.setMediaItem(item(a))
                 pl.prepare()
                 pl.playbackParameters = PlaybackParameters(a.speed)
                 tracks[a.id] = Track(pl, key, a)
             } else {
-                if (tr.key != key) { tr.player.setMediaItem(item(a)); tr.player.prepare(); tr.key = key }
+                if (tr.key != key) { tr.player.setMediaItem(item(a)); tr.player.prepare(); tr.key = key; tr.retries = 0 }
                 if (tr.clip.speed != a.speed) tr.player.playbackParameters = PlaybackParameters(a.speed)
                 tr.clip = a
             }

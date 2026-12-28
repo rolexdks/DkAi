@@ -1340,21 +1340,62 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     // ------------------------------------------------------------------ audio track
     fun addAudioFile(uri: Uri, extractedFromVideo: Boolean = false) {
-        persist(uri)
+        val persisted = runCatching { ctx.contentResolver.takePersistableUriPermission(uri, android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION) }.isSuccess
         runBusy(if (extractedFromVideo) "Extracting audio…" else "Adding audio…", block = {
-            withContext(Dispatchers.IO) {
-                if (!PcmDecoder.hasAudio(ctx, uri.toString())) error(if (extractedFromVideo) "This video has no audio track" else "Unsupported audio file")
-                probe(uri.toString())
-            }
-        }, done = { info ->
+            withContext(Dispatchers.IO) { readableAudio(uri, extractedFromVideo, copy = !persisted && !extractedFromVideo) }
+        }, done = { (u, info) ->
             val start = playhead
-            val a = AudioClip(uri = uri.toString(), name = if (extractedFromVideo) "Extracted · ${info.name}" else info.name, startMs = start,
+            val a = AudioClip(uri = u, name = if (extractedFromVideo) "Extracted · ${info.name}" else info.name, startMs = start,
                 sourceDurationMs = info.durationMs, isVoiceover = false)
             val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
             commit(project.copy(audio = project.audio + a2))
             selection = Selection.Audio(a2.id)
             ensureWaveform(a2)
         })
+    }
+
+    /**
+     * Makes sure an audio file (or the sound of a video) can really be played and measured.
+     * Some file managers / cloud apps give a link the media reader can't open, or only a temporary
+     * permission (the music was gone after reopening the project): then a private copy is used.
+     */
+    private fun readableAudio(uri: Uri, fromVideo: Boolean, copy: Boolean): Pair<String, MediaInfo> {
+        val name = displayName(uri.toString())
+        fun check(u: String): MediaInfo? {
+            if (!PcmDecoder.hasAudio(ctx, u)) return null
+            val info = probe(u)
+            val d = info.durationMs.takeIf { it > 0 } ?: PcmDecoder.durationMs(ctx, u)
+            return if (d > 0) info.copy(durationMs = d, name = name) else null
+        }
+        if (!copy) check(uri.toString())?.let { return uri.toString() to it }
+        val local = runCatching {
+            val dir = java.io.File(ctx.filesDir, "audio").apply { mkdirs() }
+            val ext = name.substringAfterLast('.', "").takeIf { it.length in 2..4 }
+                ?: android.webkit.MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeOf(uri) ?: "") ?: "m4a"
+            val f = java.io.File(dir, "a_${System.currentTimeMillis()}.$ext")
+            ctx.contentResolver.openInputStream(uri)!!.use { ins -> f.outputStream().use { ins.copyTo(it, 1 shl 20) } }
+            f
+        }.getOrNull()
+        if (local != null) {
+            check(local.absolutePath)?.let { return local.absolutePath to it }
+            local.delete()
+        }
+        if (copy) check(uri.toString())?.let { return uri.toString() to it }
+        error(if (fromVideo) "This video has no sound track" else "This audio format can't be read on this phone. Try an MP3, M4A, WAV or OGG file.")
+    }
+
+    /** Adds a downloaded library sound (SFX or background music) at the playhead. */
+    fun addLibrarySound(path: String, name: String, isSfx: Boolean) {
+        viewModelScope.launch {
+            val d = withContext(Dispatchers.IO) { probe(path).durationMs.takeIf { it > 0 } ?: PcmDecoder.durationMs(ctx, path) }
+            if (d <= 0) { toast("Could not read this sound, please try again"); return@launch }
+            val a = AudioClip(uri = path, name = name, startMs = playhead, sourceDurationMs = d, isSfx = isSfx)
+            val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
+            commit(project.copy(audio = project.audio + a2))
+            selection = Selection.Audio(a2.id)
+            ensureWaveform(a2)
+            toast(if (isSfx) "Sound effect added: $name" else "Music added: $name")
+        }
     }
 
     private val prewarmDispatcher = Dispatchers.IO.limitedParallelism(1)

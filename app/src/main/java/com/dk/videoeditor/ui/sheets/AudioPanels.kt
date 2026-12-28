@@ -40,7 +40,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
-private fun BigOption(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, sub: String, onClick: () -> Unit) {
+internal fun BigOption(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, sub: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(vertical = 5.dp).clip(RoundedCornerShape(14.dp)).background(DkColors.Panel2).clickable(onClick = onClick).padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -51,15 +51,6 @@ private fun BigOption(icon: androidx.compose.ui.graphics.vector.ImageVector, tit
             Text(title, color = DkColors.Text, fontWeight = FontWeight.SemiBold)
             Text(sub, color = DkColors.TextDim, fontSize = 12.sp)
         }
-    }
-}
-
-/** Local-only audio sources (no online search, no trending feeds). */
-@Composable
-fun AudioAddPanel(pickers: Pickers, onDone: () -> Unit) {
-    ToolPanel("Add audio", onDone) {
-        BigOption(Icons.Default.FolderOpen, "Import from files", "Music or any audio file on this phone") { pickers.audio(); onDone() }
-        BigOption(Icons.Default.VideoFile, "Extract from video", "Use the sound of any video on this phone") { pickers.videoForAudio(); onDone() }
     }
 }
 
@@ -199,41 +190,3 @@ fun VoicePanel(vm: EditorViewModel, onDone: () -> Unit) {
     }
 }
 
-@Composable
-fun SfxPanel(vm: EditorViewModel, pickers: Pickers, onDone: () -> Unit) {
-    val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var cat by remember { mutableStateOf(SfxLibrary.categories.first()) }
-    var player by remember { mutableStateOf<MediaPlayer?>(null) }
-    var playingId by remember { mutableStateOf<String?>(null) }
-    DisposableEffect(Unit) { onDispose { player?.release() } }
-    fun preview(id: String) {
-        player?.release(); player = null
-        if (playingId == id) { playingId = null; return }
-        scope.launch {
-            val f = withContext(Dispatchers.IO) { SfxLibrary.file(ctx, id) }
-            player = MediaPlayer().apply { setDataSource(f.absolutePath); setOnCompletionListener { playingId = null }; prepare(); start() }
-            playingId = id
-        }
-    }
-    ToolPanel("Sound FX", onDone) {
-        ChipRow {
-            SfxLibrary.categories.forEach { c -> Chip(c, cat == c) { cat = c } }
-            Chip("+ Import", false) { pickers.sfx(); onDone() }
-        }
-        LazyColumn(Modifier.heightIn(max = 220.dp)) {
-            items(SfxLibrary.all.filter { it.category == cat }, key = { it.id }) { s ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2).padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { preview(s.id) }) {
-                        Icon(if (playingId == s.id) Icons.Default.Stop else Icons.Default.PlayArrow, "Preview", tint = DkColors.Text)
-                    }
-                    Column(Modifier.weight(1f)) {
-                        Text(s.name, color = DkColors.Text, fontSize = 14.sp)
-                        Text(formatSec(s.durationMs), color = DkColors.TextDim, fontSize = 11.sp)
-                    }
-                    TextButton(onClick = { vm.addSfx(s.id); onDone() }) { Text("Use", color = DkColors.Yellow) }
-                }
-            }
-        }
-    }
-}
