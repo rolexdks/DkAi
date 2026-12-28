@@ -51,7 +51,7 @@ import com.dk.videoeditor.ui.timeline.Timeline
 
 enum class Panel {
     NONE, AUDIO_ADD, TEXT, VOICE, CAPTIONS, CAPTION_EDIT, DOODLE, ADJUST, FILTERS, SFX, CUTOUT_MENU, CUTOUT_BRUSH, STICKER,
-    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND, EYE_CONTACT, FACE_TRACK, TEMPLATES, LUT,
+    AUDIO_EDIT, CLIP_VOLUME, SPEED, EFFECTS, CROP, TRANSFORM, MASK, OPACITY, SLIP, AUDIO_FX, FADE_CLIP, GREEN_SCREEN, PHOTO_DURATION, TRANSITION, AUTO_MOTION, FX_LIBRARY, FX_EDIT, BACKGROUND, EYE_CONTACT, FACE_TRACK, TEMPLATES, LUT, MUSIC,
 }
 
 /** Activity-result launchers bundled so panels can open the system pickers. */
@@ -308,7 +308,7 @@ private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> 
             if (vm.project.clips.isEmpty()) vm.toast("पहले वीडियो या फ़ोटो जोड़ें") else open(Panel.LUT)
         }
         ToolButton(Icons.Default.SyncAlt, "Move") { moveMode = true }
-        ToolButton(Icons.Default.MusicNote, "Audio") { open(Panel.AUDIO_ADD) }
+        ToolButton(Icons.Default.MusicNote, "Music") { open(Panel.AUDIO_ADD) }
         ToolButton(Icons.Default.TextFields, "Text") { vm.addText(); open(Panel.TEXT) }
         ToolButton(Icons.Default.Mic, "Voice") { open(Panel.VOICE) }
         ToolButton(Icons.Default.ClosedCaption, "Captions") { open(Panel.CAPTIONS) }

@@ -50,7 +50,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private var tickJob: Job? = null
     private var mixFile: File? = null
     private var mixReady = false
-    private val audioPlayer: ExoPlayer = ExoPlayer.Builder(context).build()
+    private val audioPlayer: ExoPlayer = AudioOnlyPlayer.create(context) // pre-mixed sound: no video decoder needed
     /** Added music / voice-over / SFX tracks, playing live (instant, no pre-mix). */
     private val live = LiveAudioTracks(context)
 
