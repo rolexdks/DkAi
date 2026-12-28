@@ -592,14 +592,20 @@ private fun TrimPanel(vm: VoiceStudioViewModel, p: VoiceProject, selectMode: Mut
     val sel = vm.selection
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importAudio(uri) }
     PanelTitle("काट-छाँट") { SmallAction("आवाज़ फ़ाइल लाएँ") { runCatching { importer.launch(arrayOf("audio/*", "video/*")) } } }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        StudioTool(Icons.Default.CallSplit, "बाँटें", has) { vm.split() }
-        StudioTool(Icons.Default.SelectAll, "हिस्सा चुनें", has, on = selectMode.value) { selectMode.value = !selectMode.value; if (!selectMode.value) vm.clearSelection() }
-        StudioTool(Icons.Default.ContentCut, "काटें", has && sel != null) { vm.cutSelection() }
-        StudioTool(Icons.Default.ContentCopy, "कॉपी", has && sel != null) { vm.copySelection() }
-        StudioTool(Icons.Default.ContentPaste, "चिपकाएँ", vm.clipboard.isNotEmpty()) { vm.paste() }
-        StudioTool(Icons.Default.Delete, "हटाएँ", has && sel != null) { vm.deleteSelection() }
-        StudioTool(Icons.Default.Link, "जोड़ें", has && vm.selectedClip in 0 until p.clips.lastIndex) { vm.joinWithNext() }
+    val wm = Modifier.weight(1f)
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            StudioTool(Icons.Default.CallSplit, "बाँटें", has, modifier = wm) { vm.split() }
+            StudioTool(Icons.Default.SelectAll, "हिस्सा चुनें", has, on = selectMode.value, modifier = wm) { selectMode.value = !selectMode.value; if (!selectMode.value) vm.clearSelection() }
+            StudioTool(Icons.Default.ContentCut, "काटें", has && sel != null, modifier = wm) { vm.cutSelection() }
+            StudioTool(Icons.Default.ContentCopy, "कॉपी", has && sel != null, modifier = wm) { vm.copySelection() }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            StudioTool(Icons.Default.ContentPaste, "चिपकाएँ", vm.clipboard.isNotEmpty(), modifier = wm) { vm.paste() }
+            StudioTool(Icons.Default.Delete, "हटाएँ", has && sel != null, modifier = wm) { vm.deleteSelection() }
+            StudioTool(Icons.Default.Link, "जोड़ें", has && vm.selectedClip in 0 until p.clips.lastIndex, modifier = wm) { vm.joinWithNext() }
+            Spacer(wm)
+        }
     }
     Text(
         if (selectMode.value) "टाइमलाइन पर उँगली खींचकर हिस्सा चुनें" else if (sel != null) "चुना: ${fmtPrecise(sel[1] - sel[0])}" else "रूलर खींचकर प्लेहेड रखें · दो उँगलियों से ज़ूम",
@@ -618,10 +624,10 @@ private fun TrimPanel(vm: VoiceStudioViewModel, p: VoiceProject, selectMode: Mut
 }
 
 @Composable
-private fun StudioTool(icon: ImageVector, label: String, enabled: Boolean, on: Boolean = false, onClick: () -> Unit) {
+private fun StudioTool(icon: ImageVector, label: String, enabled: Boolean, on: Boolean = false, modifier: Modifier = Modifier.width(68.dp), onClick: () -> Unit) {
     val fg = when { on -> Color.Black; enabled -> Studio.Text; else -> Studio.Dim.copy(alpha = 0.45f) }
     Column(
-        Modifier.width(68.dp).clip(RoundedCornerShape(10.dp)).background(if (on) Studio.Yellow else Studio.Card2).clickable(enabled = enabled, onClick = onClick).padding(vertical = 8.dp),
+        modifier.clip(RoundedCornerShape(10.dp)).background(if (on) Studio.Yellow else Studio.Card2).clickable(enabled = enabled, onClick = onClick).padding(vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(icon, null, tint = fg, modifier = Modifier.size(20.dp))
