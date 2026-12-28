@@ -42,7 +42,13 @@ object TransitionShader {
         return out.joinToString("\n")
     }
 
-    const val FRAGMENT = """
+    /**
+     * The full shader, kept in three pieces: one string constant over 64 KB breaks the Kotlin/JVM compiler
+     * ("ByteVector.putUTF8"), and joining at runtime keeps it out of the constant pool.
+     */
+    val FRAGMENT: String by lazy { listOf(FRAG_A, FRAG_B, FRAG_C).joinToString("") }
+
+    private const val FRAG_A = """
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -451,7 +457,9 @@ void main() {
         vec4 sm = vec4(0.0);
         for (int i = 0; i < 9; i++) { float f = float(i) / 8.0 - 0.5; sm += mix(fromC(uv + vec2(f, -f) * 0.05), toC(uv + vec2(f, -f) * 0.05), 1.0 - m); }
         col = mix(mix(toC(uv), fromC(uv), m), sm / 9.0 + 0.08, band);
-    } else if (t == 60) {                      // fluted glass: ribbed glass blurs the cut
+"""
+
+    private const val FRAG_B = """    } else if (t == 60) {                      // fluted glass: ribbed glass blurs the cut
         float n = 12.0; float x = uv.x * n; float f = fract(x) - 0.5;
         vec2 s = vec2(uv.x + f * 0.08 * r, uv.y);
         vec4 a = vec4(0.0);
@@ -851,7 +859,9 @@ void main() {
         vec4 sc = vec4(0.5 + 0.5 * cos(6.2831 * (ray + vec3(0.0, 0.33, 0.67))), 1.0);
         vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.45, 0.6, q));
         col = base + sc * spark * 2.0 + vec4(1.0) * pow(r, 4.0) * 0.8;
-    } else if (t == 117) {                     // RGB shake: red / blue copies shake apart around the cut
+"""
+
+    private const val FRAG_C = """    } else if (t == 117) {                     // RGB shake: red / blue copies shake apart around the cut
         float a = r * 0.05;
         vec2 o = vec2(a * sin(p * 80.0), a * 0.4 * cos(p * 63.0));
         bool b = p >= 0.5;
