@@ -1269,6 +1269,21 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         toast("All keyframes removed")
     }
 
+    /** Plays the part of the selected clip / overlay where its animation shows ([part] 0 = In, 1 = Out, 2 = Combo). */
+    fun previewAnimation(part: Int) {
+        val sel = selection
+        val s = itemStartMs(sel) ?: return
+        val (anim, dur) = when (sel) {
+            is Selection.Clip -> selectedClip()?.let { it.anim to it.durationMs }
+            is Selection.Overlay -> selectedOverlay()?.let { it.anim to it.durationMs }
+            else -> null
+        } ?: return
+        val at = when (part) { 1 -> (dur - anim.outMs - 300).coerceAtLeast(0); else -> 0L }
+        preview.pause()
+        preview.seekTo(s + at)
+        preview.play()
+    }
+
     /** Jumps the playhead to the keyframe (item-relative time). */
     fun seekToKeyframe(sel: Selection, relMs: Long) {
         val s = itemStartMs(sel) ?: return

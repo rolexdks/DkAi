@@ -279,3 +279,154 @@ vec3 fx(vec2 uv) {
     float s = step(0.88, hash(id)) * sparkle(f, 0.22 * tw);
     return c + vec3(1.0, 0.8, 0.35) * s * zone * 1.6 * uK;
 }""", ms=5000)
+
+# ================= Phase 3: body effects still missing from the big list
+# Safe smoothstep (works in both directions on every GPU) + a cheap "where is the person" helper.
+BH = """float safeS(float a, float b, float x) { float d = b - a; d = abs(d) < 1e-5 ? 1e-5 : d; float t = clamp((x - a) / d, 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
+// horizontal centre + width of the person on row y (16 taps)
+vec2 bodyRow(float y) { float s = 0.0; float n = 0.0; for (int i = 0; i < 16; i++) { float x = (float(i) + 0.5) / 16.0; float b = body(vec2(x, y)); s += x * b; n += b; } return vec2(n > 0.01 ? s / n : 0.5, n / 16.0); }
+// top of the head: highest row (of 12) that has any body pixels
+float bodyTop() { float t = 0.0; for (int i = 0; i < 12; i++) { float y = 0.97 - float(i) * 0.06; float b = bodyRow(y).y; t = (t < 0.01 && b > 0.02) ? y : t; } return t < 0.01 ? 0.9 : t; }
+"""
+def bx2(id, name, group, code, ms=4000): bx(id, name, group, BH + code.replace("smoothstep(", "safeS("), ms)
+
+bx2("body_super_saiyan", "Super Saiyan", "Glow", """
+vec3 fx(vec2 uv) {
+    float n = fbm(vec2(uv.x * 16.0, uv.y * 5.0 - uTime * 5.0));
+    vec2 u = uv + vec2((n - 0.5) * 0.02, -n * 0.05);
+    float g = clamp(bodyDil(u, 24.0) - body(uv), 0.0, 1.0) * (0.55 + 0.45 * n);
+    float spikes = smoothstep(0.35, 0.75, n) * g;
+    vec3 aura = mix(vec3(1.0, 0.7, 0.05), vec3(1.0, 1.0, 0.7), n) * (g * g * 0.35 + spikes * 0.9);
+    float zap = step(0.93, noise(vec2(uTime * 12.0, uv.y * 30.0))) * g;
+    vec3 c = tex(uv) * (1.0 - 0.25 * uK * (1.0 - body(uv)));
+    return screenB(c, (aura + vec3(0.8, 0.9, 1.0) * zap) * 1.3 * uK) + vec3(1.0, 0.85, 0.3) * body(uv) * 0.08 * uK;
+}""", ms=5000)
+bx2("body_energy_ring", "Energy Ring", "Glow", """
+vec3 fx(vec2 uv) {
+    vec2 r = bodyRow(0.12); float cx = r.x;
+    vec3 c = tex(uv);
+    float t = fract(uTime * 0.6);
+    float ringY = 0.05 + t * 0.85;
+    vec2 p = vec2((uv.x - cx) * asp() / 0.32, (uv.y - ringY) / 0.05);
+    float d = abs(length(p) - 1.0);
+    float ring = exp(-d * 14.0) * (1.0 - t * 0.6);
+    float front = step(0.0, -p.y);                       // lower half of the ellipse is in front of the body
+    float behind = 1.0 - body(uv);
+    vec3 col = mix(vec3(0.2, 0.7, 1.0), vec3(0.9, 0.4, 1.0), t);
+    return c + col * ring * mix(behind, 1.0, front) * 1.6 * uK;
+}""", ms=4000)
+bx2("body_ground_crack", "Ground Crack", "Background", """
+vec3 fx(vec2 uv) {
+    float cx = bodyRow(0.1).x;
+    vec3 c = tex(uv);
+    float floorZone = smoothstep(0.42, 0.0, uv.y);
+    vec2 p = vec2((uv.x - cx) * asp(), (uv.y - 0.04) * 3.0);
+    float a = atan(p.y, p.x); float rr = length(p);
+    float grow = clamp(uTime * 0.8, 0.0, 1.0) * 0.6 + 0.4;
+    float cr = 0.0;
+    for (int i = 0; i < 9; i++) { float fi = float(i); float ang = fi * 0.7 + hash1(fi) * 0.5; float w = abs(sin((a - ang) * 1.0 + fbm(vec2(rr * 6.0, fi)) * 1.2)); cr = max(cr, smoothstep(0.035, 0.0, w) * step(rr, grow * (0.5 + 0.5 * hash1(fi + 3.0)))); }
+    float glow = cr * floorZone * (1.0 - body(uv));
+    c = c * (1.0 - glow * 0.8 * uK) + vec3(1.0, 0.45, 0.05) * glow * 1.4 * uK;
+    float dust = smoothstep(0.3, 0.0, uv.y) * fbm(uv * 8.0 + uTime) * 0.25 * (1.0 - body(uv));
+    return c + vec3(0.6, 0.5, 0.4) * dust * uK;
+}""", ms=4000)
+bx2("body_wings", "Angel Wings", "Glow", """
+vec3 fx(vec2 uv) {
+    float top = bodyTop(); float sy = top - 0.26;
+    vec2 r = bodyRow(sy); float cx = r.x;
+    vec3 c = tex(uv);
+    float flap = 0.08 * sin(uTime * 2.5);
+    float wing = 0.0;
+    for (int s = 0; s < 2; s++) {
+        float side = s == 0 ? -1.0 : 1.0;
+        vec2 p = vec2((uv.x - cx) * side * asp(), uv.y - sy);
+        p = rot2(p, -0.5 - flap);
+        for (int f = 0; f < 6; f++) {
+            float ff = float(f);
+            vec2 q = rot2(p, ff * 0.18) - vec2(0.06 + ff * 0.01, 0.0);
+            float len = 0.34 - ff * 0.035;
+            float e = length(vec2(max(q.x, 0.0) / len, q.y / (0.035 + 0.01 * ff))) ;
+            wing = max(wing, smoothstep(1.0, 0.85, e) * step(0.0, q.x));
+        }
+    }
+    wing *= (1.0 - body(uv)) * smoothstep(0.05, 0.1, abs(uv.x - cx) * asp()) * step(uv.y, top + 0.02);
+    vec3 wc = mix(vec3(1.0), vec3(1.0, 0.95, 0.8), uv.y);
+    float glow = bodyEdge(uv, 20.0) * 0.3;
+    return mix(c, wc, wing * 0.9 * uK) + vec3(1.0, 0.95, 0.8) * glow * uK;
+}""", ms=5000)
+bx2("body_clone_five", "5 Clones", "Clone", """
+vec3 fx(vec2 uv) {
+    vec3 c = tex(uv);
+    float off[4]; off[0] = -0.36; off[1] = -0.18; off[2] = 0.18; off[3] = 0.36;
+    vec3 o = c;
+    for (int i = 0; i < 4; i++) {
+        vec2 q = uv - vec2(off[i], 0.0);
+        float m = body(q) * (1.0 - body(uv)) * step(0.0, q.x) * step(q.x, 1.0);
+        float fade = 1.0 - abs(off[i]) * 1.2;
+        o = mix(o, tex(q), m * fade * uK);
+    }
+    return o;
+}""")
+bx2("body_delay_echo", "Delayed Echo", "Clone", """
+vec3 fx(vec2 uv) {
+    vec3 o = tex(uv);
+    for (int i = 3; i >= 1; i--) {
+        float fi = float(i);
+        vec2 d = vec2(sin(uTime * 2.0 - fi * 0.5), cos(uTime * 1.6 - fi * 0.5) * 0.4) * 0.035 * fi;
+        vec2 q = uv - d;
+        float m = body(q) * (1.0 - body(uv));
+        vec3 tint = hue(0.55 + fi * 0.1);
+        o = mix(o, tex(q) * 0.6 + tint * 0.4, m * (0.65 - fi * 0.15) * uK);
+    }
+    return o;
+}""")
+bx2("body_sketch_outline", "Sketch Outline", "Outline", """
+vec3 fx(vec2 uv) {
+    vec2 j = (vec2(noise(uv * 60.0 + floor(uTime * 8.0)), noise(uv * 60.0 - floor(uTime * 8.0) + 3.0)) - 0.5) * 0.006;
+    float e1 = bodyEdge(uv + j, 3.0);
+    float e2 = bodyEdge(uv - j * 1.5, 2.0);
+    float line = clamp(e1 + e2 * 0.7, 0.0, 1.0);
+    float inner = smoothstep(0.15, 0.5, edges(uv, 1.0)) * body(uv) * 0.6;
+    vec3 paper = mix(tex(uv), vec3(0.96, 0.95, 0.92), 0.35 * uK);
+    return mix(paper, vec3(0.08), clamp(line + inner, 0.0, 1.0) * uK);
+}""")
+bx2("body_glow_trace", "Glowing Trace", "Outline", """
+vec3 fx(vec2 uv) {
+    float e = bodyEdge(uv, 5.0);
+    float halo = bodyEdge(uv, 16.0) * 0.5;
+    float ang = atan(uv.y - 0.5, (uv.x - 0.5) * asp());
+    float run = fract(ang / TAU - uTime * 0.5);
+    float head = smoothstep(0.75, 1.0, run);
+    vec3 col = hue(run * 0.4 + 0.5);
+    vec3 c = tex(uv) * (1.0 - 0.35 * uK * (1.0 - body(uv)));
+    return c + col * (e * (0.35 + 1.6 * head) + halo * head) * 1.4 * uK;
+}""", ms=3000)
+bx2("body_bg_replace", "Background Color Replace", "Background", """
+vec3 fx(vec2 uv) {
+    float b = body(uv);
+    vec3 grad = mix(vec3(0.98, 0.35, 0.45), vec3(0.35, 0.4, 1.0), uv.y + 0.15 * sin(uTime * 0.8 + uv.x * 3.0));
+    float soft = bodyEdge(uv, 8.0) * 0.25;
+    vec3 bg = grad + vec3(0.15) * soft;
+    return mix(tex(uv), mix(bg, tex(uv), b), uK);
+}""")
+bx2("body_subject_highlight", "Subject Highlight", "Background", """
+vec3 fx(vec2 uv) {
+    float b = body(uv);
+    vec3 c = tex(uv);
+    vec3 bg = c * 0.35 + vec3(luma(c)) * 0.1;
+    vec3 subj = min(c * 1.12 + 0.03, vec3(1.0));
+    float rim = bodyEdge(uv, 4.0);
+    return mix(c, mix(bg, subj, b) + vec3(1.0, 0.97, 0.9) * rim * 0.18, uK);
+}""")
+bx2("body_face_mosaic", "Face Mosaic (Auto)", "Style", """
+vec3 fx(vec2 uv) {
+    float top = bodyTop();
+    float cx = bodyRow(top - 0.1).x;
+    // head = person pixels near the top, close to the head centre line
+    float headBand = smoothstep(top - 0.33, top - 0.29, uv.y) * smoothstep(top - 0.02, top - 0.06, uv.y);
+    float nearCx = smoothstep(0.13, 0.09, abs(uv.x - cx) * asp());
+    float m = body(uv) * headBand * nearCx;
+    vec2 cell = vec2(10.0 + 14.0 * uK) / uRes;
+    vec3 px = tex((floor(uv / cell) + 0.5) * cell);
+    return mix(tex(uv), px, step(0.5, m) * step(0.05, uK));
+}""")

@@ -190,6 +190,8 @@ data class VideoClip(
     val eyeContact: Float = 0f,
     /** Saved face/eye track of this clip (see FaceTracker), null = not tracked yet. */
     val faceTrackPath: String? = null,
+    /** In / Out / Combo animation of the whole clip (see ClipAnimator). */
+    val anim: ClipAnimation = ClipAnimation(),
 ) {
     val durationMs: Long get() = ((trimEndMs - trimStartMs) / speed).toLong().coerceAtLeast(1)
     /** What the live preview plays: the light editing copy when optimized (same timing). */
@@ -438,6 +440,8 @@ data class OverlayItem(
     /** Video overlay repeats when shorter than its time on the timeline (animated backgrounds). */
     val loop: Boolean = false,
     val bgFor: String? = null,
+    /** In / Out / Combo animation (see ClipAnimator). */
+    val anim: ClipAnimation = ClipAnimation(),
 ) {
     val endMs get() = startMs + durationMs
 }

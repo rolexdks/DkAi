@@ -6,6 +6,7 @@ prelude = open(os.path.join(ROOT, "tools", "prelude.glsl")).read()
 cat = json.load(open(os.path.join(ROOT, "catalog.json")))
 only = set(sys.argv[1:])
 S = 200
+DESIGN = 320.0  # must match FX_DESIGN_SHORT_SIDE in DkCompositorEffect.kt
 # Same model photo for every effect (person in the middle, sharp lit street behind) so each look is easy to see;
 # the mask lets body / background effects show where they act.
 img = Image.open(os.path.join(ROOT, "tools", "preview_base.jpg")).convert("RGB").resize((S, S), Image.LANCZOS)
@@ -28,7 +29,7 @@ for e in cat["effects"]:
     vao = ctx.vertex_array(prog, [(vbo, "2f", "aPos")])
     def setu(n, v):
         if n in prog: prog[n].value = v
-    setu("uRes", (S, S)); setu("uOut", (S, S)); setu("uT", (S / 2, S / 2)); setu("uRot", (1.0, 0.0)); setu("uScale", 1.0)
+    setu("uRes", (DESIGN, DESIGN)); setu("uOut", (S, S)); setu("uT", (S / 2, S / 2)); setu("uRot", (1.0, 0.0)); setu("uScale", 1.0)
     setu("uMirror", 0.0); setu("uCropSize", (S, S)); setu("uCropTex", (0.0, 0.0, 1.0, 1.0)); setu("uK", 1.0)
     setu("uHasMask", 1.0 if e["mask"] else 0.0); setu("uTex", 0); setu("uMask", 1)
     tex.use(0); mtex.use(1)

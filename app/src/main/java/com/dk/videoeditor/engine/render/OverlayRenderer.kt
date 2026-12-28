@@ -90,7 +90,8 @@ class OverlayRenderer(private val context: Context, val frames: MediaFrameCache)
 
     private fun drawOverlay(c: Canvas, o: OverlayItem, t: Long, w: Int, h: Int, sync: Boolean) {
         val rel = t - o.startMs
-        val (tr, op) = interpolate(o.keyframes, o.transform, o.opacity, rel)
+        val (tr0, op0) = interpolate(o.keyframes, o.transform, o.opacity, rel)
+        val (tr, op) = com.dk.videoeditor.model.ClipAnimator.apply(o.anim, tr0, op0, rel, o.durationMs)
         val alpha = (op.coerceIn(0f, 1f) * 255).toInt()
         when (o.kind) {
             OverlayKind.DOODLE -> {

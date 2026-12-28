@@ -254,7 +254,10 @@ class DkGlRenderer {
         GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, if (hasMask) maskTex else srcTex)
         GLES20.glUniform1i(l("uMask"), 1)
         GLES20.glUniform1f(l("uHasMask"), if (hasMask) 1f else 0f)
-        GLES20.glUniform2f(l("uRes"), outW.toFloat(), outH.toFloat())
+        // Effects are authored in "design pixels": the short side is always FX_DESIGN_SHORT_SIDE,
+        // so a 20px glow looks the same in the 200px library preview, a 720p preview and a 4K export.
+        val fxScale = FX_DESIGN_SHORT_SIDE / minOf(outW, outH).coerceAtLeast(1).toFloat()
+        GLES20.glUniform2f(l("uRes"), outW * fxScale, outH * fxScale)
         GLES20.glUniform1f(l("uTime"), a.timeSec)
         GLES20.glUniform1f(l("uK"), a.k)
         GLES20.glUniform1f(l("uProg"), a.progress)
@@ -536,11 +539,14 @@ class DkCompositorProgram(
  * Effect pass wrapper: [uMix] = opacity, [uArea] 0 whole / 1 background only / 2 body only (soft-edged body mask).
  * Without a mask yet (still tracking) a background effect shows everywhere and a body effect not at all.
  */
+/** Short side of the virtual resolution every cloud effect is designed for (see preview.py). */
+const val FX_DESIGN_SHORT_SIDE = 320f
+
 private const val FX_MAIN = """
 uniform float uArea;
 uniform float uMix;
 float dkSoftBody(vec2 uv) {
-    vec2 d = 2.5 / uRes;
+    vec2 d = 1.0 / uRes;
     return (body(uv) * 2.0 + body(uv + vec2(d.x, 0.0)) + body(uv - vec2(d.x, 0.0)) + body(uv + vec2(0.0, d.y)) + body(uv - vec2(0.0, d.y))) / 6.0;
 }
 void main() {

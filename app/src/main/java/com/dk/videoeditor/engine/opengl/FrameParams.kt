@@ -109,7 +109,8 @@ data class FrameParams(
         /** Builds params for [clip] at [relMs] (relative to clip start) on the timeline. */
         fun build(project: Project, clip: VideoClip, clipStartMs: Long, relMs: Long): FrameParams {
             val timelineMs = clipStartMs + relMs
-            val (tr, op) = interpolate(clip.keyframes, clip.transform, clip.opacity, relMs)
+            val (tr0, op0) = interpolate(clip.keyframes, clip.transform, clip.opacity, relMs)
+            val (tr, op) = com.dk.videoeditor.model.ClipAnimator.apply(clip.anim, tr0, op0, relMs, clip.durationMs)
             var grade = clip.grade
             clip.autoGrade?.let { if (clip.autoK > 0.001f) grade = grade.combine(it, clip.autoK.coerceIn(0f, 1f)) }
             val curveSets = ArrayList<Curves>(3)

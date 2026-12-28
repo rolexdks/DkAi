@@ -56,7 +56,7 @@ object EffectLibrary {
     /** Preview sprite: [PREVIEW_FRAMES] square frames side by side. */
     const val PREVIEW_FRAMES = 4
     /** Bump when the preview images are re-rendered, so phones fetch the new ones instead of the cached copies. */
-    const val PREVIEW_VERSION = 2
+    const val PREVIEW_VERSION = 3
     private const val PREVIEW_DIR = "preview_v$PREVIEW_VERSION"
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -85,6 +85,7 @@ object EffectLibrary {
         val d = File(context.filesDir, "effects").apply { mkdirs() }
         File(d, "glsl").mkdirs(); File(d, PREVIEW_DIR).mkdirs()
         File(d, "preview").takeIf { it.isDirectory }?.deleteRecursively()   // old previews (busy photo) are replaced
+        for (v in 1 until PREVIEW_VERSION) File(d, "preview_v$v").takeIf { it.isDirectory }?.deleteRecursively()
         dir = d
         runCatching {
             val f = File(d, "catalog.json")

@@ -4164,6 +4164,33 @@
    "sha": "edb29e6dfd"
   },
   {
+   "id": "body_super_saiyan",
+   "name": "Super Saiyan",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 5000,
+   "sha": "cfa833caea"
+  },
+  {
+   "id": "body_energy_ring",
+   "name": "Energy Ring",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "24f33701f9"
+  },
+  {
+   "id": "body_wings",
+   "name": "Angel Wings",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 5000,
+   "sha": "dff5a5b049"
+  },
+  {
    "id": "body_outline_white",
    "name": "White Outline",
    "category": "body",
@@ -4603,6 +4630,78 @@
    "mask": true,
    "ms": 5000,
    "sha": "dfae13f5bc"
+  },
+  {
+   "id": "body_ground_crack",
+   "name": "Ground Crack",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "282a0f1614"
+  },
+  {
+   "id": "body_clone_five",
+   "name": "5 Clones",
+   "category": "body",
+   "group": "Clone",
+   "mask": true,
+   "ms": 4000,
+   "sha": "4ca5715683"
+  },
+  {
+   "id": "body_delay_echo",
+   "name": "Delayed Echo",
+   "category": "body",
+   "group": "Clone",
+   "mask": true,
+   "ms": 4000,
+   "sha": "05e7d5dad1"
+  },
+  {
+   "id": "body_sketch_outline",
+   "name": "Sketch Outline",
+   "category": "body",
+   "group": "Outline",
+   "mask": true,
+   "ms": 4000,
+   "sha": "07bb688629"
+  },
+  {
+   "id": "body_glow_trace",
+   "name": "Glowing Trace",
+   "category": "body",
+   "group": "Outline",
+   "mask": true,
+   "ms": 3000,
+   "sha": "b0a783b1c3"
+  },
+  {
+   "id": "body_bg_replace",
+   "name": "Background Color Replace",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "1a7ccd1818"
+  },
+  {
+   "id": "body_subject_highlight",
+   "name": "Subject Highlight",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "478b7014a3"
+  },
+  {
+   "id": "body_face_mosaic",
+   "name": "Face Mosaic (Auto)",
+   "category": "body",
+   "group": "Style",
+   "mask": true,
+   "ms": 4000,
+   "sha": "1e8068db57"
   },
   {
    "id": "body_dslr",

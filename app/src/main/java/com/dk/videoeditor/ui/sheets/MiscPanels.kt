@@ -79,6 +79,7 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.TRANSFORM -> TransformPanel(vm, close)
         Panel.MASK -> MaskPanel(vm, close)
         Panel.OPACITY -> OpacityPanel(vm, close)
+        Panel.CLIP_ANIM -> ClipAnimPanel(vm, close)
         Panel.AUTO_MOTION -> AutoMotionPanel(vm, close)
         Panel.TEMPLATES -> TemplatePanel(vm, close)
         Panel.LUT -> LutPanel(vm, close)
