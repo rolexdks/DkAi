@@ -3000,6 +3000,42 @@
    "sha": "4d4c6e0bdb"
   },
   {
+   "id": "body_rim_light",
+   "name": "Rim Light",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "1ec0f63020"
+  },
+  {
+   "id": "body_neon_silhouette",
+   "name": "Neon Silhouette",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "9bddc03004"
+  },
+  {
+   "id": "body_stars_around",
+   "name": "Stars Around",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "900aa1517b"
+  },
+  {
+   "id": "body_energy_charge",
+   "name": "Energy Charge",
+   "category": "body",
+   "group": "Lighting",
+   "mask": true,
+   "ms": 4000,
+   "sha": "edb29e6dfd"
+  },
+  {
    "id": "body_outline_white",
    "name": "White Outline",
    "category": "body",
@@ -3223,6 +3259,222 @@
    "mask": true,
    "ms": 4000,
    "sha": "ce28fca428"
+  },
+  {
+   "id": "body_outline_comic",
+   "name": "Comic Ink Outline",
+   "category": "body",
+   "group": "Outline",
+   "mask": true,
+   "ms": 4000,
+   "sha": "3b123abf49"
+  },
+  {
+   "id": "body_outline_fire",
+   "name": "Fire Outline",
+   "category": "body",
+   "group": "Outline",
+   "mask": true,
+   "ms": 4000,
+   "sha": "bed5e50efc"
+  },
+  {
+   "id": "body_outline_ice",
+   "name": "Ice Outline",
+   "category": "body",
+   "group": "Outline",
+   "mask": true,
+   "ms": 4000,
+   "sha": "a8bbbb8bf4"
+  },
+  {
+   "id": "body_outline_glitch",
+   "name": "Glitch Outline",
+   "category": "body",
+   "group": "Outline",
+   "mask": true,
+   "ms": 4000,
+   "sha": "1eed90c052"
+  },
+  {
+   "id": "body_outline_gold",
+   "name": "Golden Outline",
+   "category": "body",
+   "group": "Outline",
+   "mask": true,
+   "ms": 4000,
+   "sha": "dc62ae51a0"
+  },
+  {
+   "id": "body_mirror_clone",
+   "name": "Mirror Clone",
+   "category": "body",
+   "group": "Clone",
+   "mask": true,
+   "ms": 4000,
+   "sha": "c921a80612"
+  },
+  {
+   "id": "body_rainbow_trail",
+   "name": "Rainbow Trail",
+   "category": "body",
+   "group": "Clone",
+   "mask": true,
+   "ms": 4000,
+   "sha": "606283936f"
+  },
+  {
+   "id": "body_freeze_ghost",
+   "name": "Freeze Ghost",
+   "category": "body",
+   "group": "Clone",
+   "mask": true,
+   "ms": 4000,
+   "sha": "649a8acbf0"
+  },
+  {
+   "id": "body_bg_bokeh",
+   "name": "Bokeh Background",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "37f705d121"
+  },
+  {
+   "id": "body_bg_zoom_blur",
+   "name": "Zoom Blur Background",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "739df02abf"
+  },
+  {
+   "id": "body_bg_motion",
+   "name": "Motion Blur Background",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "e57b1161ce"
+  },
+  {
+   "id": "body_bg_warm_cine",
+   "name": "Cinematic BG",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "a757b7d0ba"
+  },
+  {
+   "id": "body_bg_pixel",
+   "name": "Pixel Background",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "4311af7a26"
+  },
+  {
+   "id": "body_bg_sketch",
+   "name": "Sketch Background",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "654649da09"
+  },
+  {
+   "id": "body_bg_rain",
+   "name": "Rain Background",
+   "category": "body",
+   "group": "Background",
+   "mask": true,
+   "ms": 4000,
+   "sha": "336ec5f81a"
+  },
+  {
+   "id": "body_silhouette",
+   "name": "Black Silhouette",
+   "category": "body",
+   "group": "Style",
+   "mask": true,
+   "ms": 4000,
+   "sha": "5a1e7f1ec1"
+  },
+  {
+   "id": "body_pop_art",
+   "name": "Pop Art Me",
+   "category": "body",
+   "group": "Style",
+   "mask": true,
+   "ms": 4000,
+   "sha": "3e22fdd0d2"
+  },
+  {
+   "id": "body_sketch_me",
+   "name": "Sketch Me",
+   "category": "body",
+   "group": "Style",
+   "mask": true,
+   "ms": 4000,
+   "sha": "595ab7b90a"
+  },
+  {
+   "id": "body_invisible",
+   "name": "Invisible Me",
+   "category": "body",
+   "group": "Style",
+   "mask": true,
+   "ms": 4000,
+   "sha": "9f6f39f84b"
+  },
+  {
+   "id": "body_chrome",
+   "name": "Chrome Me",
+   "category": "body",
+   "group": "Style",
+   "mask": true,
+   "ms": 4000,
+   "sha": "788a672761"
+  },
+  {
+   "id": "body_color_shift",
+   "name": "Color Shift Me",
+   "category": "body",
+   "group": "Style",
+   "mask": true,
+   "ms": 4000,
+   "sha": "5ea45006db"
+  },
+  {
+   "id": "body_petals",
+   "name": "Rose Petals Around",
+   "category": "body",
+   "group": "Wedding",
+   "mask": true,
+   "ms": 5000,
+   "sha": "372cd0b62c"
+  },
+  {
+   "id": "body_bridal_glow",
+   "name": "Bridal Glow",
+   "category": "body",
+   "group": "Wedding",
+   "mask": true,
+   "ms": 5000,
+   "sha": "f210edb735"
+  },
+  {
+   "id": "body_gold_dust",
+   "name": "Gold Dust Couple",
+   "category": "body",
+   "group": "Wedding",
+   "mask": true,
+   "ms": 5000,
+   "sha": "dfae13f5bc"
   },
   {
    "id": "body_dslr",

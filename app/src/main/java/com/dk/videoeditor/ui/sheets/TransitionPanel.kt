@@ -139,7 +139,7 @@ fun TransitionPanel(vm: EditorViewModel, onDone: () -> Unit) {
             Text("Pick an animation to play at this cut.", color = DkColors.TextDim, fontSize = 11.sp)
         }
         var group by remember { mutableStateOf("सभी") }
-        HindiInfo("दो क्लिप के बीच का एनिमेशन चुनें। 'ट्रेंडिंग' में Reels/Shorts वाले (व्हिप, फ्लैश ज़ूम, वेलोसिटी, शेक ज़ूम, लेंस वाइप); 'ब्लर', 'ग्लिच', 'लाइट', 'कार्टून', '2D', '3D' अलग-अलग सेक्शन में हैं। ऊपर ↕ बटन से पूरी स्क्रीन पर खोलें।")
+        HindiInfo("दो क्लिप के बीच का एनिमेशन चुनें। 'ट्रेंडिंग' में Reels/Shorts वाले (व्हिप, फ्लैश ज़ूम, वेलोसिटी, शेक ज़ूम, ग्लिच ज़ूम, एनीमे स्पीड लाइन्स); 'ब्लर', 'ग्लिच', 'लाइट', 'कार्टून', '2D', '3D' अलग-अलग सेक्शन में हैं। ऊपर ↕ बटन से पूरी स्क्रीन पर खोलें। ट्रांज़िशन लगाने के बाद नीचे 'साउंड सुझाव' से मैचिंग साउंड / म्यूज़िक सुनें और + से जोड़ें।")
         val ctx = androidx.compose.ui.platform.LocalContext.current
         LaunchedEffect(Unit) { if (thumbAtlas == null) thumbAtlas = loadThumbAtlas(ctx) }
         ChipRow {

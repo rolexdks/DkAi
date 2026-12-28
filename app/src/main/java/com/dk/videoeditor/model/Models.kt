@@ -695,16 +695,32 @@ enum class TransitionType(val id: Int, val label: String) {
     VELOCITY(102, "Velocity"),
     STOMP(103, "Stomp drop"),
     OBJECT_PASS(104, "Object pass"),
+    STAR_IRIS(105, "Star iris"),
+    SPEED_LINES(106, "Anime speed lines"),
+    POLKA_DOTS(107, "Polka dots"),
+    CARTOON_SMEAR(108, "Cartoon smear"),
+    LIGHTNING(109, "Lightning split"),
+    ROLL_3D(110, "3D roll"),
+    PANELS_3D(111, "3D panels"),
+    POP_OUT_3D(112, "3D pop out"),
+    ANAMORPHIC(113, "Anamorphic flare"),
+    SUN_BURST(114, "Sun burst"),
+    SPOTLIGHT(115, "Spotlight"),
+    FIREWORK(116, "Firework flash"),
+    RGB_SHAKE(117, "RGB shake"),
+    CRT_OFF(118, "TV switch off"),
+    SCANLINE_GLITCH(119, "Scanline glitch"),
+    GLITCH_ZOOM(120, "Glitch zoom"),
     ;
     /** Main Hindi section for the picker chips. */
     val group: String get() = when (id) {
         0 -> "सभी"
         13, 42, 43, 44, 45, 54, in 59..62 -> "ब्लर"
-        14, 15, 51, in 63..68 -> "ग्लिच"
-        38, 40, 41, 55, in 69..74 -> "लाइट"
-        18, 19, 20, 21, 28, 29, 30, 33, 34, 35, 37, in 75..83 -> "कार्टून"
+        14, 15, 51, in 63..68, in 117..120 -> "ग्लिच"
+        38, 40, 41, 55, in 69..74, in 113..116 -> "लाइट"
+        18, 19, 20, 21, 28, 29, 30, 33, 34, 35, 37, in 75..83, in 105..109 -> "कार्टून"
         22, 23, 24, 25, 26, 27, 31, 32, 36, 58, in 84..92 -> "2D"
-        in 46..50, in 93..99 -> "3D"
+        in 46..50, in 93..99, in 110..112 -> "3D"
         in 100..104 -> "ट्रेंडिंग"
         39, 52, 53, 56, 57 -> "सिनेमैटिक"
         else -> "बेसिक"
@@ -715,7 +731,7 @@ enum class TransitionType(val id: Int, val label: String) {
 
     companion object {
         val GROUPS = listOf("सभी", "ट्रेंडिंग", "बेसिक", "ब्लर", "ग्लिच", "लाइट", "कार्टून", "2D", "3D", "सिनेमैटिक")
-        private val TRENDING_IDS = setOf(3, 14, 38, 42, 43, 44, 54, 59, 63, 69, 70, 90, 97, 100, 101, 102, 103, 104)
+        private val TRENDING_IDS = setOf(3, 14, 38, 42, 43, 44, 54, 59, 63, 69, 70, 90, 97, 100, 101, 102, 103, 104, 106, 113, 117, 120)
     }
 }
 

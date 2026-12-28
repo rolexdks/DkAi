@@ -752,6 +752,140 @@ void main() {
         float blob = smoothstep(0.42, 0.16, length(d * vec2(1.0, 0.6)) + vnoise(uv * 5.0) * 0.1);
         vec4 base = uv.x < x ? toC(uv) : fromC(uv);
         col = mix(base, vec4(0.04, 0.035, 0.03, 1.0), blob);
+    } else if (t == 105) {                     // star iris: a star closes on the old clip (cartoon ending), opens on the new one
+        float s = p < 0.5 ? 1.0 - ease(p * 2.0) : ease(p * 2.0 - 1.0);
+        vec2 d = (uv - c) * asp;
+        float an = atan(d.y, d.x) + (p < 0.5 ? p : 1.0 - p) * 3.0;
+        float k = 0.62 + 0.38 * cos(5.0 * an);
+        float inside = step(length(d), s * 1.35 * mix(0.55, 1.0, k));
+        col = mix(vec4(0.0, 0.0, 0.0, 1.0), p < 0.5 ? fromC(uv) : toC(uv), inside);
+    } else if (t == 106) {                     // anime speed lines: radial streaks burst at the cut with a punch-in
+        vec2 d = (uv - c) * asp;
+        float an = atan(d.y, d.x);
+        float n = hash(vec2(floor(an * 40.0), floor(p * 10.0)));
+        float lines = step(0.55, n) * smoothstep(0.12, 0.6, length(d));
+        float z = 1.0 + 0.12 * r;
+        vec4 base = p < 0.5 ? fromC(c + (uv - c) / z) : toC(c + (uv - c) / z);
+        col = mix(base, vec4(1.0), lines * smoothstep(0.0, 0.5, r) * 0.9);
+    } else if (t == 107) {                     // polka dots: dots grow from the corner and become the new clip
+        vec2 g = uv * asp * 9.0;
+        vec2 cell = floor(g);
+        float delay = (cell.x + cell.y) / (9.0 * uRatio + 9.0);
+        float k = clamp((q - delay * 0.6) / 0.4, 0.0, 1.0);
+        float dot2 = step(length(fract(g) - 0.5), k * 0.75);
+        col = mix(fromC(uv), toC(uv), dot2);
+    } else if (t == 108) {                     // cartoon smear: the old frame smears away behind a wobbly ink edge, new one snaps in
+        float k = ease(q);
+        float x0 = 1.1 - 1.25 * k + 0.035 * sin(uv.y * 28.0 + k * 6.0);
+        float dx = uv.x - x0;
+        float st = 1.0 + 2.5 * sin(k * 3.14159);
+        vec4 base = dx < 0.0 ? fromC(vec2(pow(clamp(uv.x / max(x0, 0.01), 0.0, 1.0), st), uv.y)) : toC(uv);
+        col = mix(base, vec4(0.05, 0.05, 0.05, 1.0), smoothstep(0.012, 0.004, abs(dx)) * step(0.02, k) * step(k, 0.98));
+    } else if (t == 109) {                     // lightning split: a yellow bolt cracks the screen, the halves slide apart
+        float bolt = 0.5 + 0.08 * sin(uv.y * 23.0) + 0.05 * sign(sin(uv.y * 9.0)) * fract(uv.y * 9.0);
+        float open = ease(clamp((q - 0.25) / 0.75, 0.0, 1.0)) * 0.6;
+        vec4 base;
+        if (uv.x < bolt - open) base = fromC(uv + vec2(open, 0.0));
+        else if (uv.x > bolt + open) base = fromC(uv - vec2(open, 0.0));
+        else base = toC(uv);
+        float glow = smoothstep(0.03, 0.0, min(abs(uv.x - (bolt - open)), abs(uv.x - (bolt + open))));
+        float on = smoothstep(0.0, 0.15, q) * (1.0 - smoothstep(0.75, 1.0, q));
+        col = mix(base, vec4(1.0, 0.9, 0.25, 1.0), glow * on);
+    } else if (t == 110) {                     // 3D roll: the picture rolls up over a drum, the next one follows
+        float k = ease(q);
+        float y = (uv.y - 0.5) * 2.0;
+        float ang = asin(clamp(y, -0.999, 0.999));
+        float lin = mix(uv.y, ang / 3.14159 + 0.5, r);
+        float sy = lin + k;
+        vec4 face = sy <= 1.0 ? fromC(vec2(uv.x, sy)) : toC(vec2(uv.x, sy - 1.0));
+        float seam = smoothstep(0.02, 0.0, abs(sy - 1.0)) * r;
+        col = face * mix(1.0, 0.45 + 0.55 * cos(ang), r) * (1.0 - seam * 0.7);
+        col.a = 1.0;
+    } else if (t == 111) {                     // 3D panels: vertical slats turn one after another
+        float n = 6.0;
+        float i = floor(uv.x * n);
+        float k = clamp(q * 1.6 - i / n * 0.6, 0.0, 1.0);
+        float ang = k * 3.14159;
+        float w = abs(cos(ang));
+        float lx = fract(uv.x * n) - 0.5;
+        float sx = lx / max(w, 0.001);
+        vec2 s = vec2((i + 0.5 + sx) / n, c.y + (uv.y - c.y) * (1.0 + 0.15 * sin(ang) * lx));
+        float vis = step(abs(sx), 0.5);
+        vec4 face = k < 0.5 ? fromC(s) : toC(s);
+        vec4 behind = (k < 0.5 ? toC(uv) : fromC(uv)) * 0.35;
+        col = mix(behind, face * (0.6 + 0.4 * w), vis); col.a = 1.0;
+    } else if (t == 112) {                     // 3D pop out: old frame tilts back and shrinks, new one flies to the front
+        float k = ease(q);
+        float sb = mix(1.0, 0.6, k);
+        vec2 a = c + (uv - c) / sb;
+        a.y = c.y + (a.y - c.y) * (1.0 + 0.4 * k * (uv.x - 0.5));
+        vec4 back = outside(a) ? vec4(0.04, 0.04, 0.06, 1.0) : fromC(a) * (1.0 - 0.45 * k);
+        float kf = ease(clamp((q - 0.3) / 0.7, 0.0, 1.0));
+        float sf = mix(0.12, 1.0, kf);
+        vec2 f = c + (uv - c) / sf;
+        col = (q > 0.3 && !outside(f)) ? toC(f) : back;
+    } else if (t == 113) {                     // anamorphic flare: blue horizontal light streak sweeps down
+        float y = mix(-0.1, 1.1, q);
+        float d = abs(uv.y - y);
+        float streak = exp(-d * 60.0) + 0.35 * exp(-d * 12.0);
+        float core = exp(-length((uv - vec2(0.5 + 0.3 * (q - 0.5), y)) * asp) * 9.0);
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.4, 0.6, q));
+        col = base + vec4(0.35, 0.6, 1.0, 0.0) * streak * 1.2 + vec4(1.0) * core * 0.8 + vec4(0.25) * r * r;
+    } else if (t == 114) {                     // sun burst: warm glow blooms from the centre to white and back
+        float d = length((uv - c) * asp);
+        float glow = smoothstep(r * 1.4, 0.0, d) * r;
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.45, 0.55, p));
+        col = mix(base, vec4(1.0, 0.82, 0.5, 1.0), clamp(glow * 1.1 + pow(r, 5.0) * 0.9, 0.0, 1.0));
+    } else if (t == 115) {                     // spotlight: stage light dims the old clip, the beam opens on the new one
+        vec2 sp = vec2(mix(0.2, 0.5, ease(q)), mix(0.35, 0.5, ease(q)));
+        float rad = p < 0.5 ? mix(0.9, 0.18, ease(p * 2.0)) : mix(0.18, 1.4, ease(p * 2.0 - 1.0));
+        float lit = smoothstep(rad, rad * 0.75, length((uv - sp) * asp));
+        vec4 base = p < 0.5 ? fromC(uv) : toC(uv);
+        col = base * mix(0.08, 1.0, lit) + vec4(1.0, 0.95, 0.8, 0.0) * lit * 0.12 * r;
+    } else if (t == 116) {                     // firework flash: sparks fly out from the centre, flash, new clip
+        vec2 d = (uv - c) * asp;
+        float an = atan(d.y, d.x); float len = length(d);
+        float ray = hash(vec2(floor(an * 24.0 / 3.14159), 3.0));
+        float reach = q * (0.4 + 0.6 * ray);
+        float spark = smoothstep(0.03, 0.0, abs(len - reach)) * step(0.5, fract(an * 24.0 / 3.14159 * 0.5 + 0.25)) * (1.0 - q);
+        vec4 sc = vec4(0.5 + 0.5 * cos(6.2831 * (ray + vec3(0.0, 0.33, 0.67))), 1.0);
+        vec4 base = mix(fromC(uv), toC(uv), smoothstep(0.45, 0.6, q));
+        col = base + sc * spark * 2.0 + vec4(1.0) * pow(r, 4.0) * 0.8;
+    } else if (t == 117) {                     // RGB shake: red / blue copies shake apart around the cut
+        float a = r * 0.05;
+        vec2 o = vec2(a * sin(p * 80.0), a * 0.4 * cos(p * 63.0));
+        bool b = p >= 0.5;
+        float R = b ? toC(uv + o).r : fromC(uv + o).r;
+        float G = b ? toC(uv).g : fromC(uv).g;
+        float B = b ? toC(uv - o).b : fromC(uv - o).b;
+        col = vec4(R, G, B, 1.0);
+    } else if (t == 118) {                     // CRT switch off: picture squeezes to a white line and a new one pops on
+        float s = p < 0.5 ? 1.0 - ease(p * 2.0) : ease(p * 2.0 - 1.0);
+        float sy = max(s, 0.006);
+        float sx = p < 0.5 ? mix(1.0, 0.02, smoothstep(0.35, 0.5, p)) : mix(0.02, 1.0, smoothstep(0.5, 0.65, p));
+        vec2 a = vec2(c.x + (uv.x - c.x) / sx, c.y + (uv.y - c.y) / sy);
+        vec4 img = p < 0.5 ? fromC(a) : toC(a);
+        img += vec4(1.0) * (1.0 - s) * 0.6;
+        col = outside(a) ? vec4(0.0, 0.0, 0.0, 1.0) : img;
+    } else if (t == 119) {                     // scanline glitch: rolling noisy lines tear across the frame
+        float band = step(0.7, hash(vec2(floor(uv.y * 40.0), floor(p * 24.0))));
+        float off = (hash(vec2(floor(uv.y * 40.0), floor(p * 31.0))) - 0.5) * 0.25 * r * band;
+        vec2 a = vec2(uv.x + off, uv.y);
+        vec4 base = (p < 0.5 ? fromC(a) : toC(a));
+        float scan = 0.85 + 0.15 * sin(uv.y * 600.0);
+        float noise2 = hash(uv * 400.0 + p) * band * r;
+        col = vec4(base.rgb * mix(1.0, scan, r) + noise2 * 0.5, 1.0);
+    } else if (t == 120) {                     // glitch zoom: punch zoom with RGB split and block jitter
+        float z = 1.0 + 0.35 * r;
+        vec2 blk = floor(uv * vec2(8.0, 14.0));
+        float j = step(0.8, hash(blk + floor(p * 18.0))) * r;
+        vec2 a = c + (uv - c) / z + vec2(j * 0.06, 0.0);
+        float o = 0.025 * r;
+        bool b = p >= 0.5;
+        float R = b ? toC(a + vec2(o, 0.0)).r : fromC(a + vec2(o, 0.0)).r;
+        float G = b ? toC(a).g : fromC(a).g;
+        float B = b ? toC(a - vec2(o, 0.0)).b : fromC(a - vec2(o, 0.0)).b;
+        col = vec4(R, G, B, 1.0);
     } else {
         col = p < 0.5 ? fromC(uv) : toC(uv);
     }

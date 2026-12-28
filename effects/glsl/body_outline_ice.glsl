@@ -1,0 +1,1 @@
+vec3 fx(vec2 uv) { float e = bodyEdge(uv, 6.0); float g = bodyEdge(uv, 20.0) * 0.5; float sp = step(0.92, hash(floor(uv * 90.0) + floor(uTime * 6.0))); return screenB(tex(uv), vec3(0.55, 0.85, 1.0) * (e + g + sp * e * 2.0) * uK); }

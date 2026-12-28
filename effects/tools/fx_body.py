@@ -152,3 +152,130 @@ bx("body_shake_me", "Shake Me", "Style", """
 vec3 fx(vec2 uv) { vec2 o = (vec2(noise(vec2(uTime * 25.0, 0.0)), noise(vec2(0.0, uTime * 25.0))) - 0.5) * 0.03 * uK; float b = body(uv - o); return mix(tex(uv), tex(uv - o), b); }""")
 bx("body_cartoon", "Toon Me", "Style", """
 vec3 fx(vec2 uv) { vec3 c = tex(uv); vec3 q = floor(c * 4.0 + 0.5) / 4.0; float e = smoothstep(0.3, 0.6, edges(uv, 1.5)); float b = bodyDil(uv, 3.0); return mix(c, mix(c, q * (1.0 - e), b), uK); }""")
+
+# ================= more body effects (Phase 2b) =================
+# ---------------- Outline
+bx("body_outline_comic", "Comic Ink Outline", "Outline", """
+vec3 fx(vec2 uv) { float e = bodyEdge(uv, 4.0 + 5.0 * uK); vec3 c = tex(uv); float b = body(uv); vec3 toon = floor(c * 4.0 + 0.5) / 4.0; return mix(mix(c, toon, b * uK), vec3(0.02), e); }""")
+bx("body_outline_fire", "Fire Outline", "Outline", """
+vec3 fx(vec2 uv) {
+    float n = fbm(vec2(uv.x * 18.0, uv.y * 10.0 - uTime * 5.0));
+    float e = bodyEdge(uv + vec2(0.0, -n * 0.012), 7.0 + 5.0 * n);
+    vec3 f = mix(vec3(1.0, 0.2, 0.0), vec3(1.0, 0.9, 0.3), n);
+    return mix(tex(uv), f, clamp(e * 1.4, 0.0, 1.0) * uK);
+}""")
+bx("body_outline_ice", "Ice Outline", "Outline", """
+vec3 fx(vec2 uv) { float e = bodyEdge(uv, 6.0); float g = bodyEdge(uv, 20.0) * 0.5; float sp = step(0.92, hash(floor(uv * 90.0) + floor(uTime * 6.0))); return screenB(tex(uv), vec3(0.55, 0.85, 1.0) * (e + g + sp * e * 2.0) * uK); }""")
+bx("body_outline_glitch", "Glitch Outline", "Outline", """
+vec3 fx(vec2 uv) {
+    float j = (step(0.8, hash(vec2(floor(uv.y * 30.0), floor(uTime * 12.0)))) - 0.5) * 0.02;
+    float r = bodyEdge(uv + vec2(j + 0.006, 0.0), 5.0); float b = bodyEdge(uv - vec2(j + 0.006, 0.0), 5.0);
+    return tex(uv) + vec3(r, 0.0, b) * 1.3 * uK;
+}""")
+bx("body_outline_gold", "Golden Outline", "Outline", """
+vec3 fx(vec2 uv) { float e = bodyEdge(uv, 7.0); float sh = 0.6 + 0.4 * sin(uv.y * 40.0 + uTime * 4.0); return mix(tex(uv), vec3(1.0, 0.78, 0.3) * sh, e * uK); }""")
+
+# ---------------- Glow / light on the body
+bx("body_rim_light", "Rim Light", "Glow", """
+vec3 fx(vec2 uv) { float e = clamp(bodyDil(uv, 3.0) - bodyDil(uv + vec2(0.012, -0.006), 3.0), 0.0, 1.0); float inner = body(uv) * (1.0 - body(uv + vec2(0.02, -0.01))); return tex(uv) + vec3(1.0, 0.9, 0.75) * (inner * 0.8 + e * 0.4) * uK; }""")
+bx("body_neon_silhouette", "Neon Silhouette", "Glow", """
+vec3 fx(vec2 uv) { float b = body(uv); float e = bodyEdge(uv, 6.0); float g = bodyEdge(uv, 24.0); vec3 n = hue(uTime * 0.2 + uv.y * 0.3); vec3 bg = tex(uv) * mix(1.0, 0.35, uK); return mix(bg, vec3(0.02), b * uK) + n * (e * 1.6 + g * 0.6) * uK; }""")
+bx("body_stars_around", "Stars Around", "Glow", """
+vec3 fx(vec2 uv) {
+    vec3 c = tex(uv); float zone = clamp(bodyDil(uv, 50.0) - body(uv), 0.0, 1.0);
+    vec2 p = uv * vec2(asp(), 1.0) * 10.0; p = rot2(p - 5.0, uTime * 0.3) + 5.0;
+    vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+    float tw = 0.5 + 0.5 * sin(uTime * 5.0 + hash(id) * 20.0);
+    float s = step(0.6, hash(id)) * smoothstep(0.03, -0.03, sdStar(f * 2.6, 0.5)) * tw;
+    return c + vec3(1.0, 0.9, 0.5) * s * zone * uK;
+}""")
+bx("body_energy_charge", "Energy Charge", "Glow", """
+vec3 fx(vec2 uv) {
+    float n = noise(uv * 30.0 + vec2(0.0, -uTime * 8.0));
+    float zone = clamp(bodyDil(uv, 30.0) - body(uv), 0.0, 1.0);
+    float bolt = smoothstep(0.08, 0.0, abs(n - 0.5)) * step(0.4, noise(vec2(uTime * 9.0, 2.0)));
+    return tex(uv) + vec3(0.5, 0.7, 1.0) * (bolt * zone * 2.0 + bodyEdge(uv, 6.0)) * uK;
+}""")
+
+# ---------------- Clone
+bx("body_mirror_clone", "Mirror Clone", "Clone", """
+vec3 fx(vec2 uv) { vec2 m = vec2(1.0 - uv.x, uv.y); float b = body(uv); float bm = body(m) * (1.0 - b); return mix(tex(uv), tex(m), bm * uK); }""")
+bx("body_rainbow_trail", "Rainbow Trail", "Clone", """
+vec3 fx(vec2 uv) {
+    vec3 o = tex(uv); float b = body(uv);
+    for (int i = 6; i >= 1; i--) {
+        vec2 off = vec2(float(i) * 0.025 * uK, float(i) * 0.004 * sin(uTime * 3.0));
+        float m = body(uv - off) * (1.0 - b);
+        o = mix(o, hue(float(i) / 6.0 + uTime * 0.2), m * 0.55);
+    }
+    return o;
+}""")
+bx("body_freeze_ghost", "Freeze Ghost", "Clone", """
+vec3 fx(vec2 uv) { vec2 off = vec2(0.05 * sin(uTime * 1.5), 0.0) * uK; float m = body(uv + off) * (1.0 - body(uv)); return mix(tex(uv), vec3(0.75, 0.9, 1.0) * luma(tex(uv + off)) + 0.15, m * 0.6); }""")
+
+# ---------------- Background (person stays clean)
+bx("body_bg_bokeh", "Bokeh Background", "Background", """
+vec3 fx(vec2 uv) {
+    float b = body(uv); vec3 bg = bigBlur(uv, 16.0 * uK + 4.0);
+    vec2 p = uv * vec2(asp(), 1.0) * 7.0; p.y += uTime * 0.05; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+    float d = smoothstep(0.3, 0.25, length(f + (vec2(hash(id), hash(id + 3.0)) - 0.5) * 0.4)) * step(0.75, hash(id + 7.0));
+    bg += hue(hash(id) * 0.2 + 0.05) * d * 0.35 * uK;
+    return mix(bg, tex(uv), b);
+}""")
+bx("body_bg_zoom_blur", "Zoom Blur Background", "Background", """
+vec3 fx(vec2 uv) {
+    float b = body(uv); vec2 d = (uv - 0.5); vec3 s = vec3(0.0);
+    for (int i = 0; i < 12; i++) s += tex(uv - d * float(i) * 0.012 * uK);
+    return mix(s / 12.0, tex(uv), b);
+}""")
+bx("body_bg_motion", "Motion Blur Background", "Background", """
+vec3 fx(vec2 uv) { float b = body(uv); vec3 s = vec3(0.0); for (int i = -6; i <= 6; i++) s += tex(uv + vec2(float(i) * 0.006 * uK, 0.0)); return mix(s / 13.0, tex(uv), b); }""")
+bx("body_bg_warm_cine", "Cinematic BG", "Background", """
+vec3 fx(vec2 uv) { float b = body(uv); vec3 c = tex(uv); vec3 g = mix(c, vec3(luma(c)) * vec3(0.55, 0.75, 0.85), 0.6 * uK) * (1.0 - 0.35 * uK * length(uv - 0.5)); return mix(g, c * (1.0 + 0.08 * uK) + vec3(0.03, 0.015, 0.0) * uK, b); }""")
+bx("body_bg_pixel", "Pixel Background", "Background", """
+vec3 fx(vec2 uv) { float b = body(uv); float n = mix(160.0, 30.0, uK); vec2 q = (floor(uv * vec2(n * asp(), n)) + 0.5) / vec2(n * asp(), n); return mix(tex(q), tex(uv), b); }""")
+bx("body_bg_sketch", "Sketch Background", "Background", """
+vec3 fx(vec2 uv) { float b = body(uv); float pl = clamp(luma(tex(uv)) / max(luma(blur(uv, 5.0)), 0.03), 0.0, 1.0); pl = pow(pl, 4.0); vec3 sk = vec3(pl) * vec3(0.98, 0.96, 0.9); return mix(mix(tex(uv), sk, uK), tex(uv), b); }""")
+bx("body_bg_rain", "Rain Background", "Background", """
+vec3 fx(vec2 uv) {
+    float b = body(uv); vec3 bg = tex(uv) * vec3(0.75, 0.82, 0.95);
+    vec2 p = vec2(uv.x * 80.0, uv.y * 6.0 + uTime * 6.0 + hash(vec2(floor(uv.x * 80.0), 1.0)) * 10.0);
+    float drop = step(0.75, hash(vec2(floor(p.x), 2.0))) * smoothstep(0.0, 0.2, fract(p.y)) * (1.0 - smoothstep(0.2, 0.5, fract(p.y)));
+    bg += vec3(0.7, 0.8, 0.95) * drop * 0.9;
+    return mix(mix(tex(uv), bg, uK), tex(uv), b);
+}""")
+
+# ---------------- Style on the body
+bx("body_silhouette", "Black Silhouette", "Style", """
+vec3 fx(vec2 uv) { float b = body(uv); return mix(tex(uv), vec3(0.01), b * uK); }""")
+bx("body_pop_art", "Pop Art Me", "Style", """
+vec3 fx(vec2 uv) { float b = body(uv); vec3 c = tex(uv); float l = luma(c); vec3 pa = l > 0.6 ? vec3(1.0, 0.9, 0.2) : (l > 0.35 ? vec3(1.0, 0.25, 0.5) : vec3(0.1, 0.2, 0.6)); vec2 g = fract(uv * vec2(asp(), 1.0) * 90.0) - 0.5; pa *= 0.8 + 0.2 * step(length(g), 0.3); return mix(c, pa, b * uK); }""")
+bx("body_sketch_me", "Sketch Me", "Style", """
+vec3 fx(vec2 uv) { float b = body(uv); float pl = clamp(luma(tex(uv)) / max(luma(blur(uv, 5.0)), 0.03), 0.0, 1.0); pl = pow(pl, 4.0); vec3 sk = vec3(pl); return mix(tex(uv), sk, b * uK); }""")
+bx("body_invisible", "Invisible Me", "Style", """
+vec3 fx(vec2 uv) { float b = body(uv); vec2 w = vec2(sin(uv.y * 40.0 + uTime * 3.0), cos(uv.x * 40.0 + uTime * 2.0)) * 0.008; float e = bodyEdge(uv, 3.0); return mix(tex(uv), tex(uv + w * 1.5) * 1.05 + e * 0.25, b * uK); }""")
+bx("body_chrome", "Chrome Me", "Style", """
+vec3 fx(vec2 uv) { float b = body(uv); float l = luma(tex(uv)); float s = 0.5 + 0.5 * sin(l * 12.0 + uv.y * 6.0 + uTime); vec3 ch = mix(vec3(0.15, 0.17, 0.2), vec3(0.95, 0.97, 1.0), s); return mix(tex(uv), ch, b * uK); }""")
+bx("body_color_shift", "Color Shift Me", "Style", """
+vec3 fx(vec2 uv) { float b = body(uv); vec3 h = rgb2hsv(tex(uv)); h.x = fract(h.x + uTime * 0.15); return mix(tex(uv), hsv2rgb(h), b * uK); }""")
+
+# ---------------- Wedding (शादी)
+bx("body_petals", "Rose Petals Around", "Wedding", """
+vec3 fx(vec2 uv) {
+    vec3 c = tex(uv); float zone = 1.0 - body(uv);
+    vec2 p = uv * vec2(asp(), 1.0) * 8.0; p.y += uTime * 0.7; p.x += sin(p.y * 1.3 + uTime) * 0.3;
+    vec2 id = floor(p); vec2 f = rot2(fract(p) - 0.5, hash(id) * 6.0 + uTime);
+    float m = step(0.6, hash(id)) * smoothstep(0.02, -0.02, length(f * vec2(1.0, 1.8)) - 0.16);
+    return mix(c, vec3(0.9, 0.15, 0.3) * (0.8 + 0.3 * f.y), m * zone * uK);
+}""", ms=5000)
+bx("body_bridal_glow", "Bridal Glow", "Wedding", """
+vec3 fx(vec2 uv) { float b = body(uv); vec3 c = tex(uv); vec3 soft = mix(c, blur(uv, 3.0), 0.5) * 1.08 + vec3(0.04, 0.02, 0.0); float g = bodyEdge(uv, 16.0); return mix(c, soft, b * uK) + vec3(1.0, 0.85, 0.6) * g * g * 0.3 * uK; }""", ms=5000)
+bx("body_gold_dust", "Gold Dust Couple", "Wedding", """
+vec3 fx(vec2 uv) {
+    vec3 c = tex(uv); float zone = clamp(bodyDil(uv, 40.0) - body(uv) * 0.7, 0.0, 1.0);
+    vec2 p = uv * vec2(asp(), 1.0) * 30.0; p.y -= uTime * 1.5;
+    vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+    float tw = 0.5 + 0.5 * sin(uTime * 7.0 + hash(id) * 40.0);
+    float s = step(0.88, hash(id)) * sparkle(f, 0.22 * tw);
+    return c + vec3(1.0, 0.8, 0.35) * s * zone * 1.6 * uK;
+}""", ms=5000)

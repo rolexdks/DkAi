@@ -33,6 +33,17 @@ object TransitionSounds {
             FILM_ROLL, FILM_BURN -> listOf("Film Projector Roll", "Trailer Boom")
             PAGE_CURL, FLIP, FLIP_3D, FLIP_V, TILES_FLIP -> listOf("Digital Swipe", "Airy Whoosh")
             CUBE, CUBE_V, CAROUSEL_3D, DOOR_3D, SWING_3D -> listOf("Whoom Bass", "Heavy Whoosh")
+            STAR_IRIS -> listOf("Cartoon Twinkle", "Zip Away")
+            SPEED_LINES -> listOf("Dramatic Zoom", "Whoosh + Impact")
+            POLKA_DOTS -> listOf("Bubble Pops (chain)", "Small Pop")
+            CARTOON_SMEAR -> listOf("Zip Away", "Quick Whoosh")
+            LIGHTNING -> listOf("Thunder Boom", "Thunder Roll")
+            ROLL_3D, PANELS_3D, POP_OUT_3D -> listOf("Whoom Bass", "Spin Transition")
+            ANAMORPHIC, SUN_BURST -> listOf("Logo Reveal Shimmer", "Short Riser")
+            SPOTLIGHT -> listOf("Power Down", "Power Up")
+            FIREWORK -> listOf("Fireworks", "Confetti Popper")
+            RGB_SHAKE, SCANLINE_GLITCH, GLITCH_ZOOM -> listOf("Glitch Transition", "Laser Shot")
+            CRT_OFF -> listOf("Power Down", "Tape Stop")
             else -> emptyList()
         }
         val byGroup = when (t.group) {
