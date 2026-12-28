@@ -35,7 +35,8 @@ class StillFrameSource(private val context: Context, private val maxEdge: Int) {
     }
 
     @Synchronized
-    fun grab(uri: String, srcMs: Long, timelineMs: Long, srcW: Int, srcH: Int): StillFrame? {
+    fun grab(uri: String, srcMs: Long, timelineMs: Long, srcW: Int, srcH: Int, edge: Int = maxEdge): StillFrame? {
+        val maxEdge = edge
         val r = retriever(uri) ?: return null
         val us = srcMs.coerceAtLeast(0) * 1000
         val w0 = if (srcW > 0) srcW else 1280

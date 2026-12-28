@@ -471,6 +471,8 @@ data class AdjustmentLayer(
     val area: Int = 0,
     /** Effect opacity 0..1 (mix with the original). */
     val opacity: Float = 1f,
+    /** Settings of the DSLR bokeh engine (only used when [effectId] is the built-in bokeh effect). */
+    val bokeh: BokehSettings = BokehSettings(),
 ) {
     val endMs get() = startMs + durationMs
     val isEffect get() = effectId != null
@@ -478,6 +480,33 @@ data class AdjustmentLayer(
     /** Body masks cover the whole layer (false after it was moved / extended). */
     val masksValid get() = maskDir != null && maskCount > 0 && maskStartMs <= startMs + 50 && maskStartMs + (maskCount * 1000 / maskFps).toLong() >= endMs - 200
 }
+
+/**
+ * DSLR bokeh engine settings. [mode] 0 = Portrait DSLR (person sharp, background lens blur),
+ * 1 = Full-frame bokeh (whole picture), 2 = Floating overlay (light orbs on top of the video).
+ */
+@Serializable
+data class BokehSettings(
+    val mode: Int = 0,
+    /** Lens aperture f/1.4 (strongest blur) .. f/8 (light blur). */
+    val aperture: Float = 2.0f,
+    /** Highlight bloom 0..1: bright spots grow into glowing discs. */
+    val glow: Float = 0.6f,
+    /** Brightness above which a pixel blooms (0.5..0.95). */
+    val threshold: Float = 0.75f,
+    /** 0 circle, 1 hexagon, 2 heart, 3 star. */
+    val shape: Int = 0,
+    /** Chromatic edge 0..0.3 (lens colour fringe on the discs). */
+    val chromatic: Float = 0.08f,
+    /** Floating overlay: 0 warm gold, 1 cool blue, 2 rainbow. */
+    val tint: Int = 0,
+    /** Floating overlay opacity 0..1. */
+    val overlayOpacity: Float = 0.7f,
+    /** Floating overlay: number of orbs 0..1. */
+    val density: Float = 0.5f,
+    /** Floating overlay blend: 0 screen, 1 add. */
+    val blend: Int = 0,
+)
 
 @Serializable
 data class Project(

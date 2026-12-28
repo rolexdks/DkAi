@@ -77,6 +77,14 @@ class DkGlRenderer {
         trProgram = 0; trLocs.clear(); trPrograms.clear(); trType = -1; fbo.fill(0); fboTex.fill(0); fboW = 0; fboH = 0
         otherTex = 0; otherKey = null; otherBmp = null
         fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
+        if (bokehFbo[0] != 0) { GLES20.glDeleteFramebuffers(1, bokehFbo, 0); GLES20.glDeleteTextures(1, bokehTex, 0) }
+        if (hiFbo[0] != 0) { GLES20.glDeleteFramebuffers(1, hiFbo, 0); GLES20.glDeleteTextures(1, hiTex, 0) }
+        hiFbo.fill(0); hiTex.fill(0); hiW = 0; hiH = 0
+        if (bokehPreProg != 0) GLES20.glDeleteProgram(bokehPreProg)
+        bokehPreProg = 0
+        if (bokehBlurProg != 0) GLES20.glDeleteProgram(bokehBlurProg)
+        if (bokehCompProg != 0) GLES20.glDeleteProgram(bokehCompProg)
+        bokehFbo.fill(0); bokehTex.fill(0); bokehW = 0; bokehH = 0; bokehBlurProg = 0; bokehCompProg = 0; bokehFailed = false
     }
 
     private fun buildProgram(): Int = link(Shaders.FRAGMENT)
@@ -161,7 +169,8 @@ class DkGlRenderer {
         PreviewFrameClock.lastFrameAt = android.os.SystemClock.elapsedRealtime()
         val fx = if (fp.visible) fp.effects else emptyList()
         if (fx.isEmpty()) { drawBase(inputTexId, inW, inH, outW, outH, fp); return }
-        val passes = fx.mapNotNull { a -> fxProgram(a.id)?.let { a to it } }
+        // the bokeh engine has its own two passes (program id -1); falls back to the simple lens blur
+        val passes = fx.mapNotNull { a -> if (a.bokeh != null && bokehReady()) a to -1 else fxProgram(a.id)?.let { a to it } }
         if (passes.isEmpty()) { drawBase(inputTexId, inW, inH, outW, outH, fp); return }
         val prevFb = IntArray(1)
         GLES20.glGetIntegerv(GLES20.GL_FRAMEBUFFER_BINDING, prevFb, 0)
@@ -173,15 +182,129 @@ class DkGlRenderer {
         drawBase(inputTexId, inW, inH, outW, outH, fp)
         var cur = 0
         passes.forEachIndexed { i, (a, prog) ->
-            if (i == passes.lastIndex) {
-                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, prevFb[0])
-                GLES20.glViewport(vp[0], vp[1], vp[2], vp[3])
+            val last = i == passes.lastIndex
+            val target = if (last) prevFb[0] else fxFbo[1 - cur]
+            val tvp = if (last) vp else intArrayOf(0, 0, outW, outH)
+            if (prog == -1) {
+                drawBokeh(fxTex[cur], a, inW, inH, outW, outH, fp, target, tvp)
             } else {
-                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, fxFbo[1 - cur])
-                GLES20.glViewport(0, 0, outW, outH)
+                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, target)
+                GLES20.glViewport(tvp[0], tvp[1], tvp[2], tvp[3])
+                drawFx(prog, fxTex[cur], a, inW, inH, outW, outH, fp)
             }
-            drawFx(prog, fxTex[cur], a, inW, inH, outW, outH, fp)
             cur = 1 - cur
+        }
+    }
+
+    // ---- DSLR bokeh engine: half-res shaped lens blur with highlight bloom + full-res feathered composite
+    private var bokehPreProg = 0
+    private var bokehBlurProg = 0
+    private var bokehCompProg = 0
+    private val hiFbo = IntArray(1)
+    private val hiTex = IntArray(1)
+    private var hiW = 0
+    private var hiH = 0
+    private var bokehFailed = false
+    private val bokehFbo = IntArray(1)
+    private val bokehTex = IntArray(1)
+    private var bokehW = 0
+    private var bokehH = 0
+
+    private fun bokehReady(): Boolean {
+        if (bokehFailed) return false
+        if (bokehPreProg != 0 && bokehBlurProg != 0 && bokehCompProg != 0) return true
+        try {
+            if (bokehPreProg == 0) bokehPreProg = link(com.dk.videoeditor.engine.bokeh.BokehEffectShader.prefilterProgram)
+            if (bokehBlurProg == 0) bokehBlurProg = link(com.dk.videoeditor.engine.bokeh.BokehEffectShader.blurProgram)
+            if (bokehCompProg == 0) bokehCompProg = link(com.dk.videoeditor.engine.bokeh.BokehEffectShader.compositeProgram)
+        } catch (t: Throwable) {
+            android.util.Log.w("DkBokeh", "bokeh shader failed, using the simple lens blur", t)
+            bokehFailed = true
+        }
+        return !bokehFailed
+    }
+
+    private fun ensureHiFbo(w: Int, h: Int) {
+        if (hiFbo[0] != 0 && hiW == w && hiH == h) return
+        if (hiFbo[0] != 0) { GLES20.glDeleteFramebuffers(1, hiFbo, 0); GLES20.glDeleteTextures(1, hiTex, 0) }
+        GLES20.glGenFramebuffers(1, hiFbo, 0)
+        GLES20.glGenTextures(1, hiTex, 0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, hiTex[0])
+        GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGBA, w, h, 0, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, null)
+        texParams()
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, hiFbo[0])
+        GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, hiTex[0], 0)
+        hiW = w; hiH = h
+    }
+
+    private fun ensureBokehFbo(w: Int, h: Int) {
+        if (bokehFbo[0] != 0 && bokehW == w && bokehH == h) return
+        if (bokehFbo[0] != 0) { GLES20.glDeleteFramebuffers(1, bokehFbo, 0); GLES20.glDeleteTextures(1, bokehTex, 0) }
+        GLES20.glGenFramebuffers(1, bokehFbo, 0)
+        GLES20.glGenTextures(1, bokehTex, 0)
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, bokehTex[0])
+        GLES20.glTexImage2D(GLES20.GL_TEXTURE_2D, 0, GLES20.GL_RGBA, w, h, 0, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, null)
+        texParams()
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, bokehFbo[0])
+        GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, bokehTex[0], 0)
+        bokehW = w; bokehH = h
+    }
+
+    private fun drawBokeh(srcTex: Int, a: ActiveFx, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams, target: Int, tvp: IntArray) {
+        val b = a.bokeh ?: return
+        val S = com.dk.videoeditor.engine.bokeh.BokehEffectShader
+        val overlay = b.mode == com.dk.videoeditor.engine.bokeh.BokehSegmentationHelper.MODE_OVERLAY
+        val portrait = b.mode == com.dk.videoeditor.engine.bokeh.BokehSegmentationHelper.MODE_PORTRAIT
+        if (!overlay) {
+            // pass 0: 1/8 resolution highlight prefilter (brightest background pixel per 8x8 block)
+            val qw = ((outW + 7) / 8).coerceAtLeast(1)
+            val qh = ((outH + 7) / 8).coerceAtLeast(1)
+            ensureHiFbo(qw, qh)
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, hiFbo[0])
+            GLES20.glViewport(0, 0, qw, qh)
+            drawFx(bokehPreProg, srcTex, a, inW, inH, outW, outH, fp) { l ->
+                GLES20.glUniform2f(l("uSrcPx"), 1f / outW.coerceAtLeast(1), 1f / outH.coerceAtLeast(1))
+                GLES20.glUniform1f(l("uThr"), b.threshold.coerceIn(0.4f, 0.97f))
+                GLES20.glUniform1f(l("uPortrait"), if (portrait) 1f else 0f)
+            }
+            // pass 1: half resolution (4x fewer pixels) shaped gather blur
+            val hw = ((outW + 1) / 2).coerceAtLeast(1)
+            val hh = ((outH + 1) / 2).coerceAtLeast(1)
+            ensureBokehFbo(hw, hh)
+            GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, bokehFbo[0])
+            GLES20.glViewport(0, 0, hw, hh)
+            drawFx(bokehBlurProg, srcTex, a, inW, inH, outW, outH, fp) { l ->
+                GLES20.glUniform1f(l("uRadius"), S.radiusFor(b.aperture))
+                GLES20.glUniform1f(l("uGlow"), b.glow.coerceIn(0f, 1f))
+                GLES20.glUniform1f(l("uThr"), b.threshold.coerceIn(0.4f, 0.97f))
+                GLES20.glUniform1f(l("uChroma"), b.chromatic.coerceIn(0f, 0.3f))
+                GLES20.glUniform1f(l("uPortrait"), if (portrait) 1f else 0f)
+                GLES20.glUniform1f(l("uShape"), b.shape.coerceIn(0, 3).toFloat())
+                GLES20.glActiveTexture(GLES20.GL_TEXTURE2)
+                GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, hiTex[0])
+                GLES20.glUniform1i(l("uHi"), 2)
+                GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+            }
+        }
+        // pass 2: full resolution composite into the real target
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, target)
+        GLES20.glViewport(tvp[0], tvp[1], tvp[2], tvp[3])
+        val (fx, fy) = S.featherUv(outW, outH)
+        drawFx(bokehCompProg, srcTex, a, inW, inH, outW, outH, fp) { l ->
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE2)
+            GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, if (overlay) srcTex else bokehTex[0])
+            GLES20.glUniform1i(l("uBokeh"), 2)
+            GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
+            GLES20.glUniform1f(l("uPortrait"), if (portrait) 1f else 0f)
+            GLES20.glUniform1f(l("uOverlay"), if (overlay) 1f else 0f)
+            GLES20.glUniform2f(l("uFeather"), fx, fy)
+            GLES20.glUniform2f(l("uBokehPx"), 1f / bokehW.coerceAtLeast(1), 1f / bokehH.coerceAtLeast(1))
+            GLES20.glUniform1f(l("uShape"), b.shape.coerceIn(0, 3).toFloat())
+            GLES20.glUniform1f(l("uTint"), b.tint.coerceIn(0, 2).toFloat())
+            GLES20.glUniform1f(l("uOrbOpacity"), b.overlayOpacity.coerceIn(0f, 1f))
+            GLES20.glUniform1f(l("uDensity"), b.density.coerceIn(0f, 1f))
+            GLES20.glUniform1f(l("uBlendMode"), b.blend.coerceIn(0, 1).toFloat())
+            GLES20.glUniform1f(l("uOrbChroma"), b.chromatic.coerceIn(0f, 0.3f))
         }
     }
 
@@ -226,7 +349,7 @@ class DkGlRenderer {
         fxW = w; fxH = h
     }
 
-    private fun drawFx(prog: Int, srcTex: Int, a: ActiveFx, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
+    private fun drawFx(prog: Int, srcTex: Int, a: ActiveFx, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams, extra: ((String) -> Int) -> Unit = {}) {
         val ls = fxLocs.getOrPut(prog) { HashMap() }
         fun l(n: String) = ls.getOrPut(n) { GLES20.glGetUniformLocation(prog, n) }
         GLES20.glUseProgram(prog)
@@ -277,6 +400,7 @@ class DkGlRenderer {
         GLES20.glUniform1f(l("uMirror"), if (fp.mirror) 1f else 0f)
         GLES20.glUniform2f(l("uCropSize"), cw, ch)
         GLES20.glUniform4f(l("uCropTex"), c.left, 1f - c.bottom, c.right - c.left, c.bottom - c.top)
+        extra { n -> l(n) }
         val aPos = GLES20.glGetAttribLocation(prog, "aFramePosition")
         quad.position(0)
         GLES20.glEnableVertexAttribArray(aPos)
@@ -288,7 +412,11 @@ class DkGlRenderer {
 
     private fun drawBase(inputTexId: Int, inW: Int, inH: Int, outW: Int, outH: Int, fp: FrameParams) {
         val tr = fp.transition
-        val bmp = if (tr != null && fp.visible && tr.type != TransitionType.NONE) runCatching { frames?.invoke(tr.other) }.getOrNull() else null
+        if (tr == null && fp.warmTransition > 0) warmTransition(fp.warmTransition)
+        // the moving frame of the other clip; while it is not decoded yet, its frozen end frame (never waits)
+        val bmp = if (tr != null && fp.visible && tr.type != TransitionType.NONE) runCatching {
+            frames?.invoke(tr.other)?.takeIf { !it.isRecycled } ?: if (tr.fallback != tr.other) frames?.invoke(tr.fallback) else null
+        }.getOrNull() else null
         if (tr == null || bmp == null || bmp.isRecycled) {
             drawCore(inputTexId, inW, inH, outW, outH, fp)
             return
@@ -353,16 +481,26 @@ class DkGlRenderer {
         return otherTex
     }
 
+    /** Compiles (once) the program of transition [id]; a GPU that can't compile it gets a plain dissolve. */
+    private fun transitionProgram(id: Int): Int = trPrograms.getOrPut(id) {
+        runCatching { link(TransitionShader.forType(id)) }.getOrElse { e ->
+            android.util.Log.w("DkTransition", "transition $id failed, using dissolve", e)
+            runCatching { link(TransitionShader.forType(1)) }.getOrDefault(0)
+        }
+    }
+
+    /** Called on frames before a cut: the shader compile (can take 50-300 ms on phones) happens early. */
+    private fun warmTransition(id: Int) {
+        if (id in trPrograms) return
+        transitionProgram(id)
+        // keep the caller's program bound state sane
+        GLES20.glUseProgram(0)
+    }
+
     private fun drawTransition(from: Int, to: Int, tr: TransitionInfo, outW: Int, outH: Int): Boolean {
         val id = tr.type.id
         if (trType != id || trProgram == 0) {
-            // a shader the phone's GPU cannot compile must never crash the app: fall back to a plain dissolve
-            trProgram = trPrograms.getOrPut(id) {
-                runCatching { link(TransitionShader.forType(id)) }.getOrElse { e ->
-                    android.util.Log.w("DkTransition", "transition $id failed, using dissolve", e)
-                    runCatching { link(TransitionShader.forType(1)) }.getOrDefault(0)
-                }
-            }
+            trProgram = transitionProgram(id)
             trType = id; trLocs.clear()
         }
         if (trProgram == 0) return false
@@ -494,6 +632,14 @@ class DkGlRenderer {
         fxPrograms.values.filter { it != 0 }.forEach { GLES20.glDeleteProgram(it) }
         if (maskTex != 0) GLES20.glDeleteTextures(1, intArrayOf(maskTex), 0)
         fxFbo.fill(0); fxTex.fill(0); fxW = 0; fxH = 0; fxPrograms.clear(); fxLocs.clear(); maskTex = 0; maskKey = null
+        if (bokehFbo[0] != 0) { GLES20.glDeleteFramebuffers(1, bokehFbo, 0); GLES20.glDeleteTextures(1, bokehTex, 0) }
+        if (hiFbo[0] != 0) { GLES20.glDeleteFramebuffers(1, hiFbo, 0); GLES20.glDeleteTextures(1, hiTex, 0) }
+        hiFbo.fill(0); hiTex.fill(0); hiW = 0; hiH = 0
+        if (bokehPreProg != 0) GLES20.glDeleteProgram(bokehPreProg)
+        bokehPreProg = 0
+        if (bokehBlurProg != 0) GLES20.glDeleteProgram(bokehBlurProg)
+        if (bokehCompProg != 0) GLES20.glDeleteProgram(bokehCompProg)
+        bokehFbo.fill(0); bokehTex.fill(0); bokehW = 0; bokehH = 0; bokehBlurProg = 0; bokehCompProg = 0; bokehFailed = false
         if (lutTex != 0) GLES20.glDeleteTextures(1, intArrayOf(lutTex), 0)
         lut3Tex.values.forEach { GLES20.glDeleteTextures(1, intArrayOf(it[0]), 0) }
         lut3Tex.clear()

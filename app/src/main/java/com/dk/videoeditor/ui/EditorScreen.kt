@@ -132,6 +132,9 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
         if (needsClip && s !is Selection.Clip && s !is Selection.Overlay && s !is Selection.Audio) panel = Panel.NONE
         if (panel == Panel.AUDIO_EDIT && s !is Selection.Audio) panel = Panel.NONE
         if (panel == Panel.TEXT && s !is Selection.Text) { panel = Panel.NONE; editingTextId = null; vm.removeEmptyTexts() }
+        // tap an effect on the timeline: its settings (strength, duration…) open straight away
+        if (s is Selection.Adjustment && vm.selectedEffect() != null && panel == Panel.NONE) panel = Panel.FX_EDIT
+        if (panel == Panel.FX_EDIT && vm.selectedEffect() == null) panel = Panel.NONE
     }
 
     BackHandler {
@@ -315,6 +318,7 @@ private fun MainToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) -> 
         ToolButton(Icons.Default.Draw, "Doodle") { open(Panel.DOODLE) }
         ToolButton(Icons.Default.AutoAwesome, "Effects") { vm.fxReplaceId = null; open(Panel.FX_LIBRARY) }
         ToolButton(Icons.Default.BlurCircular, "BG ब्लर") { vm.addBackgroundBlur(); if (vm.selectedEffect() != null) open(Panel.FX_EDIT) }
+        ToolButton(Icons.Default.Camera, "DSLR बोके") { vm.addBokeh(); if (vm.selectedEffect() != null) open(Panel.FX_EDIT) }
         ToolButton(Icons.Default.Tune, "Adjust") { vm.addAdjustmentLayer(); open(Panel.ADJUST) }
         ToolButton(Icons.Default.FilterVintage, "Filters") { open(Panel.FILTERS) }
         ToolButton(Icons.Default.PictureInPicture, "Overlay") { pickers.overlay() }
@@ -358,6 +362,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 ToolButton(Icons.Default.ZoomIn, "Auto motion", active = c.keyframes.isNotEmpty()) { open(Panel.AUTO_MOTION) }
                 ToolButton(Icons.Default.AutoAwesome, "Effects") { vm.fxReplaceId = null; open(Panel.FX_LIBRARY) }
                 ToolButton(Icons.Default.BlurCircular, "BG ब्लर") { vm.addBackgroundBlur(); if (vm.selectedEffect() != null) open(Panel.FX_EDIT) }
+        ToolButton(Icons.Default.Camera, "DSLR बोके") { vm.addBokeh(); if (vm.selectedEffect() != null) open(Panel.FX_EDIT) }
                 ToolButton(Icons.Default.BlurOn, "Quick FX") { open(Panel.EFFECTS) }
                 ToolButton(Icons.Default.Delete, "Delete") { vm.deleteSelected() }
                 ToolButton(Icons.Default.Tune, "Adjust") { open(Panel.ADJUST) }
@@ -422,7 +427,7 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
             back()
             moveBtn()
             ToolButton(Icons.Default.FindReplace, "Replace") { vm.fxReplaceId = fx.id; open(Panel.FX_LIBRARY) }
-            ToolButton(Icons.Default.Tune, "Intensity") { open(Panel.FX_EDIT) }
+            ToolButton(Icons.Default.Tune, "सेटिंग / समय") { open(Panel.FX_EDIT) }
             if (fx.needsMask) ToolButton(Icons.Default.PersonSearch, if (vm.fxTracking[fx.id] != null) "Tracking…" else "Re-track") { vm.retrackEffect(fx.id) }
             ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
             ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }

@@ -8,10 +8,16 @@ object BuiltinEffects {
     /** One-tap DSLR background blur (portrait mode): person stays sharp, background gets a smooth lens blur. */
     const val BG_BLUR = "dk_bg_blur"
 
-    val ids = setOf(BG_BLUR)
+    /**
+     * DSLR bokeh engine (portrait / full-frame / floating orbs). Rendered by the dedicated two-pass
+     * engine in com.dk.videoeditor.engine.bokeh; the code here is only the safe fallback if that fails to compile.
+     */
+    const val BOKEH = "dk_bokeh"
+
+    val ids = setOf(BG_BLUR, BOKEH)
 
     fun code(id: String): String? = when (id) {
-        BG_BLUR -> BG_BLUR_CODE
+        BG_BLUR, BOKEH -> BG_BLUR_CODE
         else -> null
     }
 

@@ -379,6 +379,38 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         toast("बैकग्राउंड ब्लर लगा: व्यक्ति ढूँढा जा रहा है…")
     }
 
+    /**
+     * DSLR bokeh engine (works offline). [mode] 0 portrait (person sharp, background bokeh),
+     * 1 full-frame bokeh, 2 floating light orbs. Covers the selected clip, else the whole video.
+     */
+    fun addBokeh(mode: Int = 0) {
+        if (project.clips.isEmpty()) { toast("पहले वीडियो जोड़ें"); return }
+        val id = com.dk.videoeditor.engine.effects.BuiltinEffects.BOKEH
+        project.adjustments.firstOrNull { it.effectId == id && playhead >= it.startMs && playhead < it.endMs }?.let {
+            selection = Selection.Adjustment(it.id); return
+        }
+        val ci = selectedClip()?.let { c -> project.clips.indexOfFirst { it.id == c.id } } ?: -1
+        val start = if (ci >= 0) project.clipStartMs(ci) else 0L
+        val dur = if (ci >= 0) project.clips[ci].durationMs else project.durationMs
+        val H = com.dk.videoeditor.engine.bokeh.BokehSegmentationHelper
+        val a = AdjustmentLayer(
+            name = "DSLR बोके", startMs = start, durationMs = dur.coerceAtLeast(500), effectId = id,
+            effectCategory = H.categoryFor(mode), intensity = 0.8f, bokeh = BokehSettings(mode = mode),
+        )
+        val a2 = a.copy(lane = adjustLane(a.startMs, a.endMs))
+        commit(project.copy(adjustments = project.adjustments + a2))
+        selection = Selection.Adjustment(a2.id)
+        if (H.needsMask(mode)) toast("DSLR बोके लगा: व्यक्ति ढूँढा जा रहा है…")
+    }
+
+    /** Changes the bokeh settings of layer [id] (mode switch also turns person tracking on / off). */
+    fun updateBokeh(id: String, liveOnly: Boolean = false, f: (BokehSettings) -> BokehSettings) {
+        updateAdjustment(id, liveOnly) { a ->
+            val b = f(a.bokeh)
+            a.copy(bokeh = b, effectCategory = com.dk.videoeditor.engine.bokeh.BokehSegmentationHelper.categoryFor(b.mode), area = 0)
+        }
+    }
+
     /** Adds a downloaded effect at the playhead (or replaces the effect of [fxReplaceId]). */
     fun addEffect(e: com.dk.videoeditor.engine.effects.EffectInfo) {
         val body = e.mask || e.category == "body"
