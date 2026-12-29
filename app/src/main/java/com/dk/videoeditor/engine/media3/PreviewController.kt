@@ -274,15 +274,13 @@ class PreviewController(private val context: Context, private val scope: Corouti
                     val want = transitionFrames.affordable(nearTransitionFrames(project, _position.value).filter { (tries[it.key] ?: 0) < 2 })
                     val next = want.firstOrNull { !transitionFrames.has(it) }
                     if (next == null) { delay(250); continue }
-                    val run = if (!next.seq) listOf(next)
-                    // every missing frame of this file around [next] in one sequential decode pass
-                    // (the head of B + the bridge after its in-point, or the tail of A)
-                    else want.filter { it.seq && it.uri == next.uri && kotlin.math.abs(it.srcMs - next.srcMs) <= RUN_SPAN_MS && !transitionFrames.has(it) }
-                    if (!next.seq) transitionFrames.load(next)
-                    else {
-                        val job = coroutineContext[kotlinx.coroutines.Job]
-                        transitionFrames.loadRun(run) { job?.isActive == false }
-                    }
+                    // every missing frame of this file around [next] in one sequential decode pass, the end
+                    // frames included (the in-point of B + its head + the bridge after it, or the tail of A).
+                    // One exact grab per end frame first was slow: decoding from the keyframe for each one
+                    // delayed the bridge frames past the cut.
+                    val run = want.filter { it.uri == next.uri && kotlin.math.abs(it.srcMs - next.srcMs) <= RUN_SPAN_MS && !transitionFrames.has(it) }
+                    val job = coroutineContext[kotlinx.coroutines.Job]
+                    transitionFrames.loadRun(run) { job?.isActive == false }
                     if (!isActive) break
                     var missed = 0
                     for (r in run) if (!transitionFrames.has(r)) { tries[r.key] = (tries[r.key] ?: 0) + 1; missed++ }

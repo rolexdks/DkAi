@@ -59,7 +59,14 @@ class TransitionPlaybackDeviceTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val pc = main { PreviewController(ctx, scope, 360) }
         main { pc.update(p); pc.player.value?.setVideoSurface(reader.surface); pc.seekTo(cut - 1_500) }
-        SystemClock.sleep(4_000) // transition + bridge frames decoded ahead, player ready
+        // transition + bridge frames decoded ahead and the player ready (the emulator decodes in software: slow)
+        val w0 = SystemClock.elapsedRealtime()
+        while (SystemClock.elapsedRealtime() - w0 < 40_000) {
+            val ready = main { pc.player.value?.playbackState == androidx.media3.common.Player.STATE_READY }
+            if (ready && pc.transitionFrames.size() >= 60) break
+            SystemClock.sleep(200)
+        }
+        log("ready after ${SystemClock.elapsedRealtime() - w0} ms, ${pc.transitionFrames.size()} frames cached")
 
         main { pc.play() }
         val t0 = SystemClock.elapsedRealtime()
