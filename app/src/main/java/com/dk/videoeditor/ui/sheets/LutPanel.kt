@@ -46,6 +46,11 @@ import com.dk.videoeditor.ui.ChipRow
 import com.dk.videoeditor.ui.DkSlider
 import com.dk.videoeditor.ui.ToggleRow
 import com.dk.videoeditor.ui.ToolPanel
+import com.dk.videoeditor.ui.MiniSwitch
+import com.dk.videoeditor.ui.MiniChip
+import com.dk.videoeditor.ui.MiniChipRow
+import com.dk.videoeditor.ui.MiniSlider
+import com.dk.videoeditor.ui.MiniActionRow
 import com.dk.videoeditor.ui.theme.DkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -82,8 +87,18 @@ fun LutPanel(vm: EditorViewModel, onDone: () -> Unit) {
         if (uri != null) { vm.importLut(uri, clip.id, k, toAll); cat = LutLibrary.MINE }
     }
 
-    ToolPanel("सिनेमैटिक कलर ग्रेड (LUT)", onDone, scroll = false) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    val compact = isCompactWidth()
+    val setAll: (Boolean) -> Unit = { toAll = it; if (it && clip.lutId != null) vm.applyLut(clip.id, clip.lutId, k, true) }
+    ToolPanel(
+        "सिनेमैटिक कलर ग्रेड (LUT)", onDone, scroll = false,
+        // phone row 1: all clips switch, + .cube, thin strength slider (no heading / strength label)
+        phoneBar = {
+            MiniSwitch("सभी क्लिप पर", toAll, setAll)
+            MiniChip(".cube", false, icon = Icons.Default.Add) { picker.launch(arrayOf("*/*")) }
+            MiniSlider(k, enabled = current != null, width = 104.dp, onChange = { k = it }, onEnd = { vm.setLutStrength(clip.id, k, toAll) })
+        },
+    ) {
+        if (!compact) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 ToggleRow("सभी क्लिप पर", toAll) { toAll = it; if (it && clip.lutId != null) vm.applyLut(clip.id, clip.lutId, k, true) }
             }
@@ -98,13 +113,17 @@ fun LutPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 }
             }
         }
-        if (current != null) {
+        if (current != null && !compact) {
             DkSlider(
                 "तीव्रता - \"${current.name}\"", k * 100, 0f..100f,
                 onChange = { k = it / 100f }, onEnd = { vm.setLutStrength(clip.id, k, toAll) },
             )
         }
-        ChipRow {
+        if (compact) MiniChipRow {
+            MiniChip("सभी", cat == ALL) { cat = ALL }
+            cats.forEach { c -> MiniChip(c.name, cat == c.id) { cat = c.id } }
+            MiniChip("मेरे LUT" + if (mine.isNotEmpty()) " (${mine.size})" else "", cat == LutLibrary.MINE) { cat = LutLibrary.MINE }
+        } else ChipRow {
             Chip("सभी", cat == ALL, isCompactWidth()) { cat = ALL }
             cats.forEach { c -> Chip(c.name, cat == c.id, isCompactWidth()) { cat = c.id } }
             Chip("मेरे LUT" + if (mine.isNotEmpty()) " (${mine.size})" else "", cat == LutLibrary.MINE) { cat = LutLibrary.MINE }
@@ -113,7 +132,7 @@ fun LutPanel(vm: EditorViewModel, onDone: () -> Unit) {
             when (cat) { ALL -> list; LutLibrary.MINE -> mine; else -> list.filter { it.cat == cat } }
         }
         val catName = cats.firstOrNull { it.id == cat }?.name
-        Text(
+        if (!compact) Text(
             (if (cat == LutLibrary.MINE) "${mine.size} आपके LUT" else "${shown.size} लुक" + (catName?.let { " · $it" } ?: "")) +
                 (current?.let { "  ·  लगा है: ${it.name}" } ?: ""),
             color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(bottom = 4.dp),
@@ -131,7 +150,8 @@ fun LutPanel(vm: EditorViewModel, onDone: () -> Unit) {
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (compact) MiniActionRow("कलर ग्रेड हटाएँ", current != null, { vm.applyLut(clip.id, null, k, toAll) }, "ठीक है, रखें", onDone)
+        else Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(
                 Modifier.weight(1f).height(42.dp).clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2)
                     .clickable(enabled = current != null) { vm.applyLut(clip.id, null, k, toAll) },

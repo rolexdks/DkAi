@@ -107,8 +107,65 @@ private fun SoundBrowser(vm: EditorViewModel, music: Boolean, onImport: () -> Un
         }
     }
 
+    val compact = isCompactWidth()
+    var searching by rememberSaveable(music) { mutableStateOf(false) }
     ToolPanel(if (music) "Music · म्यूज़िक" else "Sound FX · साउंड इफेक्ट", onDone, scroll = false,
-        leading = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, "Back", tint = DkColors.Text) } }) {
+        leading = {
+            if (compact) MiniIconButton(Icons.Default.ArrowBack, "Back", onClick = onBack)
+            else IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, "Back", tint = DkColors.Text) }
+        },
+        // phone: ONE row (back, search icon, + Import, categories, check) that slides sideways
+        phoneBar = {
+            if (searching) Row(
+                Modifier.height(MINI_H).width(170.dp).clip(RoundedCornerShape(16.dp)).background(DkColors.Panel2).padding(start = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.weight(1f)) {
+                    if (query.isEmpty()) Text(if (music) "Search music…" else "Search sounds…", color = DkColors.TextDim, fontSize = 11.5.sp, maxLines = 1, softWrap = false)
+                    BasicTextField(query, { query = it }, singleLine = true, textStyle = TextStyle(color = DkColors.Text, fontSize = 12.sp), cursorBrush = SolidColor(DkColors.Yellow), modifier = Modifier.fillMaxWidth())
+                }
+                Box(Modifier.size(MINI_TOUCH).clickable { query = ""; searching = false }, contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.Close, "Close search", tint = DkColors.TextDim, modifier = Modifier.size(16.dp))
+                }
+            } else MiniIconButton(Icons.Default.Search, "Search") { searching = true }
+            MiniChip("Import", false, icon = Icons.Default.Add, onClick = onImport)
+            cats.forEach { c -> MiniChip(if (c == ALL) "All" else c, cat == c) { cat = c } }
+        },
+    ) {
+        if (compact) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+                // the count scrolls away with the list
+                item(key = "count") {
+                    Text("${list.size} ${if (music) "tracks" else "sounds"} · copyright-free", color = DkColors.TextDim, fontSize = 10.sp, maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 4.dp, bottom = 2.dp))
+                }
+                items(list, key = { it.id }) { s ->
+                    val p = progress[s.id]
+                    val isPlaying = playing == s.id
+                    Row(Modifier.fillMaxWidth().height(44.dp).clip(RoundedCornerShape(8.dp)).background(if (isPlaying) DkColors.Panel2 else DkColors.Panel).clickable { toggle(s) }.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(30.dp).clip(CircleShape).background(DkColors.Panel2), contentAlignment = Alignment.Center) {
+                            if (isPlaying && loading) CircularProgressIndicator(Modifier.size(15.dp), color = DkColors.Yellow, strokeWidth = 2.dp)
+                            else Icon(if (isPlaying) Icons.Default.Stop else Icons.Default.PlayArrow, if (isPlaying) "Stop" else "Listen", tint = DkColors.Yellow, modifier = Modifier.size(18.dp))
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(s.name, color = DkColors.Text, fontSize = 12.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            val sub = listOfNotNull(formatTime(s.durMs), s.artist.takeIf { it.isNotEmpty() }, SoundLibrary.label(s.cat), if (SoundLibrary.localFile(s) != null) "✓ saved" else null)
+                            Text(sub.joinToString(" · "), color = DkColors.TextDim, fontSize = 10.sp, lineHeight = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        if (p != null) Box(Modifier.size(width = 52.dp, height = 40.dp), contentAlignment = Alignment.Center) {
+                            if (p > 0f) CircularProgressIndicator(progress = { p }, modifier = Modifier.size(18.dp), color = DkColors.Yellow, strokeWidth = 2.dp)
+                            else CircularProgressIndicator(Modifier.size(18.dp), color = DkColors.Yellow, strokeWidth = 2.dp)
+                        } else Box(Modifier.height(40.dp).clickable { use(s) }.padding(horizontal = 2.dp), contentAlignment = Alignment.Center) {
+                            Box(Modifier.height(26.dp).clip(RoundedCornerShape(13.dp)).background(DkColors.Yellow).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+                                Text("Use", color = DkColors.Bg, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                            }
+                        }
+                    }
+                }
+                if (list.isEmpty()) item { Text("कुछ नहीं मिला · Nothing found", color = DkColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(16.dp)) }
+            }
+            return@ToolPanel
+        }
         // search
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(DkColors.Panel2).padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.Search, null, tint = DkColors.TextDim, modifier = Modifier.size(18.dp))

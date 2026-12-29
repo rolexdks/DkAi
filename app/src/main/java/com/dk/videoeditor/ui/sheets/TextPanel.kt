@@ -67,8 +67,31 @@ fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
         vm.endLive()
         if (applyToTrack) vm.selectedText()?.let { vm.applyTextStyleToAll(it.style) }
     }
-    Column(Modifier.fillMaxSize().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).padding(horizontal = 14.dp, vertical = 8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    val compact = isCompactWidth()
+    val tabs = listOf(0 to "Aa Font", 1 to "Cinematic", 2 to "Color", 3 to "Style", 6 to "3D / Shadow", 4 to "Animation", 5 to "Alignment")
+    Column(Modifier.fillMaxSize().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).padding(horizontal = if (compact) 6.dp else 14.dp, vertical = if (compact) 2.dp else 8.dp)) {
+        // phone row 1: small switch, small tabs (slide sideways), expand, small Finished
+        if (compact) FixedFont {
+            Row(Modifier.fillMaxWidth().height(MINI_TOUCH), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    MiniSwitch("Apply to track", applyToTrack) { applyToTrack = it; if (it) vm.applyTextStyleToAll(st) }
+                    Spacer(Modifier.width(2.dp))
+                    tabs.forEach { (i, t) -> MiniTab(t, tab == i) { tab = i } }
+                }
+                LocalPanelExpand.current?.let { (expanded, toggle) ->
+                    MiniIconButton(if (expanded) androidx.compose.material.icons.Icons.Default.KeyboardArrowDown else androidx.compose.material.icons.Icons.Default.KeyboardArrowUp,
+                        if (expanded) "छोटा करें" else "पूरा खोलें", onClick = toggle)
+                }
+                Box(Modifier.height(MINI_TOUCH).clickable(onClick = onFinished), contentAlignment = Alignment.Center) {
+                    Box(Modifier.height(30.dp).clip(RoundedCornerShape(15.dp)).background(Color.White).padding(horizontal = 11.dp), contentAlignment = Alignment.Center) {
+                        Text("Finished", color = Color.Black, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+                    }
+                }
+            }
+        } else Row(verticalAlignment = Alignment.CenterVertically) {
             Switch(applyToTrack, { applyToTrack = it; if (it) vm.applyTextStyleToAll(st) },
                 colors = SwitchDefaults.colors(checkedTrackColor = DkColors.Yellow, checkedThumbColor = Color.Black))
             Text("  Apply to track", color = DkColors.Text, fontSize = 13.sp, modifier = Modifier.weight(1f))
@@ -82,7 +105,7 @@ fun TextPanel(vm: EditorViewModel, onFinished: () -> Unit) {
                 Text("Finished", fontWeight = FontWeight.SemiBold)
             }
         }
-        ChipRow { listOf(0 to "Aa Font", 1 to "Cinematic", 2 to "Color", 3 to "Style", 6 to "3D / Shadow", 4 to "Animation", 5 to "Alignment").forEach { (i, t) -> Chip(t, tab == i) { tab = i } } }
+        if (!compact) ChipRow { tabs.forEach { (i, t) -> Chip(t, tab == i) { tab = i } } }
         Box(Modifier.fillMaxWidth().weight(1f)) {
             when (tab) {
                 0 -> FontTab(st.fontId) { set(st.copy(fontId = it)) }
@@ -327,8 +350,20 @@ internal fun FontTab(selected: String, onPick: (String) -> Unit) {
     val list = remember(cat, all, installed) { FontLibrary.inCategory(cat) }
     val bulk by FontLibrary.bulk.collectAsState()
     val missingAll = remember(all, installed) { all.count { !it.bundled && it.id !in installed } }
+    val compact = isCompactWidth()
     Column(Modifier.fillMaxSize()) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        // phone row 2: सभी, हिंदी, सिंपल … (no "डाउनलोड हुए") + "All" download, all one line
+        if (compact) FixedFont {
+            Row(Modifier.fillMaxWidth().height(MINI_TOUCH), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(MINI_GAP), verticalAlignment = Alignment.CenterVertically) {
+                    FontLibrary.categories.filter { it != "Cinematic" && it != "Downloaded" }.forEach { c -> MiniChip(FontLibrary.categoryHindi[c] ?: c, cat == c) { cat = c } }
+                }
+                val b = bulk
+                Spacer(Modifier.width(MINI_GAP))
+                if (b != null) MiniChip("${b.first}/${b.second}", false, icon = androidx.compose.material.icons.Icons.Default.Close) { FontLibrary.cancelDownloadAll() }
+                else if (missingAll > 0) MiniChip("All", false, icon = androidx.compose.material.icons.Icons.Filled.Download) { FontLibrary.startDownloadAll() }
+            }
+        } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             // "Cinematic" is its own tab above: not a second time as a font filter
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState())) {
                 FontLibrary.categories.filter { it != "Cinematic" }.forEach { c -> Chip(FontLibrary.categoryHindi[c] ?: c, cat == c, compact = true) { cat = c } }

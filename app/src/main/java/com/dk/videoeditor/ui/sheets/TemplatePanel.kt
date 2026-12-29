@@ -49,6 +49,11 @@ import com.dk.videoeditor.ui.Chip
 import com.dk.videoeditor.ui.ChipRow
 import com.dk.videoeditor.ui.ToggleRow
 import com.dk.videoeditor.ui.ToolPanel
+import com.dk.videoeditor.ui.MiniSwitch
+import com.dk.videoeditor.ui.MiniChip
+import com.dk.videoeditor.ui.MiniChipRow
+import com.dk.videoeditor.ui.MiniActionRow
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import com.dk.videoeditor.ui.filterPreviewColorFilter
 import com.dk.videoeditor.ui.theme.DkColors
 
@@ -76,21 +81,49 @@ fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
     val current = vm.templateId?.let { TemplateEngine.byId(it) }
     val hasMusic = TemplateEngine.music(vm.project) != null
 
-    ToolPanel("एक टैप टेम्पलेट", onDone, scroll = false) {
+    val compact = isCompactWidth()
+    fun setAutoCut(v: Boolean) { vm.templateOptions = opts.copy(autoCut = v); if (current != null) vm.retuneTemplate(vm.templateOptions) }
+    fun setSound(v: Boolean) { vm.templateOptions = opts.copy(sound = v); if (current != null) vm.retuneTemplate(vm.templateOptions) }
+    val list = remember(cat, cloud) {
+        val all = EDIT_TEMPLATES + cloud
+        if (cat == "सभी") all else all.filter { it.category == cat }
+    }
+
+    ToolPanel(
+        "एक टैप टेम्पलेट", onDone, scroll = false,
+        // phone: row 1 = the two switches (no heading)
+        phoneBar = {
+            MiniSwitch("ऑटो कट", opts.autoCut, ::setAutoCut)
+            MiniSwitch("साउंड इफ़ेक्ट", opts.sound, ::setSound)
+        },
+    ) {
+        if (compact) {
+            // row 2: categories, then the templates right below (title editing scrolls with the grid)
+            MiniChipRow {
+                TEMPLATE_CATEGORIES.forEach { c -> MiniChip(c, cat == c) { cat = c } }
+                cloudCats.forEach { c -> MiniChip(c, cat == c) { cat = c } }
+            }
+            LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.fillMaxWidth().weight(1f)) {
+                if (current != null) item(key = "title", span = { GridItemSpan(maxLineSpan) }) {
+                    TitleRow(current, opts.titleText ?: current.titleText) { vm.retuneTemplate(opts.copy(titleText = it)) }
+                }
+                items(list, key = { it.id }) { t ->
+                    TemplateCard(t, frame, t.id == vm.templateId, clock, renderer) { vm.applyTemplate(t) }
+                }
+            }
+            if (current != null) MiniActionRow("टेम्पलेट हटाएँ", onSecondary = { vm.removeTemplate() }, primary = "ठीक है, रखें", onPrimary = onDone)
+            return@ToolPanel
+        }
         if (current != null) TitleRow(current, opts.titleText ?: current.titleText) { vm.retuneTemplate(opts.copy(titleText = it)) }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { ToggleRow("ऑटो कट (बीट पर)", opts.autoCut) { vm.templateOptions = opts.copy(autoCut = it); if (current != null) vm.retuneTemplate(vm.templateOptions) } }
+            Box(Modifier.weight(1f)) { ToggleRow("ऑटो कट (बीट पर)", opts.autoCut, ::setAutoCut) }
             Spacer(Modifier.width(10.dp))
-            Box(Modifier.weight(1f)) { ToggleRow("साउंड इफ़ेक्ट", opts.sound) { vm.templateOptions = opts.copy(sound = it); if (current != null) vm.retuneTemplate(vm.templateOptions) } }
+            Box(Modifier.weight(1f)) { ToggleRow("साउंड इफ़ेक्ट", opts.sound, ::setSound) }
         }
         ChipRow {
-            TEMPLATE_CATEGORIES.forEach { c -> Chip(c, cat == c, isCompactWidth()) { cat = c } }
+            TEMPLATE_CATEGORIES.forEach { c -> Chip(c, cat == c, false) { cat = c } }
             // Pro Template Factory (downloaded from the DK repo, 500 templates in 10 sections)
-            cloudCats.forEach { c -> Chip(c, cat == c, isCompactWidth()) { cat = c } }
-        }
-        val list = remember(cat, cloud) {
-            val all = EDIT_TEMPLATES + cloud
-            if (cat == "सभी") all else all.filter { it.category == cat }
+            cloudCats.forEach { c -> Chip(c, cat == c, false) { cat = c } }
         }
         Text("${list.size} टेम्पलेट" + if (current != null) "  ·  लगा है: ${current.name}" else "", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(bottom = 4.dp))
         LazyVerticalGrid(GridCells.Adaptive(150.dp), Modifier.fillMaxWidth().weight(1f)) {
