@@ -37,7 +37,7 @@ jobs:
           script: |
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-            adb shell am instrument -w -e dkBase https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/ -e class com.dk.videoeditor.TransitionPlaybackDeviceTest com.dk.videoeditor.test/androidx.test.runner.AndroidJUnitRunner | tee inst.txt
+            adb shell am instrument -w -e dkBase https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/ com.dk.videoeditor.test/androidx.test.runner.AndroidJUnitRunner | tee inst.txt
             adb logcat -d -s DKTEST:I > dktest_log.txt || true
             tail -40 dktest_log.txt
             adb logcat -d -v time > full_log.txt || true
