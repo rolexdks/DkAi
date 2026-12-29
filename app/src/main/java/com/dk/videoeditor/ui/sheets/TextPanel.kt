@@ -28,6 +28,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.asImageBitmap
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.ui.input.pointer.pointerInput
@@ -323,19 +325,38 @@ internal fun FontTab(selected: String, onPick: (String) -> Unit) {
     val status by FontLibrary.status.collectAsState()
     val scope = rememberCoroutineScope()
     val list = remember(cat, all, installed) { FontLibrary.inCategory(cat) }
-    Column {
-        ChipRow { FontLibrary.categories.forEach { c -> Chip(FontLibrary.categoryHindi[c] ?: c, cat == c) { cat = c } } }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                status ?: "${all.size} फ़ॉन्ट · ${installed.size} फ़ोन में · बाकी टैप करते ही इंटरनेट से डाउनलोड होंगे",
-                color = if (status != null) DkColors.Danger else DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 2,
-            )
-            val missing = list.count { it.id !in installed }
-            if (missing > 0 && cat != "All") TextButton(onClick = { scope.launch { FontLibrary.downloadAll(list.map { it.id }) } }) {
-                Text("सब डाउनलोड ($missing)", color = DkColors.Yellow, fontSize = 11.sp)
+    val bulk by FontLibrary.bulk.collectAsState()
+    val missingAll = remember(all, installed) { all.count { !it.bundled && it.id !in installed } }
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            // "Cinematic" is its own tab above: not a second time as a font filter
+            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState())) {
+                FontLibrary.categories.filter { it != "Cinematic" }.forEach { c -> Chip(FontLibrary.categoryHindi[c] ?: c, cat == c, compact = true) { cat = c } }
+            }
+            val b = bulk
+            if (b != null) {
+                Row(
+                    Modifier.padding(start = 4.dp, bottom = 4.dp).clip(RoundedCornerShape(14.dp)).background(DkColors.Panel2)
+                        .clickable { FontLibrary.cancelDownloadAll() }.padding(horizontal = 8.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CircularProgressIndicator(progress = { if (b.second > 0) b.first / b.second.toFloat() else 0f }, modifier = Modifier.size(14.dp), strokeWidth = 2.dp, color = DkColors.Yellow, trackColor = DkColors.Panel3)
+                    Text(" ${b.first}/${b.second}", color = DkColors.Text, fontSize = 11.sp, maxLines = 1)
+                    Icon(androidx.compose.material.icons.Icons.Default.Close, "रोकें", Modifier.padding(start = 3.dp).size(13.dp), tint = DkColors.TextDim)
+                }
+            } else if (missingAll > 0) {
+                Row(
+                    Modifier.padding(start = 4.dp, bottom = 4.dp).clip(RoundedCornerShape(14.dp)).background(DkColors.Panel2)
+                        .clickable { FontLibrary.startDownloadAll() }.padding(horizontal = 9.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(androidx.compose.material.icons.Icons.Filled.Download, "सब डाउनलोड करें", Modifier.size(14.dp), tint = DkColors.Yellow)
+                    Text(" All", color = DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                }
             }
         }
-        LazyVerticalGrid(GridCells.Fixed(3), Modifier.height(190.dp)) {
+        status?.let { Text(it, color = DkColors.Danger, fontSize = 11.sp, maxLines = 1, modifier = Modifier.padding(horizontal = 6.dp)) }
+        LazyVerticalGrid(GridCells.Fixed(3), Modifier.fillMaxWidth().weight(1f)) {
             items(list, key = { it.id }) { f ->
                 val have = f.id in installed
                 val busy = f.id in downloading

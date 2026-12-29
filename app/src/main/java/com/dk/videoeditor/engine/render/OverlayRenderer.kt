@@ -82,8 +82,10 @@ class OverlayRenderer(private val context: Context, val frames: MediaFrameCache)
             OverlayKind.DOODLE -> ItemBounds(w / 2f, h / 2f, w.toFloat(), h.toFloat(), 0f)
             else -> {
                 val aspect = if (o.width > 0 && o.height > 0) o.height.toFloat() / o.width else 1f
+                // a crop keeps the picture's scale: the box shrinks to the part that is kept
+                val cw = (o.crop.right - o.crop.left).coerceIn(0.02f, 1f); val ch = (o.crop.bottom - o.crop.top).coerceIn(0.02f, 1f)
                 val bw = w * tr.scale
-                ItemBounds(tr.x * w, tr.y * h, bw, bw * aspect, tr.rotation)
+                ItemBounds(tr.x * w, tr.y * h, bw * cw, bw * aspect * ch, tr.rotation)
             }
         }
     }
@@ -132,20 +134,59 @@ class OverlayRenderer(private val context: Context, val frames: MediaFrameCache)
                     }
                     else -> null
                 }
-                if (bmp != null) {
-                    val b = overlayBounds(o, t, w, h)
-                    val m = Matrix()
-                    val sx = b.w / bmp.width
-                    val sy = if (o.width > 0) b.h / bmp.height else sx
-                    m.postTranslate(-bmp.width / 2f, -bmp.height / 2f)
-                    m.postScale(if (o.mirror) -sx else sx, sy)
-                    m.postRotate(tr.rotation)
-                    m.postTranslate(b.cx, b.cy)
-                    bmpPaint.alpha = alpha
-                    c.drawBitmap(bmp, m, bmpPaint)
-                }
+                if (bmp != null) drawPicture(c, o, bmp, overlayBounds(o, t, w, h), tr.rotation, alpha)
             }
         }
+    }
+
+    private val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val layerPaint = Paint()
+    private val srcRect = android.graphics.Rect()
+    private val dstRect = RectF()
+
+    /**
+     * Picture overlay: crop first (source rect), then the mask (DST_IN / DST_OUT on a layer), in the overlay's
+     * rotated box. The exporter draws with this same function, so the export matches the preview 1:1.
+     */
+    private fun drawPicture(c: Canvas, o: OverlayItem, bmp: Bitmap, b: ItemBounds, rotation: Float, alpha: Int) {
+        val cr = o.crop
+        val l = (cr.left.coerceIn(0f, 1f) * bmp.width).toInt()
+        val t = (cr.top.coerceIn(0f, 1f) * bmp.height).toInt()
+        val r = (cr.right.coerceIn(0f, 1f) * bmp.width).toInt().coerceAtLeast(l + 1).coerceAtMost(bmp.width)
+        val btm = (cr.bottom.coerceIn(0f, 1f) * bmp.height).toInt().coerceAtLeast(t + 1).coerceAtMost(bmp.height)
+        srcRect.set(l, t, r, btm)
+        val bw = b.w
+        // unknown source size (old projects): keep the picture's own aspect
+        val bh = if (o.width > 0) b.h else bw * srcRect.height() / srcRect.width().coerceAtLeast(1)
+        dstRect.set(-bw / 2f, -bh / 2f, bw / 2f, bh / 2f)
+        val maskPath = OverlayMask.path(o.mask, bw, bh)
+        c.save()
+        c.translate(b.cx, b.cy)
+        c.rotate(rotation)
+        if (maskPath != null) c.saveLayer(dstRect, null)
+        c.save()
+        if (o.mirror) c.scale(-1f, 1f)
+        bmpPaint.alpha = alpha
+        c.drawBitmap(bmp, srcRect, dstRect, bmpPaint)
+        c.restore()
+        if (maskPath != null) {
+            val f = OverlayMask.featherPx(o.mask, bw, bh)
+            val soft = if (f >= 0.5f) BlurMaskFilter(f, BlurMaskFilter.Blur.NORMAL) else null
+            maskPaint.reset(); maskPaint.isAntiAlias = true; maskPaint.color = Color.BLACK; maskPaint.maskFilter = soft
+            if (o.mask.invert) {
+                // cut the shape out of the picture
+                maskPaint.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_OUT)
+                c.drawPath(maskPath, maskPaint)
+            } else {
+                // keep only what the (soft) shape covers: draw the shape on its own layer, merged with DST_IN
+                layerPaint.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+                c.saveLayer(dstRect, layerPaint)
+                c.drawPath(maskPath, maskPaint)
+                c.restore()
+            }
+            c.restore()
+        }
+        c.restore()
     }
 
     private fun doodleBitmap(o: OverlayItem, w: Int, h: Int): Bitmap {

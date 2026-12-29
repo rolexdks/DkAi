@@ -1,5 +1,6 @@
 package com.dk.videoeditor.ui.sheets
 
+import com.dk.videoeditor.ui.isCompactWidth
 import android.graphics.Bitmap
 import android.graphics.Canvas as ACanvas
 import android.graphics.LinearGradient
@@ -82,10 +83,6 @@ fun LutPanel(vm: EditorViewModel, onDone: () -> Unit) {
     }
 
     ToolPanel("सिनेमैटिक कलर ग्रेड (LUT)", onDone, scroll = false) {
-        HindiInfo(
-            "LUT = फ़िल्मों वाला असली कलर ग्रेड। किसी लुक पर टैप करें, पूरा वीडियो उसी रंग में आ जाएगा। " +
-                "हर लुक पहली बार इंटरनेट से आता है (बस 20 KB)। अपने .cube LUT भी डाल सकते हैं।",
-        )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) {
                 ToggleRow("सभी क्लिप पर", toAll) { toAll = it; if (it && clip.lutId != null) vm.applyLut(clip.id, clip.lutId, k, true) }
@@ -108,8 +105,8 @@ fun LutPanel(vm: EditorViewModel, onDone: () -> Unit) {
             )
         }
         ChipRow {
-            Chip("सभी", cat == ALL) { cat = ALL }
-            cats.forEach { c -> Chip(c.name, cat == c.id) { cat = c.id } }
+            Chip("सभी", cat == ALL, isCompactWidth()) { cat = ALL }
+            cats.forEach { c -> Chip(c.name, cat == c.id, isCompactWidth()) { cat = c.id } }
             Chip("मेरे LUT" + if (mine.isNotEmpty()) " (${mine.size})" else "", cat == LutLibrary.MINE) { cat = LutLibrary.MINE }
         }
         val shown = remember(cat, list, mine) {

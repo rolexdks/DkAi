@@ -661,6 +661,10 @@ private fun ContextToolbar(vm: EditorViewModel, pickers: Pickers, open: (Panel) 
                 moveBtn()
                 ToolButton(Icons.Default.LastPage, "Till end") { vm.extendItem(vm.selection, full = false) }
                 ToolButton(Icons.Default.SettingsEthernet, "Full video") { vm.extendItem(vm.selection, full = true) }
+                if (o.kind == OverlayKind.VIDEO || o.kind == OverlayKind.PHOTO || o.kind == OverlayKind.STICKER_IMAGE || o.kind == OverlayKind.CUTOUT_SEQUENCE) {
+                    ToolButton(Icons.Default.Crop, "Crop", active = !o.crop.isFull) { open(Panel.CROP) }
+                    ToolButton(Icons.Default.Gradient, "Mask", active = o.mask.shape != MaskShape.NONE) { open(Panel.MASK) }
+                }
                 ToolButton(Icons.Default.Face, "Face track") { open(Panel.FACE_TRACK) }
                 ToolButton(Icons.Default.ContentCut, "Split") { vm.splitGeneric() }
                 if (o.kind == OverlayKind.CUTOUT_SEQUENCE || o.kind == OverlayKind.STICKER_IMAGE || o.bgFor != null) ToolButton(Icons.Default.Landscape, "बैकग्राउंड") { open(Panel.BACKGROUND) }
@@ -815,7 +819,12 @@ private fun ExportDoneDialog(uri: Uri, onDismiss: () -> Unit) {
 private fun TimeLabel(t: State<Long>, durationMs: Long) {
     // only this text recomposes while playing (and only when the shown tenth of a second changes)
     val shown by remember { derivedStateOf { t.value / 1000 } }
-    Text("${formatTime(shown * 1000)} / ${formatTime(durationMs)}", color = DkColors.Text, fontSize = 13.sp)
+    // one line always: long videos (07:36 / 1:02:10) must not wrap or be clipped behind the panel
+    Text(
+        "${formatTime(shown * 1000)} / ${formatTime(durationMs)}", color = DkColors.Text,
+        fontSize = if (isCompactWidth()) 12.sp else 13.sp, letterSpacing = 0.sp, maxLines = 1, softWrap = false,
+        overflow = androidx.compose.ui.text.style.TextOverflow.Visible,
+    )
 }
 
 

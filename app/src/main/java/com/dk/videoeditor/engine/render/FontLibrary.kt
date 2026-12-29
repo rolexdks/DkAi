@@ -168,6 +168,26 @@ object FontLibrary {
         } finally { _downloading.value = _downloading.value - id }
     }
 
+    private val _bulk = MutableStateFlow<Pair<Int, Int>?>(null)
+    /** "Download all" in the background: (done, total), null when not running. */
+    val bulk: StateFlow<Pair<Int, Int>?> = _bulk
+    private var bulkJob: kotlinx.coroutines.Job? = null
+
+    /** Downloads every font that is not on the phone yet, in the background (keeps going when the panel closes). */
+    fun startDownloadAll() {
+        if (bulkJob?.isActive == true) return
+        val ids = _all.value.filter { !it.bundled && !isInstalled(it.id) }.map { it.id }
+        if (ids.isEmpty()) return
+        val done = java.util.concurrent.atomic.AtomicInteger(0)
+        _bulk.value = 0 to ids.size
+        bulkJob = scope.launch {
+            val sem = Semaphore(4)
+            ids.map { id -> async { sem.withPermit { runCatching { download(id) } }; _bulk.value = done.incrementAndGet() to ids.size } }.awaitAll()
+        }.also { it.invokeOnCompletion { _bulk.value = null } }
+    }
+
+    fun cancelDownloadAll() { bulkJob?.cancel() }
+
     /** Downloads every font in a list (4 at a time). */
     suspend fun downloadAll(ids: List<String>) = coroutineScope {
         val sem = Semaphore(4)

@@ -129,6 +129,18 @@ class EditorScreenshots {
         it.selection = Selection.Clip(it.project.clips[0].id)
         it.updateClip(it.project.clips[0].id) { c -> c.copy(crop = CropRect(0.22f, 0f, 0.54f, 1f)) }
     }
+    private fun overlayVideo(vm: EditorViewModel, crop: CropRect = CropRect(), mask: Mask = Mask()) {
+        val o = OverlayItem(kind = OverlayKind.VIDEO, startMs = 6_000, durationMs = 8_000, uri = "/sdcard/pip.mp4", name = "PIP video",
+            sourceDurationMs = 20_000, width = 1280, height = 720, crop = crop, mask = mask)
+        vm.openForScreenshot(vm.project.copy(overlays = listOf(o)))
+        vm.preview.seekTo(8_000)
+        vm.selection = Selection.Overlay(o.id)
+    }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun overlayToolbar() = shot("new_overlay_toolbar") { overlayVideo(it) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun overlayCrop() = shot("new_overlay_crop", Panel.CROP) { overlayVideo(it, CropRect(0.2f, 0.1f, 0.8f, 0.9f)) }
+    @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun overlayMask() = shot("new_overlay_mask", Panel.MASK) {
+        overlayVideo(it, mask = Mask(shape = MaskShape.STAR, size = 0.8f, feather = 0.15f))
+    }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun portraitAudio() = shot("portrait_audio") { it.selection = Selection.Audio(it.project.audio[0].id) }
 
     private fun styledText(vm: EditorViewModel, preset: String) {

@@ -74,10 +74,10 @@ fun PanelHost(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pick
         Panel.EFFECTS -> EffectsPanel(vm, close)
         Panel.FX_LIBRARY -> EffectLibraryPanel(vm, onBokeh = { vm.addBokeh(); if (vm.selectedEffect() != null) { vm.fxReplaceId = null; setPanel(Panel.FX_EDIT) } }) { vm.fxReplaceId = null; close() }
         Panel.FX_EDIT -> EffectEditPanel(vm, close) { setPanel(Panel.FX_LIBRARY) }
-        Panel.CROP -> CropPanel(vm, close)
+        Panel.CROP -> if (vm.selectedOverlay() != null) OverlayCropPanel(vm, close) else CropPanel(vm, close)
         Panel.TRANSITION -> TransitionPanel(vm, close)
         Panel.TRANSFORM -> TransformPanel(vm, close)
-        Panel.MASK -> MaskPanel(vm, close)
+        Panel.MASK -> if (vm.selectedOverlay() != null) OverlayMaskPanel(vm, close) else MaskPanel(vm, close)
         Panel.OPACITY -> OpacityPanel(vm, close)
         Panel.CLIP_ANIM -> ClipAnimPanel(vm, close)
         Panel.AUTO_MOTION -> AutoMotionPanel(vm, close)
