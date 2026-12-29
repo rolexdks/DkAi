@@ -76,10 +76,6 @@ fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
     val hasMusic = TemplateEngine.music(vm.project) != null
 
     ToolPanel("एक टैप टेम्पलेट", onDone, scroll = false) {
-        HindiInfo(
-            "एक टैप में पूरा एडिट: रंग, हर कट पर ट्रांज़िशन, बीट पर कट, टाइटल, इफ़ेक्ट और साउंड। दूसरा टैप करें तो पहला हट जाता है। " +
-                (if (hasMusic) "गाना मिल गया: कट बीट पर लगेंगे।" else "पहले Audio से गाना जोड़ें, तो कट बीट पर लगेंगे।"),
-        )
         if (current != null) TitleRow(current, opts.titleText ?: current.titleText) { vm.retuneTemplate(opts.copy(titleText = it)) }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { ToggleRow("ऑटो कट (बीट पर)", opts.autoCut) { vm.templateOptions = opts.copy(autoCut = it); if (current != null) vm.retuneTemplate(vm.templateOptions) } }
@@ -87,9 +83,9 @@ fun TemplatePanel(vm: EditorViewModel, onDone: () -> Unit) {
             Box(Modifier.weight(1f)) { ToggleRow("साउंड इफ़ेक्ट", opts.sound) { vm.templateOptions = opts.copy(sound = it); if (current != null) vm.retuneTemplate(vm.templateOptions) } }
         }
         ChipRow {
-            TEMPLATE_CATEGORIES.forEach { c -> Chip(c, cat == c) { cat = c } }
+            TEMPLATE_CATEGORIES.forEach { c -> Chip(c, cat == c, isCompactWidth()) { cat = c } }
             // Pro Template Factory (downloaded from the DK repo, 500 templates in 10 sections)
-            cloudCats.forEach { c -> Chip(c, cat == c) { cat = c } }
+            cloudCats.forEach { c -> Chip(c, cat == c, isCompactWidth()) { cat = c } }
         }
         val list = remember(cat, cloud) {
             val all = EDIT_TEMPLATES + cloud

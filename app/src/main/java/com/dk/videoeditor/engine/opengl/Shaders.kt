@@ -173,12 +173,18 @@ float maskAlpha(vec2 uv) {
     } else if (shape < 4.5) {          // rectangle
         float d = max(abs(p.x), abs(p.y));
         m = 1.0 - smoothstep(r - f, r + f, d);
-    } else {                           // heart
+    } else if (shape < 5.5) {          // heart
         vec2 q = p / max(r, 0.001);
         q.y = -q.y + 0.25;
         float a = q.x * q.x + q.y * q.y - 0.5;
         float hd = a * a * a - q.x * q.x * q.y * q.y * q.y * 0.6;
         m = 1.0 - smoothstep(-f, f, hd);
+    } else {                           // star (5 points)
+        float seg = 1.2566371;         // 2 pi / 5
+        float ang = atan(p.x, p.y);
+        float k = abs(fract(ang / seg + 0.5) - 0.5) * 2.0; // 0 at a point, 1 between points
+        float rs = mix(r, r * 0.45, k);
+        m = 1.0 - smoothstep(rs - f, rs + f, length(p));
     }
     if (uMask2.z > 0.5) m = 1.0 - m;
     return m;

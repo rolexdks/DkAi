@@ -1,6 +1,10 @@
 package com.dk.videoeditor.ui.sheets
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.asComposePath
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
@@ -126,9 +130,16 @@ private fun CropBox(vm: EditorViewModel, c: VideoClip, lock: Float?, onChange: (
     val img by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, c.uri, srcMs) {
         value = vm.thumbs.get(c.uri, srcMs, 480)?.asImageBitmap()
     }
-    val srcW = c.width.coerceAtLeast(1).toFloat()
-    val srcH = c.height.coerceAtLeast(1).toFloat()
-    val crop by rememberUpdatedState(c.crop)
+    CropFrameBox(c.id, img, c.width.coerceAtLeast(1).toFloat(), c.height.coerceAtLeast(1).toFloat(), c.crop, lock, onChange, onEnd)
+}
+
+/** Frame of a picture with a draggable / resizable crop rectangle (main clips and overlays). */
+@Composable
+internal fun CropFrameBox(
+    key: String, img: androidx.compose.ui.graphics.ImageBitmap?, srcW: Float, srcH: Float, cropNow: CropRect, lock: Float?,
+    onChange: (CropRect) -> Unit, onEnd: () -> Unit,
+) {
+    val crop by rememberUpdatedState(cropNow)
     val lockState by rememberUpdatedState(lock)
     val density = androidx.compose.ui.platform.LocalDensity.current
     BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
@@ -139,7 +150,7 @@ private fun CropBox(vm: EditorViewModel, c: VideoClip, lock: Float?, onChange: (
         val bh = bw / ar
         Box(
             Modifier.size(bw, bh).background(Color(0xFF0B0B0C))
-                .pointerInput(c.id) {
+                .pointerInput(key) {
                     var mode = -1 // 0..3 corners (TL,TR,BL,BR), 4 move
                     var cur = crop
                     val hit = with(density) { 28.dp.toPx() }
@@ -400,5 +411,145 @@ fun AutoMotionPanel(vm: EditorViewModel, onDone: () -> Unit) {
         ChipRow { AutoMotion.entries.forEach { m -> Chip(m.label, last == m) { apply(m) } } }
         DkSlider("Strength", strength, 5f..100f, format = { "${it.toInt()}%" }, onChange = { strength = it }, onEnd = { last?.let { apply(it) } })
         ChipRow { Chip("Remove motion", false) { last = null; vm.updateClip(c.id) { it.copy(keyframes = emptyList()) } } }
+    }
+}
+
+
+// ------------------------------------------------------------------ overlay crop & mask
+
+/** Frame of the selected overlay at the playhead (video) or the picture itself (photo / sticker). */
+@Composable
+private fun overlayFrame(vm: EditorViewModel, o: OverlayItem): androidx.compose.ui.graphics.ImageBitmap? {
+    val rel = (vm.playhead - o.startMs).coerceIn(0, o.durationMs)
+    val srcMs = if (o.kind == OverlayKind.VIDEO) {
+        val span = (o.sourceDurationMs - o.trimStartMs).coerceAtLeast(1)
+        (if (o.loop && rel >= span) o.trimStartMs + rel % span else o.trimStartMs + rel) / 500 * 500
+    } else 0L
+    val img by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, o.uri, srcMs, o.kind) {
+        val u = o.uri ?: return@produceState
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                if (o.kind == OverlayKind.VIDEO) vm.thumbs.get(u, srcMs, 480) else vm.frames.photo(u, 720, ChromaKey(), true)
+            }.getOrNull()
+        }?.asImageBitmap()
+    }
+    return img
+}
+
+/** Source size of an overlay (falls back to the loaded frame, then square). */
+private fun overlaySrc(o: OverlayItem, img: androidx.compose.ui.graphics.ImageBitmap?): Pair<Float, Float> = when {
+    o.width > 0 && o.height > 0 -> o.width.toFloat() to o.height.toFloat()
+    img != null -> img.width.toFloat() to img.height.toFloat()
+    else -> 1f to 1f
+}
+
+@Composable
+fun OverlayCropPanel(vm: EditorViewModel, onDone: () -> Unit) {
+    val o = vm.selectedOverlay() ?: run { onDone(); return }
+    val img = overlayFrame(vm, o)
+    val (srcW, srcH) = overlaySrc(o, img)
+    var lock by remember(o.id) { mutableStateOf<Float?>(null) }
+    var preset by remember(o.id) { mutableStateOf(if (o.crop.isFull) "Original" else "Free") }
+    fun set(n: CropRect, live: Boolean = true) = vm.updateOverlay(o.id, live) { it.copy(crop = n) }
+    fun ratio(rw: Float, rh: Float) {
+        val src = srcW / srcH; val target = rw / rh
+        set(if (target < src) { val w = target / src; CropRect((1 - w) / 2, 0f, (1 + w) / 2, 1f) }
+            else { val h = src / target; CropRect(0f, (1 - h) / 2, 1f, (1 + h) / 2) }, false)
+    }
+    val presets = listOf("1:1" to (1f to 1f), "16:9" to (16f to 9f), "9:16" to (9f to 16f), "4:5" to (4f to 5f))
+    ToolPanel("Crop", onDone) {
+        ChipRow {
+            Chip("Free", preset == "Free", isCompactWidth()) { preset = "Free"; lock = null }
+            Chip("Original", preset == "Original", isCompactWidth()) { preset = "Original"; lock = null; set(CropRect(), false) }
+            presets.forEach { (n, r) -> Chip(n, preset == n, isCompactWidth()) { preset = n; lock = r.first / r.second; ratio(r.first, r.second) } }
+        }
+        CropFrameBox(o.id, img, srcW, srcH, o.crop, lock, onChange = { set(it) }, onEnd = { vm.endLive() })
+        Text("Corner kheencho = size, box kheencho = jagah. Crop pehle lagta hai, phir Mask.", color = DkColors.TextDim, fontSize = 11.sp)
+    }
+}
+
+@Composable
+fun OverlayMaskPanel(vm: EditorViewModel, onDone: () -> Unit) {
+    val o = vm.selectedOverlay() ?: run { onDone(); return }
+    val m = o.mask
+    fun set(n: Mask, live: Boolean = true) = vm.updateOverlay(o.id, live) { it.copy(mask = n) }
+    val img = overlayFrame(vm, o)
+    val (srcW0, srcH0) = overlaySrc(o, img)
+    // the mask lives in the cropped box
+    val cw = (o.crop.right - o.crop.left).coerceIn(0.02f, 1f); val ch = (o.crop.bottom - o.crop.top).coerceIn(0.02f, 1f)
+    val boxW = srcW0 * cw; val boxH = srcH0 * ch
+    ToolPanel("Mask", onDone) {
+        ChipRow { MaskShape.entries.forEach { s -> Chip(s.label, m.shape == s, isCompactWidth()) { set(m.copy(shape = s), false) } } }
+        if (m.shape != MaskShape.NONE) {
+            MaskFrameBox(o.id, img, o.crop, boxW, boxH, m, onChange = { set(it) }, onEnd = { vm.endLive() })
+            DkSlider("Feather", m.feather * 100, 0f..100f, onChange = { set(m.copy(feather = it / 100f)) }, onEnd = { vm.endLive() })
+            DkSlider("Size", m.size * 100, 2f..200f, onChange = { set(m.copy(size = it / 100f)) }, onEnd = { vm.endLive() })
+            DkSlider("Rotation", m.rotation, -180f..180f, format = { "${it.toInt()}°" }, onChange = { set(m.copy(rotation = it)) }, onEnd = { vm.endLive() })
+            DkSlider("Position X", m.centerX * 100, 0f..100f, onChange = { set(m.copy(centerX = it / 100f)) }, onEnd = { vm.endLive() })
+            DkSlider("Position Y", m.centerY * 100, 0f..100f, onChange = { set(m.copy(centerY = it / 100f)) }, onEnd = { vm.endLive() })
+            ToggleRow("Invert mask", m.invert) { set(m.copy(invert = it), false) }
+        }
+    }
+}
+
+/** Cropped overlay frame with the mask outline: drag = move, pinch = size, twist = rotate. */
+@Composable
+private fun MaskFrameBox(
+    key: String, img: androidx.compose.ui.graphics.ImageBitmap?, crop: CropRect, boxW: Float, boxH: Float, mask: Mask,
+    onChange: (Mask) -> Unit, onEnd: () -> Unit,
+) {
+    val cur by rememberUpdatedState(mask)
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
+        val conf = androidx.compose.ui.platform.LocalConfiguration.current
+        val maxH = (conf.screenHeightDp * (if (conf.screenWidthDp > conf.screenHeightDp) 0.36f else 0.22f)).dp
+        val ar = (boxW / boxH.coerceAtLeast(1f)).coerceIn(0.2f, 5f)
+        val bw = minOf(maxWidth, maxH * ar)
+        val bh = bw / ar
+        Box(
+            Modifier.size(bw, bh).background(Color(0xFF0B0B0C)).clipToBounds()
+                .pointerInput(key) {
+                    androidx.compose.foundation.gestures.awaitEachGesture {
+                        androidx.compose.foundation.gestures.awaitFirstDown(requireUnconsumed = false)
+                        var moved = false
+                        do {
+                            val ev = awaitPointerEvent()
+                            val pan = androidx.compose.foundation.gestures.calculatePan(ev)
+                            val zoom = androidx.compose.foundation.gestures.calculateZoom(ev)
+                            val rot = androidx.compose.foundation.gestures.calculateRotation(ev)
+                            if (pan != Offset.Zero || zoom != 1f || rot != 0f) {
+                                moved = true
+                                val m = cur
+                                onChange(m.copy(
+                                    centerX = (m.centerX + pan.x / size.width).coerceIn(0f, 1f),
+                                    centerY = (m.centerY + pan.y / size.height).coerceIn(0f, 1f),
+                                    size = (m.size * zoom).coerceIn(0.02f, 2f),
+                                    rotation = (((m.rotation + rot) + 540f) % 360f) - 180f,
+                                ))
+                                ev.changes.forEach { it.consume() }
+                            }
+                        } while (ev.changes.any { it.pressed })
+                        if (moved) onEnd()
+                    }
+                },
+        ) {
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                val W = size.width; val H = size.height
+                img?.let { im ->
+                    val sl = (crop.left * im.width).toInt(); val st = (crop.top * im.height).toInt()
+                    val sw = ((crop.right - crop.left) * im.width).toInt().coerceAtLeast(1)
+                    val sh = ((crop.bottom - crop.top) * im.height).toInt().coerceAtLeast(1)
+                    drawImage(im, androidx.compose.ui.unit.IntOffset(sl, st), androidx.compose.ui.unit.IntSize(sw, sh),
+                        dstSize = androidx.compose.ui.unit.IntSize(W.toInt(), H.toInt()))
+                }
+                val p = com.dk.videoeditor.engine.render.OverlayMask.path(mask, W, H) ?: return@Canvas
+                val path = p.asComposePath()
+                withTransform({ translate(W / 2f, H / 2f) }) {
+                    clipPath(path, if (mask.invert) androidx.compose.ui.graphics.ClipOp.Intersect else androidx.compose.ui.graphics.ClipOp.Difference) {
+                        drawRect(Color.Black.copy(alpha = 0.62f), Offset(-W, -H), Size(W * 2, H * 2))
+                    }
+                    drawPath(path, DkColors.Yellow, style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+                }
+            }
+        }
     }
 }

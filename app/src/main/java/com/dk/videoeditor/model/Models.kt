@@ -97,7 +97,7 @@ data class CropRect(val left: Float = 0f, val top: Float = 0f, val right: Float 
 }
 
 @Serializable
-enum class MaskShape(val label: String) { NONE("None"), LINEAR("Linear"), MIRROR("Mirror"), CIRCLE("Circle"), RECTANGLE("Rectangle"), HEART("Heart") }
+enum class MaskShape(val label: String) { NONE("None"), LINEAR("Split"), MIRROR("Mirror"), CIRCLE("Circle"), RECTANGLE("Rectangle"), HEART("Heart"), STAR("Star") }
 
 @Serializable
 data class Mask(
@@ -444,6 +444,10 @@ data class OverlayItem(
     val bgFor: String? = null,
     /** In / Out / Combo animation (see ClipAnimator). */
     val anim: ClipAnimation = ClipAnimation(),
+    /** Part of the picture that is shown (applied first), normalized to the source frame. */
+    val crop: CropRect = CropRect(),
+    /** Shape cut-out on the cropped picture (applied after the crop), in the overlay's own box. */
+    val mask: Mask = Mask(),
 ) {
     val endMs get() = startMs + durationMs
 }
