@@ -172,10 +172,12 @@ class PreviewController(private val context: Context, private val scope: Corouti
             .setBufferDurationsMs(15_000, 30_000, 250, 400)
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
-        // pre-warming: a secondary video decoder starts the next clip while the current one still plays,
-        // so the decoder does not have to begin (and decode up to the in-point) at the cut itself
+        // NO pre-warming (second decoder): in this Media3 version a seek while it is active (the transition
+        // bridge seeks at every cut) can leave the screen Surface with the disabled secondary renderer, so
+        // the picture froze on the last frame while the position and the sound ran on (fixed upstream only
+        // in 1.11.2). The cut is covered by the bridge from pre-decoded frames instead.
         val renderers = androidx.media3.exoplayer.DefaultRenderersFactory(context)
-            .experimentalSetEnableMediaCodecVideoRendererPrewarming(!prewarmOff && PlaybackPrefs.prewarm(context))
+            .experimentalSetEnableMediaCodecVideoRendererPrewarming(false)
         val exo = ExoPlayer.Builder(context, renderers).setLoadControl(load).build()
         if (!effectsOff) exo.setVideoEffects(listOf(DkCompositorEffect(w, h, FrameParamsProvider { params }) { transitionFrames.peek(it) }))
         exo.addListener(object : Player.Listener {
@@ -194,6 +196,15 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 onDroppedFrames(droppedFrames, elapsedMs)
             }
         })
+        // ground truth for "the picture moves": called for every frame actually released to the screen
+        com.dk.videoeditor.engine.opengl.PreviewFrameClock.videoFramesShown = 0
+        exo.setVideoFrameMetadataListener { _, _, _, _ ->
+            com.dk.videoeditor.engine.opengl.PreviewFrameClock.videoFramesShown++
+            com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastShownAt = android.os.SystemClock.elapsedRealtime()
+        }
+        playerCreatedAt = android.os.SystemClock.elapsedRealtime()
+        com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastVideoFrameAt = playerCreatedAt
+        com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastShownAt = playerCreatedAt
         exo.volume = if (mixReady && !nativeAudio) 0f else nativeVolume()
         _player.value = exo
         itemsKey = emptyList()
@@ -201,6 +212,9 @@ class PreviewController(private val context: Context, private val scope: Corouti
 
     /** A player error happened with the pre-warming decoder on: this session plays without it. */
     private var prewarmOff = false
+    @Volatile private var playerCreatedAt = 0L
+    private var lastPicFix = 0L
+    private var picFixes = 0
 
     private fun applySpeed() {
         val exo = _player.value ?: return
@@ -651,10 +665,28 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             // right after a cut the decoder first decodes up to the clip's start (no picture yet):
                             // give it a moment before the watchdog re-seeks (a re-seek there made it stop again)
                             val posFrozen = now - posSince > (if (nearCut(t)) 1400 else 600)
-                            // picture frozen while the clock (and the dialogue) keeps going
-                            val picFrozen = !effectsOff && clip != null && !clip.isPhoto && now - playStart > 1500 &&
-                                now - com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt > 1200
-                            if (bridgeSince == 0L && (posFrozen || picFrozen)) {
+                            // picture frozen while the player position (and the dialogue) keeps going: frames no longer
+                            // reach the screen. Measured on the player's own frames only (the bridge / still views
+                            // used to refresh the old signal, so this freeze was never noticed).
+                            val fc = com.dk.videoeditor.engine.opengl.PreviewFrameClock
+                            val picAt = when {
+                                fc.videoFramesShown > 0 -> fc.lastShownAt
+                                !effectsOff -> fc.lastVideoFrameAt
+                                else -> now
+                            }
+                            val picFrozen = clip != null && !clip.isPhoto && now - playStart > 1200 && now - bridgeEndAt > 300 &&
+                                now - posSince < 250 && now - maxOf(picAt, playerCreatedAt) > PIC_FROZEN_MS
+                            if (bridgeSince == 0L && picFrozen && !posFrozen && now - lastPicFix > 2500) {
+                                // a seek does not bring the picture back here, a new player does (the bridge covers the gap)
+                                lastPicFix = now; picFixes++
+                                android.util.Log.w("DkPreview", "picture frozen ${now - picAt} ms at $t while the player runs: new player (#$picFixes)")
+                                if (picFixes >= 3 && !effectsOff) {
+                                    effectsOff = true; autoEffectsOff = true
+                                    _problem.value = "Video kept freezing here, so the live effects preview is paused for smooth playback. Export still applies every effect."
+                                }
+                                hardRestart(t)
+                                posSince = now; lastPlayerPos = -1L
+                            } else if (bridgeSince == 0L && posFrozen) {
                                 if (stallStart == 0L) stallStart = now - 600
                                 escalate(now, t)
                             } else if (stallStart != 0L && now - lastFix > 2500) {
@@ -754,6 +786,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
 
     private companion object {
         const val FIXING = "Video was stuck - fixing playback automatically…"
+        /** No new frame on the screen for this long while the player position runs = frozen picture. */
+        const val PIC_FROZEN_MS = 700L
         /** Decoded ahead after each transition cut, on top of the transition's second half. */
         const val BRIDGE_EXTRA_MS = 2600L
         /** Bridge frames: every frame up to here after the cut, every 2nd after it. */

@@ -50,58 +50,94 @@ class TransitionPlaybackDeviceTest {
         val a = VideoClip(uri = f, name = "A", sourceDurationMs = 10_400, width = 720, height = 1280, trimStartMs = 0, trimEndMs = 3_000,
             transition = TransitionType.SLIDE_LEFT, transitionMs = 600)
         val b = VideoClip(uri = f, name = "B", sourceDurationMs = 10_400, width = 720, height = 1280, trimStartMs = 7_000, trimEndMs = 10_400)
+        play("jump", a, b)
+    }
+
+    /** The usual case: one video split in two (B starts where A ends) with a transition on the cut. */
+    @Test fun splitVideoWithTransitionKeepsThePictureMoving() {
+        val f = video().absolutePath
+        val a = VideoClip(uri = f, name = "A", sourceDurationMs = 10_400, width = 720, height = 1280, trimStartMs = 0, trimEndMs = 3_000,
+            transition = TransitionType.FADE, transitionMs = 600)
+        val b = VideoClip(uri = f, name = "B", sourceDurationMs = 10_400, width = 720, height = 1280, trimStartMs = 3_000, trimEndMs = 10_400)
+        play("split", a, b)
+    }
+
+    private fun attach(e: androidx.media3.exoplayer.ExoPlayer, reader: ImageReader) {
+        e.setVideoSurface(reader.surface)
+        // a Surface set directly: the effects pipeline needs the output size
+        for (i in 0 until e.rendererCount) if (e.getRendererType(i) == androidx.media3.common.C.TRACK_TYPE_VIDEO)
+            e.createMessage(e.getRenderer(i)).setType(androidx.media3.exoplayer.Renderer.MSG_SET_VIDEO_OUTPUT_RESOLUTION)
+                .setPayload(androidx.media3.common.util.Size(360, 640)).send()
+    }
+
+    private fun play(name: String, a: VideoClip, b: VideoClip) {
         val p = Project(settings = ExportSettings(aspect = AspectRatio.R9_16), clips = listOf(a, b))
         val cut = p.clipStartMs(1)
 
         val rt = HandlerThread("trplay-surface").apply { start() }
         val reader = ImageReader.newInstance(360, 640, ImageFormat.PRIVATE, 4)
-        reader.setOnImageAvailableListener({ r -> r.acquireLatestImage()?.close() }, Handler(rt.looper))
+        // every frame that really reaches the screen surface (wall time)
+        val shown = java.util.Collections.synchronizedList(ArrayList<Long>())
+        reader.setOnImageAvailableListener({ r -> r.acquireLatestImage()?.let { shown += SystemClock.elapsedRealtime(); it.close() } }, Handler(rt.looper))
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         val pc = main { PreviewController(ctx, scope, 360) }
-        main { pc.update(p); pc.player.value?.setVideoSurface(reader.surface); pc.seekTo(cut - 1_500) }
-        // transition + bridge frames decoded ahead and the player ready (the emulator decodes in software: slow)
+        var attached: androidx.media3.exoplayer.ExoPlayer? = null
+        main { pc.update(p); pc.player.value?.let { attach(it, reader); attached = it }; pc.seekTo(cut - 1_500) }
         val w0 = SystemClock.elapsedRealtime()
         while (SystemClock.elapsedRealtime() - w0 < 40_000) {
             val ready = main { pc.player.value?.playbackState == androidx.media3.common.Player.STATE_READY }
             if (ready && pc.transitionFrames.size() >= 60) break
             SystemClock.sleep(200)
         }
-        log("ready after ${SystemClock.elapsedRealtime() - w0} ms, ${pc.transitionFrames.size()} frames cached")
+        log("$name ready after ${SystemClock.elapsedRealtime() - w0} ms, ${pc.transitionFrames.size()} frames cached")
 
         main { pc.play() }
         val t0 = SystemClock.elapsedRealtime()
         var last = pc.position.value; var lastMove = t0
-        var maxStill = 0L; var maxJump = 0L; var back = 0L; var bridged = 0
+        var maxStill = 0L; var maxJump = 0L; var back = 0L; var bridged = 0; var players = 1
         var maxLag = 0L
+        // when the live video is on screen again after the cut (no bridge drawn)
+        var liveAgainAt = 0L
         val trace = StringBuilder(); var lastSig = ""
-        log("cache before play: ${pc.transitionFrames.size()} frames")
-        while (SystemClock.elapsedRealtime() - t0 < 5_000) {
+        while (SystemClock.elapsedRealtime() - t0 < 5_500) {
             SystemClock.sleep(16)
             val now = SystemClock.elapsedRealtime()
+            val pl = pc.player.value
+            if (pl != null && pl !== attached) { main { attach(pl, reader) }; attached = pl; players++ }
             val pos = pc.position.value
             if (pos >= p.durationMs - 30) break
-            if (pc.bridge.value != null) bridged++
+            val br = pc.bridge.value != null
+            if (br) { bridged++; liveAgainAt = 0L } else if (pos > cut + 100 && liveAgainAt == 0L) liveAgainAt = now
             val st = main { pc.player.value?.let { e -> "s${e.playbackState} p${if (e.isPlaying) 1 else 0} w${if (e.playWhenReady) 1 else 0} i${e.currentMediaItemIndex} @${e.currentPosition}" } ?: "-" }
-            val sig = "b${if (pc.bridge.value != null) 1 else 0} " + st.substringBefore(" @")
-            if (sig != lastSig || (now - t0) % 250 < 17) { trace.append("${now - t0}ms pos=$pos $sig ${st.substringAfter(" @", "")} buf=${pc.buffering.value}\n"); lastSig = sig }
+            val sig = "b${if (br) 1 else 0} " + st.substringBefore(" @")
+            if (sig != lastSig || (now - t0) % 250 < 17) { trace.append("${now - t0}ms pos=$pos $sig ${st.substringAfter(" @", "")} buf=${pc.buffering.value} shown=${shown.size}\n"); lastSig = sig }
             if (pos > last) { maxStill = maxOf(maxStill, now - lastMove); maxJump = maxOf(maxJump, pos - last); lastMove = now }
             else if (pos < last) back = maxOf(back, last - pos)
             last = pos
-            // after the cut + settle time, the live video must be under the clock
             val exo = pc.player.value
-            if (pos > cut + 2_600 && exo != null && pc.bridge.value == null) {
+            if (pos > cut + 2_600 && exo != null && !br) {
                 val vt = main { if (exo.currentMediaItemIndex == 1) cut + exo.currentPosition else -1L }
                 if (vt >= 0) maxLag = maxOf(maxLag, kotlin.math.abs(pos - vt))
             }
         }
+        val tEnd = SystemClock.elapsedRealtime()
         val end = pc.position.value
         main { pc.pause(); pc.release() }
         scope.cancel(); reader.close(); rt.quitSafely()
-        trace.lines().chunked(25).forEach { log("trace\n" + it.joinToString("\n")) }
-        log("cut at $cut ms: played to $end ms in 5 s, longest still ${maxStill} ms, biggest step ${maxJump} ms, step back ${back} ms, bridged ticks $bridged, video vs clock after the cut ${maxLag} ms")
+        // the picture on the surface after the live video took over again: frames must keep coming
+        val after = synchronized(shown) { shown.filter { liveAgainAt > 0 && it >= liveAgainAt + 300 } }
+        var gap = 0L
+        if (after.isNotEmpty()) { var prev = liveAgainAt + 300; for (x in after) { gap = maxOf(gap, x - prev); prev = x }; gap = maxOf(gap, tEnd - prev) }
+        else if (liveAgainAt > 0) gap = tEnd - liveAgainAt - 300
+        val fc = com.dk.videoeditor.engine.opengl.PreviewFrameClock
+        trace.lines().chunked(25).forEach { log("$name trace\n" + it.joinToString("\n")) }
+        log("$name cut at $cut ms: played to $end ms, longest still ${maxStill} ms, biggest step ${maxJump} ms, step back ${back} ms, bridged ticks $bridged, " +
+            "video vs clock ${maxLag} ms, surface frames ${shown.size} (after live again ${after.size}, longest gap ${gap} ms), players $players, shownByListener ${fc.videoFramesShown}")
         assertTrue("timeline stood still for $maxStill ms", maxStill < 400)
         assertTrue("timeline jumped $maxJump ms", maxJump < 400)
         assertTrue("did not get past the cut: $end", end > cut + 1_500)
         assertTrue("timeline went back $back ms", back < 60)
+        assertTrue("live video never came back after the cut", liveAgainAt > 0)
+        assertTrue("picture frozen on screen after the cut: no frame for $gap ms", gap < 700)
     }
 }

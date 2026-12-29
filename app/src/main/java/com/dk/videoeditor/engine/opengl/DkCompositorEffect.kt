@@ -37,7 +37,13 @@ class DkCompositorEffect(
 /** The DK compositor/grading shader. Used by Media3 (playback/export) and by the paused still preview. */
 /** Last time (elapsedRealtime) the GPU pipeline drew a video frame: lets the preview detect a frozen picture. */
 object PreviewFrameClock {
+    /** Any DK GL view drew (player pipeline, paused still, bridge view). */
     @Volatile var lastFrameAt = 0L
+    /** The live video player produced a new frame (only the player: the overlay views never touch this). */
+    @Volatile var lastVideoFrameAt = 0L
+    /** How many frames the player released to the screen (VideoFrameMetadataListener) since its start. */
+    @Volatile var videoFramesShown = 0L
+    @Volatile var lastShownAt = 0L
 }
 
 /**
@@ -734,6 +740,7 @@ class DkCompositorProgram(
     }
 
     override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
+        PreviewFrameClock.lastVideoFrameAt = android.os.SystemClock.elapsedRealtime()
         if (firstPtsUs == Long.MIN_VALUE) firstPtsUs = presentationTimeUs
         val fp = provider.paramsAt((presentationTimeUs - firstPtsUs).coerceAtLeast(0))
         renderer.draw(inputTexId, inW, inH, outW, outH, fp)
