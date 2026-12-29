@@ -218,7 +218,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
 
     private fun applySpeed() {
         val exo = _player.value ?: return
-        val c = project.clips.getOrNull(exo.currentMediaItemIndex) ?: return
+        val c = project.clips.getOrNull(firstClipOf(exo.currentMediaItemIndex)) ?: return
         exo.playbackParameters = PlaybackParameters(c.speed)
         if (nativeAudio) exo.volume = nativeVolume()
     }
@@ -226,7 +226,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private fun nativeVolume(): Float {
         if (!nativeAudio) return 0f
         val exo = _player.value
-        val c = project.clips.getOrNull(exo?.currentMediaItemIndex ?: 0) ?: return 1f
+        val c = project.clips.getOrNull(firstClipOf(exo?.currentMediaItemIndex ?: 0)) ?: return 1f
         return if (!c.hasAudio || c.audioExtracted) 0f else c.volume.coerceIn(0f, 1f)
     }
 
@@ -252,7 +252,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
             rebuildItems(p, pos)
         } else {
             val key = p.clips.map { Triple(it.playUri, it.playClipStartMs(), it.playClipEndMs()) }
-            if (key != itemsKey) {
+            if (key != itemsKey || groupsOf(p) != groups) {
                 // new / replaced clips (e.g. the optimized copy is ready): give the video a fresh chance
                 videoBroken = false; errorCount = 0
                 if (autoEffectsOff) { autoEffectsOff = false; effectsOff = false; createVideoPlayer(p) }
@@ -427,18 +427,82 @@ class PreviewController(private val context: Context, private val scope: Corouti
         return null
     }
 
+    /**
+     * Player items. Clips that simply continue each other in the same file (a video split in two, with or
+     * without a transition on the cut) are ONE player item: at the cut the decoder just keeps going. As
+     * separate items the decoder had to start again from the keyframe before the cut; meanwhile the
+     * player's clock (and the sound) ran on, every new frame was already late and dropped, and the picture
+     * stood on the last frame of the first clip while the sound played on.
+     */
+    private var groups: List<IntRange> = emptyList()
+    private var groupOfClip = IntArray(0)
+
+    private fun continues(a: com.dk.videoeditor.model.VideoClip, b: com.dk.videoeditor.model.VideoClip): Boolean =
+        !a.isPhoto && !b.isPhoto && a.playUri == b.playUri && a.speed == b.speed && a.reversed == b.reversed &&
+            a.volume == b.volume && a.hasAudio == b.hasAudio && a.audioExtracted == b.audioExtracted &&
+            kotlin.math.abs(b.playClipStartMs() - a.playClipEndMs()) <= 2
+
+    private fun buildGroups(p: Project) {
+        val g = groupsOf(p)
+        groups = g
+        groupOfClip = IntArray(p.clips.size).also { a -> g.forEachIndexed { gi, r -> r.forEach { a[it] = gi } } }
+    }
+
+    private fun groupsOf(p: Project): List<IntRange> {
+        val g = ArrayList<IntRange>()
+        var start = 0
+        for (i in 1..p.clips.size) {
+            if (i == p.clips.size || !continues(p.clips[i - 1], p.clips[i])) { g += start until i; start = i }
+        }
+        return if (p.clips.isEmpty()) emptyList() else g
+    }
+
+    /** Player item + position in it for clip [idx] at [rel] ms of timeline inside the clip. */
+    private fun playerTarget(idx: Int, rel: Long): Pair<Int, Long> {
+        val c = project.clips[idx]
+        val gi = groupOfClip.getOrElse(idx) { idx }
+        val first = groups.getOrNull(gi)?.first ?: idx
+        val off = c.playClipStartMs() - project.clips[first].playClipStartMs()
+        return gi to (off + (rel * c.speed).toLong())
+    }
+
+    private fun seekExo(exo: ExoPlayer, idx: Int, rel: Long) {
+        val (item, pos) = playerTarget(idx, rel)
+        exo.seekTo(item, pos)
+    }
+
+    /** First clip of the player item [item]. */
+    private fun firstClipOf(item: Int): Int = groups.getOrNull(item)?.first ?: item
+
+    /** The clip the player is in right now (timeline clip index). */
+    private fun playerClip(exo: ExoPlayer): Int {
+        val r = groups.getOrNull(exo.currentMediaItemIndex) ?: return exo.currentMediaItemIndex.coerceIn(0, maxOf(0, project.clips.lastIndex))
+        val src = project.clips[r.first].playClipStartMs() + exo.currentPosition
+        for (i in r) if (src < project.clips[i].playClipEndMs()) return i
+        return r.last
+    }
+
+    /** Length (player ms) of the player item [item]. */
+    private fun itemLenMs(item: Int): Long {
+        val r = groups.getOrNull(item) ?: return 0L
+        return project.clips[r.last].playClipEndMs() - project.clips[r.first].playClipStartMs()
+    }
+
     private fun rebuildItems(p: Project, posMs: Long) {
         val exo = _player.value ?: return
         itemsKey = p.clips.map { Triple(it.playUri, it.playClipStartMs(), it.playClipEndMs()) }
-        val items = p.clips.map { c ->
+        buildGroups(p)
+        val items = groups.map { r ->
+            val c = p.clips[r.first]
             MediaItem.Builder()
                 .setUri(if (c.playUri.startsWith("/")) Uri.fromFile(File(c.playUri)) else Uri.parse(c.playUri))
-                .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(c.playClipStartMs()).setEndPositionMs(c.playClipEndMs()).build())
+                .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs(c.playClipStartMs()).setEndPositionMs(p.clips[r.last].playClipEndMs()).build())
                 .build()
         }
         if (items.isEmpty()) { exo.clearMediaItems(); return }
         val (idx, rel) = p.clipAt(posMs) ?: (0 to 0L)
-        exo.setMediaItems(items, idx, (rel * p.clips[idx].speed).toLong())
+        val (item, pos) = playerTarget(idx, rel)
+        exo.setMediaItems(items, item, pos)
         exo.prepare()
         applySpeed()
     }
@@ -483,9 +547,10 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private fun timelineFromPlayer(): Long {
         val exo = _player.value ?: return _position.value
         if (project.clips.isEmpty() || exo.mediaItemCount == 0) return _position.value
-        val idx = exo.currentMediaItemIndex.coerceIn(0, project.clips.lastIndex)
+        val idx = playerClip(exo)
         val c = project.clips[idx]
-        return project.clipStartMs(idx) + (exo.currentPosition / c.speed).toLong().coerceIn(0, c.durationMs)
+        val (_, at0) = playerTarget(idx, 0)
+        return project.clipStartMs(idx) + ((exo.currentPosition - at0) / c.speed).toLong().coerceIn(0, c.durationMs)
     }
 
     /**
@@ -593,7 +658,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
                         // the decoder caught up by itself (short hiccup): live video again
                         // (only when it plays the clip the clock is in: a player still counting past the end of
                         // the previous clip reads as "at the cut" and would pull the clock back every frame)
-                        bridgeTarget < 0 && exo.isPlaying && now - posSince < 60 && exo.currentMediaItemIndex == project.clipAt(clockT)?.first &&
+                        bridgeTarget < 0 && exo.isPlaying && now - posSince < 60 && playerClip(exo) == project.clipAt(clockT)?.first &&
                             pPos >= clockT - BRIDGE_CATCH_UP_MS -> {
                             t = maxOf(pPos, clockT - BRIDGE_CATCH_UP_MS); endBridge()
                         }
@@ -605,7 +670,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             val landed = timelineFromPlayer()
                             val want = project.clipAt(bridgeTarget)
                             val clipEnd = want?.let { project.clipStartMs(it.first) + project.clips[it.first].durationMs } ?: 0L
-                            if (want == null || exo.currentMediaItemIndex != want.first || landed < bridgeTarget - 60 ||
+                            if (want == null || playerClip(exo) != want.first || landed < bridgeTarget - 60 ||
                                 landed - clockT > BRIDGE_SYNC_MAX_MS || landed > clipEnd - 150) {
                                 // no keyframe close enough ahead: the exact seek it is
                                 seekAhead(now, clockT, exactOnly = true)
@@ -654,8 +719,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             // the clip (its clock runs on while nothing is shown) and the timeline stood still at
                             // the cut. That is a stall too: bridge it right away.
                             val pIdx = exo.currentMediaItemIndex
-                            val pastEnd = pIdx in 0 until project.clips.lastIndex &&
-                                exo.currentPosition / project.clips[pIdx].speed - project.clips[pIdx].durationMs > PAST_END_MS
+                            val pastEnd = pIdx in 0 until groups.lastIndex &&
+                                (exo.currentPosition - itemLenMs(pIdx)) / project.clips[firstClipOf(pIdx)].speed > PAST_END_MS
                             if (raw != lastPlayerPos && !pastEnd) { lastPlayerPos = raw; posSince = now }
                             if ((pastEnd || now - posSince > BRIDGE_FROZEN_MS) && tryBridge(now, clockT + dt)) {
                                 // decoder holds the position at the cut while "playing"
@@ -744,7 +809,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val (idx, rel) = project.clipAt(timelineMs.coerceIn(0, maxOf(0, project.videoDurationMs - 1))) ?: return
         runCatching {
             exo.setSeekParameters(if (sync) SeekParameters.NEXT_SYNC else SeekParameters.EXACT)
-            exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
+            seekExo(exo, idx, rel)
         }
     }
 
@@ -764,7 +829,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
             if (exo.playbackState == Player.STATE_IDLE) exo.prepare()
             // fast = jump to the nearest keyframe (no long decode from far away)
             exo.setSeekParameters(if (fast) SeekParameters.CLOSEST_SYNC else SeekParameters.EXACT)
-            exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
+            seekExo(exo, idx, rel)
             applySpeed()
             exo.play()
         }
@@ -954,7 +1019,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val at = project.clipAt(t)
         if (exo != null && at != null && exo.mediaItemCount > 0) {
             val (idx, rel) = at
-            exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
+            seekExo(exo, idx, rel)
         }
         updateParams()
     }
@@ -975,7 +1040,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val at = project.clipAt(t)
         if (exo != null && at != null && exo.mediaItemCount > 0) {
             val (idx, rel) = at
-            exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
+            seekExo(exo, idx, rel)
             applySpeed()
         }
         if (mixReady && !nativeAudio) audioPlayer.seekTo(t)
