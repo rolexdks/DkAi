@@ -447,7 +447,7 @@ private fun QualityPill(vm: EditorViewModel) {
             modifier = Modifier.clip(RoundedCornerShape(10.dp)).border(1.dp, DkColors.Panel3, RoundedCornerShape(10.dp)).background(DkColors.Panel2)
                 .clickable { open = true }.padding(horizontal = 7.dp, vertical = 4.dp),
         )
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = DkColors.Panel) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.background(DkColors.Panel)) {
             Text("प्रीव्यू क्वालिटी (एक्सपोर्ट पर असर नहीं)", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
             com.dk.videoeditor.model.PreviewQuality.entries.forEach { o ->
                 DropdownMenuItem(
