@@ -70,8 +70,10 @@ class EditorScreenshots {
 
     private fun shot(
         name: String, panel: Panel = Panel.NONE, textTab: Int = 0, tap: String? = null, cat: String? = null,
-        lut: String? = null, lutCat: String? = null, waitAsync: Boolean = false, filter: String? = null, filterCat: String? = null, hold: String? = null, setup: (EditorViewModel) -> Unit = {},
+        lut: String? = null, lutCat: String? = null, waitAsync: Boolean = false, filter: String? = null, filterCat: String? = null, hold: String? = null,
+        fontScale: Float = 1f, setup: (EditorViewModel) -> Unit = {},
     ) {
+        org.robolectric.RuntimeEnvironment.setFontScale(fontScale)
         com.dk.videoeditor.engine.lut.LutLibrary.localMirror = java.io.File("../luts").absoluteFile
         val vm = vm()
         setup(vm)
@@ -202,6 +204,21 @@ class EditorScreenshots {
         vm.templateId = id
         vm.preview.seekTo(1_200)
     }
+    // ---- compact phone tool panels (360 x 800 dp), normal and large phone font
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneTemplates() = shot("p360_templates", Panel.TEMPLATES) { templated(it, "c_blockbuster") }
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneLut() = shot("p360_lut", Panel.LUT, lut = "cine_teal_orange", lutCat = "cine", waitAsync = true) { graded(it, "cine_teal_orange") }
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneText() = shot("p360_text", Panel.TEXT, 0) { styledText(it, "Action") }
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneSfx() = shot("p360_sfx", Panel.SFX, waitAsync = true)
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneEffects() = shot("p360_effects", Panel.FX_LIBRARY)
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneTemplatesBig() = shot("p360big_templates", Panel.TEMPLATES, fontScale = 1.3f) { templated(it, "c_blockbuster") }
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneLutBig() = shot("p360big_lut", Panel.LUT, lut = "cine_teal_orange", lutCat = "cine", waitAsync = true, fontScale = 1.3f) { graded(it, "cine_teal_orange") }
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneTextBig() = shot("p360big_text", Panel.TEXT, 0, fontScale = 1.3f) { styledText(it, "Action") }
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneSfxBig() = shot("p360big_sfx", Panel.SFX, waitAsync = true, fontScale = 1.3f)
+    @Config(qualifiers = "w360dp-h800dp-port-xxhdpi") @Test fun phoneEffectsBig() = shot("p360big_effects", Panel.FX_LIBRARY, fontScale = 1.3f)
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun tabletTemplates() = shot("tab_templates", Panel.TEMPLATES) { templated(it, "c_blockbuster") }
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun tabletLut() = shot("tab_lut", Panel.LUT, lut = "cine_teal_orange", lutCat = "cine", waitAsync = true) { graded(it, "cine_teal_orange") }
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun tabletText() = shot("tab_text", Panel.TEXT, 0) { styledText(it, "Action") }
+    @Config(qualifiers = "w800dp-h1280dp-port-xhdpi") @Test fun tabletSfx() = shot("tab_sfx", Panel.SFX, waitAsync = true)
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates() = shot("new_templates", Panel.TEMPLATES) { templated(it, "c_blockbuster") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplatesWedding() = shot("new_templates_wedding", Panel.TEMPLATES, tap = "शादी / प्यार") { templated(it, "w_royal") }
     @Config(qualifiers = "w393dp-h852dp-port-xxhdpi") @Test fun shotTemplates3d() = shot("new_templates_3d", Panel.TEMPLATES, cat = "3D") { templated(it, "d_cube") }
