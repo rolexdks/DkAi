@@ -102,5 +102,6 @@ class TransitionPlaybackDeviceTest {
         assertTrue("timeline stood still for $maxStill ms", maxStill < 400)
         assertTrue("timeline jumped $maxJump ms", maxJump < 400)
         assertTrue("did not get past the cut: $end", end > cut + 1_500)
+        assertTrue("timeline went back $back ms", back < 60)
     }
 }

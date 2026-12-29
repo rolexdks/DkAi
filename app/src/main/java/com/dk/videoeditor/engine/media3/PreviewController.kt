@@ -541,7 +541,10 @@ class PreviewController(private val context: Context, private val scope: Corouti
                     t = clockT
                     when {
                         // the decoder caught up by itself (short hiccup): live video again
-                        bridgeTarget < 0 && exo.isPlaying && now - posSince < 60 && pPos >= clockT - BRIDGE_CATCH_UP_MS -> {
+                        // (only when it plays the clip the clock is in: a player still counting past the end of
+                        // the previous clip reads as "at the cut" and would pull the clock back every frame)
+                        bridgeTarget < 0 && exo.isPlaying && now - posSince < 60 && exo.currentMediaItemIndex == project.clipAt(clockT)?.first &&
+                            pPos >= clockT - BRIDGE_CATCH_UP_MS -> {
                             t = maxOf(pPos, clockT - BRIDGE_CATCH_UP_MS); endBridge()
                         }
                         // still stuck / behind after a short grace: send the video ahead and wait for the clock there
