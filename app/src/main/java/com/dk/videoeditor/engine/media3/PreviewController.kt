@@ -144,7 +144,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
         if (now - lastTune < 4000) return
         if (userQuality) {
             lastTune = now
-            if (shortEdge > 360) _audioStatus.value = "Frames are dropping at ${shortEdge}p - choose a lower Preview quality for smoother playback"
+            if (shortEdge > 144) _audioStatus.value = "Frames are dropping at ${shortEdge}p - choose a lower Preview quality for smoother playback"
             scope.launch { delay(4000); if (_audioStatus.value?.startsWith("Frames are dropping") == true) _audioStatus.value = null }
             return
         }
@@ -271,9 +271,9 @@ class PreviewController(private val context: Context, private val scope: Corouti
             val tries = HashMap<String, Int>()
             while (isActive) {
                 try {
-                    val want = transitionFrames.affordable(nearTransitionFrames(project, _position.value).filter { (tries[it.key] ?: 0) < 2 })
+                    val want = transitionFrames.affordable((liveBridgeFrames() + nearTransitionFrames(project, _position.value)).distinctBy { it.key }.filter { (tries[it.key] ?: 0) < 2 })
                     val next = want.firstOrNull { !transitionFrames.has(it) }
-                    if (next == null) { delay(250); continue }
+                    if (next == null) { delay(if (liveBridgeUntil >= 0) 30 else 250); continue }
                     // every missing frame of this file around [next] in one sequential decode pass, the end
                     // frames included (the in-point of B + its head + the bridge after it, or the tail of A).
                     // One exact grab per end frame first was slow: decoding from the keyframe for each one
@@ -304,6 +304,30 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 }
             }
         }
+    }
+
+    /** While a cut is bridged: decode the clip's frames up to here (timeline ms), -1 = not bridging. */
+    @Volatile private var liveBridgeUntil = -1L
+
+    /** Frames from the clock to [liveBridgeUntil] while bridging (the bridge keeps going until the video takes over). */
+    private fun liveBridgeFrames(): List<FrameRef> {
+        val until = liveBridgeUntil
+        if (until < 0) return emptyList()
+        val p = project
+        val t = _position.value
+        val (idx, rel) = p.clipAt(t) ?: return emptyList()
+        val c = p.clips[idx]
+        if (c.isPhoto) return emptyList()
+        val end = minOf(until - p.clipStartMs(idx), c.durationMs - 1)
+        val out = ArrayList<FrameRef>()
+        // on the bridge grid (fine near the cut, every 2nd frame after) so the bridge finds them
+        var r = 0L
+        val step2 = FrameParams.TR_STEP_MS * 2
+        while (r <= end) {
+            if (r >= rel - FrameParams.TR_STEP_MS) out += clipFrameRef(p, idx, r)
+            r += if (r < BRIDGE_FINE_MS) FrameParams.TR_STEP_MS else step2
+        }
+        return out
     }
 
     /** The video player waits (paused) ahead of the clock while a cut is bridged. */
@@ -381,7 +405,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private fun bridgeBitmap(t: Long): android.graphics.Bitmap? {
         val (idx, rel) = project.clipAt(t) ?: return null
         var r = rel
-        while (r >= 0) {
+        // never an old frame: a picture that stands still while the sound runs on looks like a freeze
+        while (r >= 0 && r >= rel - BRIDGE_STALE_MS) {
             transitionFrames.peek(clipFrameRef(project, idx, r))?.takeIf { !it.isRecycled }?.let { return it }
             r -= FrameParams.TR_STEP_MS
         }
@@ -474,11 +499,15 @@ class PreviewController(private val context: Context, private val scope: Corouti
             // clock itself never works: the seek takes as long as the stall, so the video was behind again,
             // froze and then jumped.
             var bridgeSince = 0L; var bridgeTarget = -1L; var bridgeSeekAt = 0L; var bridgeEndAt = 0L
+            // the player was sent to the next keyframe (fast seek, no decoding from the previous one);
+            // where it landed is only known once it is ready
+            var syncSeek = false
             var seekLead = 900L
             fun endBridge(resume: Boolean = true) {
                 if (_bridge.value != null) _bridge.value = null
                 if (bridgeSince != 0L) bridgeEndAt = android.os.SystemClock.elapsedRealtime()
-                bridgeSince = 0L; bridgeTarget = -1L; bridgeHold = false
+                bridgeSince = 0L; bridgeTarget = -1L; bridgeHold = false; syncSeek = false; liveBridgeUntil = -1L
+                runCatching { _player.value?.setSeekParameters(SeekParameters.EXACT) }
                 if (resume) _player.value?.let { if (!it.playWhenReady) it.play() }
             }
             /** The decoder is not showing frame [t] yet: keep the clock going and draw the cut ourselves. */
@@ -487,17 +516,24 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 if (bridgeSince != 0L && now - bridgeSince > BRIDGE_MAX_MS) return false
                 val bmp = bridgeBitmap(t) ?: return false
                 if (bridgeSince == 0L) bridgeSince = now
+                // ask for the next frames in chunks (each decode pass starts at a keyframe: few long passes, not many short ones)
+                if (liveBridgeUntil < t + LIVE_BRIDGE_AHEAD_MS) liveBridgeUntil = maxOf(t + LIVE_BRIDGE_CHUNK_MS, bridgeTarget + 200)
                 _bridge.value = BridgeFrame(bmp, params, t)
                 return true
             }
             /** Sends the (paused) player [seekLead] ahead of the clock [clockT]. */
-            fun seekAhead(now: Long, clockT: Long) {
+            fun seekAhead(now: Long, clockT: Long, exactOnly: Boolean = false) {
                 val exo = _player.value ?: return
                 val (idx, rel) = project.clipAt(clockT) ?: return
                 val room = project.clips[idx].durationMs - rel - 80
                 val lead = seekLead.coerceAtMost(maxOf(0L, room))
                 bridgeTarget = clockT + lead; bridgeSeekAt = now; bridgeHold = true
-                runCatching { exo.pause(); seekPlayerTo(bridgeTarget) }
+                // first try: the next keyframe after the target. It is ready almost at once (an exact seek in
+                // the middle of a long GOP decodes seconds of video first, the cut stood still meanwhile);
+                // the bridge keeps drawing decoded frames until the clock gets there.
+                syncSeek = !exactOnly
+                liveBridgeUntil = maxOf(liveBridgeUntil, bridgeTarget + 200)
+                runCatching { exo.pause(); seekPlayerTo(bridgeTarget, sync = syncSeek) }
             }
             com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = last
             fun escalate(now: Long, t: Long) {
@@ -548,14 +584,30 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             t = maxOf(pPos, clockT - BRIDGE_CATCH_UP_MS); endBridge()
                         }
                         // still stuck / behind after a short grace: send the video ahead and wait for the clock there
-                        bridgeTarget < 0 && now - bridgeSince > BRIDGE_GRACE_MS -> { seekAhead(now, clockT); tryBridge(now, t) }
+                        bridgeTarget < 0 && now - bridgeSince > BRIDGE_GRACE_MS -> { seekAhead(now, clockT); if (!tryBridge(now, t)) { t = _position.value; run = false } }
+                        // keyframe seek done: wait for the clock at the frame where the player really is
+                        bridgeTarget >= 0 && syncSeek && now - bridgeSeekAt > 30 && exo.playbackState == Player.STATE_READY -> {
+                            syncSeek = false
+                            val landed = timelineFromPlayer()
+                            val want = project.clipAt(bridgeTarget)
+                            val clipEnd = want?.let { project.clipStartMs(it.first) + project.clips[it.first].durationMs } ?: 0L
+                            if (want == null || exo.currentMediaItemIndex != want.first || landed < bridgeTarget - 60 ||
+                                landed - clockT > BRIDGE_SYNC_MAX_MS || landed > clipEnd - 150) {
+                                // no keyframe close enough ahead: the exact seek it is
+                                seekAhead(now, clockT, exactOnly = true)
+                            } else {
+                                bridgeTarget = landed
+                                liveBridgeUntil = maxOf(liveBridgeUntil, landed + 200)
+                            }
+                            if (!tryBridge(now, t)) { t = _position.value; run = false; _buffering.value = true }
+                        }
                         // the video is ready at the target and the clock got there: start it exactly in step
-                        bridgeTarget >= 0 && now - bridgeSeekAt > 30 && exo.playbackState == Player.STATE_READY && clockT >= bridgeTarget - 8 -> {
+                        bridgeTarget >= 0 && !syncSeek && now - bridgeSeekAt > 30 && exo.playbackState == Player.STATE_READY && clockT >= bridgeTarget - 8 -> {
                             val took = now - bridgeSeekAt
-                            seekLead = (took * 5 / 4 + 120).coerceIn(BRIDGE_MIN_LEAD_MS, BRIDGE_MAX_LEAD_MS)
                             if (clockT - bridgeTarget > 250) {
                                 // the seek took longer than planned: once more, further ahead
-                                seekAhead(now, clockT); tryBridge(now, t)
+                                seekLead = (took * 5 / 4 + 120).coerceIn(BRIDGE_MIN_LEAD_MS, BRIDGE_MAX_LEAD_MS)
+                                seekAhead(now, clockT, exactOnly = true); if (!tryBridge(now, t)) { t = _position.value; run = false }
                             } else {
                                 t = bridgeTarget
                                 endBridge()
@@ -564,9 +616,16 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             }
                         }
                         else -> if (!tryBridge(now, t)) {
-                            // no frames left to draw (or bridging too long): normal stall handling takes over
-                            t = if (bridgeTarget >= 0) bridgeTarget.coerceAtMost(clockT) else pPos.coerceAtMost(clockT)
-                            endBridge(); stallStart = now
+                            if (bridgeTarget >= 0 && now - bridgeSince <= BRIDGE_MAX_MS) {
+                                // the frame for this moment is not decoded yet: wait right here. Picture, cursor and
+                                // sound stay together (before, the last frame stood still while sound ran on).
+                                t = _position.value; run = false
+                                _buffering.value = true
+                            } else {
+                                // bridging too long: normal stall handling takes over
+                                t = if (bridgeTarget >= 0) bridgeTarget.coerceAtMost(clockT) else pPos.coerceAtMost(clockT)
+                                endBridge(); stallStart = now
+                            }
                         }
                     }
                 } else if (inVideo && exo != null) {
@@ -648,11 +707,11 @@ class PreviewController(private val context: Context, private val scope: Corouti
     }
 
     /** Seeks the video player (only) to timeline [timelineMs], exact frame. */
-    private fun seekPlayerTo(timelineMs: Long) {
+    private fun seekPlayerTo(timelineMs: Long, sync: Boolean = false) {
         val exo = _player.value ?: return
         val (idx, rel) = project.clipAt(timelineMs.coerceIn(0, maxOf(0, project.videoDurationMs - 1))) ?: return
         runCatching {
-            exo.setSeekParameters(SeekParameters.EXACT)
+            exo.setSeekParameters(if (sync) SeekParameters.NEXT_SYNC else SeekParameters.EXACT)
             exo.seekTo(idx, (rel * project.clips[idx].speed).toLong())
         }
     }
@@ -707,7 +766,14 @@ class PreviewController(private val context: Context, private val scope: Corouti
         /** Frames of one file this close together are decoded in one pass. */
         const val RUN_SPAN_MS = 6_000L
         /** Longest the cut is drawn from decoded frames before the normal stall handling takes over. */
-        const val BRIDGE_MAX_MS = 5000L
+        const val BRIDGE_MAX_MS = 9000L
+        /** Decoded ahead of the clock while bridging. */
+        const val LIVE_BRIDGE_AHEAD_MS = 900L
+        const val LIVE_BRIDGE_CHUNK_MS = 3200L
+        /** Keyframe seek: the next keyframe may be at most this far ahead of the clock. */
+        const val BRIDGE_SYNC_MAX_MS = 5000L
+        /** The bridge never shows a frame older than this (it waits for the right one instead). */
+        const val BRIDGE_STALE_MS = 200L
         /** Player position that has not moved for this long at a cut counts as a stall. */
         const val BRIDGE_FROZEN_MS = 120L
         /** The live video may take over when it is at most this far behind the clock. */
