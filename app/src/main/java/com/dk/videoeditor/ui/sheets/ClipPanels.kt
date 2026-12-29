@@ -1,6 +1,11 @@
 package com.dk.videoeditor.ui.sheets
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateRotation
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -509,13 +514,13 @@ private fun MaskFrameBox(
             Modifier.size(bw, bh).background(Color(0xFF0B0B0C)).clipToBounds()
                 .pointerInput(key) {
                     androidx.compose.foundation.gestures.awaitEachGesture {
-                        androidx.compose.foundation.gestures.awaitFirstDown(requireUnconsumed = false)
+                        awaitFirstDown(requireUnconsumed = false)
                         var moved = false
                         do {
                             val ev = awaitPointerEvent()
-                            val pan = androidx.compose.foundation.gestures.calculatePan(ev)
-                            val zoom = androidx.compose.foundation.gestures.calculateZoom(ev)
-                            val rot = androidx.compose.foundation.gestures.calculateRotation(ev)
+                            val pan = calculatePan(ev)
+                            val zoom = calculateZoom(ev)
+                            val rot = calculateRotation(ev)
                             if (pan != Offset.Zero || zoom != 1f || rot != 0f) {
                                 moved = true
                                 val m = cur

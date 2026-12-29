@@ -1,5 +1,6 @@
 package com.dk.videoeditor.ui.sheets
 
+import com.dk.videoeditor.ui.isCompactWidth
 import android.graphics.Bitmap
 import android.graphics.Canvas as ACanvas
 import android.graphics.LinearGradient

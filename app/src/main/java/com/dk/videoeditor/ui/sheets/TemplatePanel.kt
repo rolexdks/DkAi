@@ -1,5 +1,6 @@
 package com.dk.videoeditor.ui.sheets
 
+import com.dk.videoeditor.ui.isCompactWidth
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
