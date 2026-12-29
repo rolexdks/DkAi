@@ -504,6 +504,7 @@ private fun MaskFrameBox(
     onChange: (Mask) -> Unit, onEnd: () -> Unit,
 ) {
     val cur by rememberUpdatedState(mask)
+    val shown = img ?: com.dk.videoeditor.ui.canvas.LocalPreviewPlaceholder.current
     BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
         val conf = androidx.compose.ui.platform.LocalConfiguration.current
         val maxH = (conf.screenHeightDp * (if (conf.screenWidthDp > conf.screenHeightDp) 0.36f else 0.22f)).dp
@@ -540,7 +541,7 @@ private fun MaskFrameBox(
         ) {
             androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
                 val W = size.width; val H = size.height
-                img?.let { im ->
+                shown?.let { im ->
                     val sl = (crop.left * im.width).toInt(); val st = (crop.top * im.height).toInt()
                     val sw = ((crop.right - crop.left) * im.width).toInt().coerceAtLeast(1)
                     val sh = ((crop.bottom - crop.top) * im.height).toInt().coerceAtLeast(1)
