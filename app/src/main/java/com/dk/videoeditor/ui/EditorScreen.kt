@@ -212,22 +212,29 @@ fun EditorScreen(vm: EditorViewModel, initialPanel: Panel = Panel.NONE) {
                 preview(Modifier.weight(1f).fillMaxWidth())
                 ControlsBar(vm, Modifier.height(52.dp), onCompare, onFullscreen = { fullscreen = false }, fullscreenOn = true)
             }
-            // TABLET LANDSCAPE: top 7% · middle 50% (side panel 30% | preview + controls 70%) · bottom 43% timeline
+            // TABLET LANDSCAPE: top 7% · preview + controls (height locked at 50%) · timeline toolbar + timeline,
+            // tool bar at the very bottom. A tool opens as a side panel on the left, from below the top bar down to
+            // just above the tool bar (it never covers the timeline or shrinks the preview). The tools are only in
+            // the bottom tool bar, the side panel has no second row of tool tabs.
             landscape && tablet -> Column(Modifier.fillMaxSize()) {
                 TopBar(vm, h * 0.07f, onNext = { showSettings = true })
-                Row(Modifier.fillMaxWidth().height(h * 0.50f)) {
-                    SidePanel(vm, panel, { panel = it }, pickers, Modifier.weight(0.30f).fillMaxHeight()) { panelContent(Modifier.fillMaxSize(), false) }
-                    Column(Modifier.weight(0.70f).fillMaxHeight()) {
-                        preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp))
-                        ControlsBar(vm, Modifier.height(48.dp), onCompare, onFullscreen = { fullscreen = true })
+                Row(Modifier.fillMaxWidth().weight(1f)) {
+                    if (panelOpen) {
+                        Box(Modifier.weight(0.30f).fillMaxHeight().padding(start = 6.dp, end = 2.dp, bottom = 4.dp).clip(RoundedCornerShape(12.dp))) {
+                            panelContent(Modifier.fillMaxSize(), false)
+                        }
+                    }
+                    Column(Modifier.weight(if (panelOpen) 0.70f else 1f).fillMaxHeight()) {
+                        Column(Modifier.fillMaxWidth().height(h * 0.50f)) {
+                            preview(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp))
+                            ControlsBar(vm, Modifier.height(48.dp), onCompare, onFullscreen = { fullscreen = true })
+                        }
+                        val zoom = remember { mutableFloatStateOf(64f * 2f) }
+                        TimelineToolbar(vm, zoom)
+                        timeline(Modifier.weight(1f), zoom)
                     }
                 }
-                Column(Modifier.fillMaxWidth().height(h * 0.43f)) {
-                    val zoom = remember { mutableFloatStateOf(64f * 2f) }
-                    TimelineToolbar(vm, zoom)
-                    timeline(Modifier.weight(1f), zoom)
-                    toolbar()
-                }
+                toolbar()
             }
             // PHONE LANDSCAPE + tool open: video on the left, the full tool panel on the right.
             landscape && panelOpen && panel != Panel.SLIP -> Column(Modifier.fillMaxSize()) {
@@ -455,67 +462,6 @@ private fun FitFillPill(vm: EditorViewModel) {
 }
 
 /** Tablet landscape: always-visible side panel with tabs (never covers the preview or the timeline). */
-@Composable
-private fun SidePanel(vm: EditorViewModel, panel: Panel, setPanel: (Panel) -> Unit, pickers: Pickers, modifier: Modifier, content: @Composable () -> Unit) {
-    val tabs = listOf(
-        Triple("Media", Icons.Default.PermMedia, Panel.NONE),
-        Triple("Effects", Icons.Default.AutoAwesome, Panel.FX_LIBRARY),
-        Triple("Transitions", Icons.Default.Animation, Panel.TRANSITION),
-        Triple("Filters", Icons.Default.Filter, Panel.FILTERS),
-        Triple("Adjust", Icons.Default.Tune, Panel.ADJUST),
-    )
-    Column(modifier.padding(start = 6.dp, end = 2.dp).clip(RoundedCornerShape(12.dp)).background(DkColors.Panel)) {
-        // five equal tabs (icon over label): all of them always visible, nothing scrolls away
-        Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            tabs.forEach { (label, icon, target) ->
-                val on = panel == target
-                Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (on) DkColors.Yellow else DkColors.Panel2)
-                        .clickable { if (target == Panel.TRANSITION && vm.transitionCut < 0) vm.transitionCut = 0; setPanel(target) }
-                        .padding(vertical = 5.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Icon(icon, null, tint = if (on) Color.Black else DkColors.TextDim, modifier = Modifier.size(16.dp))
-                    Text(label, color = if (on) Color.Black else DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
-                }
-            }
-        }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            if (panel == Panel.NONE) MediaTab(vm, pickers) else content()
-        }
-    }
-}
-
-@Composable
-private fun MediaTab(vm: EditorViewModel, pickers: Pickers) {
-    val items = listOf(
-        Triple("Video / Photo", Icons.Default.VideoLibrary, pickers.media),
-        Triple("Overlay", Icons.Default.PictureInPicture, pickers.overlay),
-        Triple("Music", Icons.Default.MusicNote, pickers.audio),
-        Triple("Sound FX", Icons.Default.GraphicEq, pickers.sfx),
-        Triple("Sticker", Icons.Default.EmojiEmotions, pickers.sticker),
-        Triple("Audio from video", Icons.Default.Movie, pickers.videoForAudio),
-    )
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(8.dp)) {
-        Text("${vm.project.clips.size} clips · ${formatTime(vm.project.durationMs)}", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(start = 2.dp, bottom = 6.dp))
-        items.chunked(2).forEach { row ->
-            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                row.forEach { (label, icon, action) ->
-                    Column(
-                        Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2).clickable { runCatching { action() } }.padding(vertical = 10.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Icon(icon, null, tint = DkColors.Yellow, modifier = Modifier.size(20.dp))
-                        Text(label, color = DkColors.Text, fontSize = 11.sp, maxLines = 1)
-                    }
-                }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            }
-        }
-    }
-}
-
-/** Tablet landscape timeline toolbar: Split, Delete and a zoom slider. */
 @Composable
 private fun TimelineToolbar(vm: EditorViewModel, zoom: MutableFloatState) {
     Row(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {

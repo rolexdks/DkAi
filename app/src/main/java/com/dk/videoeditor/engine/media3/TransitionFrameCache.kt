@@ -15,6 +15,9 @@ import com.dk.videoeditor.engine.opengl.FrameRef
  */
 class TransitionFrameCache(context: Context, private val maxEdge: Int, private val seqEdge: Int = maxEdge, private val budgetBytes: Long = 96L shl 20) {
     private val source = StillFrameSource(context, maxEdge)
+    private val seqDecoder = SequentialFrameDecoder(context)
+    /** Files the one-pass decoder could not read (they use the per-frame grabber). */
+    private val seqFailed = HashSet<String>()
     private val map = LinkedHashMap<String, Bitmap>(64, 0.75f, true)
     private var bytes = 0L
 
@@ -24,22 +27,46 @@ class TransitionFrameCache(context: Context, private val maxEdge: Int, private v
     fun load(ref: FrameRef): Bitmap? {
         peek(ref)?.let { return it }
         val f = runCatching { source.grab(ref.uri, ref.srcMs, 0, ref.width, ref.height, if (ref.seq) seqEdge else maxEdge) }.getOrNull() ?: return null
-        synchronized(this) {
-            map.put(ref.key, f.bitmap)?.let { bytes -= it.allocationByteCount }
-            bytes += f.bitmap.allocationByteCount
-            // old bitmaps are left to the GC (a GL thread may still be uploading one)
-            while (bytes > budgetBytes && map.size > 1) {
-                val k = map.keys.first()
-                map.remove(k)?.let { bytes -= it.allocationByteCount }
-            }
-        }
+        put(ref, f.bitmap)
         return f.bitmap
+    }
+
+    @Synchronized private fun put(ref: FrameRef, bmp: Bitmap) {
+        map.put(ref.key, bmp)?.let { if (it !== bmp) bytes -= it.allocationByteCount }
+        bytes += bmp.allocationByteCount
+        // old bitmaps are left to the GC (a GL thread may still be uploading one)
+        while (bytes > budgetBytes && map.size > 1) {
+            val k = map.keys.first()
+            map.remove(k)?.let { bytes -= it.allocationByteCount }
+        }
+    }
+
+    /**
+     * Decodes all [refs] of one file in a single sequential pass (fast: one seek, no per-frame
+     * keyframe decode). Falls back to the per-frame grabber when the file can't be read this way.
+     * @return true when every ref is in the cache afterwards.
+     */
+    fun loadRun(refs: List<FrameRef>, cancelled: () -> Boolean = { false }): Boolean {
+        val todo = refs.filter { !has(it) }.distinctBy { it.key }.sortedBy { it.srcMs }
+        if (todo.isEmpty()) return true
+        val uri = todo[0].uri
+        val failed = synchronized(this) { uri in seqFailed }
+        if (!failed && todo.all { it.uri == uri }) {
+            val got = runCatching {
+                seqDecoder.decode(uri, LongArray(todo.size) { todo[it].srcMs }, seqEdge, cancelled) { i, bmp -> put(todo[i], bmp) }
+            }.getOrDefault(0)
+            if (got > 0) return got == todo.size
+            if (!cancelled()) synchronized(this) { seqFailed += uri }
+        }
+        for (r in todo) { if (cancelled()) return false; load(r) }
+        return todo.all { has(it) }
     }
 
     fun prefetch(refs: List<FrameRef>) { refs.distinctBy { it.key }.forEach { load(it) } }
 
     fun release() {
         source.release()
+        seqDecoder.release()
         synchronized(this) { map.clear(); bytes = 0 }
     }
 }
