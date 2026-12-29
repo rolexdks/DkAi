@@ -1,0 +1,53 @@
+--------- beginning of kernel
+--------- beginning of main
+--------- beginning of system
+12-29 02:01:35.045  3076  3931 I DKTEST  : merge case=instagram-like h264+aac choices=[720p · HD|mp4|[dash-v, dash-a]|conv=false, ऑडियो M4A|m4a|[dash-a]|conv=false]
+12-29 02:01:35.960  3076  3931 I DKTEST  : merge case=instagram-like h264+aac 915 ms state=DONE err=null uri=content://media/external_primary/video/media/16
+12-29 02:01:35.972  3076  3931 I DKTEST  : merge case=instagram-like h264+aac result container=mp4 video=video/avc audio=audio/mp4a-latm dur=6013 ms size=664370
+12-29 02:01:35.990  3076  3931 I DKTEST  : merge case=instagram-like h264+aac gallery mime=video/mp4 name=instagram-like h264+aac (720p).mp4 taken=1798509695000
+12-29 02:01:35.995  3076  3931 I DKTEST  : merge case=youtube-4k-like vp9+opus choices=[360p · SD|mp4|[313, 251]|conv=true, ऑडियो Opus|webm|[251]|conv=false]
+12-29 02:02:06.058  3076  3931 I DKTEST  : merge case=youtube-4k-like vp9+opus 30063 ms state=DONE err=null uri=content://media/external_primary/video/media/19
+12-29 02:02:06.067  3076  3931 I DKTEST  : merge case=youtube-4k-like vp9+opus result container=mp4 video=video/avc audio=audio/mp4a-latm dur=6001 ms size=842987
+12-29 02:02:06.069  3076  3931 I DKTEST  : merge case=youtube-4k-like vp9+opus gallery mime=video/mp4 name=youtube-4k-like vp9+opus (360p).mp4 taken=1798509725000
+12-29 02:02:06.073  3076  3931 I DKTEST  : ytdlp engine=true err=null ver=2026.12.12 abi=x86_64
+12-29 02:02:06.371  3076  3931 I DKTEST  : yt-dlp --version exit=0 out=2026.12.12 cold=298 ms err=
+12-29 02:02:06.372  3076  3931 I DKTEST  : warm(compile) 1 ms
+12-29 02:02:06.525  3076  3931 I DKTEST  : yt-dlp --version warm=153 ms exit=0
+12-29 02:02:12.638  3076  3931 I DKTEST  : youtube info ok=false 6113 ms formats=null err=[login]यह वीडियो सिर्फ़ लॉगिन करने पर दिखता है (18+ / सबके लिए नहीं / प्राइवेट)। एक बार DK में लॉगिन करें, फिर सीधे डाउनलोड होगा।
+12-29 02:02:14.089  3076  3931 I DKTEST  : direct info 1451 ms
+12-29 02:02:14.090  3076  3931 I DKTEST  : formats=1 choices=[बेस्ट क्वालिटी]
+12-29 02:02:16.093  3076  3931 I DKTEST  : download 2004 ms state=DONE err=null uri=content://media/external_primary/video/media/20
+12-29 02:02:17.095  3076  3931 I DKTEST  : player state=3 src=content://media/external_primary/video/media/20 finishing=false
+12-29 02:02:18.242  3076  3931 I DKTEST  : player state=3 src=https://raw.githubusercontent.com/rolexdks/DkAi/664f7b96de38 finishing=false
+12-29 02:02:21.545  3076  3931 I DKTEST  : transition types=182
+12-29 02:17:30.154  3076  3931 I DKTEST  : showcase export 908609 ms result=720×1280 size=35708872
+12-29 02:19:53.310  3076  3931 I DKTEST  : template c_blockbuster export 142165 ms size=6769699
+12-29 02:19:53.744  3076  3931 I DKTEST  : raw frame 720x1280
+12-29 02:21:05.565  3076  3931 I DKTEST  : downloaded effects=557 luts=57
+12-29 02:21:07.535  3076  3931 I DKTEST  : original lapVar=0.001413 detail=0.0435
+12-29 02:29:15.340  3076  3931 I DKTEST  : auto grade: exp=34.0 con=-11.0 bl=-37.0 wh=-22.0 hi=-45.0 temp=-11.0 tint=-10.0 sat=5.0 -> रोशनी बढ़ाई, चमक वाले हिस्से बचाए, व्हाइट बैलेंस ठीक किया, रंग गहरे किए, काला गहरा किया
+12-29 02:29:15.535  3076  3931 I DKTEST  : AUDIT total=850 no_effect=63 blurry=37 compile_fail=0 broken=[]
+12-29 02:29:15.535  3076  3931 I DKTEST  : dead=[effect:shake_zoom, effect:blur_flash_hit, effect:glitch_flash, effect:halation, effect:paparazzi_flash, effect:outer_glow, effect:glitter, effect:pop_in, effect:fairy_dust, effect:lightning, effect:rain_light, effect:floating_dust, effect:confetti, effect:spill_suppress, effect:body_glow, effect:body_aura_fire, effect:body_aura_blue, effect:body_aura_gold, effect:body_lightning, effect:body_hearts, effect:body_sparkle, effect:body_rim_light, effect:body_stars_around, effect:body_energy_charge, effect:body_outline_white, effect:body_outline_neon, effect:body_outline_rainbow, effect:body_outline_double, effect:body_outline_pulse, effect:body_outline_dashed, effect:body_sticker, effect:body_shadow_clone, effect:body_afterimage, effect:body_drop_shadow, effect:body_trio, effect:body_ghost, effect:body_hologram, effect:body_gold, effect:body_shake_me, effect:body_cartoon, effect:body_outline_comic, effect:body_outline_fire, effect:body_outline_ice, effect:body_outline_glitch, effect:body_outline_gold, effect:body_mirror_clone, effect:body_rainbow_trail, effect:body_freeze_ghost, effect:body_silhouette, effect:body_pop_art, effect:body_sketch_me, effect:body_invisible, effect:body_chrome, effect:body_color_shift, effect:body_petals, effect:body_bridal_glow, effect:body_gold_dust, effect:body_clone_five, effect:body_delay_echo, effect:body_face_mosaic, adjust:whites, adjust:noise_reduction, adjust:hsl]
+12-29 02:29:15.535  3076  3931 I DKTEST  : blurry=[effect:beat_pulse(0.51), effect:live_photo(0.08), effect:dslr_portrait(0.56), effect:rack_focus(0.21), effect:focus_in(0.27), effect:focus_out(0.27), effect:focus_pull_lr(0.56), effect:macro_focus(0.39), effect:depth_bottom(0.44), effect:radial_slices(0.16), effect:fluted_glass(0.36), effect:glass_tiles(0.33), effect:moving_focus(0.25), effect:cracked_screen(0.56), effect:thermal_vision(0.21), effect:thunder_strike(0.47), effect:swing(0.37), effect:bounce(0.41), effect:heartbeat(0.49), effect:drunk(0.37), effect:wobble(0.58), effect:jitter(0.50), effect:binoculars(0.39), effect:bulge(0.34), effect:jelly(0.58), effect:spherize(0.25), effect:double_vision(0.46), effect:fire_edge(0.23), effect:frame_neon(0.26), effect:frame_heart(0.30), effect:body_wings(0.55), effect:body_dslr(0.26), effect:body_dslr_bw(0.17), effect:body_focus_pull(0.26), effect:ph_parallax(0.43), effect:ph_breathe(0.42), effect:ph_drop_in(0.52)]
+12-29 02:29:17.671  3076  3931 I DKTEST  : transitions=182 compile_fail=[]
+12-29 02:30:38.694  3076  3931 I DKTEST  : transition render crash=[] dead=[]
+12-29 02:30:41.569  3076  3931 I DKTEST  : bg blur: diff=0.0508 opacity0 diff=0.0000 bodyOnly-noMask diff=0.0000
+12-29 02:30:43.038  3076  3931 I DKTEST  : engine=true err=null
+12-29 02:30:43.256  3076  3931 I DKTEST  : mean=0.22473578657945836 centre=1.0 corner=-5.9604645E-8 abi=x86_64
+12-29 02:30:44.560  3076 13296 I DKTEST  : SOUND play file:///data/user/0/com.dk.videoeditor/cache/test_av.mp4 ready=true pos=618ms videoRenderers=0 err=null
+12-29 02:30:44.595  3076 13297 I DKTEST  : SOUND play file:///data/user/0/com.dk.videoeditor/cache/test_av.mp4 ready=true pos=774ms videoRenderers=0 err=null
+12-29 02:30:44.652  3076 13295 I DKTEST  : SOUND play file:///data/user/0/com.dk.videoeditor/cache/test_av.mp4 ready=true pos=670ms videoRenderers=0 err=null
+12-29 02:30:44.664  3076 13298 I DKTEST  : SOUND play file:///data/user/0/com.dk.videoeditor/cache/test_av.mp4 ready=true pos=739ms videoRenderers=0 err=null
+12-29 02:30:44.674  3076  3931 I DKTEST  : SOUND catalog sfx=296 music=223 sfxCats=18 musicCats=12
+12-29 02:30:44.984  3076  3931 I DKTEST  : SOUND download dk_banana_slip -> dk_banana_slip.m4a 20616 bytes in 309ms
+12-29 02:30:44.987  3076  3931 I DKTEST  : SOUND   duration 1373ms (catalog 1350)
+12-29 02:30:46.519  3076  3931 I DKTEST  : SOUND play /data/user/0/com.dk.videoeditor/files/sounds/sfx/dk_banana_slip.m4a ready=true pos=1329ms videoRenderers=0 err=null
+12-29 02:30:47.292  3076  3931 I DKTEST  : SOUND download cm_ba_dum_bum_real_drums -> cm_ba_dum_bum_real_drums.ogg 245703 bytes in 773ms
+12-29 02:30:47.302  3076  3931 I DKTEST  : SOUND   duration 16000ms (catalog 16000)
+12-29 02:30:48.869  3076  3931 I DKTEST  : SOUND play /data/user/0/com.dk.videoeditor/files/sounds/sfx/cm_ba_dum_bum_real_drums.ogg ready=true pos=1359ms videoRenderers=0 err=null
+12-29 02:31:00.614  3076  3931 I DKTEST  : SOUND download fpd_misc_magical_transition -> fpd_misc_magical_transition.mp3 621108 bytes in 11745ms
+12-29 02:31:00.617  3076  3931 I DKTEST  : SOUND   duration 30850ms (catalog 30850)
+12-29 02:31:02.142  3076  3931 I DKTEST  : SOUND play /data/user/0/com.dk.videoeditor/files/sounds/music/fpd_misc_magical_transition.mp3 ready=true pos=1342ms videoRenderers=0 err=null
+12-29 02:31:02.882  3076  3931 I DKTEST  : SOUND play https://raw.githubusercontent.com/rolexdks/DkAi/664f7b96de38cdefbe12f806ace66cdec1598914/sounds/sfx/dk_airhorn.m4a ready=true pos=420ms videoRenderers=0 err=null
+12-29 02:31:04.979  3076  3931 I DKTEST  : TRFRAMES cache run of 40 frames: 2096 ms
+12-29 02:31:17.897  3076  3931 I DKTEST  : TRFRAMES one-pass 1336 ms, exact 11556 ms, mean diff 2.4, max 5.5, flipped 47.8

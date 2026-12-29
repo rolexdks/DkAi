@@ -39,6 +39,7 @@ enum class ExportFormat(val label: String, val mime: String, val ext: String) { 
 
 class ThumbViewModel(app: Application) : AndroidViewModel(app) {
     private val ctx = app.applicationContext
+    private val safeScope = com.dk.videoeditor.crash.safeScope(viewModelScope, app.applicationContext)
     val renderer = ThumbRenderer(ctx)
     private val store = ThumbStore(ctx)
 
@@ -71,15 +72,15 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
     fun toast(s: String) { _toast.tryEmit(s) }
 
     init {
-        renderer.onReady = { viewModelScope.launch(Dispatchers.Main) { tick++ } }
+        renderer.onReady = { safeScope.launch(Dispatchers.Main) { tick++ } }
         // a font finished downloading -> redraw with the real font
-        viewModelScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) tick++ } }
+        safeScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) tick++ } }
         refresh()
     }
 
     val selected: ThumbLayer? get() = project.layers.firstOrNull { it.id == selectedId }
 
-    fun refresh() { viewModelScope.launch(Dispatchers.IO) { val l = store.list(); withContext(Dispatchers.Main) { saved = l } } }
+    fun refresh() { safeScope.launch(Dispatchers.IO) { val l = store.list(); withContext(Dispatchers.Main) { saved = l } } }
 
     // ------------------------------------------------------------------ projects
 
@@ -148,13 +149,13 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun save() {
         saveJob?.cancel()
-        saveJob = viewModelScope.launch { delay(900); saveNow() }
+        saveJob = safeScope.launch { delay(900); saveNow() }
     }
 
     fun saveNow() {
         val p = project
         if (!open && p.layers.isEmpty()) return
-        viewModelScope.launch(Dispatchers.IO) {
+        safeScope.launch(Dispatchers.IO) {
             runCatching { store.save(p) }
             runCatching { store.savePreview(p.id, renderer.render(p, 480)) }
         }
@@ -180,7 +181,7 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         val uri = l.uri ?: return
         if (busy != null) return
         busy = "Opening photo…"
-        viewModelScope.launch {
+        safeScope.launch {
             try {
                 val src = withContext(Dispatchers.IO) { renderer.loadSource(uri, l.videoMs, 1600) } ?: run { toast("Cannot read the photo"); return@launch }
                 val init: Bitmap? = withContext(Dispatchers.IO) {
@@ -202,7 +203,7 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
     fun saveManualMask(mask: Bitmap) {
         val id = selectedId ?: return
         maskEditor = null
-        viewModelScope.launch {
+        safeScope.launch {
             val f = withContext(Dispatchers.IO) {
                 val dir = File(ctx.filesDir, "thumb_masks").apply { mkdirs() }
                 File(dir, "${id}_${System.currentTimeMillis()}.png").also { out -> FileOutputStream(out).use { mask.compress(Bitmap.CompressFormat.PNG, 100, it) } }
@@ -223,7 +224,7 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         val uri = l.uri ?: return
         if (autoGrading) return
         autoGrading = true
-        viewModelScope.launch {
+        safeScope.launch {
             val g = try {
                 withContext(Dispatchers.Default) {
                     val px = if (l.videoMs >= 0) com.dk.videoeditor.engine.opengl.AutoGrade.sampleVideo(ctx, uri, l.videoMs, l.videoMs + 1, 1)
@@ -292,7 +293,7 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Gallery picture: a copy is kept in "मेरे बैकग्राउंड" for next time. */
     fun setBackgroundFromGallery(uri: android.net.Uri) {
-        viewModelScope.launch {
+        safeScope.launch {
             val f = com.dk.videoeditor.engine.backgrounds.BackgroundLibrary.importUpload(getApplication(), uri)
             setBackgroundPhoto(f?.uri?.toString() ?: uri.toString())
         }
@@ -412,7 +413,7 @@ class ThumbViewModel(app: Application) : AndroidViewModel(app) {
         val p = project
         val sc = scale.coerceIn(1, maxExportScale(p))
         val ow = p.w * sc; val oh = p.h * sc
-        viewModelScope.launch {
+        safeScope.launch {
             busy = "Rendering ${ow}×${oh}…"
             try {
                 renderer.prepareExport(p, sc.toFloat())

@@ -1,0 +1,851 @@
+kind,id,name,diff,detail_ratio,lap_ratio,status
+filter,hd_hdr_natural,"HDR नैचुरल",0.0915,1.467,0.796,OK
+filter,hd_hdr_vivid,"HDR वाइवड",0.0710,1.534,1.024,OK
+filter,hd_hdr_drama,"HDR ड्रामा",0.0523,1.668,1.037,OK
+filter,hd_hdr10,"HDR10 लुक",0.0670,1.464,1.005,OK
+filter,hd_hdr_sky,"HDR आसमान",0.0641,1.066,0.553,OK
+filter,hd_hdr_bright,"ब्राइट HDR",0.0980,1.090,0.883,OK
+filter,hd_hdr_night,"नाइट HDR",0.1088,0.983,0.682,OK
+filter,hd_4k_crisp,"4K क्रिस्प",0.0700,2.840,3.666,OK
+filter,hd_4k_ultra,"4K अल्ट्रा क्लियर",0.0612,3.202,4.058,OK
+filter,hd_8k_detail,"8K डिटेल",0.0459,3.380,4.134,OK
+filter,hd_uhd_colour,"UHD कलर",0.0523,1.837,2.163,OK
+filter,hd_cinema_4k,"सिनेमा 4K",0.0573,2.053,2.401,OK
+filter,hd_nature_4k,"नेचर 4K",0.0648,2.203,1.330,OK
+filter,hd_skin,"HD स्किन",0.0582,1.672,1.452,OK
+filter,hd_food,"फ़ूड HD",0.0520,2.279,2.267,OK
+filter,hd_mobile_fix,"मोबाइल वीडियो फ़िक्स",0.0493,1.965,1.568,OK
+filter,hd_dehaze,"धुंध हटाएँ",0.0776,1.558,2.046,OK
+filter,hd_bw_hdr,"B&W HDR",0.0490,1.611,1.450,OK
+filter,subtle,"हल्का",0.0476,1.071,1.273,OK
+filter,light,"लाइट",0.0688,1.114,0.967,OK
+filter,fresh,"फ्रेश",0.0303,1.107,1.087,OK
+filter,lively,"लाइवली",0.0496,1.069,1.266,OK
+filter,crisp,"क्रिस्प",0.0777,2.455,3.228,OK
+filter,warm,"गर्म",0.0526,1.012,0.983,OK
+filter,cool,"ठंडा",0.0496,0.999,0.985,OK
+filter,cinema,"सिनेमा",0.0651,1.209,1.294,OK
+filter,teal_orange,"टील ऑरेंज",0.0726,1.097,0.978,OK
+filter,vintage,"विंटेज",0.0512,1.008,0.666,OK
+filter,retro,"रेट्रो",0.0714,1.007,0.626,OK
+filter,bw,"ब्लैक-व्हाइट",0.0626,1.070,1.264,OK
+filter,noir,"न्वार",0.1219,1.306,1.590,OK
+filter,moody,"मूडी",0.0714,0.969,0.700,OK
+filter,golden,"गोल्डन आवर",0.0410,1.111,1.105,OK
+filter,pastel,"पेस्टल",0.1064,1.005,0.487,OK
+filter,vivid,"वाइवड",0.0619,1.169,1.400,OK
+filter,dramatic,"ड्रामेटिक",0.0807,1.161,1.319,OK
+filter,film,"फ़िल्म",0.0281,1.094,0.861,OK
+filter,cine_blockbuster,"ब्लॉकबस्टर",0.0770,1.294,1.466,OK
+filter,cine_matrix,"मैट्रिक्स ग्रीन",0.0693,1.194,1.306,OK
+filter,cine_dune,"डेज़र्ट एपिक",0.0454,1.117,1.098,OK
+filter,cine_nolan,"डार्क नाइट",0.0881,1.179,1.412,OK
+filter,cine_wes,"पेस्टल मूवी",0.0676,1.078,0.636,OK
+filter,cine_blade,"नियॉन फ्यूचर",0.0864,1.173,1.327,OK
+filter,cine_amber,"एम्बर नाइट",0.0658,1.058,1.151,OK
+filter,cine_bleach,"ब्लीच बायपास",0.0959,1.643,2.212,OK
+filter,cine_epic,"एपिक",0.0621,1.065,1.124,OK
+filter,cine_arctic,"आर्कटिक",0.0702,1.115,1.271,OK
+filter,cine_thriller,"थ्रिलर",0.0867,1.125,1.101,OK
+filter,cine_hollywood,"हॉलीवुड",0.0639,1.234,1.404,OK
+filter,cine_scope,"सिनेस्कोप",0.0702,1.225,1.187,OK
+filter,cine_war,"वॉर फ़िल्म",0.0719,1.180,1.336,OK
+filter,cine_romance,"रोमांटिक मूवी",0.0453,1.101,0.771,OK
+filter,cine_scifi,"साइ-फ़ाई",0.0595,1.154,1.387,OK
+filter,to_1,"टील ऑरेंज 2",0.0474,1.164,1.194,OK
+filter,to_2,"टील ऑरेंज 3",0.0548,1.161,1.254,OK
+filter,to_3,"टील ऑरेंज 4",0.0582,1.186,1.201,OK
+filter,to_4,"टील ऑरेंज 5",0.0660,1.224,1.448,OK
+filter,por_glow,"ग्लो स्किन",0.0645,1.144,1.072,OK
+filter,por_clear,"क्लियर फेस",0.0532,1.194,1.207,OK
+filter,por_peach,"पीच",0.0472,1.061,0.789,OK
+filter,por_rosy,"गुलाबी",0.0341,1.097,1.225,OK
+filter,por_studio,"स्टूडियो",0.0454,1.012,1.116,OK
+filter,por_soft,"सॉफ्ट पोर्ट्रेट",0.0914,1.009,0.607,OK
+filter,por_bronze,"ब्रॉन्ज़",0.0480,1.097,1.202,OK
+filter,por_fair,"फेयर",0.0793,1.249,1.226,OK
+filter,por_model,"मॉडल",0.0915,1.080,1.263,OK
+filter,por_natural,"नेचुरल",0.0115,1.099,1.155,OK
+filter,por_selfie,"सेल्फ़ी",0.0267,1.109,1.218,OK
+filter,por_dusk,"शाम पोर्ट्रेट",0.0437,1.014,0.920,OK
+filter,nat_green,"हरियाली",0.0164,1.031,0.996,OK
+filter,nat_forest,"जंगल",0.0654,1.237,1.284,OK
+filter,nat_sky,"नीला आसमान",0.0114,1.143,0.918,OK
+filter,nat_sunset,"सूर्यास्त",0.0638,1.109,0.966,OK
+filter,nat_sunrise,"सूर्योदय",0.0345,1.020,1.109,OK
+filter,nat_ocean,"समुद्र",0.0539,1.237,1.456,OK
+filter,nat_autumn,"पतझड़",0.0539,1.138,1.033,OK
+filter,nat_spring,"बसंत",0.0297,1.089,1.135,OK
+filter,nat_mountain,"पहाड़",0.0290,1.069,1.089,OK
+filter,nat_mist,"धुंध",0.0760,1.053,0.609,OK
+filter,nat_hdr,"HDR लैंडस्केप",0.0894,1.514,0.825,OK
+filter,nat_lush,"लश",0.0509,1.122,1.225,OK
+filter,nat_desert,"रेगिस्तान",0.0455,1.078,1.031,OK
+filter,nat_snow,"बर्फ़",0.0288,1.089,1.223,OK
+filter,nat_tropical,"ट्रॉपिकल",0.0437,1.057,1.212,OK
+filter,film_kodak,"कोडक गोल्ड",0.0306,1.131,1.050,OK
+filter,film_portra,"पोर्ट्रा 400",0.0616,1.055,0.758,OK
+filter,film_fuji,"फूजी",0.0739,1.105,0.796,OK
+filter,film_velvia,"वेल्विया",0.0595,1.167,1.388,OK
+filter,film_ektar,"एक्टार",0.0531,1.122,1.315,OK
+filter,film_cine,"सिने फ़िल्म",0.0467,1.187,1.063,OK
+filter,film_polaroid,"पोलरॉइड",0.0619,1.008,0.609,OK
+filter,film_70s,"70 का दशक",0.0374,1.019,0.658,OK
+filter,film_80s,"80 का दशक",0.0761,1.043,0.892,OK
+filter,film_90s,"90 का दशक",0.0258,1.089,0.842,OK
+filter,film_sepia,"सीपिया",0.0364,1.017,0.835,OK
+filter,film_faded,"फ़ेडेड",0.0686,1.004,0.556,OK
+filter,film_old,"पुरानी फ़ोटो",0.0440,1.003,0.655,OK
+filter,film_lomo,"लोमो",0.0796,1.167,1.270,OK
+filter,film_super8,"सुपर 8",0.0529,1.141,0.893,OK
+filter,film_cross,"क्रॉस प्रोसेस",0.0499,1.056,1.227,OK
+filter,film_instant,"इंस्टेंट",0.0420,1.113,0.925,OK
+filter,film_analog,"एनालॉग",0.0364,1.085,1.008,OK
+filter,bw_soft,"सॉफ्ट B&W",0.0581,1.008,0.758,OK
+filter,bw_high,"हाई कंट्रास्ट",0.1152,1.394,1.901,OK
+filter,bw_silver,"सिल्वर",0.0717,1.212,1.504,OK
+filter,bw_charcoal,"चारकोल",0.1315,1.148,1.112,OK
+filter,bw_film,"B&W फ़िल्म",0.0632,1.101,1.123,OK
+filter,bw_selenium,"सेलेनियम",0.0711,1.091,1.311,OK
+filter,bw_gold,"गोल्ड टोन",0.0535,1.077,1.251,OK
+filter,bw_blue,"ब्लू टोन",0.0641,1.063,1.257,OK
+filter,bw_street,"स्ट्रीट B&W",0.1009,1.797,2.224,OK
+filter,bw_dream,"ड्रीमी B&W",0.0952,1.056,0.720,OK
+filter,mo_dark,"डार्क",0.1148,1.084,0.863,OK
+filter,mo_rain,"बारिश",0.0614,1.095,1.150,OK
+filter,mo_forest,"डार्क जंगल",0.0484,1.054,0.689,OK
+filter,mo_teal,"मूडी टील",0.0547,1.208,1.200,OK
+filter,mo_brown,"मूडी ब्राउन",0.0638,1.035,0.895,OK
+filter,mo_matte,"मैट",0.0668,1.043,0.633,OK
+filter,mo_storm,"तूफ़ान",0.1047,1.139,1.290,OK
+filter,mo_sad,"उदास",0.0299,1.004,0.762,OK
+filter,mo_ink,"इंक",0.1021,1.249,1.530,OK
+filter,mo_ghost,"घोस्ट",0.0347,1.012,0.758,OK
+filter,warm_1,"वॉर्म 1",0.0293,1.031,1.013,OK
+filter,warm_2,"वॉर्म 2",0.0458,1.037,1.017,OK
+filter,warm_3,"वॉर्म 3",0.0456,1.030,1.008,OK
+filter,warm_4,"वॉर्म 4",0.0360,1.078,1.047,OK
+filter,warm_honey,"हनी",0.0404,1.066,0.968,OK
+filter,warm_candle,"कैंडल लाइट",0.0719,1.038,0.948,OK
+filter,warm_caramel,"कैरेमल",0.0455,1.091,1.051,OK
+filter,cool_1,"कूल 1",0.0511,0.997,1.009,OK
+filter,cool_2,"कूल 2",0.0683,1.007,1.004,OK
+filter,cool_3,"कूल 3",0.0687,1.008,0.998,OK
+filter,cool_4,"कूल 4",0.0757,1.010,1.016,OK
+filter,cool_ice,"आइस",0.0331,1.099,1.225,OK
+filter,cool_mint,"मिंट",0.0332,1.012,0.853,OK
+filter,cool_steel,"स्टील",0.0671,1.140,1.432,OK
+filter,food_fresh,"फ़ूड फ्रेश",0.0303,1.125,1.237,OK
+filter,food_tasty,"टेस्टी",0.0491,1.103,1.230,OK
+filter,food_bright,"ब्राइट किचन",0.0707,1.222,1.187,OK
+filter,food_dark,"डार्क फ़ूड",0.0979,1.081,1.037,OK
+filter,food_cafe,"कैफ़े",0.0375,1.090,1.042,OK
+filter,food_street,"स्ट्रीट फ़ूड",0.0545,1.094,1.317,OK
+filter,wed_ivory,"आइवरी",0.0624,1.064,0.921,OK
+filter,wed_royal,"रॉयल शादी",0.0591,1.147,1.256,OK
+filter,wed_dreamy,"ड्रीमी",0.0417,1.096,1.077,OK
+filter,wed_golden,"गोल्डन शादी",0.0433,1.103,1.235,OK
+filter,wed_haldi,"हल्दी",0.0421,1.107,1.145,OK
+filter,wed_mehndi,"मेहंदी",0.0572,1.109,1.224,OK
+filter,wed_sangeet,"संगीत नाइट",0.0527,1.153,1.274,OK
+filter,wed_pastel,"पेस्टल शादी",0.0868,1.019,0.718,OK
+filter,wed_classic,"क्लासिक",0.0689,1.144,1.335,OK
+filter,bolly_masala,"मसाला",0.0611,1.139,1.278,OK
+filter,bolly_retro,"रेट्रो बॉलीवुड",0.0482,1.014,0.671,OK
+filter,bolly_song,"गाना",0.0258,1.021,1.098,OK
+filter,bolly_action,"एक्शन",0.0834,1.255,1.477,OK
+filter,bolly_village,"गाँव",0.0522,1.086,0.958,OK
+filter,bolly_festival,"त्योहार",0.0429,1.128,1.188,OK
+filter,bolly_south,"साउथ मूवी",0.0778,1.216,1.423,OK
+filter,bolly_holi,"होली",0.0388,1.094,1.330,OK
+filter,night_neon,"नियॉन",0.0782,1.094,1.266,OK
+filter,night_city,"सिटी नाइट",0.0803,1.155,1.421,OK
+filter,night_cyber,"साइबरपंक",0.0909,1.053,1.181,OK
+filter,night_purple,"पर्पल नाइट",0.0625,1.058,0.902,OK
+filter,night_lights,"लाइट्स",0.0749,1.049,0.913,OK
+filter,night_moon,"चाँदनी",0.0709,0.997,0.844,OK
+filter,night_party,"पार्टी",0.0575,1.169,1.299,OK
+filter,night_vision,"नाइट विज़न",0.0540,1.132,1.184,OK
+filter,soft_cream,"क्रीम",0.0904,1.015,0.676,OK
+filter,soft_cotton,"कॉटन",0.0419,1.119,1.076,OK
+filter,soft_sky,"स्काई पेस्टल",0.0394,1.097,1.078,OK
+filter,soft_lavender,"लैवेंडर",0.0246,1.001,0.797,OK
+filter,soft_air,"एयरी",0.1211,1.231,0.960,OK
+filter,soft_blush,"ब्लश",0.0275,1.052,0.884,OK
+filter,soft_milk,"मिल्की",0.0681,1.064,0.853,OK
+filter,soft_dream,"ड्रीम",0.0428,1.095,1.070,OK
+filter,viv_pop,"पॉप",0.0636,1.122,1.379,OK
+filter,viv_punch,"पंच",0.0873,1.595,2.109,OK
+filter,viv_insta,"इंस्टा",0.0539,1.116,1.160,OK
+filter,viv_reel,"रील",0.0377,1.297,1.449,OK
+filter,viv_hdr,"HDR",0.1002,1.672,0.836,OK
+filter,viv_candy,"कैंडी",0.0283,1.063,1.150,OK
+filter,viv_summer,"समर",0.0336,1.073,1.166,OK
+filter,viv_clean,"क्लीन",0.0572,1.653,2.042,OK
+filter,viv_sharp,"शार्प",0.0577,3.008,3.770,OK
+filter,viv_glow,"ग्लो",0.0285,1.181,1.323,OK
+filter,viv_duo_pink,"पिंक ब्लू",0.0805,0.984,1.032,OK
+filter,viv_duo_gold,"गोल्ड ब्लू",0.0815,1.149,1.395,OK
+filter,vlog_bright,"ब्राइट एंड क्लीन",0.0470,1.463,1.544,OK
+filter,vlog_natural,"नैचुरल व्लॉग",0.0096,0.978,0.980,OK
+filter,vlog_clear_sky,"क्लियर स्काई",0.0193,1.128,0.917,OK
+filter,vlog_summer,"वॉर्म समर",0.0425,1.059,1.105,OK
+filter,vlog_autumn,"कोज़ी ऑटम",0.0533,1.136,0.901,OK
+filter,vlog_winter,"विंटर फ़्रॉस्ट",0.0522,1.100,1.208,OK
+filter,vlog_golden,"वॉर्म गोल्डन आवर",0.0412,0.986,0.859,OK
+filter,cine_cold_blue,"कोल्ड ब्लू",0.0836,1.087,1.216,OK
+filter,cine_moody_dark,"मूडी डार्क",0.1078,1.057,0.926,OK
+filter,food_delicious,"डिलीशियस",0.0500,1.544,1.758,OK
+filter,food_crisp,"क्रिस्प फ़ूड",0.0615,2.226,2.810,OK
+filter,food_warm_cafe,"वॉर्म कैफ़े",0.0532,1.114,1.026,OK
+filter,film_vhs,"VHS",0.0483,1.054,0.856,OK
+filter,bw_fade_gray,"फ़ेड ग्रे",0.0741,1.009,0.697,OK
+filter,bw_mono_high,"हाई कंट्रास्ट मोनो",0.1310,1.589,2.249,OK
+filter,night_neon_pink,"नियॉन पिंक",0.0942,1.253,1.241,OK
+filter,night_neon_blue,"नियॉन ब्लू",0.0821,1.115,1.279,OK
+filter,night_low_boost,"लो लाइट बूस्ट",0.1540,1.260,1.004,OK
+lut,cine_teal_orange,"cine_teal_orange",0.0267,1.109,1.150,OK
+lut,cine_blockbuster,"cine_blockbuster",0.0475,1.155,1.294,OK
+lut,cine_nolan,"cine_nolan",0.0432,1.149,1.205,OK
+lut,cine_fincher,"cine_fincher",0.0267,1.141,1.141,OK
+lut,cine_matrix,"cine_matrix",0.0377,1.150,1.217,OK
+lut,cine_mexico,"cine_mexico",0.0231,1.179,1.191,OK
+lut,cine_bladerunner,"cine_bladerunner",0.0441,1.202,1.258,OK
+lut,cine_dune,"cine_dune",0.0187,1.127,1.077,OK
+lut,cine_madmax,"cine_madmax",0.0555,1.245,1.324,OK
+lut,cine_joker,"cine_joker",0.0325,1.141,1.186,OK
+lut,cine_pastel,"cine_pastel",0.0498,1.052,0.882,OK
+lut,cine_day_for_night,"cine_day_for_night",0.1295,1.224,0.358,OK
+lut,cine_bleach,"cine_bleach",0.0738,1.368,1.560,OK
+lut,cine_golden,"cine_golden",0.0198,1.114,1.120,OK
+lut,cine_space,"cine_space",0.0186,1.122,1.098,OK
+lut,film_2383,"film_2383",0.0322,1.116,1.161,OK
+lut,film_portra,"film_portra",0.0137,1.088,1.023,OK
+lut,film_eterna,"film_eterna",0.0212,1.131,1.047,OK
+lut,film_cinestill,"film_cinestill",0.0326,1.123,1.094,OK
+lut,film_kodachrome,"film_kodachrome",0.0409,1.199,1.212,OK
+lut,film_ektachrome,"film_ektachrome",0.0325,1.072,1.147,OK
+lut,film_velvia,"film_velvia",0.0348,1.133,1.162,OK
+lut,film_400h,"film_400h",0.0282,1.026,0.952,OK
+lut,film_agfa,"film_agfa",0.0239,1.147,1.119,OK
+lut,film_polaroid,"film_polaroid",0.0430,1.095,0.944,OK
+lut,desi_romance,"desi_romance",0.0158,1.053,1.064,OK
+lut,desi_south,"desi_south",0.0471,1.160,1.266,OK
+lut,desi_punjabi,"desi_punjabi",0.0260,1.111,1.150,OK
+lut,desi_retro,"desi_retro",0.0389,1.077,0.938,OK
+lut,desi_webseries,"desi_webseries",0.0341,1.126,1.155,OK
+lut,desi_bhakti,"desi_bhakti",0.0341,1.163,1.124,OK
+lut,wed_royal,"wed_royal",0.0279,1.126,1.167,OK
+lut,wed_pastel,"wed_pastel",0.0454,1.044,0.957,OK
+lut,wed_ivory,"wed_ivory",0.0196,1.067,0.991,OK
+lut,wed_sangeet,"wed_sangeet",0.0353,1.128,1.220,OK
+lut,mo_teal,"mo_teal",0.0345,1.135,1.089,OK
+lut,mo_forest,"mo_forest",0.0284,1.166,1.092,OK
+lut,mo_rain,"mo_rain",0.0290,1.120,1.024,OK
+lut,mo_sad,"mo_sad",0.0344,1.141,0.993,OK
+lut,mo_noir_warm,"mo_noir_warm",0.0511,1.176,1.320,OK
+lut,tr_vivid,"tr_vivid",0.0218,1.081,1.099,OK
+lut,tr_ocean,"tr_ocean",0.0224,1.071,1.107,OK
+lut,tr_mountain,"tr_mountain",0.0313,1.076,1.148,OK
+lut,tr_autumn,"tr_autumn",0.0345,1.238,1.150,OK
+lut,tr_sunset,"tr_sunset",0.0336,1.194,1.189,OK
+lut,bw_classic,"bw_classic",0.0459,1.053,1.104,OK
+lut,bw_noir,"bw_noir",0.0684,1.166,1.408,OK
+lut,bw_soft,"bw_soft",0.0488,1.120,0.936,OK
+lut,bw_sepia,"bw_sepia",0.0391,1.124,0.947,OK
+lut,bw_split,"bw_split",0.0561,1.082,1.165,OK
+lut,ni_neon,"ni_neon",0.0369,1.116,1.200,OK
+lut,ni_tungsten,"ni_tungsten",0.0327,1.115,1.203,OK
+lut,ni_cyber,"ni_cyber",0.0392,1.139,1.244,OK
+lut,log_slog3,"log_slog3",0.0947,2.970,4.437,OK
+lut,log_logc3,"log_logc3",0.0948,2.354,4.018,OK
+lut,log_vlog,"log_vlog",0.1019,3.443,4.978,OK
+lut,log_flat,"log_flat",0.0587,1.110,1.318,OK
+fx,mono,"B&W",0.0282,1.002,0.999,OK
+fx,sepia,"Sepia",0.0415,1.012,0.711,OK
+fx,rgb_split,"RGB split",0.0138,0.721,0.707,OK
+fx,glitch,"Glitch",0.0177,0.836,0.830,OK
+fx,vhs,"VHS",0.0250,10.282,9.061,OK
+fx,blur,"Blur",0.0213,0.163,0.137,OK
+fx,grain,"Film grain",0.0307,17.721,17.972,OK
+fx,zoom_pulse,"Zoom pulse",0.0705,0.425,0.433,OK
+fx,shake,"Shake",0.0466,0.775,0.768,OK
+fx,invert,"Invert",0.4617,1.019,0.162,OK
+fx,pixelate,"Pixelate",0.0305,2.663,2.616,OK
+fx,dreamy,"Dreamy glow",0.0138,0.695,0.717,OK
+effect,velocity_flash,"video",0.2810,0.101,0.068,OK
+effect,shake_zoom,"video",0.0028,0.598,0.595,NO_EFFECT
+effect,flash_white,"video",0.0393,0.997,0.900,OK
+effect,black_flash,"video",0.1659,1.050,0.042,OK
+effect,rgb_shake,"video",0.0049,0.448,0.445,OK
+effect,beat_pulse,"video",0.0873,0.505,0.598,BLURRY?
+effect,slowmo_blur,"video",0.0416,0.087,0.074,OK
+effect,strobe,"video",0.1407,1.025,0.105,OK
+effect,zoom_punch,"video",0.0242,0.553,0.553,OK
+effect,cinematic_bars,"video",0.0393,0.932,1.079,OK
+effect,edge_neon,"video",0.1604,4.594,3.719,OK
+effect,love_hearts,"video",0.0340,0.935,0.969,OK
+effect,sparkle_stars,"video",0.0072,1.454,1.611,OK
+effect,glow_up,"video",0.0125,0.777,0.873,OK
+effect,heavy_hd,"video",0.0623,3.374,3.812,OK
+effect,hd_4k_clarity,"video",0.0238,2.783,2.872,OK
+effect,slowmo_glow,"video",0.0060,0.613,0.615,OK
+effect,velocity_blur,"video",0.0491,0.178,0.143,OK
+effect,beat_zoom_blur,"video",0.0921,0.036,0.033,OK
+effect,rgb_beat_shake,"video",0.0385,0.679,0.614,OK
+effect,freeze_flash,"video",0.3490,0.525,0.170,OK
+effect,strobe_bw,"video",0.0729,1.133,1.441,OK
+effect,handheld_cam,"video",0.0635,0.475,0.471,OK
+effect,earthquake_blur,"video",0.0802,0.089,0.078,OK
+effect,zoom_lens_3x,"video",0.1128,0.113,0.114,OK
+effect,flash_zoom_out,"video",0.3316,0.046,0.017,OK
+effect,glow_flicker,"video",0.0722,0.622,0.672,OK
+effect,vignette_pulse,"video",0.0137,1.014,0.941,OK
+effect,sad_vibe,"video",0.0320,0.977,0.850,OK
+effect,gangster_vibe,"video",0.0850,2.284,2.725,OK
+effect,the_end,"video",0.1657,1.048,0.042,OK
+effect,live_photo,"video",0.1527,0.076,0.046,BLURRY?
+effect,stop_motion,"video",0.0457,0.517,0.527,OK
+effect,sun_flare_sweep,"video",0.0237,0.880,0.917,OK
+effect,film_flash,"video",0.2046,0.571,0.425,OK
+effect,shine_sweep,"video",0.0395,0.794,0.974,OK
+effect,edge_neon_beat,"video",0.0818,3.219,5.745,OK
+effect,love_bokeh,"video",0.0189,0.973,0.980,OK
+effect,gold_bokeh_rain,"video",0.0126,0.954,0.981,OK
+effect,pixel_shake,"video",0.0286,2.912,2.850,OK
+effect,cinematic_teal,"video",0.0417,1.129,1.154,OK
+effect,glow_portrait,"video",0.0427,0.752,0.788,OK
+effect,open_blur,"video",0.0548,0.062,0.041,OK
+effect,dslr_portrait,"video",0.0189,0.564,0.594,BLURRY?
+effect,dslr_bokeh,"video",0.0336,0.492,0.588,OK
+effect,lens_blur,"video",0.0777,0.264,0.347,OK
+effect,bokeh_night,"video",0.1174,0.587,1.198,OK
+effect,bokeh_hex,"video",0.0775,0.378,0.537,OK
+effect,anamorphic_bokeh,"video",0.0804,0.321,0.516,OK
+effect,rack_focus,"video",0.0612,0.209,0.252,BLURRY?
+effect,focus_in,"video",0.0765,0.272,0.357,BLURRY?
+effect,focus_out,"video",0.0765,0.272,0.357,BLURRY?
+effect,focus_pull_lr,"video",0.0438,0.559,0.631,BLURRY?
+effect,tilt_shift_dslr,"video",0.0300,0.557,0.573,OK
+effect,tilt_shift_v,"video",0.0380,0.298,0.322,OK
+effect,iris_blur,"video",0.0317,0.383,0.408,OK
+effect,macro_focus,"video",0.0724,0.386,0.496,BLURRY?
+effect,depth_top,"video",0.0074,0.947,0.922,OK
+effect,depth_bottom,"video",0.0278,0.442,0.484,BLURRY?
+effect,edge_blur,"video",0.0052,0.895,0.872,OK
+effect,soft_blur,"video",0.0329,0.129,0.108,OK
+effect,heavy_blur,"video",0.0848,0.119,0.079,OK
+effect,frosted_glass,"video",0.0866,62.287,51.724,OK
+effect,rain_glass,"video",0.0413,0.169,0.190,OK
+effect,motion_blur_h,"video",0.0545,0.121,0.074,OK
+effect,motion_blur_v,"video",0.0485,0.115,0.070,OK
+effect,motion_blur_diag,"video",0.0557,0.078,0.046,OK
+effect,spin_blur_fx,"video",0.0465,0.068,0.046,OK
+effect,zoom_blur_beat,"video",0.0548,0.043,0.036,OK
+effect,chroma_blur,"video",0.0477,0.088,0.076,OK
+effect,shake_blur,"video",0.0358,0.036,0.028,OK
+effect,ghost_trail,"video",0.0265,0.368,0.307,OK
+effect,swirl_blur,"video",0.0376,0.175,0.129,OK
+effect,blur_reveal,"video",0.0561,0.253,0.279,OK
+effect,lens_breathing,"video",0.0435,0.211,0.201,OK
+effect,cinema_dof,"video",0.0492,0.616,0.746,OK
+effect,box_blur,"video",0.0495,0.036,0.023,OK
+effect,mosaic_blur,"video",0.0745,1.450,1.364,OK
+effect,channel_blur,"video",0.0288,0.780,0.692,OK
+effect,radial_slices,"video",0.0188,0.162,0.144,BLURRY?
+effect,heart_bokeh,"video",0.0581,0.404,0.539,OK
+effect,star_bokeh,"video",0.0856,0.556,0.910,OK
+effect,swirly_bokeh,"video",0.0327,0.202,0.238,OK
+effect,fluted_glass,"video",0.0314,0.360,0.343,BLURRY?
+effect,glass_tiles,"video",0.0819,0.329,0.330,BLURRY?
+effect,wave_blur,"video",0.0235,0.448,0.386,OK
+effect,half_blur,"video",0.0373,0.429,0.491,OK
+effect,stripe_blur,"video",0.0300,0.829,0.633,OK
+effect,long_exposure,"video",0.0421,3.003,4.678,OK
+effect,mirror_blur,"video",0.0737,0.994,0.314,OK
+effect,moving_focus,"video",0.0611,0.249,0.311,BLURRY?
+effect,sad_bw_blur,"video",0.0571,0.146,0.108,OK
+effect,memory_blur,"video",0.0746,3.262,2.851,OK
+effect,lens_wipe,"video",0.1309,0.063,0.031,OK
+effect,breath_fog,"video",0.1175,0.362,0.231,OK
+effect,smudge_blur,"video",0.0302,0.072,0.057,OK
+effect,prism_blur,"video",0.0246,0.225,0.223,OK
+effect,blur_flash_hit,"video",0.0007,0.978,0.968,NO_EFFECT
+effect,beat_defocus,"video",0.0592,0.272,0.297,OK
+effect,spiral_blur,"video",0.0733,0.066,0.047,OK
+effect,pulse_blur_in,"video",0.0319,0.035,0.036,OK
+effect,motion_blur,"video",0.0381,0.188,0.172,OK
+effect,radial_blur,"video",0.0820,0.066,0.060,OK
+effect,lens_focus,"video",0.0454,0.055,0.043,OK
+effect,bg_blur_edges,"video",0.0159,0.744,0.754,OK
+effect,zoom_blur,"video",0.0573,0.059,0.048,OK
+effect,tilt_shift,"video",0.0270,0.438,0.438,OK
+effect,gaussian_blur,"video",0.0477,0.061,0.037,OK
+effect,fast_blur,"video",0.0374,0.102,0.088,OK
+effect,directional_blur,"video",0.0558,0.072,0.043,OK
+effect,halo_blur,"video",0.0406,0.105,0.106,OK
+effect,diamond_blur,"video",0.0337,0.107,0.091,OK
+effect,oblique_blur,"video",0.0313,0.179,0.162,OK
+effect,chrome_blur,"video",0.4085,0.391,0.228,OK
+effect,compound_blur,"video",0.0453,0.251,0.240,OK
+effect,pixelate,"video",0.0625,1.819,1.844,OK
+effect,vertical_blur,"video",0.0461,0.107,0.068,OK
+effect,camera_lens_blur,"video",0.0651,0.170,0.192,OK
+effect,dof_blur,"video",0.0410,0.085,0.086,OK
+effect,glitch_digital,"video",0.0299,1.476,1.469,OK
+effect,glitch_blocks,"video",0.0403,1.679,1.560,OK
+effect,chromatic,"video",0.0234,0.630,0.599,OK
+effect,rgb_split_anim,"video",0.0362,0.675,0.611,OK
+effect,scan_glitch,"video",0.0104,1.273,1.325,OK
+effect,data_mosh,"video",0.0365,1.011,0.890,OK
+effect,pixel_glitch,"video",0.0277,14.098,7.258,OK
+effect,glitch_noise,"video",0.0160,0.805,0.801,OK
+effect,hologram,"video",0.0895,1.107,0.781,OK
+effect,cyber_glitch,"video",0.0885,1.058,0.620,OK
+effect,signal_lost,"video",0.3839,10.534,15.226,OK
+effect,bad_tv,"video",0.0517,14.983,11.155,OK
+effect,slice_shift,"video",0.0511,0.942,0.992,OK
+effect,wave_glitch,"video",0.0414,0.565,0.539,OK
+effect,jpeg_glitch,"video",0.0190,1.606,1.487,OK
+effect,matrix_code,"video",0.1046,4.204,3.466,OK
+effect,pixel_melt,"video",0.1054,6.779,6.372,OK
+effect,interlace,"video",0.0275,3.579,3.268,OK
+effect,mirror_glitch,"video",0.1030,1.304,1.364,OK
+effect,rgb_wave,"video",0.0262,0.559,0.529,OK
+effect,glitch_zoom_hit,"video",0.0088,0.569,0.566,OK
+effect,cracked_screen,"video",0.0685,0.556,0.723,BLURRY?
+effect,hacker_scan,"video",0.0967,1.075,0.874,OK
+effect,vhs_tracking,"video",0.0281,17.215,16.804,OK
+effect,lens_chromatic,"video",0.0271,0.683,0.637,OK
+effect,bit_crush,"video",0.0497,5.455,5.704,OK
+effect,glitch_flash,"video",0.0000,0.999,0.999,NO_EFFECT
+effect,rgb_split_v,"video",0.0356,0.691,0.623,OK
+effect,static_noise,"video",0.1633,30.665,24.721,OK
+effect,signal_interference,"video",0.0127,8.828,8.477,OK
+effect,scanlines,"video",0.0292,1.167,0.885,OK
+effect,binary_glitch,"video",0.1040,18.815,10.468,OK
+effect,xray_film,"video",0.4252,5.309,2.617,OK
+effect,thermal_vision,"video",0.1903,0.205,0.185,BLURRY?
+effect,signal_freeze,"video",0.0490,1.589,1.614,OK
+effect,light_leak,"video",0.1095,0.941,0.778,OK
+effect,lens_flare,"video",0.0834,0.829,0.972,OK
+effect,god_rays,"video",0.0102,0.988,1.026,OK
+effect,glow_soft,"video",0.0711,0.600,0.656,OK
+effect,rainbow_light,"video",0.0462,0.853,0.935,OK
+effect,flicker_light,"video",0.0669,1.003,0.464,OK
+effect,neon_glow,"video",0.0586,0.524,0.507,OK
+effect,star_filter,"video",0.0832,0.771,1.560,OK
+effect,golden_hour,"video",0.0815,0.874,0.880,OK
+effect,bokeh_lights,"video",0.0256,0.852,0.976,OK
+effect,pro_mist,"video",0.0215,0.762,0.812,OK
+effect,black_mist,"video",0.0111,0.712,0.693,OK
+effect,orton_glow,"video",0.0349,0.600,0.702,OK
+effect,police_lights,"video",0.1182,0.552,0.494,OK
+effect,blinds_light,"video",0.0479,1.035,0.673,OK
+effect,stage_beams,"video",0.0757,0.760,0.466,OK
+effect,anamorphic_streak,"video",0.0246,0.922,1.085,OK
+effect,halation,"video",0.0022,0.920,0.970,NO_EFFECT
+effect,candle_light,"video",0.0362,0.970,0.895,OK
+effect,backlight_haze,"video",0.1986,0.524,0.549,OK
+effect,dual_neon,"video",0.0740,0.975,0.973,OK
+effect,moonlight,"video",0.0657,0.707,0.452,OK
+effect,mirror_ball,"video",0.0558,0.876,0.579,OK
+effect,prism_leak,"video",0.1133,0.465,0.662,OK
+effect,volumetric_light,"video",0.0603,0.952,0.749,OK
+effect,fairy_lights,"video",0.0099,0.981,0.996,OK
+effect,paparazzi_flash,"video",0.0000,0.999,0.999,NO_EFFECT
+effect,wedding_glow,"video",0.0590,0.775,0.793,OK
+effect,ring_light,"video",0.0766,0.985,0.827,OK
+effect,thunder_strike,"video",0.2361,0.474,0.435,BLURRY?
+effect,plasma_arc,"video",0.0676,0.721,0.566,OK
+effect,laser_beams,"video",0.0659,0.810,0.552,OK
+effect,leak_warm,"video",0.1499,1.033,0.680,OK
+effect,leak_cold,"video",0.1761,1.018,0.710,OK
+effect,leak_vintage,"video",0.1908,0.970,0.617,OK
+effect,leak_flash,"video",0.1416,1.078,0.700,OK
+effect,flare_blue,"video",0.0356,0.921,0.967,OK
+effect,flare_sun,"video",0.1187,0.661,0.877,OK
+effect,flare_star,"video",0.1645,1.074,3.009,OK
+effect,street_glare,"video",0.0476,0.633,0.992,OK
+effect,edge_glow,"video",0.0956,0.977,0.840,OK
+effect,inner_glow,"video",0.1132,0.433,0.657,OK
+effect,outer_glow,"video",0.0037,0.820,0.876,NO_EFFECT
+effect,exposure_flash,"video",0.4105,1.055,1.706,OK
+effect,color_flash,"video",0.3639,1.012,0.162,OK
+effect,glitter,"video",0.0001,1.026,1.027,NO_EFFECT
+effect,star_twinkle,"video",0.0053,1.955,2.153,OK
+effect,fire_embers,"video",0.0375,0.935,0.850,OK
+effect,cartoon,"video",0.0597,8.092,5.510,OK
+effect,comic_halftone,"video",0.0935,14.540,13.007,OK
+effect,comic_burst_fx,"video",0.0063,1.002,0.984,OK
+effect,sketch_pencil,"video",0.4679,29.261,45.702,OK
+effect,anime_look,"video",0.0524,6.586,5.153,OK
+effect,speed_lines,"video",0.0476,3.122,3.843,OK
+effect,manga_bw,"video",0.1575,53.638,73.666,OK
+effect,cel_shade,"video",0.0816,8.864,6.656,OK
+effect,story_book,"video",0.0939,3.617,1.889,OK
+effect,toon_pop,"video",0.3720,4.700,3.690,OK
+effect,emoji_rain,"video",0.0232,1.049,1.439,OK
+effect,toon_outline,"video",0.0740,8.263,5.834,OK
+effect,crayon,"video",0.0772,11.126,8.332,OK
+effect,cmyk_halftone,"video",0.2359,54.003,143.159,OK
+effect,comic_panel,"video",0.1839,6.505,16.104,OK
+effect,paper_cutout,"video",0.0947,2.715,1.716,OK
+effect,dreamy_anime,"video",0.0594,3.678,2.880,OK
+effect,clay_look,"video",0.0403,1.255,1.176,OK
+effect,dizzy_stars,"video",0.0067,1.215,1.288,OK
+effect,doodle_border,"video",0.0309,1.043,1.255,OK
+effect,sketch_to_color,"video",0.5204,8.816,17.471,OK
+effect,rainbow_toon,"video",0.1719,10.932,6.227,OK
+effect,toon_2d_clean,"video",0.0330,2.888,2.902,OK
+effect,toon_3d_soft,"video",0.0312,1.310,1.409,OK
+effect,anime_clean,"video",0.0332,2.354,2.455,OK
+effect,storybook_paint,"video",0.0235,0.939,0.820,OK
+effect,comic_ink_clean,"video",0.0550,4.475,4.769,OK
+effect,crayon_kids,"video",0.0476,2.186,2.264,OK
+effect,clay_soft,"video",0.0339,1.140,1.160,OK
+effect,paper_cut_clean,"video",0.0512,3.004,3.152,OK
+effect,hand_drawn_boil,"video",0.0258,3.093,2.141,OK
+effect,squash_stretch,"video",0.0670,0.857,0.823,OK
+effect,pop_in,"video",0.0000,0.999,0.999,NO_EFFECT
+effect,pop_out,"video",0.1552,1.682,1.083,OK
+effect,slide_in_bounce,"video",0.0260,1.016,1.008,OK
+effect,drop_bounce,"video",0.1547,0.974,1.022,OK
+effect,spin_in,"video",0.1225,0.508,0.441,OK
+effect,cartoon_shake,"video",0.0623,0.461,0.482,OK
+effect,flip_2d,"video",0.1404,1.943,0.996,OK
+effect,rubber_hose,"video",0.0876,0.805,0.799,OK
+effect,wiggle_zoom,"video",0.0649,0.445,0.436,OK
+effect,d3_swing,"video",0.1097,1.085,0.827,OK
+effect,d3_tilt,"video",0.1063,1.008,0.792,OK
+effect,d3_float,"video",0.1208,1.155,0.736,OK
+effect,d3_spin,"video",0.1368,2.933,0.635,OK
+effect,d3_flip_card,"video",0.1195,1.484,0.844,OK
+effect,d3_cube,"video",0.1407,1.766,0.987,OK
+effect,d3_parallax,"video",0.0763,1.821,1.463,OK
+effect,d3_dolly,"video",0.0760,0.367,0.383,OK
+effect,d3_anaglyph,"video",0.0397,0.387,0.338,OK
+effect,d3_tunnel,"video",0.1262,1.177,0.906,OK
+effect,d3_globe,"video",0.1395,0.287,0.164,OK
+effect,d3_emboss_light,"video",0.0278,3.122,2.541,OK
+effect,d3_mirror_floor,"video",0.1259,1.488,0.818,OK
+effect,d3_split_panels,"video",0.1079,1.513,1.228,OK
+effect,d3_camera_shake,"video",0.1115,0.932,0.857,OK
+effect,d3_zoom_through,"video",0.1938,0.007,0.012,OK
+effect,d3_page_curl,"video",0.0626,1.758,2.182,OK
+effect,d3_flag_wave,"video",0.0736,0.537,0.356,OK
+effect,d3_fold,"video",0.0649,1.045,0.988,OK
+effect,d3_turntable,"video",0.1441,10.162,0.872,OK
+effect,d3_cylinder,"video",0.1731,0.965,0.868,OK
+effect,d3_ripple,"video",0.0209,0.610,0.593,OK
+effect,d3_twist,"video",0.0518,1.144,1.067,OK
+effect,teal_orange,"video",0.0449,1.124,1.180,OK
+effect,film_look,"video",0.0475,1.743,2.143,OK
+effect,noir,"video",0.0975,1.371,1.696,OK
+effect,blockbuster,"video",0.0570,1.111,1.344,OK
+effect,cold_blue,"video",0.0333,0.997,0.925,OK
+effect,horror_red,"video",0.0865,0.784,0.217,OK
+effect,dramatic_zoom,"video",0.1091,0.258,0.277,OK
+effect,letterbox_open,"video",0.1346,0.989,0.718,OK
+effect,bleach,"video",0.0749,1.282,1.546,OK
+effect,vhs_tape,"video",0.0488,6.111,5.093,OK
+effect,old_film,"video",0.0389,4.567,4.152,OK
+effect,film_grain,"video",0.0424,33.792,35.112,OK
+effect,retro_80s,"video",0.0559,1.009,0.764,OK
+effect,polaroid_90s,"video",0.0565,1.006,0.841,OK
+effect,crt_tv,"video",0.1003,2.984,1.371,OK
+effect,pixel_8bit,"video",0.0673,2.826,3.218,OK
+effect,sepia_tone,"video",0.0480,1.006,0.668,OK
+effect,dv_cam,"video",0.0139,0.701,0.756,OK
+effect,lofi,"video",0.0246,5.613,5.425,OK
+effect,film_burn,"video",0.0669,0.318,0.608,OK
+effect,film_8mm,"video",0.0659,30.332,25.513,OK
+effect,film_16mm,"video",0.0360,12.128,10.981,OK
+effect,super8,"video",0.0548,21.971,17.480,OK
+effect,silent_movie,"video",0.1032,13.560,12.495,OK
+effect,dust_scratches,"video",0.0088,1.643,1.832,OK
+effect,vignette_flicker,"video",0.0178,1.004,0.886,OK
+effect,kodak_look,"video",0.0377,1.005,0.980,OK
+effect,fuji_look,"video",0.0198,0.991,0.949,OK
+effect,newspaper,"video",0.1168,68.497,111.640,OK
+effect,halftone,"video",0.1020,18.850,23.190,OK
+effect,handheld,"video",0.0606,0.458,0.464,OK
+effect,earthquake,"video",0.0597,0.437,0.429,OK
+effect,swing,"video",0.0971,0.374,0.401,BLURRY?
+effect,rotate_360,"video",0.1970,1.148,1.254,OK
+effect,bounce,"video",0.0972,0.406,0.419,BLURRY?
+effect,slide_loop,"video",0.1309,1.258,0.872,OK
+effect,zoom_in_slow,"video",0.1122,0.236,0.258,OK
+effect,zoom_out_slow,"video",0.1122,0.236,0.258,OK
+effect,heartbeat,"video",0.0520,0.493,0.470,BLURRY?
+effect,drunk,"video",0.0551,0.373,0.314,BLURRY?
+effect,shake_mild,"video",0.0266,0.546,0.547,OK
+effect,shake_medium,"video",0.0545,0.529,0.532,OK
+effect,shake_heavy,"video",0.0780,0.463,0.466,OK
+effect,shake_extreme,"video",0.0846,0.373,0.365,OK
+effect,shake_vertical,"video",0.0652,0.475,0.480,OK
+effect,shake_horizontal,"video",0.0638,0.435,0.426,OK
+effect,shake_circular,"video",0.0707,0.469,0.472,OK
+effect,rebound_swing,"video",0.1100,0.617,0.675,OK
+effect,pendulum,"video",0.1193,0.605,0.660,OK
+effect,wobble,"video",0.0514,0.581,0.614,BLURRY?
+effect,jitter,"video",0.0518,0.495,0.500,BLURRY?
+effect,shake_rgb_hit,"video",0.0142,0.541,0.539,OK
+effect,fisheye,"video",0.0855,0.713,0.743,OK
+effect,magnify,"video",0.0382,2.410,2.003,OK
+effect,kaleidoscope,"video",0.1095,0.803,0.170,OK
+effect,prism,"video",0.0237,0.960,0.945,OK
+effect,soft_bokeh,"video",0.0558,0.108,0.111,OK
+effect,chromatic_bokeh,"video",0.0618,0.099,0.111,OK
+effect,wide_angle,"video",0.0504,0.643,0.612,OK
+effect,vignette_soft,"video",0.0132,1.005,0.920,OK
+effect,vignette_hard,"video",0.0064,1.003,0.993,OK
+effect,vignette_oval,"video",0.0717,0.671,0.433,OK
+effect,vignette_warp,"video",0.0271,0.878,0.909,OK
+effect,binoculars,"video",0.1552,0.388,0.086,BLURRY?
+effect,night_scope,"video",0.1368,12.284,11.265,OK
+effect,wave_distort,"video",0.0375,0.611,0.611,OK
+effect,swirl,"video",0.1708,3.580,4.209,OK
+effect,ripple_water,"video",0.0196,0.598,0.586,OK
+effect,heat_haze,"video",0.0200,0.608,0.594,OK
+effect,bulge,"video",0.1034,0.341,0.356,BLURRY?
+effect,pinch,"video",0.1079,1.002,0.954,OK
+effect,jelly,"video",0.0483,0.578,0.596,BLURRY?
+effect,stretch_pulse,"video",0.0793,0.650,0.716,OK
+effect,shatter,"video",0.0671,1.315,1.319,OK
+effect,liquid,"video",0.0670,0.670,0.593,OK
+effect,tunnel,"video",0.0572,6.929,4.129,OK
+effect,wave_warp,"video",0.0426,0.811,0.821,OK
+effect,water_reflection,"video",0.0483,1.186,0.547,OK
+effect,turbulent,"video",0.0434,0.617,0.572,OK
+effect,spherize,"video",0.1217,0.248,0.257,BLURRY?
+effect,rolling_shutter,"video",0.0224,0.789,0.800,OK
+effect,glass_distort,"video",0.0548,0.638,0.623,OK
+effect,perspective_tilt,"video",0.0662,1.198,1.197,OK
+effect,dreamy_haze,"video",0.1061,0.659,0.611,OK
+effect,pastel,"video",0.1167,1.000,0.715,OK
+effect,fairy_dust,"video",0.0028,0.974,1.003,NO_EFFECT
+effect,butterflies_glow,"video",0.0050,0.859,0.970,OK
+effect,cloud_dream,"video",0.0133,0.901,0.958,OK
+effect,double_vision,"video",0.0321,0.463,0.432,BLURRY?
+effect,love_pink,"video",0.0892,0.879,1.004,OK
+effect,aurora,"video",0.0609,0.845,0.974,OK
+effect,dream_haze,"video",0.0532,0.669,0.567,OK
+effect,rain,"video",0.0387,1.126,0.847,OK
+effect,snow,"video",0.0097,0.946,1.027,OK
+effect,lightning,"video",0.0000,0.999,0.999,NO_EFFECT
+effect,fireflies,"video",0.0195,1.002,0.990,OK
+effect,fog,"video",0.1738,0.662,0.522,OK
+effect,fire_edge,"video",0.1336,0.225,0.552,BLURRY?
+effect,sakura,"video",0.0057,1.064,1.125,OK
+effect,underwater,"video",0.1134,0.338,0.315,OK
+effect,sunset,"video",0.0424,1.016,0.993,OK
+effect,bubbles,"video",0.0097,0.984,1.072,OK
+effect,rain_heavy,"video",0.0452,4.782,2.847,OK
+effect,rain_light,"video",0.0040,1.105,1.115,NO_EFFECT
+effect,lens_raindrops,"video",0.0231,0.385,0.380,OK
+effect,blizzard,"video",0.1921,1.410,1.154,OK
+effect,mist,"video",0.1156,0.771,0.642,OK
+effect,smoke_white,"video",0.0343,0.582,0.733,OK
+effect,smoke_color,"video",0.0273,0.857,0.786,OK
+effect,floor_fog,"video",0.0772,0.557,0.790,OK
+effect,clouds_passing,"video",0.0055,0.978,0.966,OK
+effect,explosion,"video",0.2151,0.871,0.679,OK
+effect,autumn_leaves,"video",0.0088,0.958,0.997,OK
+effect,rose_petals_fall,"video",0.0067,0.992,0.983,OK
+effect,floating_dust,"video",0.0011,1.006,1.012,NO_EFFECT
+effect,underwater_bubbles,"video",0.0878,0.586,0.500,OK
+effect,ash_cinders,"video",0.0350,1.016,0.735,OK
+effect,disco_lights,"video",0.1486,0.789,1.106,OK
+effect,party_rgb,"video",0.1084,1.727,1.497,OK
+effect,laser_show,"video",0.0834,1.020,0.734,OK
+effect,club_strobe,"video",0.0871,1.038,0.732,OK
+effect,confetti,"video",0.0025,1.601,1.615,NO_EFFECT
+effect,bokeh_party,"video",0.0301,0.912,0.976,OK
+effect,music_wave,"video",0.0413,2.533,3.208,OK
+effect,spotlight_sweep,"video",0.0926,0.824,0.440,OK
+effect,split_2,"video",0.1655,1.116,1.377,OK
+effect,split_3,"video",0.1070,1.088,1.200,OK
+effect,split_4,"video",0.1631,3.309,3.283,OK
+effect,split_9,"video",0.1648,9.703,9.697,OK
+effect,split_color4,"video",0.2361,3.346,4.724,OK
+effect,split_mirror4,"video",0.1880,0.597,0.933,OK
+effect,multi_screen,"video",0.1648,9.703,9.697,OK
+effect,clone_shift,"video",0.0404,1.098,1.102,OK
+effect,split_2h,"video",0.1349,1.064,0.965,OK
+effect,split_6,"video",0.1578,5.747,7.702,OK
+effect,split_diagonal,"video",0.1196,0.496,0.436,OK
+effect,frame_white,"video",0.1302,1.198,4.263,OK
+effect,frame_film,"video",0.0445,3.493,4.841,OK
+effect,frame_rounded,"video",0.0306,0.824,0.848,OK
+effect,frame_neon,"video",0.1591,0.265,0.589,BLURRY?
+effect,frame_heart,"video",0.2246,0.302,0.348,BLURRY?
+effect,frame_circle,"video",0.0298,0.812,0.949,OK
+effect,frame_polaroid,"video",0.2788,0.877,3.579,OK
+effect,frame_blur_bg,"video",0.1087,1.023,0.845,OK
+effect,frame_rec,"video",0.0056,2.250,2.474,OK
+effect,cinemascope,"video",0.1319,1.549,0.513,OK
+effect,phone_frame,"video",0.0856,1.035,0.717,OK
+effect,tv_frame,"video",0.1071,1.074,0.292,OK
+effect,collage_frame,"video",0.2627,1.605,4.928,OK
+effect,oil_painting,"video",0.0229,0.690,0.602,OK
+effect,watercolor,"video",0.0639,1.764,1.501,OK
+effect,charcoal,"video",0.3146,8.425,11.375,OK
+effect,find_edges,"video",0.5150,7.028,9.998,OK
+effect,neon_outline_fx,"video",0.1944,4.556,6.398,OK
+effect,emboss_fx,"video",0.2818,3.949,2.509,OK
+effect,solarize,"video",0.1568,2.778,2.715,OK
+effect,invert,"video",0.5276,1.006,0.362,OK
+effect,duotone_fx,"video",0.1217,1.199,0.563,OK
+effect,tritone,"video",0.0802,1.370,1.120,OK
+effect,colorama,"video",0.3446,8.764,4.496,OK
+effect,posterize,"video",0.0531,2.968,3.289,OK
+effect,threshold,"video",0.1371,6.218,9.227,OK
+effect,leave_red,"video",0.0248,1.004,0.998,OK
+effect,leave_blue,"video",0.0308,0.997,0.992,OK
+effect,leave_yellow,"video",0.0180,0.994,0.991,OK
+effect,channel_mixer,"video",0.0586,1.112,1.127,OK
+effect,tint_fx,"video",0.0268,1.002,0.911,OK
+effect,denoise,"video",0.0061,0.949,0.941,OK
+effect,unsharp_mask,"video",0.0313,4.002,3.856,OK
+effect,spill_suppress,"video",0.0010,1.062,1.014,NO_EFFECT
+effect,clarity_boost,"video",0.0274,2.010,2.277,OK
+effect,low_light_fix,"video",0.1273,0.618,0.728,OK
+effect,face_retouch,"video",0.0146,1.100,1.176,OK
+effect,fade_in,"video",0.1401,1.025,0.108,OK
+effect,fade_out,"video",0.1401,1.025,0.108,OK
+effect,defocus,"video",0.0483,0.056,0.041,OK
+effect,vignette_dark,"video",0.0268,0.991,0.848,OK
+effect,open_iris,"video",0.1396,0.604,0.215,OK
+effect,close_iris,"video",0.1396,0.604,0.215,OK
+effect,mono_fade,"video",0.0327,0.995,0.991,OK
+effect,color_pop,"video",0.0287,1.011,1.008,OK
+effect,sharp_hd,"video",0.0245,3.978,3.587,OK
+effect,mirror_h,"video",0.0827,0.882,0.644,OK
+effect,mirror_v,"video",0.0785,0.841,0.287,OK
+effect,body_glow,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_aura_fire,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_aura_blue,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_aura_gold,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_lightning,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_hearts,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_sparkle,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_rim_light,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_neon_silhouette,"body",0.1075,1.012,0.231,OK
+effect,body_stars_around,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_energy_charge,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_super_saiyan,"body",0.0417,1.000,0.640,OK
+effect,body_energy_ring,"body",0.0119,0.890,0.989,OK
+effect,body_wings,"body",0.1035,0.548,1.133,BLURRY?
+effect,body_outline_white,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_neon,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_rainbow,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_double,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_pulse,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_dashed,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_sticker,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_shadow_clone,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_afterimage,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_drop_shadow,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_trio,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_bg_blur,"body",0.0485,0.058,0.043,OK
+effect,body_bg_bw,"body",0.0327,0.995,0.991,OK
+effect,body_bg_color,"body",0.4357,1.041,0.042,OK
+effect,body_bg_dark,"body",0.1324,1.019,0.132,OK
+effect,body_bg_glitch,"body",0.0419,0.997,0.986,OK
+effect,body_bg_neon_grid,"body",0.1537,1.052,0.240,OK
+effect,body_bg_comic,"body",0.3485,4.657,2.646,OK
+effect,body_xray,"body",0.1156,1.012,0.195,OK
+effect,body_thermal,"body",0.2109,1.441,0.128,OK
+effect,body_ghost,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_hologram,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_gold,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_shake_me,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_cartoon,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_comic,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_fire,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_ice,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_glitch,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_outline_gold,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_mirror_clone,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_rainbow_trail,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_freeze_ghost,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_bg_bokeh,"body",0.0633,0.054,0.044,OK
+effect,body_bg_zoom_blur,"body",0.0510,0.056,0.047,OK
+effect,body_bg_motion,"body",0.0349,0.129,0.102,OK
+effect,body_bg_warm_cine,"body",0.0524,0.981,0.587,OK
+effect,body_bg_pixel,"body",0.0420,2.388,2.304,OK
+effect,body_bg_sketch,"body",0.3620,16.538,23.668,OK
+effect,body_bg_rain,"body",0.0574,4.505,4.901,OK
+effect,body_silhouette,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_pop_art,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_sketch_me,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_invisible,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_chrome,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_color_shift,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_petals,"body",0.0030,1.002,0.986,NO_EFFECT
+effect,body_bridal_glow,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_gold_dust,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_ground_crack,"body",0.0150,1.996,2.136,OK
+effect,body_clone_five,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_delay_echo,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_sketch_outline,"body",0.2065,0.998,0.517,OK
+effect,body_glow_trace,"body",0.0577,0.998,0.518,OK
+effect,body_bg_replace,"body",0.3318,0.774,0.042,OK
+effect,body_subject_highlight,"body",0.0910,1.005,0.315,OK
+effect,body_face_mosaic,"body",0.0000,0.999,0.999,NO_EFFECT
+effect,body_dslr,"body",0.0741,0.261,0.341,BLURRY?
+effect,body_dslr_bokeh,"body",0.1183,0.501,1.028,OK
+effect,body_dslr_bw,"body",0.0800,0.170,0.190,BLURRY?
+effect,body_focus_pull,"body",0.0779,0.261,0.343,BLURRY?
+effect,body_spot_blur,"body",0.1101,0.185,0.042,OK
+effect,body_tilt_bokeh,"body",0.0815,0.365,0.535,OK
+effect,ph_kenburns_in,"photo",0.1150,0.279,0.297,OK
+effect,ph_kenburns_out,"photo",0.1091,0.256,0.278,OK
+effect,ph_pan_left,"photo",0.1064,0.278,0.279,OK
+effect,ph_pan_right,"photo",0.1064,0.278,0.279,OK
+effect,ph_pan_up,"photo",0.1197,0.287,0.301,OK
+effect,ph_3d_zoom,"photo",0.0956,0.319,0.335,OK
+effect,ph_parallax,"photo",0.0806,0.435,0.449,BLURRY?
+effect,ph_breathe,"photo",0.0716,0.422,0.429,BLURRY?
+effect,ph_rotate_zoom,"photo",0.1174,0.239,0.248,OK
+effect,ph_shake_in,"photo",0.0904,0.371,0.391,OK
+effect,ph_flip_card,"photo",0.1513,1.353,1.282,OK
+effect,ph_drop_in,"photo",0.2145,0.523,0.657,BLURRY?
+effect,ph_oil,"photo",0.0178,1.405,1.311,OK
+effect,ph_watercolor,"photo",0.0799,1.770,1.070,OK
+effect,ph_sketch_color,"photo",0.3232,10.907,9.649,OK
+effect,ph_charcoal,"photo",0.2707,5.831,4.516,OK
+effect,ph_mosaic,"photo",0.0579,1.000,1.022,OK
+effect,ph_crystal,"photo",0.0687,1.839,1.216,OK
+effect,ph_duotone,"photo",0.1091,1.000,0.389,OK
+effect,ph_neon_art,"photo",0.1833,5.612,9.239,OK
+effect,ph_emboss,"photo",0.2780,3.701,1.849,OK
+effect,ph_thermal,"photo",0.1679,1.294,1.198,OK
+effect,ph_negative,"photo",0.5276,1.006,0.362,OK
+effect,ph_vintage,"photo",0.0614,4.962,3.432,OK
+effect,ph_old_paper,"photo",0.1444,1.023,0.365,OK
+effect,ph_instant,"photo",0.0547,1.000,0.847,OK
+effect,ph_kodak,"photo",0.0243,2.606,2.880,OK
+effect,ph_hdr,"photo",0.0432,2.532,3.057,OK
+effect,ph_dreamy_glow,"photo",0.0423,0.744,0.783,OK
+effect,ph_light_rays,"photo",0.0533,1.745,2.013,OK
+adjust,exposure,"exposure",0.1284,1.082,1.678,OK
+adjust,contrast,"contrast",0.0915,1.271,1.673,OK
+adjust,saturation,"saturation",0.0193,1.000,0.988,OK
+adjust,temperature,"temperature",0.0379,1.010,0.987,OK
+adjust,tint,"tint",0.0289,1.011,0.984,OK
+adjust,highlights,"highlights",0.0066,0.879,0.651,OK
+adjust,shadows,"shadows",0.1258,1.278,0.737,OK
+adjust,whites,"whites",0.0007,1.121,1.152,NO_EFFECT
+adjust,blacks,"blacks",0.0343,0.964,1.152,OK
+adjust,brightness,"brightness",0.0733,1.053,0.965,OK
+adjust,fade,"fade",0.0348,1.002,0.681,OK
+adjust,vignette,"vignette",0.0243,0.997,0.864,OK
+adjust,clarity,"clarity",0.0066,1.047,1.084,OK
+adjust,sharpen,"sharpen",0.0049,2.774,2.802,OK
+adjust,noise_reduction,"noise_reduction",0.0025,0.890,0.888,NO_EFFECT
+adjust,wheels,"wheels",0.0598,1.056,1.030,OK
+adjust,hsl,"hsl",0.0022,1.075,1.055,NO_EFFECT
+auto,auto_100,"Auto 100%",0.1129,0.991,1.224,OK
+auto,auto_50,"Auto 50%",0.0517,0.970,1.123,OK

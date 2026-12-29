@@ -1,0 +1,1 @@
+c_blockbuster ब्लॉकबस्टर ट्रेलर filter=teal_orange lut=cine_blockbuster clips=4 fx=[cinematic_bars, letterbox_open] texts=[THE BEGINNING, COMING SOON] trs=[FADE_BLACK, LENS_FLARE, CROSS_ZOOM, NONE]

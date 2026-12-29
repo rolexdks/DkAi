@@ -1,6 +1,7 @@
 package com.dk.videoeditor.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,6 +33,52 @@ fun DkApp(vm: EditorViewModel, tvm: ThumbViewModel) {
     com.dk.videoeditor.downloader.SharedVideoDialog(onEdit = { vm.pendingShare = listOf(it) })
     if (vm.pendingShare.isNotEmpty()) ShareDialog(vm, tvm)
     if (!vm.inEditor && !tvm.open) UpdatePopup(onOpenSettings = { settings = true })
+    val screen = when {
+        tvm.open -> "thumbnail"; vm.inEditor -> "video editor"; settings -> "settings"
+        com.dk.videoeditor.voice.VoiceNav.open -> "voice studio"; DownloaderNav.open -> "downloader"; else -> "home"
+    }
+    androidx.compose.runtime.LaunchedEffect(screen) { com.dk.videoeditor.crash.CrashLog.breadcrumb("screen: $screen") }
+    CrashReportDialog()
+}
+
+/** Shown once after the app closed by itself: what went wrong, with Copy / Share for the developer. */
+@Composable
+private fun CrashReportDialog() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    var report by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(com.dk.videoeditor.crash.CrashLog.pending(ctx)) }
+    val text = report ?: return
+    val close = { com.dk.videoeditor.crash.CrashLog.clearPending(ctx); report = null }
+    AlertDialog(
+        onDismissRequest = close,
+        title = { androidx.compose.material3.Text("ऐप पिछली बार बंद हो गया था") },
+        text = {
+            androidx.compose.foundation.layout.Column {
+                androidx.compose.material3.Text("इसकी रिपोर्ट नीचे है। \"कॉपी\" या \"शेयर\" दबाकर डेवलपर को भेजें, ताकि इसे ठीक किया जा सके।", fontSize = 13.sp)
+                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(8.dp))
+                androidx.compose.foundation.layout.Box(
+                    androidx.compose.ui.Modifier.heightIn(max = 260.dp).verticalScroll(androidx.compose.foundation.rememberScrollState())
+                ) { androidx.compose.material3.Text(text.take(6000), fontSize = 10.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, lineHeight = 12.sp) }
+            }
+        },
+        confirmButton = {
+            androidx.compose.material3.TextButton(onClick = {
+                val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "DK crash report").putExtra(android.content.Intent.EXTRA_TEXT, text)
+                runCatching { ctx.startActivity(android.content.Intent.createChooser(send, "क्रैश रिपोर्ट भेजें").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                close()
+            }) { androidx.compose.material3.Text("शेयर") }
+        },
+        dismissButton = {
+            androidx.compose.foundation.layout.Row {
+                androidx.compose.material3.TextButton(onClick = {
+                    val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    cm.setPrimaryClip(android.content.ClipData.newPlainText("DK crash", text))
+                    android.widget.Toast.makeText(ctx, "रिपोर्ट कॉपी हो गई", android.widget.Toast.LENGTH_SHORT).show()
+                }) { androidx.compose.material3.Text("कॉपी") }
+                androidx.compose.material3.TextButton(onClick = close) { androidx.compose.material3.Text("बंद करें") }
+            }
+        },
+    )
 }
 
 /** Popup after the automatic check on app start finds a newer build. */

@@ -22,6 +22,7 @@ class TransitionFrameCache(context: Context, private val maxEdge: Int, private v
     private var bytes = 0L
 
     @Synchronized fun peek(ref: FrameRef): Bitmap? = map[ref.key]
+    @Synchronized fun size(): Int = map.size
     @Synchronized fun has(ref: FrameRef): Boolean = map.containsKey(ref.key)
 
     fun load(ref: FrameRef): Bitmap? {
@@ -62,7 +63,22 @@ class TransitionFrameCache(context: Context, private val maxEdge: Int, private v
         return todo.all { has(it) }
     }
 
+    /**
+     * The leading part of [refs] that fits in ~75% of the budget. Asking for more than fits would
+     * evict frames while they are still wanted and decode them again forever (memory churn).
+     */
+    @Synchronized fun affordable(refs: List<FrameRef>): List<FrameRef> {
+        val avg = if (map.isEmpty()) (seqEdge.toLong() * seqEdge * 9 / 16 * 4).coerceAtLeast(256L shl 10) else bytes / map.size
+        val max = ((budgetBytes * 3 / 4) / avg.coerceAtLeast(1)).toInt().coerceAtLeast(4)
+        return if (refs.size <= max) refs else refs.subList(0, max)
+    }
+
     fun prefetch(refs: List<FrameRef>) { refs.distinctBy { it.key }.forEach { load(it) } }
+
+    /** Drops half of the cached frames (after an out-of-memory). */
+    @Synchronized fun trim() {
+        repeat(map.size / 2) { val k = map.keys.first(); map.remove(k)?.let { bytes -= it.allocationByteCount } }
+    }
 
     fun release() {
         source.release()
