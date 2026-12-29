@@ -436,16 +436,32 @@ private fun CompareButton(enabled: Boolean, onCompare: (Boolean) -> Unit) {
     }
 }
 
-/** Preview quality: one tap steps 360p → 540p → 720p (playback only; paused frames are always sharp). */
+/** Preview quality: tap opens 144p … 1080p (playback only; paused frames are always sharp, export unchanged). */
 @Composable
 private fun QualityPill(vm: EditorViewModel) {
-    val steps = listOf(com.dk.videoeditor.model.PreviewQuality.LOW, com.dk.videoeditor.model.PreviewQuality.MEDIUM, com.dk.videoeditor.model.PreviewQuality.HIGH)
     val q = vm.previewQuality
-    Text(
-        "${q.edge}p", color = DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.Bold,
-        modifier = Modifier.clip(RoundedCornerShape(10.dp)).border(1.dp, DkColors.Panel3, RoundedCornerShape(10.dp)).background(DkColors.Panel2)
-            .clickable { vm.choosePreviewQuality(steps[(steps.indexOf(q) + 1).mod(steps.size)]) }.padding(horizontal = 7.dp, vertical = 4.dp),
-    )
+    var open by remember { mutableStateOf(false) }
+    Box {
+        Text(
+            "${q.edge}p", color = DkColors.Text, fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false,
+            modifier = Modifier.clip(RoundedCornerShape(10.dp)).border(1.dp, DkColors.Panel3, RoundedCornerShape(10.dp)).background(DkColors.Panel2)
+                .clickable { open = true }.padding(horizontal = 7.dp, vertical = 4.dp),
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.background(DkColors.Panel)) {
+            Text("प्रीव्यू क्वालिटी (एक्सपोर्ट पर असर नहीं)", color = DkColors.TextDim, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
+            com.dk.videoeditor.model.PreviewQuality.entries.forEach { o ->
+                DropdownMenuItem(
+                    text = {
+                        Column {
+                            Text("${o.edge}p", color = if (o == q) DkColors.Yellow else DkColors.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            Text(o.hint.substringAfter("· "), color = DkColors.TextDim, fontSize = 11.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        }
+                    },
+                    onClick = { open = false; vm.choosePreviewQuality(o) },
+                )
+            }
+        }
+    }
 }
 
 @Composable

@@ -867,6 +867,8 @@ enum class TransitionEasing(val label: String) {
 
 /** Editing preview quality (only the preview; export always uses the original files). */
 enum class PreviewQuality(val label: String, val edge: Int, val hint: String) {
+    TINY("Tiny", 144, "144p · सबसे हल्का, बहुत धीमे फ़ोन / लंबी वीडियो के लिए (धुँधला)"),
+    VERY_LOW("Very low", 240, "240p · बहुत हल्का और स्मूद (थोड़ा धुँधला)"),
     LOW("Low", 360, "360p · सबसे स्मूद, हर फ़ोन पर (चलते समय थोड़ा धुँधला)"),
     MEDIUM("Medium", 540, "540p · स्मूद और साफ़"),
     HIGH("High", 720, "720p · HD, शार्प"),

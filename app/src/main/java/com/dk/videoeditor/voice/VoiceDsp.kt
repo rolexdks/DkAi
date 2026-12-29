@@ -225,36 +225,51 @@ class Fft(val n: Int) {
 
 /**
  * "शोर हटाएँ" + "इको हटाएँ" in one STFT stage (1024 window, 75 % overlap, sqrt-Hann analysis and synthesis).
- * Noise: per-bin minimum-statistics noise floor, spectral subtraction with a soft floor and smoothed gains
- * (no "musical noise"). De-reverb: the late reverb in each bin is predicted from the signal 50 ms earlier,
- * decayed with the room's reverb time, and suppressed the same way. Fixed latency [LATENCY] frames.
+ *
+ * Noise: the noise spectrum comes from a [profile] measured on the real recording (room tone, or the quietest
+ * parts of the file, see [NoiseProfile]) and from a running tracker for noise that changes. Each bin gets a
+ * Wiener gain from the decision-directed a-priori SNR (Ephraim–Malah), with over-subtraction and a floor that
+ * grow with the slider (up to about -32 dB), smoothed across neighbouring bins and over time (no "musical
+ * noise"). Between words a soft gate pulls the leftover hiss further down, so pauses become quiet.
+ * De-reverb: the late reverb in each bin is predicted from the signal 50 ms earlier, decayed with the room's
+ * reverb time, and suppressed the same way. Fixed latency [LATENCY] frames.
  */
 class SpectralCleaner {
     private val fft = Fft(N)
-    private val win = DoubleArray(N) { sqrt(0.5 - 0.5 * cos(2 * PI * it / N)) }
+    private val win = WINDOW
     private val inBuf = FloatArray(N)
     private val outBuf = DoubleArray(N)
     private var fill = 0
     private val re = DoubleArray(N); private val im = DoubleArray(N)
     private val bins = N / 2 + 1
-    private val noise = DoubleArray(bins)
+    private val track = DoubleArray(bins)
     private val smooth = DoubleArray(bins)
+    private val cleanPrev = DoubleArray(bins)
+    private val gainRaw = DoubleArray(bins)
     private val gainPrev = DoubleArray(bins) { 1.0 }
     private val hist = Array(DELAY_FRAMES) { DoubleArray(bins) }
     private var histPos = 0
     private var frames = 0L
     private val pending = FloatArray(HOP)
     private var pendingRead = HOP
+    private var gate = 1.0
+    private var hold = 0
 
     var denoise = 0.0
     var dereverb = 0.0
+    /** Measured noise power per bin (same window / scale as this STFT), or null. */
+    var profile: DoubleArray? = null
+        set(v) { field = v?.takeIf { it.size == bins } }
     val enabled get() = denoise > 0.001 || dereverb > 0.001
+    /** True while the frame being cleaned has speech in it (drives the gate and the auto level). */
+    var speech = true
+        private set
 
     /** Seeds the noise floor (dBFS RMS of the room tone), so the first second is already clean. */
     fun seedNoise(db: Float?) {
         if (db == null) return
         val p = 10.0.pow(db / 10.0) * N * 0.5 // white noise through the sqrt-Hann window
-        for (k in 0 until bins) if (noise[k] == 0.0) noise[k] = p
+        for (k in 0 until bins) if (track[k] == 0.0) track[k] = p / TRACK_BIAS
     }
 
     /** One sample in, one sample out (delayed by [LATENCY]). */
@@ -274,33 +289,57 @@ class SpectralCleaner {
         val first = frames < 8
         // ring of smoothed spectra: the oldest slot is the frame 50 ms ago, it is overwritten with "now"
         val past = hist[histPos]
-        val alphaN = 1.0 + 2.0 * denoise
-        val floorN = 10.0.pow(-(6.0 + 20.0 * denoise) / 20.0)
+        val d = denoise
+        val over = 1.0 + 1.5 * d
+        val floorN = 10.0.pow(-(10.0 + 22.0 * d) / 20.0)
         val floorR = 10.0.pow(-(3.0 + 15.0 * dereverb) / 20.0)
+        val prof = profile
+        var bandP = 0.0; var bandN = 0.0
         for (k in 0 until bins) {
             val p = re[k] * re[k] + im[k] * im[k]
             smooth[k] = if (first) p else 0.7 * smooth[k] + 0.3 * p
-            // minimum statistics: fall fast to the floor, rise slowly (≈ +3 dB per second)
-            noise[k] = when {
-                noise[k] == 0.0 -> smooth[k]
-                smooth[k] < noise[k] -> 0.9 * noise[k] + 0.1 * smooth[k]
-                else -> noise[k] * 1.0035
+            // running minimum: falls fast to the floor, rises slowly (≈ +3 dB per second)
+            track[k] = when {
+                track[k] == 0.0 -> smooth[k]
+                smooth[k] < track[k] -> 0.9 * track[k] + 0.1 * smooth[k]
+                else -> track[k] * 1.0035
             }
+            // the minimum sits below the mean noise power: undo that bias; the measured profile is the mean itself
+            val tracked = track[k] * TRACK_BIAS
+            val nk = if (prof != null) max(prof[k], tracked * 0.6) else tracked
+            if (k in BAND_LO..BAND_HI) { bandP += p; bandN += nk }
             var g = 1.0
-            if (denoise > 0.001 && p > 0) {
-                val gn = 1.0 - alphaN * noise[k] / p
-                g = min(g, max(gn, floorN))
-            }
+            if (d > 0.001 && p > 0) {
+                val nn = nk * over + 1e-20
+                val post = p / nn
+                val prio = max(0.98 * cleanPrev[k] / nn + 0.02 * max(post - 1.0, 0.0), XI_MIN)
+                val w = prio / (1.0 + prio)
+                cleanPrev[k] = w * w * p
+                g = max(w, floorN)
+            } else cleanPrev[k] = p
             if (dereverb > 0.001 && p > 0) {
                 val late = REVERB_DECAY * past[k] * (0.5 + dereverb)
                 val gr = 1.0 - late / p
                 g = min(g, max(gr, floorR))
             }
-            // gains fall quickly and rise softly: speech onsets stay sharp, tails stay smooth
-            g = if (g < gainPrev[k]) 0.55 * g + 0.45 * gainPrev[k] else 0.8 * g + 0.2 * gainPrev[k]
-            gainPrev[k] = g
+            gainRaw[k] = g
             past[k] = smooth[k]
-            re[k] *= g; im[k] *= g
+        }
+        // speech in this frame? (300 Hz – 4 kHz clearly above the noise), with a 150 ms hold
+        val snr = if (bandN > 0) bandP / bandN else 100.0
+        if (snr > SPEECH_SNR) hold = HOLD_FRAMES else if (hold > 0) hold--
+        speech = hold > 0
+        val gateFloor = 10.0.pow(-(4.0 + 14.0 * d) / 20.0)
+        val gateWant = if (d <= 0.001 || speech) 1.0 else gateFloor
+        // opens at once for a word, closes softly
+        gate = if (gateWant > gate) gateWant else 0.88 * gate + 0.12 * gateWant
+        for (k in 0 until bins) {
+            // light smoothing across neighbouring bins, then over time
+            var g = if (k in 1 until bins - 1) 0.25 * gainRaw[k - 1] + 0.5 * gainRaw[k] + 0.25 * gainRaw[k + 1] else gainRaw[k]
+            g = if (g < gainPrev[k]) 0.6 * g + 0.4 * gainPrev[k] else 0.75 * g + 0.25 * gainPrev[k]
+            gainPrev[k] = g
+            val t = g * gate
+            re[k] *= t; im[k] *= t
             if (k in 1 until N / 2) { re[N - k] = re[k]; im[N - k] = -im[k] }
         }
         histPos = (histPos + 1) % DELAY_FRAMES
@@ -319,10 +358,83 @@ class SpectralCleaner {
         const val HOP = 256
         /** Input sample k comes out at output sample k + LATENCY. */
         const val LATENCY = N - 1
+        /** sqrt-Hann (analysis and synthesis; also used to measure noise profiles). */
+        val WINDOW = DoubleArray(N) { sqrt(0.5 - 0.5 * cos(2 * PI * it / N)) }
         /** 50 ms in hops. */
         private const val DELAY_FRAMES = (VoiceFormat.SR / 20) / HOP
         /** Power decay of a 0.5 s room over 50 ms. */
         private val REVERB_DECAY = 10.0.pow(-6.0 * 0.05 / 0.5)
+        /** Mean / minimum of the smoothed noise spectrum (≈ +4 dB). */
+        private const val TRACK_BIAS = 2.5
+        private val XI_MIN = 10.0.pow(-30.0 / 10.0)
+        private const val BAND_LO = 300 * N / VoiceFormat.SR
+        private const val BAND_HI = 4000 * N / VoiceFormat.SR
+        /** Band power over noise power that counts as speech (≈ 5 dB). */
+        private const val SPEECH_SNR = 3.2
+        private const val HOLD_FRAMES = (VoiceFormat.SR * 15 / 100) / HOP
+    }
+}
+
+/**
+ * Noise spectrum of a recording, measured the way [SpectralCleaner] sees it: the room tone if the studio
+ * recorded one, otherwise the quietest 15 % of about 600 windows spread over the whole file.
+ * The mean power (not the minimum), so the remover knows how loud the noise really is.
+ */
+object NoiseProfile {
+    private val cache = HashMap<String, DoubleArray?>()
+
+    fun forProject(project: VoiceProject, srcDir: File): DoubleArray? {
+        // the source the voice uses most
+        val main = project.clips.groupBy { it.sourceId }.maxByOrNull { (_, cs) -> cs.sumOf { it.lengthFrames } }?.key
+            ?.let { project.source(it) } ?: return null
+        val room = main.roomTone?.let { File(srcDir, it) }?.takeIf { it.exists() && it.length() > 10_000 }
+        val file = File(srcDir, main.file)
+        val key = "${file.path}|${file.length()}|${room?.path}"
+        synchronized(cache) { if (cache.containsKey(key)) return cache[key] }
+        val prof = runCatching { if (room != null) measure(room, roomTone = true) ?: measure(file, false) else measure(file, false) }.getOrNull()
+        synchronized(cache) { cache[key] = prof }
+        return prof
+    }
+
+    /** Mean noise power per bin, or null when nothing usable was found. */
+    fun measure(file: File, roomTone: Boolean): DoubleArray? = WavReader(file).use { r -> measure(r.frames, roomTone) { pos, dst -> r.read(pos, dst, dst.size) } }
+
+    fun measure(frames: Long, roomTone: Boolean, read: (Long, FloatArray) -> Int): DoubleArray? {
+        val n = SpectralCleaner.N
+        val bins = n / 2 + 1
+        if (frames < n * 4) return null
+        val fft = Fft(n)
+        val win = SpectralCleaner.WINDOW
+        val buf = FloatArray(n)
+        val re = DoubleArray(n); val im = DoubleArray(n)
+        // room tone: skip the first 0.3 s (the tap on the button), use every window after it
+        val startAt = if (roomTone) (VoiceFormat.SR * 3L / 10).coerceAtMost(frames / 4) else 0L
+        val span = frames - startAt - n
+        val count = if (roomTone) (span / (n / 2)).toInt().coerceIn(1, 400) else 600.coerceAtMost((span / n).toInt()).coerceAtLeast(1)
+        val specs = ArrayList<Pair<Double, DoubleArray>>(count)
+        for (i in 0 until count) {
+            val pos = startAt + span * i / count.coerceAtLeast(1)
+            val got = read(pos, buf)
+            if (got < n) continue
+            var e = 0.0
+            for (j in 0 until n) { val v = buf[j] * win[j]; re[j] = v; im[j] = 0.0; e += v * v }
+            if (e < 1e-12) continue // digital silence (pads, cuts) is not room noise
+            fft.transform(re, im, false)
+            specs.add(e to DoubleArray(bins) { k -> re[k] * re[k] + im[k] * im[k] })
+        }
+        if (specs.size < 4) return null
+        specs.sortBy { it.first }
+        // no clear quiet parts (flat level all the time): the quietest windows may be speech, not noise
+        if (!roomTone) {
+            val low = specs[(specs.size * 0.1).toInt()].first; val high = specs[(specs.size * 0.9).toInt().coerceAtMost(specs.size - 1)].first
+            if (high < low * 4) return null
+        }
+        val use = if (roomTone) specs.subList(0, (specs.size * 0.8).toInt().coerceAtLeast(1))
+            else specs.subList(0, (specs.size * 0.15).toInt().coerceIn(4, specs.size))
+        val out = DoubleArray(bins)
+        for ((_, sp) in use) for (k in 0 until bins) out[k] += sp[k]
+        for (k in 0 until bins) out[k] = out[k] / use.size
+        return out
     }
 }
 
@@ -443,6 +555,7 @@ class VoiceChain {
     init { kShelf.highShelf(1681.0, 4.0, 1.0); kHp.highPass(38.0, 0.5) }
 
     fun seedNoise(db: Float?) = cleaner.seedNoise(db)
+    fun setNoiseProfile(p: DoubleArray?) { cleaner.profile = p }
 
     fun configure(fx: VoiceFx) {
         if (fx == current) return
@@ -518,7 +631,8 @@ class VoiceChain {
             val k = kHp.process(kShelf.process(x)).toDouble()
             val ms = loud.process(k * k)
             val lufs = -0.691 + 10 * log10(ms + 1e-12)
-            if (lufs > -45) {
+            // only speech moves the level: the pauses (room noise) must never be pulled up
+            if (lufs > -45 && (cleaner.speech || cleaner.denoise <= 0.001)) {
                 val want = ((TARGET_LUFS - lufs) * levelAmt).coerceIn(-12.0, 24.0)
                 val step = if (want > agcDb) 3.0 / VoiceFormat.SR else 6.0 / VoiceFormat.SR
                 agcDb += (want - agcDb).coerceIn(-step, step)
@@ -619,7 +733,10 @@ class MixStream(private val project: VoiceProject, private val srcDir: File, pri
     /** Timeline frame of the next input frame the resampler will take. */
     val inputPosition: Long get() = (pos - (mixLen - mixRead)).coerceIn(0, total)
 
-    init { chain.seedNoise(project.sources.mapNotNull { it.noiseFloorDb }.minOrNull()) }
+    init {
+        chain.seedNoise(project.sources.mapNotNull { it.noiseFloorDb }.minOrNull())
+        chain.setNoiseProfile(NoiseProfile.forProject(project, srcDir))
+    }
 
     fun seek(frame: Long) {
         pos = frame.coerceIn(0, total)
