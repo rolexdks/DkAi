@@ -63,7 +63,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private var stillSource = StillFrameSource(context, stillEdge(previewShortEdge))
     private val stillDispatcher = Dispatchers.IO.limitedParallelism(1)
     /** Frozen neighbour frames for cut transitions (prefetched, peeked on the GL thread). */
-    val transitionFrames = TransitionFrameCache(context, maxOf(720, previewShortEdge * 16 / 9), seqEdge = 640)
+    val transitionFrames = TransitionFrameCache(context, maxOf(720, previewShortEdge * 16 / 9), seqEdge = 640, budgetBytes = 128L shl 20)
     private var trKey: List<com.dk.videoeditor.engine.opengl.FrameRef> = emptyList()
     private var trJob: Job? = null
     private var stillJob: Job? = null
@@ -271,7 +271,14 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 val want = nearTransitionFrames(project, _position.value)
                 val next = want.firstOrNull { !transitionFrames.has(it) }
                 if (next == null) { delay(250); continue }
-                transitionFrames.load(next)
+                if (!next.seq) transitionFrames.load(next)
+                else {
+                    // every missing frame of this file around [next] in one sequential decode pass
+                    // (the head of B + the bridge after its in-point, or the tail of A)
+                    val run = want.filter { it.seq && it.uri == next.uri && kotlin.math.abs(it.srcMs - next.srcMs) <= RUN_SPAN_MS && !transitionFrames.has(it) }
+                    val job = coroutineContext[kotlinx.coroutines.Job]
+                    transitionFrames.loadRun(run) { job?.isActive == false }
+                }
                 val pos = _position.value
                 // paused on a transition: redraw it with the new frame
                 if (!_playing.value && pos != lastAt) {
@@ -294,7 +301,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
             if (d == 0L) continue
             val cut = p.clipStartMs(i + 1)
             if (cut + d / 2 >= posMs) cuts += i
-            if (cuts.size >= 3) break
+            if (cuts.size >= 2) break
         }
         if (cuts.isEmpty()) return emptyList()
         val out = ArrayList<FrameRef>()
@@ -617,7 +624,9 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private companion object {
         const val FIXING = "Video was stuck - fixing playback automatically…"
         /** Decoded ahead after each transition cut, on top of the transition's second half. */
-        const val BRIDGE_EXTRA_MS = 700L
+        const val BRIDGE_EXTRA_MS = 1500L
+        /** Frames of one file this close together are decoded in one pass. */
+        const val RUN_SPAN_MS = 6_000L
         /** Longest the cut is drawn from decoded frames before the normal stall handling takes over. */
         const val BRIDGE_MAX_MS = 2500L
         /** Player position that has not moved for this long at a cut counts as a stall. */

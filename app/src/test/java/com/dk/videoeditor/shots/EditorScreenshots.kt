@@ -234,6 +234,7 @@ class EditorScreenshots {
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLand() = shot("set_editor_tablet_land")
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLand916() = shot("set_editor_tablet_land_9x16") { nineSixteen(it) }
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLandTransition() = shot("set_editor_tablet_land_transition", Panel.TRANSITION) { twoClips(it) }
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLandEffects() = shot("set_editor_tablet_land_effects", Panel.FX_LIBRARY) { twoClips(it) }
     @Config(qualifiers = "w1280dp-h800dp-land-xhdpi") @Test fun setTabletLandFilters() = shot("set_editor_tablet_land_filters", Panel.FILTERS)
 
     // ---------------- Voice Studio ----------------
