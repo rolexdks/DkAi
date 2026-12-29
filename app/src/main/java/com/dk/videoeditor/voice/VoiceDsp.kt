@@ -424,10 +424,10 @@ object NoiseProfile {
         }
         if (specs.size < 4) return null
         specs.sortBy { it.first }
-        // a file without real pauses (talking all the time): its quietest windows are speech, not noise
+        // no clear quiet parts (flat level all the time): the quietest windows may be speech, not noise
         if (!roomTone) {
-            val low = specs[(specs.size * 0.1).toInt()].first; val mid = specs[specs.size / 2].first
-            if (mid < low * 4) return null
+            val low = specs[(specs.size * 0.1).toInt()].first; val high = specs[(specs.size * 0.9).toInt().coerceAtMost(specs.size - 1)].first
+            if (high < low * 4) return null
         }
         val use = if (roomTone) specs.subList(0, (specs.size * 0.8).toInt().coerceAtLeast(1))
             else specs.subList(0, (specs.size * 0.15).toInt().coerceIn(4, specs.size))
