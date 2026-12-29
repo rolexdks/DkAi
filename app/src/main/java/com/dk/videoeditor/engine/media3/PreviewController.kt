@@ -574,8 +574,14 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             // just after a bridge the player starts a few ms behind the clock: never step back
                             if (now - bridgeEndAt < 400) t = maxOf(t, clockT)
                             val raw = exo.currentMediaItemIndex * 1_000_000_000L + exo.currentPosition
-                            if (raw != lastPlayerPos) { lastPlayerPos = raw; posSince = now }
-                            if (now - posSince > BRIDGE_FROZEN_MS && tryBridge(now, clockT + dt)) {
+                            // At a cut whose next clip is not ready yet, the player keeps counting past the end of
+                            // the clip (its clock runs on while nothing is shown) and the timeline stood still at
+                            // the cut. That is a stall too: bridge it right away.
+                            val pIdx = exo.currentMediaItemIndex
+                            val pastEnd = pIdx in 0 until project.clips.lastIndex &&
+                                exo.currentPosition / project.clips[pIdx].speed - project.clips[pIdx].durationMs > PAST_END_MS
+                            if (raw != lastPlayerPos && !pastEnd) { lastPlayerPos = raw; posSince = now }
+                            if ((pastEnd || now - posSince > BRIDGE_FROZEN_MS) && tryBridge(now, clockT + dt)) {
                                 // decoder holds the position at the cut while "playing"
                                 t = clockT + dt
                             }
@@ -703,6 +709,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
         const val BRIDGE_FROZEN_MS = 120L
         /** The live video may take over when it is at most this far behind the clock. */
         const val BRIDGE_CATCH_UP_MS = 90L
+        /** Player position this far past the end of its clip = waiting for the next clip. */
+        const val PAST_END_MS = 30L
     }
 
     private fun slowHint(stuck: Boolean): String {
