@@ -308,6 +308,9 @@ class PreviewController(private val context: Context, private val scope: Corouti
         }
     }
 
+    /** The video player waits (paused) ahead of the clock while a cut is bridged. */
+    @Volatile private var bridgeHold = false
+
     private val trDispatcher = Dispatchers.IO.limitedParallelism(1)
 
     /** End frames + moving frames of the transitions around / after [posMs], nearest first. */
@@ -356,7 +359,8 @@ class PreviewController(private val context: Context, private val scope: Corouti
         val n = bridgeMs(p, i)
         val out = ArrayList<FrameRef>()
         var t = 0L
-        while (t <= n) { out += clipFrameRef(p, i + 1, t); t += FrameParams.TR_STEP_MS }
+        // every frame for the first part, then every 2nd (the bridge may need to run a few seconds)
+        while (t <= n) { out += clipFrameRef(p, i + 1, t); t += if (t < BRIDGE_FINE_MS) FrameParams.TR_STEP_MS else FrameParams.TR_STEP_MS * 2 }
         return out
     }
 
@@ -467,16 +471,35 @@ class PreviewController(private val context: Context, private val scope: Corouti
             val playStart = last
             val autoFix = PlaybackPrefs.autoFix(context)
             // continuous master clock at transition cuts (see [bridge])
-            var bridgeSince = 0L; var bridgeSeeked = false
-            fun endBridge() { if (_bridge.value != null) _bridge.value = null; bridgeSince = 0L; bridgeSeeked = false }
+            // While bridging, the video player is sent AHEAD of the clock (paused there) by about the time a
+            // seek takes on this phone, and started exactly when the clock reaches that point. Seeking to the
+            // clock itself never works: the seek takes as long as the stall, so the video was behind again,
+            // froze and then jumped.
+            var bridgeSince = 0L; var bridgeTarget = -1L; var bridgeSeekAt = 0L; var bridgeEndAt = 0L
+            var seekLead = 900L
+            fun endBridge(resume: Boolean = true) {
+                if (_bridge.value != null) _bridge.value = null
+                if (bridgeSince != 0L) bridgeEndAt = android.os.SystemClock.elapsedRealtime()
+                bridgeSince = 0L; bridgeTarget = -1L; bridgeHold = false
+                if (resume) _player.value?.let { if (!it.playWhenReady) it.play() }
+            }
             /** The decoder is not showing frame [t] yet: keep the clock going and draw the cut ourselves. */
             fun tryBridge(now: Long, t: Long): Boolean {
-                if (bridgeClipAt(t) < 0) return false
-                if (bridgeSince == 0L) bridgeSince = now
-                if (now - bridgeSince > BRIDGE_MAX_MS) return false
+                if (bridgeSince == 0L && bridgeClipAt(t) < 0) return false
+                if (bridgeSince != 0L && now - bridgeSince > BRIDGE_MAX_MS) return false
                 val bmp = bridgeBitmap(t) ?: return false
+                if (bridgeSince == 0L) bridgeSince = now
                 _bridge.value = BridgeFrame(bmp, params, t)
                 return true
+            }
+            /** Sends the (paused) player [seekLead] ahead of the clock [clockT]. */
+            fun seekAhead(now: Long, clockT: Long) {
+                val exo = _player.value ?: return
+                val (idx, rel) = project.clipAt(clockT) ?: return
+                val room = project.clips[idx].durationMs - rel - 80
+                val lead = seekLead.coerceAtMost(maxOf(0L, room))
+                bridgeTarget = clockT + lead; bridgeSeekAt = now; bridgeHold = true
+                runCatching { exo.pause(); seekPlayerTo(bridgeTarget) }
             }
             com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = last
             fun escalate(now: Long, t: Long) {
@@ -510,25 +533,51 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 var t = _position.value
                 val inVideo = project.clips.isNotEmpty() && !videoBroken && exo != null && t < project.videoDurationMs - 25
                 var run = true
-                if (inVideo && exo != null) {
+                if (inVideo && exo != null && bridgeSince != 0L) {
+                    // ---- bridging a transition cut: the clock runs on wall time, the cut is drawn from decoded frames
+                    val clockT = t + dt
+                    holdSince = 0; _buffering.value = false
+                    val pPos = timelineFromPlayer()
+                    val raw = exo.currentMediaItemIndex * 1_000_000_000L + exo.currentPosition
+                    if (raw != lastPlayerPos) { lastPlayerPos = raw; posSince = now }
+                    t = clockT
+                    when {
+                        // the decoder caught up by itself (short hiccup): live video again
+                        bridgeTarget < 0 && exo.isPlaying && now - posSince < 60 && pPos >= clockT - BRIDGE_CATCH_UP_MS -> {
+                            t = maxOf(pPos, clockT - BRIDGE_CATCH_UP_MS); endBridge()
+                        }
+                        // still stuck / behind after a short grace: send the video ahead and wait for the clock there
+                        bridgeTarget < 0 && now - bridgeSince > BRIDGE_GRACE_MS -> { seekAhead(now, clockT); tryBridge(now, t) }
+                        // the video is ready at the target and the clock got there: start it exactly in step
+                        bridgeTarget >= 0 && now - bridgeSeekAt > 30 && exo.playbackState == Player.STATE_READY && clockT >= bridgeTarget - 8 -> {
+                            val took = now - bridgeSeekAt
+                            seekLead = (took * 5 / 4 + 120).coerceIn(BRIDGE_MIN_LEAD_MS, BRIDGE_MAX_LEAD_MS)
+                            if (clockT - bridgeTarget > 250) {
+                                // the seek took longer than planned: once more, further ahead
+                                seekAhead(now, clockT); tryBridge(now, t)
+                            } else {
+                                t = bridgeTarget
+                                endBridge()
+                                posSince = now; lastPlayerPos = -1L; stallStart = 0L; level = 0
+                                com.dk.videoeditor.engine.opengl.PreviewFrameClock.lastFrameAt = now
+                            }
+                        }
+                        else -> if (!tryBridge(now, t)) {
+                            // no frames left to draw (or bridging too long): normal stall handling takes over
+                            t = if (bridgeTarget >= 0) bridgeTarget.coerceAtMost(clockT) else pPos.coerceAtMost(clockT)
+                            endBridge(); stallStart = now
+                        }
+                    }
+                } else if (inVideo && exo != null) {
                     when {
                         exo.isPlaying -> {
                             val clockT = t
                             t = timelineFromPlayer(); holdSince = 0; _buffering.value = false
+                            // just after a bridge the player starts a few ms behind the clock: never step back
+                            if (now - bridgeEndAt < 400) t = maxOf(t, clockT)
                             val raw = exo.currentMediaItemIndex * 1_000_000_000L + exo.currentPosition
                             if (raw != lastPlayerPos) { lastPlayerPos = raw; posSince = now }
-                            if (bridgeSince != 0L) {
-                                if (t >= clockT - BRIDGE_CATCH_UP_MS || now - bridgeSince > BRIDGE_MAX_MS) {
-                                    // decoder caught up: back to the live video (the clock never goes backwards)
-                                    if (t < clockT && t >= clockT - BRIDGE_CATCH_UP_MS) t = clockT
-                                    endBridge()
-                                } else {
-                                    // decoder runs again but behind the clock: one exact seek to the clock, keep bridging
-                                    t = clockT + dt
-                                    if (!bridgeSeeked) { bridgeSeeked = true; seekPlayerTo(t + 60) }
-                                    if (!tryBridge(now, t)) { t = timelineFromPlayer(); endBridge() }
-                                }
-                            } else if (now - posSince > BRIDGE_FROZEN_MS && tryBridge(now, clockT + dt)) {
+                            if (now - posSince > BRIDGE_FROZEN_MS && tryBridge(now, clockT + dt)) {
                                 // decoder holds the position at the cut while "playing"
                                 t = clockT + dt
                             }
@@ -555,7 +604,6 @@ class PreviewController(private val context: Context, private val scope: Corouti
                             t += dt; _buffering.value = false
                         }
                         else -> {
-                            if (bridgeSince != 0L) endBridge()
                             if (exo.playbackState == Player.STATE_IDLE && exo.mediaItemCount > 0) exo.prepare()
                             if (!exo.playWhenReady) exo.play()
                             if (holdSince == 0L) holdSince = now
@@ -575,7 +623,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
                         }
                     }
                 } else { t += dt; _buffering.value = false; if (bridgeSince != 0L) endBridge() }
-                if (t >= project.durationMs) { _position.value = project.durationMs; endBridge(); pause(); break }
+                if (t >= project.durationMs) { _position.value = project.durationMs; endBridge(resume = false); pause(); break }
                 _position.value = t
                 updateParams()
                 _bridge.value?.let { _bridge.value = BridgeFrame(bridgeBitmap(t) ?: it.bitmap, params, t) }
@@ -588,7 +636,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
                 } else if (audioOn) { live.pause(); audioPlayer.pause(); audioOn = false }
                 delay(16)
             }
-            endBridge()
+            endBridge(resume = false)
         }
     }
 
@@ -641,11 +689,18 @@ class PreviewController(private val context: Context, private val scope: Corouti
     private companion object {
         const val FIXING = "Video was stuck - fixing playback automatically…"
         /** Decoded ahead after each transition cut, on top of the transition's second half. */
-        const val BRIDGE_EXTRA_MS = 1500L
+        const val BRIDGE_EXTRA_MS = 2600L
+        /** Bridge frames: every frame up to here after the cut, every 2nd after it. */
+        const val BRIDGE_FINE_MS = 800L
+        /** A stall shorter than this at a cut may end by itself; after it the video is sent ahead. */
+        const val BRIDGE_GRACE_MS = 90L
+        /** How far ahead of the clock the video is sent (learned from how long seeks take here). */
+        const val BRIDGE_MIN_LEAD_MS = 350L
+        const val BRIDGE_MAX_LEAD_MS = 2400L
         /** Frames of one file this close together are decoded in one pass. */
         const val RUN_SPAN_MS = 6_000L
         /** Longest the cut is drawn from decoded frames before the normal stall handling takes over. */
-        const val BRIDGE_MAX_MS = 2500L
+        const val BRIDGE_MAX_MS = 5000L
         /** Player position that has not moved for this long at a cut counts as a stall. */
         const val BRIDGE_FROZEN_MS = 120L
         /** The live video may take over when it is at most this far behind the clock. */
@@ -732,6 +787,7 @@ class PreviewController(private val context: Context, private val scope: Corouti
 
     fun pause() {
         val was = wantPlay
+        val held = bridgeHold; bridgeHold = false
         wantPlay = false
         tickJob?.cancel()
         _bridge.value = null; _bridgeArmed.value = false
@@ -740,7 +796,9 @@ class PreviewController(private val context: Context, private val scope: Corouti
         if (_playing.value) _playing.value = false
         if (was) {
             val exo = _player.value
-            if (exo != null && !videoBroken && exo.isPlaying.not() && _position.value < project.videoDurationMs - 25 && exo.mediaItemCount > 0 && exo.playbackState == Player.STATE_READY)
+            // paused while the video waited ahead of the clock at a cut: put it back under the playhead
+            if (held) seekPlayerTo(_position.value)
+            else if (exo != null && !videoBroken && exo.isPlaying.not() && _position.value < project.videoDurationMs - 25 && exo.mediaItemCount > 0 && exo.playbackState == Player.STATE_READY)
                 _position.value = timelineFromPlayer()
             syncAudio(force = true); audioPlayer.pause()
         }
