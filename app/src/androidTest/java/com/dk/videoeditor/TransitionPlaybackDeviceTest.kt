@@ -57,7 +57,7 @@ class TransitionPlaybackDeviceTest {
     @Test fun splitVideoWithTransitionKeepsThePictureMoving() {
         val f = video().absolutePath
         val a = VideoClip(uri = f, name = "A", sourceDurationMs = 10_400, width = 720, height = 1280, trimStartMs = 0, trimEndMs = 3_000,
-            transition = TransitionType.FADE, transitionMs = 600)
+            transition = TransitionType.DISSOLVE, transitionMs = 600)
         val b = VideoClip(uri = f, name = "B", sourceDurationMs = 10_400, width = 720, height = 1280, trimStartMs = 3_000, trimEndMs = 10_400)
         play("split", a, b)
     }
