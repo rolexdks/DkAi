@@ -22,6 +22,7 @@ class TransitionFrameCache(context: Context, private val maxEdge: Int, private v
     private var bytes = 0L
 
     @Synchronized fun peek(ref: FrameRef): Bitmap? = map[ref.key]
+    @Synchronized fun size(): Int = map.size
     @Synchronized fun has(ref: FrameRef): Boolean = map.containsKey(ref.key)
 
     fun load(ref: FrameRef): Bitmap? {

@@ -66,12 +66,17 @@ class TransitionPlaybackDeviceTest {
         var last = pc.position.value; var lastMove = t0
         var maxStill = 0L; var maxJump = 0L; var back = 0L; var bridged = 0
         var maxLag = 0L
+        val trace = StringBuilder(); var lastSig = ""
+        log("cache before play: ${pc.transitionFrames.size()} frames")
         while (SystemClock.elapsedRealtime() - t0 < 5_000) {
             SystemClock.sleep(16)
             val now = SystemClock.elapsedRealtime()
             val pos = pc.position.value
             if (pos >= p.durationMs - 30) break
             if (pc.bridge.value != null) bridged++
+            val st = main { pc.player.value?.let { e -> "s${e.playbackState} p${if (e.isPlaying) 1 else 0} w${if (e.playWhenReady) 1 else 0} i${e.currentMediaItemIndex} @${e.currentPosition}" } ?: "-" }
+            val sig = "b${if (pc.bridge.value != null) 1 else 0} " + st.substringBefore(" @")
+            if (sig != lastSig || (now - t0) % 250 < 17) { trace.append("${now - t0}ms pos=$pos $sig ${st.substringAfter(" @", "")} buf=${pc.buffering.value}\n"); lastSig = sig }
             if (pos > last) { maxStill = maxOf(maxStill, now - lastMove); maxJump = maxOf(maxJump, pos - last); lastMove = now }
             else if (pos < last) back = maxOf(back, last - pos)
             last = pos
@@ -85,6 +90,7 @@ class TransitionPlaybackDeviceTest {
         val end = pc.position.value
         main { pc.pause(); pc.release() }
         scope.cancel(); reader.close(); rt.quitSafely()
+        trace.lines().chunked(25).forEach { log("trace\n" + it.joinToString("\n")) }
         log("cut at $cut ms: played to $end ms in 5 s, longest still ${maxStill} ms, biggest step ${maxJump} ms, step back ${back} ms, bridged ticks $bridged, video vs clock after the cut ${maxLag} ms")
         assertTrue("timeline stood still for $maxStill ms", maxStill < 400)
         assertTrue("timeline jumped $maxJump ms", maxJump < 400)
