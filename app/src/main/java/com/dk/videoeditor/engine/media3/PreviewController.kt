@@ -267,26 +267,43 @@ class PreviewController(private val context: Context, private val scope: Corouti
         if (refs.isEmpty()) return
         trJob = scope.launch(trDispatcher) {
             var lastAt = -1L
+            // frames that could not be decoded are not retried endlessly (each try opens a codec)
+            val tries = HashMap<String, Int>()
             while (isActive) {
-                val want = nearTransitionFrames(project, _position.value)
-                val next = want.firstOrNull { !transitionFrames.has(it) }
-                if (next == null) { delay(250); continue }
-                if (!next.seq) transitionFrames.load(next)
-                else {
+                try {
+                    val want = transitionFrames.affordable(nearTransitionFrames(project, _position.value).filter { (tries[it.key] ?: 0) < 2 })
+                    val next = want.firstOrNull { !transitionFrames.has(it) }
+                    if (next == null) { delay(250); continue }
+                    val run = if (!next.seq) listOf(next)
                     // every missing frame of this file around [next] in one sequential decode pass
                     // (the head of B + the bridge after its in-point, or the tail of A)
-                    val run = want.filter { it.seq && it.uri == next.uri && kotlin.math.abs(it.srcMs - next.srcMs) <= RUN_SPAN_MS && !transitionFrames.has(it) }
-                    val job = coroutineContext[kotlinx.coroutines.Job]
-                    transitionFrames.loadRun(run) { job?.isActive == false }
+                    else want.filter { it.seq && it.uri == next.uri && kotlin.math.abs(it.srcMs - next.srcMs) <= RUN_SPAN_MS && !transitionFrames.has(it) }
+                    if (!next.seq) transitionFrames.load(next)
+                    else {
+                        val job = coroutineContext[kotlinx.coroutines.Job]
+                        transitionFrames.loadRun(run) { job?.isActive == false }
+                    }
+                    if (!isActive) break
+                    var missed = 0
+                    for (r in run) if (!transitionFrames.has(r)) { tries[r.key] = (tries[r.key] ?: 0) + 1; missed++ }
+                    if (tries.size > 4000) tries.clear()
+                    val pos = _position.value
+                    // paused on a transition: redraw it with the new frame
+                    if (!_playing.value && pos != lastAt) {
+                        lastAt = pos
+                        withContext(Dispatchers.Main) { _paramsFlow.value = params.copy(); updateParams() }
+                    }
+                    // while playing, leave the video decoder room (small pauses between decodes)
+                    if (_playing.value) delay(12)
+                    if (missed > 0) delay(150)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Throwable) {
+                    // never let a bad file / out of memory here close the app: wait, free memory, go on
+                    com.dk.videoeditor.crash.CrashLog.note(context, "transition prefetch", e)
+                    if (e is OutOfMemoryError) transitionFrames.trim()
+                    delay(1000)
                 }
-                val pos = _position.value
-                // paused on a transition: redraw it with the new frame
-                if (!_playing.value && pos != lastAt) {
-                    lastAt = pos
-                    withContext(Dispatchers.Main) { _paramsFlow.value = params.copy(); updateParams() }
-                }
-                // while playing, leave the video decoder room (small pauses between decodes)
-                if (_playing.value) delay(12)
             }
         }
     }

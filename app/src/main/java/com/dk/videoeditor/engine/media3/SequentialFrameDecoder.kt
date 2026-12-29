@@ -172,7 +172,8 @@ class SequentialFrameDecoder(private val context: Context) {
             EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
             EGL14.eglDestroySurface(display, surface)
             EGL14.eglDestroyContext(display, context)
-            EGL14.eglTerminate(display)
+            // never eglTerminate: the default display is shared with the preview / Media3 GL threads
+            EGL14.eglReleaseThread()
         }
     }
 

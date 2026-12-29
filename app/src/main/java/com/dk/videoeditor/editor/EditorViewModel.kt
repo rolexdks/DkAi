@@ -44,12 +44,13 @@ data class Busy(val label: String, val progress: Float? = null, val cancellable:
 
 class EditorViewModel(app: Application) : AndroidViewModel(app) {
     private val ctx = app.applicationContext
+    private val safeScope = com.dk.videoeditor.crash.safeScope(viewModelScope, app.applicationContext) { busy = null; toast("कुछ गड़बड़ हुई, ऐप चालू है। फिर से कोशिश करें।") }
     val profile = DeviceProfile.detect(ctx)
     private val store = ProjectStore(ctx)
     val frames = MediaFrameCache(ctx, profile.frameCacheBytes)
     val renderer = OverlayRenderer(ctx, frames)
     val thumbs = Thumbnails(ctx, profile.frameCacheBytes / 3)
-    val preview = PreviewController(ctx, viewModelScope, profile.previewShortEdge)
+    val preview = PreviewController(ctx, safeScope, profile.previewShortEdge)
     private val processor = ClipProcessor(ctx)
     private val cutout by lazy { CutoutEngine(ctx) }
     private var exporter: ExportEngine? = null
@@ -87,17 +88,17 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     val playhead get() = preview.position.value
 
     init {
-        frames.onAsyncLoaded = { viewModelScope.launch(Dispatchers.Main) { overlayTick++ } }
+        frames.onAsyncLoaded = { safeScope.launch(Dispatchers.Main) { overlayTick++ } }
         com.dk.videoeditor.engine.effects.EffectLibrary.init(ctx)
         com.dk.videoeditor.engine.render.FontLibrary.init(ctx)
         com.dk.videoeditor.engine.lut.LutLibrary.init(ctx)
         // a font finished downloading -> preview redraws the texts with the real font
-        viewModelScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) overlayTick++ } }
+        safeScope.launch { com.dk.videoeditor.engine.render.FontLibrary.version.collect { if (it > 0) overlayTick++ } }
         refreshProjects()
     }
 
     // ------------------------------------------------------------------ projects / autosave
-    fun refreshProjects() { viewModelScope.launch { projects = withContext(Dispatchers.IO) { store.list() } } }
+    fun refreshProjects() { safeScope.launch { projects = withContext(Dispatchers.IO) { store.list() } } }
 
     fun newProject(): Project {
         val p = Project(title = "New project")
@@ -106,7 +107,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun openProject(id: String) {
-        viewModelScope.launch {
+        safeScope.launch {
             val p = withContext(Dispatchers.IO) { store.load(id) }
             if (p == null) { toast("Project could not be opened"); return@launch }
             openInternal(p)
@@ -141,13 +142,13 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         refreshProjects()
     }
 
-    fun deleteProject(id: String) { viewModelScope.launch(Dispatchers.IO) { store.delete(id); projects = store.list() } }
-    fun duplicateProject(id: String) { viewModelScope.launch(Dispatchers.IO) { store.duplicate(id); projects = store.list() } }
+    fun deleteProject(id: String) { safeScope.launch(Dispatchers.IO) { store.delete(id); projects = store.list() } }
+    fun duplicateProject(id: String) { safeScope.launch(Dispatchers.IO) { store.duplicate(id); projects = store.list() } }
     /** Rename from the Home / Projects screen (the editor top bar has no title any more). */
     fun renameProject(id: String, title: String) {
         val t = title.trim().take(60).ifBlank { "New project" }
         if (project.id == id) project = project.copy(title = t)
-        viewModelScope.launch(Dispatchers.IO) {
+        safeScope.launch(Dispatchers.IO) {
             runCatching { store.load(id)?.let { store.save(it.copy(title = t)) } }
             projects = store.list()
         }
@@ -156,12 +157,12 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun saveNow() {
         val p = project
         if (p.clips.isEmpty() && p.audio.isEmpty() && p.texts.isEmpty() && p.overlays.isEmpty()) return
-        viewModelScope.launch(Dispatchers.IO) { runCatching { store.save(p) } }
+        safeScope.launch(Dispatchers.IO) { runCatching { store.save(p) } }
     }
 
     private fun scheduleSave() {
         saveJob?.cancel()
-        saveJob = viewModelScope.launch { delay(700); saveNow() }
+        saveJob = safeScope.launch { delay(700); saveNow() }
     }
 
     // ------------------------------------------------------------------ history
@@ -279,7 +280,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         val to = cut + d / 2 + 500
         trPreviewJob?.cancel()
         preview.seekTo(from)
-        trPreviewJob = viewModelScope.launch {
+        trPreviewJob = safeScope.launch {
             delay(150)
             preview.play()
             while (preview.playing.value && preview.position.value < to) delay(30)
@@ -309,7 +310,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         val c = project.clips.firstOrNull { it.id == id } ?: return
         if (autoGrading) return
         autoGrading = true
-        viewModelScope.launch {
+        safeScope.launch {
             val g = try { computeAuto(c) } finally { autoGrading = false }
             if (g == null) { toast("इस क्लिप के फ़्रेम नहीं पढ़ पाए"); return@launch }
             updateClip(id) { it.copy(autoGrade = g, autoK = if (it.autoGrade != null) it.autoK else 1f) }
@@ -321,7 +322,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun autoGradeAll() {
         if (autoGrading || project.clips.isEmpty()) return
         autoGrading = true
-        viewModelScope.launch {
+        safeScope.launch {
             val res = HashMap<String, com.dk.videoeditor.model.ColorGrade>()
             try { project.clips.forEach { c -> computeAuto(c)?.let { res[c.id] = it } } } finally { autoGrading = false }
             if (res.isEmpty()) { toast("फ़्रेम नहीं पढ़ पाए"); return@launch }
@@ -449,7 +450,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         if (project.clips.isEmpty()) { toast("Add a video first"); return }
         trackJobs[id]?.cancel()
         fxTracking[id] = 0f
-        trackJobs[id] = viewModelScope.launch {
+        trackJobs[id] = safeScope.launch {
             try {
                 val r = tracker.track(project, layer) { p -> fxTracking[id] = p }
                 // masks are a cache, not an edit: patch the current project and the undo history (no undo step)
@@ -700,10 +701,10 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     private var busyJob: Job? = null
 
     private fun <T> runBusy(label: String, cancellable: Boolean = false, block: suspend ((Float) -> Unit) -> T, done: (T) -> Unit = {}) {
-        busyJob = viewModelScope.launch {
+        busyJob = safeScope.launch {
             busy = Busy(label, 0f, cancellable)
             try {
-                val r = block { pr -> viewModelScope.launch(Dispatchers.Main) { busy = busy?.copy(progress = pr) } }
+                val r = block { pr -> safeScope.launch(Dispatchers.Main) { busy = busy?.copy(progress = pr) } }
                 done(r)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 busy = null
@@ -786,7 +787,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     /** Copies one shared item for the Thumbnail Designer (a photo, or a video whose frame is used). */
     fun importSharedForThumbnail(u: Uri, onReady: (local: Uri, isVideo: Boolean) -> Unit) {
         pendingShare = emptyList()
-        viewModelScope.launch {
+        safeScope.launch {
             val r = withContext(Dispatchers.IO) {
                 runCatching {
                     val mime = mimeOf(u) ?: ""
@@ -939,7 +940,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         if (todo.isEmpty()) return
         optimizeJob?.cancel()
         optimizeCancelled = false
-        optimizeJob = viewModelScope.launch {
+        optimizeJob = safeScope.launch {
             todo.forEachIndexed { i, c ->
                 val label = if (todo.size > 1) "Optimizing ${i + 1}/${todo.size}" else "Optimizing for smooth editing"
                 optimizeStatus = "$label · 0%"
@@ -1226,7 +1227,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         if (lutId == null) { put(null); return }
         val lib = com.dk.videoeditor.engine.lut.LutLibrary
         lib.localPath(lutId)?.let { put(it); return }
-        viewModelScope.launch {
+        safeScope.launch {
             lutBusy = lutId
             val path = try { lib.file(lutId) } finally { lutBusy = null }
             if (path == null) toast("LUT डाउनलोड नहीं हुआ - इंटरनेट चालू करके फिर टैप करें") else put(path)
@@ -1240,7 +1241,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Adds the user's own .cube file and puts it on [clipId]. */
     fun importLut(uri: android.net.Uri, clipId: String?, k: Float, toAll: Boolean) {
-        viewModelScope.launch {
+        safeScope.launch {
             val name = runCatching {
                 ctx.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
             }.getOrNull()
@@ -1492,7 +1493,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
      * (a whoosh peaks right on the cut). [select] = false keeps the current panel / selection (Transition panel).
      */
     fun addLibrarySound(path: String, name: String, isSfx: Boolean, atMs: Long? = null, centerOnAt: Boolean = false, select: Boolean = true) {
-        viewModelScope.launch {
+        safeScope.launch {
             val d = withContext(Dispatchers.IO) { probe(path).durationMs.takeIf { it > 0 } ?: PcmDecoder.durationMs(ctx, path) }
             if (d <= 0) { toast("Could not read this sound, please try again"); return@launch }
             val at = atMs ?: playhead
@@ -1535,7 +1536,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     /** Loads the whole filmstrip of these clips in the background (full video visible on the timeline). */
     fun prefetchStrips(clips: List<VideoClip>) {
         clips.filter { !it.isPhoto }.forEach { c ->
-            viewModelScope.launch { runCatching { thumbs.prefetch(c.proxyUri ?: c.uri, 0, c.sourceDurationMs, profile.thumbHeightPx) } }
+            safeScope.launch { runCatching { thumbs.prefetch(c.proxyUri ?: c.uri, 0, c.sourceDurationMs, profile.thumbHeightPx) } }
         }
     }
 
@@ -1545,7 +1546,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun prewarmAudio(uri: String) {
         if (PcmDecoder.isCached(ctx, uri)) return
-        viewModelScope.launch(prewarmDispatcher) { runCatching { PcmDecoder.decode(ctx, uri) } }
+        safeScope.launch(prewarmDispatcher) { runCatching { PcmDecoder.decode(ctx, uri) } }
     }
 
     fun addVoiceover(path: String, durationMs: Long, startMs: Long) {
@@ -1558,7 +1559,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun addSfx(id: String) {
-        viewModelScope.launch {
+        safeScope.launch {
             val f = withContext(Dispatchers.IO) { SfxLibrary.file(ctx, id) }
             val s = SfxLibrary.all.first { it.id == id }
             val a = AudioClip(uri = f.absolutePath, name = s.name, startMs = playhead, sourceDurationMs = s.durationMs, isSfx = true)
@@ -1571,7 +1572,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun addSfxFile(uri: Uri) {
         persist(uri)
-        viewModelScope.launch {
+        safeScope.launch {
             val info = withContext(Dispatchers.IO) { probe(uri.toString()) }
             val a = AudioClip(uri = uri.toString(), name = info.name, startMs = playhead, sourceDurationMs = info.durationMs, isSfx = true)
             val a2 = a.copy(lane = audioLane(a.startMs, a.endMs))
@@ -1582,7 +1583,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun ensureWaveform(a: AudioClip) {
         if (waveforms.containsKey(a.uri) || analysing.containsKey(a.uri)) return
         analysing[a.uri] = "Analysing..."
-        viewModelScope.launch {
+        safeScope.launch {
             val w = withContext(Dispatchers.IO) { runCatching { AudioAnalysis.waveform(ctx, a.uri) }.getOrNull() }
             if (w != null) waveforms[a.uri] = w
             analysing.remove(a.uri)
@@ -1605,7 +1606,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     fun replaceAudio(uri: Uri) {
         val a = selectedAudio() ?: return
         persist(uri)
-        viewModelScope.launch {
+        safeScope.launch {
             val info = withContext(Dispatchers.IO) { probe(uri.toString()) }
             if (info.durationMs <= 0) { toast("Unsupported audio file"); return@launch }
             val n = a.copy(uri = uri.toString(), name = info.name, sourceDurationMs = info.durationMs, trimStartMs = 0,
@@ -1869,7 +1870,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         preview.seekTo(from)
         if (project.clips.isEmpty()) return
         preview.play()
-        textPreviewJob = viewModelScope.launch {
+        textPreviewJob = safeScope.launch {
             delay(len.coerceIn(300, 4000))
             preview.pause()
             if (!inPhase) preview.seekTo(tx.startMs + tx.durationMs / 2)
@@ -1914,7 +1915,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun addImageSticker(uri: Uri) {
         persist(uri)
-        viewModelScope.launch {
+        safeScope.launch {
             val o = withContext(Dispatchers.IO) {
                 val opt = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 ctx.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, opt) }
@@ -1957,10 +1958,10 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         val ph = placeholder.copy(lane = overlayLane(placeholder.startMs, placeholder.endMs))
         project = project.copy(overlays = project.overlays + ph)
         val fps = when (profile.tier) { DeviceProfile.Tier.LOW -> 8f; DeviceProfile.Tier.MID -> 12f; DeviceProfile.Tier.HIGH -> 15f }
-        viewModelScope.launch {
+        safeScope.launch {
             try {
                 val res = cutout.cutVideo(clip, fps, customMask, hd) { pr ->
-                    viewModelScope.launch(Dispatchers.Main) {
+                    safeScope.launch(Dispatchers.Main) {
                         project = project.copy(overlays = project.overlays.map { if (it.id == ph.id) it.copy(status = "Cutting out... ${(pr * 100).toInt()}%") else it })
                     }
                 }
@@ -2027,7 +2028,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Gallery picture as background. */
     fun setCutoutBackgroundFromGallery(uri: Uri) {
-        viewModelScope.launch {
+        safeScope.launch {
             // keep a copy in "मेरे बैकग्राउंड" so it can be used again
             com.dk.videoeditor.engine.backgrounds.BackgroundLibrary.importUpload(ctx, uri)?.let { f ->
                 setCutoutBackground(f.uri.toString(), f.width, f.height); return@launch
@@ -2045,7 +2046,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     /** Gallery video as an (animated) background; loops behind the cut-out. */
     fun setCutoutBackgroundVideoFromGallery(uri: Uri) {
         persist(uri)
-        viewModelScope.launch {
+        safeScope.launch {
             val info = withContext(Dispatchers.IO) {
                 runCatching {
                     val r = android.media.MediaMetadataRetriever()
@@ -2103,7 +2104,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
     fun generateCaptions(source: CaptionSource, lang: SpokenLanguage, style: CaptionStyle) {
-        viewModelScope.launch {
+        safeScope.launch {
             captionProgress = 0f to "Starting…"
             val r = try {
                 CaptionEngine.generate(ctx, project, source, lang) { p, s -> captionProgress = p to s }
@@ -2146,7 +2147,7 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     init {
-        viewModelScope.launch {
+        safeScope.launch {
             com.dk.videoeditor.engine.export.BackgroundExport.state.collect { s ->
                 when (s) {
                     is com.dk.videoeditor.engine.export.BackgroundExport.State.Running ->

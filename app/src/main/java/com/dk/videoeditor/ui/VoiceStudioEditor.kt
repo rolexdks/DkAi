@@ -320,7 +320,11 @@ private fun StudioTimeline(vm: VoiceStudioViewModel, p: VoiceProject, selectMode
                             val half = x + step * pxPerSec / 2
                             drawRect(Studio.Dim.copy(alpha = 0.35f), Offset(half, rulerPx - 4f * density.density), Size(1f, 4f * density.density))
                             val s = sec.roundToInt()
-                            drawText(measurer, "%d:%02d".format(s / 60, s % 60), Offset(x + 3f, 2f), labelStyle)
+                            // measured without width limit: drawText(measurer, ...) throws when the label starts past the right edge
+                            if (x + 3f < w) {
+                                val lay = measurer.measure("%d:%02d".format(s / 60, s % 60), labelStyle, softWrap = false, maxLines = 1)
+                                drawText(lay, topLeft = Offset(x + 3f, 2f))
+                            }
                         }
                         sec += step
                     }

@@ -34,6 +34,7 @@ data class VoiceBusy(val label: String, val progress: Float, val job: FfmpegRunn
 
 class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     private val ctx get() = getApplication<Application>()
+    private val safeScope = com.dk.videoeditor.crash.safeScope(viewModelScope, app.applicationContext) { busy = null; toast = "कुछ गड़बड़ हुई, ऐप चालू है। फिर से कोशिश करें।" }
     val store = VoiceStore(File(app.filesDir, "voice"))
     val ffmpeg = FfmpegRunner.forApp(app)
     val player = VoicePlayer()
@@ -52,7 +53,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     /** Peaks per source id (overview waveform of each part). */
     var peaks by mutableStateOf<Map<String, FloatArray>>(emptyMap()); private set
 
-    fun refresh() { viewModelScope.launch { projects = withContext(Dispatchers.IO) { store.list() } } }
+    fun refresh() { safeScope.launch { projects = withContext(Dispatchers.IO) { store.list() } } }
 
     fun newProject() {
         val now = System.currentTimeMillis()
@@ -88,7 +89,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         project = null
         if (r != null && p != null && r.state.value != RecState.IDLE) {
             // leaving while recording: keep what was spoken
-            viewModelScope.launch(saveIo) {
+            safeScope.launch(saveIo) {
                 r.stop("रिकॉर्डिंग")?.let { (src, clips) -> store.load(p.id)?.let { cur -> store.save(cur.copy(sources = cur.sources + src, clips = cur.clips + clips, updatedAt = System.currentTimeMillis())) } }
                 VoiceRecordService.stop(ctx)
                 projects = store.list()
@@ -99,7 +100,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     fun rename(name: String) { project?.let { update(it.copy(name = name.trim().take(60).ifBlank { it.name })) } }
 
     fun deleteProject(id: String) {
-        viewModelScope.launch(Dispatchers.IO) { store.delete(id); projects = store.list() }
+        safeScope.launch(Dispatchers.IO) { store.delete(id); projects = store.list() }
     }
 
     private fun save(p: VoiceProject) { store.save(p) }
@@ -109,7 +110,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         val n = p.copy(updatedAt = System.currentTimeMillis())
         project = n
         player.live.from(n)
-        viewModelScope.launch(saveIo) { save(n) }
+        safeScope.launch(saveIo) { save(n) }
     }
 
     // ------------------------------------------------------------------ studio chain (non-destructive, live)
@@ -191,7 +192,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun loadPeaks(p: VoiceProject) {
-        viewModelScope.launch(Dispatchers.IO) {
+        safeScope.launch(Dispatchers.IO) {
             val m = HashMap(peaks)
             for (s in p.sources) if (s.id !in m) runCatching { m[s.id] = VoiceRender.peaks(store.srcFile(p, s)) }
             peaks = m
@@ -210,7 +211,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         val r = recorder ?: return
         val p = project ?: return
         val n = p.sources.count { it.kind == SourceKind.RECORDING } + 1
-        viewModelScope.launch {
+        safeScope.launch {
             // stop() waits for the mic thread and closes the file: never on the main thread
             val res = withContext(Dispatchers.IO) { r.stop("रिकॉर्डिंग $n") }
             VoiceRecordService.stop(ctx)
@@ -225,7 +226,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
 
     fun discardRecording() {
         val r = recorder ?: return
-        viewModelScope.launch(Dispatchers.IO) { r.discard() }
+        safeScope.launch(Dispatchers.IO) { r.discard() }
         VoiceRecordService.stop(ctx)
         toast = "रिकॉर्डिंग हटा दी"
     }
@@ -372,7 +373,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         player.stop()
         busy = VoiceBusy("हिस्से जोड़ रहे हैं…", 0f, FfmpegRunner.Job())
         val job = busy!!.job!!
-        viewModelScope.launch(Dispatchers.IO) {
+        safeScope.launch(Dispatchers.IO) {
             val id = VoiceEdit.newId()
             val out = File(store.srcDir(p.id), "join_$id.wav")
             try {
@@ -421,7 +422,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         val job = FfmpegRunner.Job()
         busy = VoiceBusy("चुप्पी ढूँढ रहे हैं…", 0f, job)
         silencePreview = null
-        viewModelScope.launch(Dispatchers.IO) {
+        safeScope.launch(Dispatchers.IO) {
             try {
                 val r = SilenceFinder.find(p, store.srcDir(p.id), settings, { job.cancelled }) { f -> busy = busy?.copy(progress = f) }
                 if (r == null) { toast = "रोका गया"; return@launch }
@@ -484,7 +485,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         if (!ffmpeg.available) { toast = "आवाज़ इंजन (FFmpeg) इस ऐप में नहीं मिला, ऐप अपडेट करें"; return }
         val job = FfmpegRunner.Job()
         busy = VoiceBusy("फ़ाइल ला रहे हैं…", 0f, job)
-        viewModelScope.launch(Dispatchers.IO) {
+        safeScope.launch(Dispatchers.IO) {
             val tmp = store.tmpDir(p.id)
             val name = displayName(uri) ?: "audio"
             val copy = File(tmp, "in_" + UUID.randomUUID().toString().take(6) + "." + name.substringAfterLast('.', "bin").take(5))
@@ -547,7 +548,7 @@ class VoiceStudioViewModel(app: Application) : AndroidViewModel(app) {
         player.stop()
         val job = FfmpegRunner.Job()
         busy = VoiceBusy("तैयार कर रहे हैं…", 0f, job)
-        viewModelScope.launch(Dispatchers.IO) {
+        safeScope.launch(Dispatchers.IO) {
             val tmp = store.tmpDir(p.id)
             val master = File(tmp, "master.wav")
             val out = File(tmp, "export.${format.ext}")

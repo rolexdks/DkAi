@@ -1,0 +1,12 @@
+
+com.dk.videoeditor.DownloaderDeviceTest:..
+com.dk.videoeditor.EffectsAuditDeviceTest:..
+com.dk.videoeditor.OrtNativeDeviceTest:.
+com.dk.videoeditor.SoundLibraryDeviceTest:..
+com.dk.videoeditor.TransitionFramesDeviceTest:..
+
+Time: 1,787.21
+
+OK (9 tests)
+
+
