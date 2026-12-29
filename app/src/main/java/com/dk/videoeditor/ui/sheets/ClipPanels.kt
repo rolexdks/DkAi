@@ -513,7 +513,7 @@ private fun MaskFrameBox(
         Box(
             Modifier.size(bw, bh).background(Color(0xFF0B0B0C)).clipToBounds()
                 .pointerInput(key) {
-                    androidx.compose.foundation.gestures.awaitEachGesture {
+                    awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false)
                         var moved = false
                         do {
