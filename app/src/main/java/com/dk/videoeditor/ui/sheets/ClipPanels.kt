@@ -513,20 +513,21 @@ private fun MaskFrameBox(
         Box(
             Modifier.size(bw, bh).background(Color(0xFF0B0B0C)).clipToBounds()
                 .pointerInput(key) {
+                    val box = size
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false)
                         var moved = false
                         do {
                             val ev = awaitPointerEvent()
-                            val pan = calculatePan(ev)
-                            val zoom = calculateZoom(ev)
-                            val rot = calculateRotation(ev)
+                            val pan = ev.calculatePan()
+                            val zoom = ev.calculateZoom()
+                            val rot = ev.calculateRotation()
                             if (pan != Offset.Zero || zoom != 1f || rot != 0f) {
                                 moved = true
                                 val m = cur
                                 onChange(m.copy(
-                                    centerX = (m.centerX + pan.x / size.width).coerceIn(0f, 1f),
-                                    centerY = (m.centerY + pan.y / size.height).coerceIn(0f, 1f),
+                                    centerX = (m.centerX + pan.x / box.width).coerceIn(0f, 1f),
+                                    centerY = (m.centerY + pan.y / box.height).coerceIn(0f, 1f),
                                     size = (m.size * zoom).coerceIn(0.02f, 2f),
                                     rotation = (((m.rotation + rot) + 540f) % 360f) - 180f,
                                 ))
