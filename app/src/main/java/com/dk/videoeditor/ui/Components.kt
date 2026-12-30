@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -73,6 +74,11 @@ fun ToolPanel(
     scroll: Boolean = true,
     /** Small extra buttons in the title bar (before expand / done). */
     actions: (@Composable RowScope.() -> Unit)? = null,
+    /**
+     * Phones only: the panel's first control row replaces the title (no big heading). It scrolls sideways
+     * when it does not fit; close / back, expand and the check stay fixed.
+     */
+    phoneBar: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     // phones: a tight title bar so the panel content (grids of effects / transitions) gets the room
@@ -80,7 +86,21 @@ fun ToolPanel(
     val btn = if (compact) Modifier.size(36.dp) else Modifier
     // fills the whole area below the video (no half-empty black part)
     Column(modifier.fillMaxWidth().fillMaxHeight().background(DkColors.Panel, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = if (compact) 4.dp else 8.dp, vertical = if (compact) 0.dp else 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (compact && phoneBar != null) FixedFont {
+            Row(Modifier.fillMaxWidth().height(MINI_TOUCH).padding(start = 2.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (onClose != null) MiniIconButton(Icons.Default.Close, "Close", onClick = onClose)
+                leading?.invoke()
+                Row(
+                    Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(start = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(MINI_GAP), verticalAlignment = Alignment.CenterVertically,
+                    content = phoneBar,
+                )
+                LocalPanelExpand.current?.let { (expanded, toggle) ->
+                    MiniIconButton(if (expanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp, if (expanded) "छोटा करें" else "पूरा खोलें", onClick = toggle)
+                }
+                MiniIconButton(Icons.Default.Check, "Done", tint = DkColors.Yellow, onClick = onDone)
+            }
+        } else Row(Modifier.fillMaxWidth().padding(horizontal = if (compact) 4.dp else 8.dp, vertical = if (compact) 0.dp else 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onClose != null) IconButton(onClick = onClose, modifier = btn) { Icon(Icons.Default.Close, "Close", tint = DkColors.Text) }
             leading?.invoke()
             Text(
@@ -102,6 +122,121 @@ fun ToolPanel(
                 .padding(horizontal = if (compact) 8.dp else 14.dp).padding(bottom = if (compact) 4.dp else 10.dp),
             content = content,
         )
+    }
+}
+
+// ---------------------------------------------------------------- compact phone panel controls
+/** Visible height of a compact phone control. */
+val MINI_H = 32.dp
+/** Touch height of a compact control (the visible pill is centred inside). */
+val MINI_TOUCH = 40.dp
+val MINI_GAP = 5.dp
+
+/** Text inside never grows with the phone's font size setting (controls keep their size, no 2-line labels). */
+@Composable
+fun FixedFont(content: @Composable () -> Unit) {
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    if (d.fontScale == 1f) { content(); return }
+    CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, 1f), content = content)
+}
+
+@Composable
+fun MiniIconButton(icon: ImageVector, desc: String, tint: Color = DkColors.Text, onClick: () -> Unit) {
+    Box(Modifier.size(MINI_TOUCH).clip(CircleShape).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Icon(icon, desc, tint = tint, modifier = Modifier.size(20.dp))
+    }
+}
+
+/** Second phone row: small category pills, scrolls sideways. */
+@Composable
+fun MiniChipRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    FixedFont {
+        Row(
+            modifier.fillMaxWidth().height(MINI_TOUCH).horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(MINI_GAP), verticalAlignment = Alignment.CenterVertically, content = content,
+        )
+    }
+}
+
+/** Compact pill: 32 dp visible, 40 dp touch, 11.5 sp one-line label. */
+@Composable
+fun MiniChip(
+    label: String, selected: Boolean, icon: ImageVector? = null, primary: Boolean = false,
+    enabled: Boolean = true, onClick: () -> Unit,
+) {
+    val bg = when { primary -> DkColors.Yellow; selected -> DkColors.Text; else -> DkColors.Panel2 }
+    val fg = when { !enabled -> DkColors.TextDim; primary || selected -> Color.Black; else -> DkColors.Text }
+    Box(Modifier.height(MINI_TOUCH).clip(RoundedCornerShape(16.dp)).clickable(enabled = enabled, onClick = onClick), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier.height(MINI_H).clip(RoundedCornerShape(16.dp)).background(bg).padding(horizontal = if (icon != null) 9.dp else 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (icon != null) Icon(icon, null, tint = if (primary || selected) Color.Black else DkColors.Yellow, modifier = Modifier.size(15.dp).padding(end = 2.dp))
+            Text(label, color = fg, fontSize = 11.5.sp, fontWeight = if (selected || primary) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, softWrap = false)
+        }
+    }
+}
+
+/** Compact tab: label + yellow underline when selected. */
+@Composable
+fun MiniTab(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(Modifier.height(MINI_TOUCH).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
+        Text(label, color = if (selected) DkColors.Text else DkColors.TextDim, fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal, maxLines = 1, softWrap = false)
+        Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp).width(18.dp).height(2.dp).background(if (selected) DkColors.Yellow else Color.Transparent))
+    }
+}
+
+/** Compact on / off: small switch + label in one pill. */
+@Composable
+fun MiniSwitch(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Box(
+        Modifier.height(MINI_TOUCH).clip(RoundedCornerShape(16.dp))
+            .toggleable(value = checked, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onChange),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(
+            Modifier.height(MINI_H).clip(RoundedCornerShape(16.dp)).background(DkColors.Panel2).padding(start = 7.dp, end = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // the switch itself: 26 x 15 dp
+            Box(Modifier.size(width = 26.dp, height = 15.dp).clip(RoundedCornerShape(8.dp)).background(if (checked) DkColors.Yellow else DkColors.Panel3)) {
+                Box(Modifier.align(if (checked) Alignment.CenterEnd else Alignment.CenterStart).padding(2.dp).size(11.dp).clip(CircleShape).background(if (checked) Color.Black else DkColors.TextDim))
+            }
+            Text(label, color = DkColors.Text, fontSize = 11.5.sp, maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 6.dp))
+        }
+    }
+}
+
+/** Thin bottom action buttons on phones (34 dp visible, 40 dp touch). */
+@Composable
+fun MiniActionRow(secondary: String, secondaryEnabled: Boolean = true, onSecondary: () -> Unit, primary: String, onPrimary: () -> Unit) {
+    FixedFont {
+        Row(Modifier.fillMaxWidth().padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.weight(1f).height(MINI_TOUCH).clickable(enabled = secondaryEnabled, onClick = onSecondary), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().height(34.dp).clip(RoundedCornerShape(10.dp)).background(DkColors.Panel2), contentAlignment = Alignment.Center) {
+                    Text(secondary, color = if (secondaryEnabled) DkColors.Text else DkColors.TextDim, fontSize = 12.sp, maxLines = 1, softWrap = false)
+                }
+            }
+            Box(Modifier.weight(1f).height(MINI_TOUCH).clickable(onClick = onPrimary), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().height(34.dp).clip(RoundedCornerShape(10.dp)).background(DkColors.Yellow), contentAlignment = Alignment.Center) {
+                    Text(primary, color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+                }
+            }
+        }
+    }
+}
+
+/** Thin strength slider for a phone control row. */
+@Composable
+fun MiniSlider(value: Float, enabled: Boolean = true, width: androidx.compose.ui.unit.Dp = 110.dp, onChange: (Float) -> Unit, onEnd: () -> Unit) {
+    Row(Modifier.height(MINI_TOUCH), verticalAlignment = Alignment.CenterVertically) {
+        Slider(
+            value = value.coerceIn(0f, 1f), onValueChange = onChange, onValueChangeFinished = onEnd, enabled = enabled,
+            modifier = Modifier.width(width).height(MINI_TOUCH),
+            colors = SliderDefaults.colors(thumbColor = DkColors.Text, activeTrackColor = DkColors.Yellow, inactiveTrackColor = DkColors.Panel3,
+                disabledThumbColor = DkColors.Panel3, disabledActiveTrackColor = DkColors.Panel3, disabledInactiveTrackColor = DkColors.Panel2),
+        )
+        Text("${(value * 100).toInt()}", color = if (enabled) DkColors.TextDim else DkColors.Panel3, fontSize = 11.sp, maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 3.dp))
     }
 }
 

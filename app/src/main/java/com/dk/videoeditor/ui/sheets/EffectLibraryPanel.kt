@@ -72,9 +72,16 @@ fun EffectLibraryPanel(vm: EditorViewModel, onBokeh: () -> Unit = {}, onDone: ()
     val selectedId = selected?.effectId
     val bokehSelected = selectedId == com.dk.videoeditor.engine.effects.BuiltinEffects.BOKEH
 
-    ToolPanel(if (replacing != null) "Effects · replace \"${replacing.name}\"" else "Effects", onDone, scroll = false) {
-        // 1) tabs: Video | Body | Photo
-        Row(Modifier.fillMaxWidth()) {
+    ToolPanel(
+        if (replacing != null) "Effects · replace \"${replacing.name}\"" else "Effects", onDone, scroll = false,
+        // phone row 1: small Video / Body / Photo tabs (no "Effects" heading)
+        phoneBar = {
+            TABS.forEach { (id, label) -> MiniTab(label, tab == id) { tab = id; group = "All" } }
+            if (replacing != null) Text("· replace \"${replacing.name}\"", color = DkColors.TextDim, fontSize = 11.sp, maxLines = 1, softWrap = false)
+        },
+    ) {
+        // 1) tabs: Video | Body | Photo (tablet; phones have them in the top row)
+        if (!compact) Row(Modifier.fillMaxWidth()) {
             TABS.forEach { (id, label) ->
                 Column(
                     Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).clickable { tab = id; group = "All" }.padding(vertical = if (compact) 3.dp else 6.dp),
@@ -85,7 +92,7 @@ fun EffectLibraryPanel(vm: EditorViewModel, onBokeh: () -> Unit = {}, onDone: ()
                 }
             }
         }
-        Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
+        if (!compact) Spacer(Modifier.height(6.dp))
         // 2) category pills (the built-in bokeh tile counts in All / Blur of the video tab)
         val inTab = all.filter { it.category == tab }
         val withBokeh = tab == "video"
@@ -94,7 +101,20 @@ fun EffectLibraryPanel(vm: EditorViewModel, onBokeh: () -> Unit = {}, onDone: ()
         val shown = if (group == "All") inTab else inTab.filter { it.inGroup(group) }
         val showBokeh = withBokeh && (group == "All" || group == BOKEH_GROUP)
         val missing = shown.count { it.id !in installed }
-        ChipRow {
+        val downloadAll: () -> Unit = {
+            scope.launch {
+                bulk = "Downloading 0/$missing"
+                EffectLibrary.downloadAll(shown.map { it.id }) { d, t -> bulk = "Downloading $d/$t" }
+                bulk = null
+            }
+        }
+        if (compact) MiniChipRow {
+            groups.forEach { g ->
+                val n = inTab.count { it.inGroup(g) || g == "All" } + if (withBokeh && (g == "All" || g == BOKEH_GROUP)) 1 else 0
+                MiniChip(groupLabel(g, n, true), g == group) { group = g }
+            }
+            if (missing > 0 && bulk == null && status == null) MiniChip("$missing", false, icon = Icons.Default.CloudDownload, onClick = downloadAll)
+        } else ChipRow {
             groups.forEach { g ->
                 val n = inTab.count { it.inGroup(g) || g == "All" } + if (withBokeh && (g == "All" || g == BOKEH_GROUP)) 1 else 0
                 Chip(groupLabel(g, n, compact), g == group, compact = compact) { group = g }
